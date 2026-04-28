@@ -314,7 +314,7 @@ const SiteFooter: React.FC = () => {
           suppressHydrationWarning
           className="mt-8 sm:mt-12 max-sm:text-center sm:pl-3 text-sm"
         >
-          © {new Date().getFullYear()} Phala. All rights reserved.{' '}
+          © {new Date().getFullYear()} Hashforest Technology. All rights reserved.{' '}
           <Link
             href="/privacy"
             className="text-foreground underline underline-offset-4 transition-colors"

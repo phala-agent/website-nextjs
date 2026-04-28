@@ -43,7 +43,7 @@ export async function getBlogFeed() {
     link: `${SITE_URL}/blog`,
     image: `${SITE_URL}/logo.svg`,
     favicon: `${SITE_URL}/favicon.ico`,
-    copyright: `All rights reserved ${new Date().getFullYear()}, Phala`,
+    copyright: `All rights reserved ${new Date().getFullYear()}, Hashforest Technology`,
     feedLinks: {
       rss2: `${SITE_URL}/rss.xml`,
       atom: `${SITE_URL}/atom.xml`,
