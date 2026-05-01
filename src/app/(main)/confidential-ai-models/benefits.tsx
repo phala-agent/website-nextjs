@@ -104,13 +104,13 @@ function MethodGraph() {
   const secure = mode === 'privateLlm'
 
   return (
-    <div className="relative overflow-hidden border border-white/12 bg-[#f6f5f1] p-5 text-[#161513] md:p-6">
-      <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <div className="relative mx-auto max-w-[720px] overflow-hidden border border-white/12 bg-[#f6f5f1] p-4 text-[#161513] md:p-5">
+      <div className="mb-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8a8780]">
             {active.eyebrow}
           </p>
-          <h3 className="mt-2 font-display text-4xl leading-none">
+          <h3 className="mt-2 text-2xl font-semibold leading-none tracking-[-0.01em]">
             {active.title}
           </h3>
         </div>
@@ -129,7 +129,7 @@ function MethodGraph() {
               type="button"
               aria-pressed={mode === key}
               onClick={() => setMode(key as GraphMode)}
-              className={`relative z-10 h-10 px-4 text-sm font-medium transition-colors duration-300 ${
+              className={`relative z-10 h-9 px-3 text-[13px] font-medium transition-colors duration-300 ${
                 mode === key ? 'text-white' : 'text-[#4b4944]'
               }`}
             >
@@ -139,12 +139,12 @@ function MethodGraph() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
         <div className="grid content-start gap-px border border-[#e2dfd7] bg-[#e2dfd7]">
           {active.proof.map((item, index) => (
             <div
               key={item}
-              className={`flex items-center gap-3 bg-white px-4 py-4 text-sm font-medium transition-colors duration-500 ${
+              className={`flex items-center gap-2.5 bg-white px-3 py-3 text-[13px] font-medium transition-colors duration-500 ${
                 !secure && index > 0 ? 'text-[#8a8780]' : 'text-[#161513]'
               }`}
             >
@@ -258,7 +258,7 @@ function MethodGraph() {
           ].map(([label, position]) => (
             <span
               key={label}
-              className={`absolute z-30 border border-[#c7402a]/25 bg-[#fff4ee] px-2 py-1 font-mono text-[10px] text-[#c7402a] transition-all duration-500 ${position} ${
+                className={`absolute z-30 border border-[#c7402a]/25 bg-[#fff4ee] px-2 py-1 font-mono text-[10px] text-[#c7402a] transition-all duration-500 ${position} ${
                 secure ? 'translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
               }`}
             >
@@ -275,10 +275,10 @@ function MethodGraph() {
           >
             <div className="grid h-full grid-cols-[1fr_92px] items-center gap-3 px-5">
               <div>
-                <p className="text-[15px] font-semibold">{active.heroTitle}</p>
+                <p className="text-[14px] font-semibold">{active.heroTitle}</p>
                 <p className="mt-1 text-xs text-[#4b4944]">{active.heroSub}</p>
               </div>
-              <div className="relative h-16">
+              <div className="relative h-14">
                 <div
                   className={`absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 transition-all duration-700 ${
                     secure ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
@@ -343,7 +343,7 @@ function MethodGraph() {
 
 function PrivacyMotion() {
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_390px]">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,760px)_390px] xl:justify-between">
       <MethodGraph />
 
       <div className="xl:min-h-[560px]">
@@ -359,16 +359,10 @@ const Benefits = () => {
       <div className="container">
         <div className="mb-12 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
-            <p className="mb-5 text-sm font-medium text-white/55">
-              Why AI needs private inference
-            </p>
             <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-white md:text-5xl lg:text-6xl">
-              LLM calls carry more than text.
+              AI calls carry more than prompt.
             </h2>
           </div>
-          <p className="max-w-lg text-base leading-7 text-white/60 lg:justify-self-end">
-            Choose the runtime boundary before the call leaves your app.
-          </p>
         </div>
 
         <PrivacyMotion />
