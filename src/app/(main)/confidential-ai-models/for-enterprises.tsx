@@ -8,7 +8,7 @@ import {
   WandSparkles,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const solutionRows = [
   {
@@ -75,43 +75,85 @@ function ModelsMockup() {
 }
 
 function AgentsMockup() {
-  const [phase, setPhase] = useState(0)
-  const timerRef = useRef<number | null>(null)
-  const apps = ['github', 'notion', 'slack', 'openai', 'gmail', 'telegram']
+  const [frame, setFrame] = useState(0)
+  const agents = [
+    {
+      src: 'claude-logo.png',
+      bg: '#000000',
+      apps: ['google', 'gmail', 'telegram', 'whatsapp', 'linkedin'],
+    },
+    {
+      src: 'openclaw-logo.png',
+      bg: '#ffffff',
+      border: '#e53935',
+      apps: ['github', 'notion', 'slack', 'uniswap', 'outlook'],
+    },
+    {
+      src: 'hermes-logo.png',
+      bg: '#b4b4b4',
+      apps: ['google', 'telegram', 'linkedin', 'github', 'salesforce'],
+    },
+    {
+      src: 'codex-new.png',
+      bg: '#fff5e2',
+      apps: ['gmail', 'whatsapp', 'x_twitter', 'outlook', 'hackernews'],
+    },
+  ]
+  const agent = agents[Math.floor(frame / 6) % agents.length]
+  const step = frame % 6
+  const showCenter = step <= 4
+  const showApps = step >= 1 && step <= 3
+  const collapseApps = step === 4
+  const showCloud = step === 5
 
   useEffect(() => {
-    timerRef.current = window.setInterval(() => {
-      setPhase((value) => (value + 1) % 4)
-    }, 1800)
-    return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current)
-    }
+    const timer = window.setInterval(() => {
+      setFrame((value) => value + 1)
+    }, 900)
+    return () => window.clearInterval(timer)
   }, [])
 
   return (
-    <div className="relative h-full min-h-[360px] overflow-hidden bg-[#070908] text-white">
-      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
+    <div className="relative h-full min-h-[380px] overflow-hidden bg-[#070908] text-white">
+      <style>{`
+        @keyframes clawdi-orbit {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:38px_38px]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(197,255,46,.18),transparent_32%)]" />
 
       <div className="absolute inset-0 flex items-center justify-center">
         <div
-          className={`relative flex size-40 items-center justify-center rounded-full border border-white/15 bg-white text-black transition-transform duration-700 ${
-            phase === 3 ? 'scale-0' : 'scale-100'
+          className={`relative flex size-44 items-center justify-center rounded-full border bg-white text-black shadow-[0_20px_80px_rgba(0,0,0,.45)] transition-all duration-500 ease-out ${
+            showCenter ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
           }`}
+          style={{
+            backgroundColor: agent.bg,
+            borderColor: agent.border ?? 'rgba(255,255,255,.18)',
+            borderWidth: agent.border ? 4 : 1,
+          }}
         >
           <img
-            src="/confidential-ai-models/solution-assets/clawdi-agent/claudecode-logo.png"
+            src={`/confidential-ai-models/solution-assets/clawdi-agent/${agent.src}`}
             alt=""
-            className="size-24 object-contain"
+            className="size-[72%] rounded-full object-contain"
           />
-          {apps.map((app, index) => {
-            const angle = (index / apps.length) * Math.PI * 2 + phase * 0.55
-            const radius = phase === 2 ? 14 : 128
+          {agent.apps.map((app, index) => {
+            const count = agent.apps.length
+            const angle = (index / count) * Math.PI * 2
+            const radius = collapseApps ? 0 : 132
+            const revealed = showApps && index <= Math.max(0, (step - 1) * 2)
             return (
               <div
                 key={app}
-                className={`absolute flex size-12 items-center justify-center rounded-full border border-white/15 bg-white shadow-lg transition-all duration-700 ${
-                  phase === 0 ? 'scale-75 opacity-0' : 'scale-100 opacity-100'
+                className={`absolute flex size-14 items-center justify-center rounded-full border border-white/15 bg-white shadow-lg transition-all duration-500 ease-out ${
+                  revealed || collapseApps
+                    ? collapseApps
+                      ? 'scale-0 opacity-0'
+                      : 'scale-100 opacity-100'
+                    : 'scale-0 opacity-0'
                 }`}
                 style={{
                   transform: `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
@@ -130,7 +172,7 @@ function AgentsMockup() {
 
       <div
         className={`absolute inset-0 flex items-center justify-center transition-transform duration-700 ${
-          phase === 3 ? 'scale-100' : 'scale-0'
+          showCloud ? 'scale-100' : 'scale-0'
         }`}
       >
         <img
@@ -144,9 +186,9 @@ function AgentsMockup() {
         <p className="text-white/45">agent runtime</p>
         <p className="mt-2">
           <span className="text-primary">$</span>{' '}
-          {phase < 2
+          {step < 3
             ? 'connect tools'
-            : phase === 2
+            : step < 6
               ? 'seal memory + keys'
               : 'return attestation'}
         </p>
@@ -271,12 +313,12 @@ const ForEnterprises = () => {
                     : 'bg-[#eceee7] text-[#111412]'
                 } ${
                   reverse
-                    ? 'lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]'
-                    : 'lg:grid-cols-[minmax(0,0.58fr)_minmax(0,0.42fr)]'
+                    ? 'lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)]'
+                    : 'lg:grid-cols-[minmax(0,0.64fr)_minmax(0,0.36fr)]'
                 }`}
               >
                 <div
-                  className={`min-h-[360px] p-4 ${
+                  className={`min-h-[380px] p-4 ${
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
@@ -284,7 +326,7 @@ const ForEnterprises = () => {
                     <SolutionMockup type={solution.mockup} />
                   </div>
                 </div>
-                <div className="flex min-h-[360px] flex-col justify-between p-8 lg:p-10">
+                <div className="flex min-h-[380px] flex-col justify-between p-8 lg:p-10">
                   <div>
                     <div className="mb-12 flex items-start justify-between gap-4">
                       <div

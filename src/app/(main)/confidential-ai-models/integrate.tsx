@@ -9,8 +9,6 @@ import traditionalAiAnimation from './traditional-ai-animation.json'
 const privateLlmCommand =
   'curl https://api.redpill.ai/v1/chat/completions -d model=phala/deepseek-chat-v3'
 
-const traditionalAiSegment: [number, number] = [136, 540]
-
 const evidenceNodes = [
   {
     id: 'gateway',
@@ -395,12 +393,11 @@ const Integrate = () => {
               <div className="absolute inset-0 flex items-center justify-center opacity-95">
                 <Lottie
                   animationData={traditionalAiAnimation}
-                  initialSegment={traditionalAiSegment}
                   loop={true}
-                  rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
+                  rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
                   style={{
-                    height: '106%',
-                    width: '106%',
+                    height: '145%',
+                    width: '145%',
                   }}
                 />
               </div>

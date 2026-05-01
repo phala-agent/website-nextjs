@@ -20,93 +20,319 @@ const graphModes = {
   thirdParty: {
     title: 'Third-party LLM',
     eyebrow: 'Provider boundary',
-    image: '/confidential-ai-models/privacy-switch-v2/third-party.svg',
+    state: 'exposed',
     note: 'Fast to integrate, but prompts, tools, keys, and memory become provider-visible runtime state.',
     proof: ['same SDK', 'external runtime', 'policy trust'],
+    heroTitle: 'Cloud API',
+    heroSub: 'model provider runtime',
+    status: 'Data exposed',
+    providerSub: 'Sees request state',
+    infraSub: 'Sees model traffic',
+    receipt: 'no receipt',
   },
   privateLlm: {
     title: 'Phala private LLM',
     eyebrow: 'TEE boundary',
-    image: '/confidential-ai-models/privacy-switch-v2/private-llm.svg',
+    state: 'secure',
     note: 'Keep the same API shape, move inference into a verified TEE path, and return proof with the answer.',
     proof: ['same SDK', 'TEE endpoint', 'hardware receipt'],
+    heroTitle: 'AI Model',
+    heroSub: 'secured in TEE',
+    status: 'Verified proof',
+    providerSub: 'Cannot see data',
+    infraSub: 'Cannot see data',
+    receipt: 'hardware receipt',
   },
 } as const
 
 type GraphMode = keyof typeof graphModes
 
+function LockGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="6" y="10.5" width="12" height="9" rx="1.5" fill="currentColor" />
+      <path
+        d="M9 10.5V8a3 3 0 0 1 6 0v2.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        fill="none"
+      />
+    </svg>
+  )
+}
+
+function WarningGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3l10 18H2L12 3Z" fill="currentColor" />
+      <rect x="11" y="9" width="2" height="7" fill="white" />
+      <rect x="11" y="17.5" width="2" height="2" fill="white" />
+    </svg>
+  )
+}
+
+function ProviderMark({ type }: { type: 'openai' | 'cloud' }) {
+  if (type === 'cloud') {
+    return (
+      <svg viewBox="0 0 42 28" fill="none" aria-hidden="true">
+        <path
+          d="M13.4 23.5H31c4.4 0 8-3.4 8-7.6 0-4-3.2-7.3-7.3-7.6C29.8 4.2 25.5 1.5 20.8 2.2 16.4 2.8 13 6 12 10.1 7 10.5 3 13.3 3 17c0 3.6 4.5 6.5 10.4 6.5Z"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M26.3 12.1a6.9 6.9 0 0 0-.6-5.7 7 7 0 0 0-7.4-3 7 7 0 0 0-11.9 2.5 7 7 0 0 0-4.6 3.4 7 7 0 0 0 .8 8.2 6.9 6.9 0 0 0 .6 5.7 7 7 0 0 0 7.5 3.3 7 7 0 0 0 5.2 2.4 7 7 0 0 0 6.7-4.9 7 7 0 0 0 4.6-3.4 7 7 0 0 0-.9-8.2Zm-10.4 14.5a5.2 5.2 0 0 1-3.3-1.2l5.7-3.3c.4-.2.6-.6.6-1v-7.8l2.3 1.4v6.5a5.2 5.2 0 0 1-5.3 5.4Zm-11.1-4.8a5.2 5.2 0 0 1-.6-3.4l5.7 3.3c.4.2.8.2 1.2 0l6.7-3.9v2.7l-5.7 3.3a5.2 5.2 0 0 1-7.3-2Zm-1.5-12.1A5.2 5.2 0 0 1 6 7.4v6.7c0 .4.2.8.6 1l6.7 3.8-2.3 1.3-5.7-3.3a5.2 5.2 0 0 1-1.9-7.2Zm19.2 4.5-6.7-3.9 2.3-1.3 5.7 3.3a5.2 5.2 0 0 1-.8 9.4v-6.5c0-.4-.2-.8-.5-1Zm2.3-3.5-5.7-3.3c-.4-.2-.8-.2-1.2 0l-6.7 3.9V8.5l5.7-3.3a5.2 5.2 0 0 1 7.9 5.5Zm-14.5 4.8-2.3-1.3V7.7a5.2 5.2 0 0 1 8.5-4l-5.6 3.3c-.4.2-.6.6-.6 1v7.5Zm1.2-2.8 4.5-2.6 4.5 2.6v5.2L16 20.5l-4.5-2.6v-5.2Z" />
+    </svg>
+  )
+}
+
 function MethodGraph() {
   const [mode, setMode] = useState<GraphMode>('privateLlm')
   const active = graphModes[mode]
+  const secure = mode === 'privateLlm'
 
   return (
-    <div className="relative overflow-hidden border border-white/12 bg-[#f7f8f3] p-4 text-[#111412] md:p-5">
-      <div className="relative z-10 grid gap-5 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start">
-        <div className="flex flex-col gap-4">
-          <div>
-            <p className="font-mono text-[11px] text-[#6e6d66]">
+    <div className="relative overflow-hidden border border-white/12 bg-[#f6f5f1] p-5 text-[#161513] md:p-6">
+      <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8a8780]">
             {active.eyebrow}
-            </p>
-            <h3 className="mt-2 font-display text-3xl leading-none">
-              {active.title}
-            </h3>
-            <p className="mt-4 text-sm leading-6 text-[#54544e]">
-              {active.note}
-            </p>
-          </div>
+          </p>
+          <h3 className="mt-2 font-display text-4xl leading-none">
+            {active.title}
+          </h3>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[#4b4944]">
+            {active.note}
+          </p>
+        </div>
+        <div className="relative grid grid-cols-2 gap-1 border border-[#d6d2c7] bg-white p-1">
+          <span
+            className={`absolute top-1 bottom-1 w-[calc(50%-2px)] bg-[#161513] transition-transform duration-500 ease-out ${
+              secure ? 'translate-x-full' : 'translate-x-0'
+            }`}
+          />
+          {[
+            ['thirdParty', 'Third-party API'],
+            ['privateLlm', 'Private LLM'],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={mode === key}
+              onClick={() => setMode(key as GraphMode)}
+              className={`relative z-10 h-10 px-4 text-sm font-medium transition-colors duration-300 ${
+                mode === key ? 'text-white' : 'text-[#4b4944]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <div className="grid gap-px border border-black/10 bg-black/10">
-            {active.proof.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2 bg-white px-3 py-2.5 font-mono text-[11px]"
-              >
-                <span className="size-2 rounded-full bg-primary" />
-                {item}
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-1 border border-black/15 bg-white p-1">
-            {[
-              ['thirdParty', 'Third-party API'],
-              ['privateLlm', 'Private LLM'],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setMode(key as GraphMode)}
-                className={`h-9 px-3 text-left text-sm font-medium transition-all duration-500 ${
-                  mode === key
-                    ? 'bg-black text-white'
-                    : 'text-[#54544e] hover:bg-black/5 hover:text-black'
+      <div className="grid gap-5 lg:grid-cols-[170px_minmax(0,1fr)_160px]">
+        <div className="grid content-start gap-px border border-[#e2dfd7] bg-[#e2dfd7]">
+          {active.proof.map((item, index) => (
+            <div
+              key={item}
+              className={`flex items-center gap-3 bg-white px-4 py-4 text-sm font-medium transition-colors duration-500 ${
+                !secure && index > 0 ? 'text-[#8a8780]' : 'text-[#161513]'
+              }`}
+            >
+              <span
+                className={`size-2 rounded-full transition-colors duration-500 ${
+                  !secure && index > 0 ? 'bg-[#8a8780]/40' : 'bg-primary'
                 }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+              />
+              {item}
+            </div>
+          ))}
         </div>
 
-        <div className="relative min-h-[430px] overflow-hidden border border-black/10 bg-white">
-          <img
-            src={graphModes.thirdParty.image}
-            alt=""
-            className={`absolute inset-0 h-full w-full object-contain transition-all duration-700 ease-out ${
-              mode === 'thirdParty'
-                ? 'translate-y-0 scale-[1.03] opacity-100'
-                : 'translate-x-4 scale-[1.03] opacity-0'
+        <button
+          type="button"
+          onClick={() => setMode(secure ? 'thirdParty' : 'privateLlm')}
+          className={`group relative aspect-square overflow-hidden border border-[#e2dfd7] text-left transition-colors duration-700 ${
+            secure ? 'bg-[#f7faea]' : 'bg-[#f0eee6]'
+          }`}
+          aria-label="Toggle private LLM diagram"
+        >
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,.035)_1px,transparent_1px)] bg-[size:28px_28px]" />
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 534 534"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {[
+              'M267 134V235',
+              'M128 187C165 187 175 210 175 235',
+              'M406 187C369 187 359 210 359 235',
+              'M150 352V394',
+              'M384 352V394',
+            ].map((d) => (
+              <path
+                key={d}
+                d={d}
+                fill="none"
+                stroke={secure ? '#161513' : '#6e6b64'}
+                strokeDasharray="3 3"
+                strokeLinecap="round"
+                strokeWidth="1.5"
+                className="transition-all duration-700"
+              />
+            ))}
+          </svg>
+
+          <div className="absolute top-[7%] left-1/2 z-20 size-[18%] -translate-x-1/2 rounded-full border border-[#d6d2c7] bg-white p-1">
+            <div className="relative size-full overflow-hidden rounded-full border border-[#e2dfd7] bg-[#e8dbc2]">
+              <img
+                src="/confidential-ai-models/privacy-switch-v2/avatar.png"
+                alt=""
+                className={`size-full object-cover transition-all duration-500 ${
+                  secure ? '' : 'grayscale'
+                }`}
+              />
+            </div>
+            <span
+              className={`absolute -top-1 -right-1 grid size-7 place-items-center rounded-full border-2 border-white text-white transition-colors duration-500 ${
+                secure ? 'bg-emerald-600' : 'bg-[#e0451e]'
+              }`}
+            >
+              {secure ? (
+                <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+                  <path
+                    d="M5 12.5 10 17 19 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="3"
+                  />
+                </svg>
+              ) : (
+                <WarningGlyph />
+              )}
+            </span>
+          </div>
+          <div className="absolute top-[14%] left-[60%] z-20 text-sm font-medium">
+            {active.status}
+          </div>
+
+          {(['left', 'right'] as const).map((side) => (
+            <div
+              key={side}
+              className={`absolute top-[32%] z-20 flex items-center gap-1.5 ${
+                side === 'left' ? 'left-[8%]' : 'right-[8%]'
+              }`}
+            >
+              {[0, 1].map((item) => (
+                <span
+                  key={item}
+                  className={`grid size-7 place-items-center border transition-colors duration-500 ${
+                    secure
+                      ? 'border-black/10 bg-primary text-[#161513]'
+                      : 'border-[#161513] bg-[#161513] text-white'
+                  }`}
+                >
+                  <LockGlyph />
+                </span>
+              ))}
+            </div>
+          ))}
+
+          <div
+            className={`absolute top-[44%] left-[12%] z-20 h-[22%] w-[76%] overflow-hidden border transition-colors duration-700 ${
+              secure
+                ? 'border-[#d6d2c7] bg-primary'
+                : 'border-[#d8d5cb] bg-white'
             }`}
-          />
-          <img
-            src={graphModes.privateLlm.image}
-            alt=""
-            className={`absolute inset-0 h-full w-full object-contain transition-all duration-700 ease-out ${
-              mode === 'privateLlm'
-                ? 'translate-y-0 scale-[1.03] opacity-100'
-                : '-translate-x-4 scale-[1.03] opacity-0'
+          >
+            <div className="grid h-full grid-cols-[1fr_92px] items-center gap-3 px-5">
+              <div>
+                <p className="text-[15px] font-semibold">{active.heroTitle}</p>
+                <p className="mt-1 text-xs text-[#4b4944]">{active.heroSub}</p>
+              </div>
+              <div className="relative h-16">
+                <div
+                  className={`absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 transition-all duration-700 ${
+                    secure ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
+                  }`}
+                >
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <span
+                      key={index}
+                      className="grid place-items-center border border-black/10 bg-white/55 text-[10px]"
+                    >
+                      AI
+                    </span>
+                  ))}
+                </div>
+                <div
+                  className={`absolute inset-0 grid place-items-center transition-all duration-700 ${
+                    secure ? 'scale-90 opacity-0' : 'scale-100 opacity-100'
+                  }`}
+                >
+                  <ProviderMark type="cloud" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {[
+            ['left', 'OpenAI', active.providerSub, 'openai' as const],
+            ['right', 'Cloud', active.infraSub, 'cloud' as const],
+          ].map(([side, title, subtitle, mark]) => (
+            <div
+              key={side}
+              className={`absolute top-[74%] z-20 h-[19%] w-[44%] border border-[#d6d2c7] bg-white px-3 py-3 ${
+                side === 'left' ? 'left-[6%]' : 'left-[50%]'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-[13px] font-semibold">{title}</p>
+                  <p className="mt-1 truncate text-[11px] text-[#4b4944]">
+                    {subtitle}
+                  </p>
+                </div>
+                <span
+                  className={`grid size-5 shrink-0 place-items-center rounded-full bg-[#c7402a] text-xs font-bold text-white transition-all duration-500 ${
+                    secure ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                  }`}
+                >
+                  x
+                </span>
+              </div>
+              <div className="absolute right-3 bottom-2 size-5 text-[#8a8780]">
+                <ProviderMark type={mark as 'openai' | 'cloud'} />
+              </div>
+            </div>
+          ))}
+        </button>
+
+        <div className="flex flex-col items-start gap-3">
+          <div>
+          <span
+            className={`inline-flex border px-3 py-2 font-mono text-[11px] transition-all duration-500 ${
+              secure
+                ? 'border-black/10 bg-primary text-[#161513]'
+                : 'border-[#d6d2c7] bg-white text-[#8a8780] line-through'
             }`}
-          />
+          >
+            {active.receipt}
+          </span>
+          <p className="mt-3 text-xs leading-6 text-[#8a8780]">
+            {secure
+              ? 'A signed attestation rides with every response and can be bound to your audit log.'
+              : 'Prompts, model weights, and outputs transit provider memory without a hardware receipt.'}
+          </p>
+        </div>
         </div>
       </div>
     </div>

@@ -145,7 +145,7 @@ export function DnaManifestSnake({
   const manifestLines =
     variant === 'tee'
       ? TEE_MANIFEST
-      : compact && isWarm
+      : compact
         ? AI_PRIVACY_COMPACT_MANIFEST
         : AI_PRIVACY_MANIFEST
   const panelRef = useRef<HTMLDivElement | null>(null)
@@ -253,7 +253,7 @@ export function DnaManifestSnake({
         isWarm
           ? 'border border-black/10 bg-[#f3f5ef] text-[#111412]'
           : 'border border-[#1b1b18] bg-[#090b0a] text-white'
-      } ${compact ? 'min-h-[620px]' : 'min-h-[760px]'}`}
+      } ${compact ? 'min-h-[520px]' : 'min-h-[760px]'}`}
       onPointerMove={(event) => {
         moveSnake(event.clientX, event.clientY)
       }}
@@ -287,9 +287,9 @@ export function DnaManifestSnake({
       />
       <div
         className={`absolute inset-x-8 z-20 flex flex-col gap-3 md:inset-x-10 ${
-          showCards
-            ? 'top-12 bottom-56 justify-start md:top-14 md:bottom-60'
-            : 'top-10 bottom-10 justify-center md:top-12 md:bottom-12'
+            showCards
+              ? 'top-12 bottom-56 justify-start md:top-14 md:bottom-60'
+              : 'top-8 bottom-8 justify-center md:top-10 md:bottom-10'
         }`}
       >
         {manifestLines.map((line, lineIndex) => (
@@ -318,11 +318,11 @@ export function DnaManifestSnake({
                               : 'text-white'
               const sizeClass =
                 compact && token.size === 'hero'
-                  ? 'text-[clamp(30px,3vw,44px)] font-semibold'
+                  ? 'text-[clamp(24px,2.45vw,34px)] font-semibold'
                   : compact && token.size === 'wide'
-                    ? 'text-[clamp(25px,2.6vw,36px)] font-semibold'
+                    ? 'text-[clamp(21px,2.15vw,30px)] font-semibold'
                     : compact
-                      ? 'text-[clamp(18px,1.8vw,25px)] font-medium'
+                      ? 'text-[clamp(15px,1.5vw,21px)] font-medium'
                       : token.size === 'hero'
                         ? 'text-[clamp(38px,4.6vw,62px)]'
                         : token.size === 'wide'
