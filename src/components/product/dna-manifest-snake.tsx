@@ -384,7 +384,7 @@ export function DnaManifestSnake({
                 left: `${18 - index * 1.05}%`,
                 top: `${72 + Math.sin(index * 0.5) * 7}%`,
                 zIndex: 80 - index,
-                width: `${index === 0 ? 116 : index < 3 ? 88 : index < 8 ? 70 : 54}px`,
+                width: `${index === 0 ? 92 : index < 3 ? 76 : index < 8 ? 62 : 48}px`,
                 opacity: 0.9,
                 '--r': '0deg',
                 '--s': '1',

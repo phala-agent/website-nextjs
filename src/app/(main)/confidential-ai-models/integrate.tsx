@@ -366,7 +366,7 @@ const Integrate = () => {
               Integrate in minutes
             </p>
             <h2 className="font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-6xl">
-              Same SDK. Change endpoint.
+              Same SDK, Change Endpoint, Verify E2EE.
             </h2>
           </div>
           <div className="max-w-2xl lg:justify-self-end">
@@ -396,8 +396,8 @@ const Integrate = () => {
                   loop={true}
                   rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
                   style={{
-                    height: '145%',
-                    width: '145%',
+                    height: '132%',
+                    width: '132%',
                   }}
                 />
               </div>

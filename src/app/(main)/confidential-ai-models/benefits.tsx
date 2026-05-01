@@ -21,7 +21,6 @@ const graphModes = {
     title: 'Third-party LLM',
     eyebrow: 'Provider boundary',
     state: 'exposed',
-    note: 'Fast to integrate, but prompts, tools, keys, and memory become provider-visible runtime state.',
     proof: ['same SDK', 'external runtime', 'policy trust'],
     heroTitle: 'Cloud API',
     heroSub: 'model provider runtime',
@@ -34,7 +33,6 @@ const graphModes = {
     title: 'Phala private LLM',
     eyebrow: 'TEE boundary',
     state: 'secure',
-    note: 'Keep the same API shape, move inference into a verified TEE path, and return proof with the answer.',
     proof: ['same SDK', 'TEE endpoint', 'hardware receipt'],
     heroTitle: 'AI Model',
     heroSub: 'secured in TEE',
@@ -46,6 +44,15 @@ const graphModes = {
 } as const
 
 type GraphMode = keyof typeof graphModes
+
+const modelMosaic = [
+  '/confidential-ai-models/deepseek.svg',
+  '/confidential-ai-models/qwen.svg',
+  '/confidential-ai-models/meta.svg',
+  '/confidential-ai-models/openai.svg',
+  '/confidential-ai-models/mistral.svg',
+  '/confidential-ai-models/gemini.svg',
+]
 
 function LockGlyph() {
   return (
@@ -106,9 +113,6 @@ function MethodGraph() {
           <h3 className="mt-2 font-display text-4xl leading-none">
             {active.title}
           </h3>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[#4b4944]">
-            {active.note}
-          </p>
         </div>
         <div className="relative grid grid-cols-2 gap-1 border border-[#d6d2c7] bg-white p-1">
           <span
@@ -135,7 +139,7 @@ function MethodGraph() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[170px_minmax(0,1fr)_160px]">
+      <div className="grid gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
         <div className="grid content-start gap-px border border-[#e2dfd7] bg-[#e2dfd7]">
           {active.proof.map((item, index) => (
             <div
@@ -243,7 +247,23 @@ function MethodGraph() {
                   <LockGlyph />
                 </span>
               ))}
+              <span className="font-mono text-sm text-[#4b4944]">⇌</span>
             </div>
+          ))}
+
+          {[
+            ['api_key', 'top-[28%] left-[38%]'],
+            ['memory_state', 'top-[38%] right-[15%]'],
+            ['tool_output', 'bottom-[28%] left-[18%]'],
+          ].map(([label, position]) => (
+            <span
+              key={label}
+              className={`absolute z-30 border border-[#c7402a]/25 bg-[#fff4ee] px-2 py-1 font-mono text-[10px] text-[#c7402a] transition-all duration-500 ${position} ${
+                secure ? 'translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
+              }`}
+            >
+              {label}
+            </span>
           ))}
 
           <div
@@ -264,12 +284,13 @@ function MethodGraph() {
                     secure ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
                   }`}
                 >
-                  {Array.from({ length: 6 }).map((_, index) => (
+                  {modelMosaic.map((icon, index) => (
                     <span
-                      key={index}
-                      className="grid place-items-center border border-black/10 bg-white/55 text-[10px]"
+                      key={icon}
+                      className="grid place-items-center border border-black/10 bg-white/65 p-1"
+                      style={{ transitionDelay: `${index * 45}ms` }}
                     >
-                      AI
+                      <img src={icon} alt="" className="size-full object-contain" />
                     </span>
                   ))}
                 </div>
@@ -315,25 +336,6 @@ function MethodGraph() {
             </div>
           ))}
         </button>
-
-        <div className="flex flex-col items-start gap-3">
-          <div>
-          <span
-            className={`inline-flex border px-3 py-2 font-mono text-[11px] transition-all duration-500 ${
-              secure
-                ? 'border-black/10 bg-primary text-[#161513]'
-                : 'border-[#d6d2c7] bg-white text-[#8a8780] line-through'
-            }`}
-          >
-            {active.receipt}
-          </span>
-          <p className="mt-3 text-xs leading-6 text-[#8a8780]">
-            {secure
-              ? 'A signed attestation rides with every response and can be bound to your audit log.'
-              : 'Prompts, model weights, and outputs transit provider memory without a hardware receipt.'}
-          </p>
-        </div>
-        </div>
       </div>
     </div>
   )
@@ -364,10 +366,8 @@ const Benefits = () => {
               LLM calls carry more than text.
             </h2>
           </div>
-          <p className="max-w-2xl text-base leading-7 text-white/60 lg:justify-self-end">
-            Modern agents send prompts, secrets, tool outputs, customer records,
-            and memory into inference. The question is whether that runtime can
-            be trusted without moving everything on-prem.
+          <p className="max-w-lg text-base leading-7 text-white/60 lg:justify-self-end">
+            Choose the runtime boundary before the call leaves your app.
           </p>
         </div>
 

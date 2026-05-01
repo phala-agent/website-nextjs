@@ -15,7 +15,7 @@ const solutionRows = [
     title: 'Private AI inference',
     href: '/solutions/private-ai-inference',
     icon: MessagesSquare,
-    text: 'Serve LLM calls where prompts, outputs, and weights need encrypted-in-use protection.',
+    text: 'Serve OpenAI-compatible model calls where prompts, outputs, and customer context need encrypted-in-use protection.',
     tag: 'LLM API',
     mockup: 'models',
   },
@@ -23,7 +23,7 @@ const solutionRows = [
     title: 'Private AI agents',
     href: '/solutions/ai-agents',
     icon: BrainCircuit,
-    text: 'Run agents with keys, tools, memory, and actions inside a verifiable runtime.',
+    text: 'Run agents with keys, tools, memory, and actions inside a verified runtime instead of a visible automation cloud.',
     tag: 'Agents',
     mockup: 'agents',
   },
@@ -31,7 +31,7 @@ const solutionRows = [
     title: 'Private model training',
     href: '/solutions/fine-tuned-models',
     icon: WandSparkles,
-    text: 'Train and adapt models on proprietary data while keeping datasets, gradients, and weights protected.',
+    text: 'Adapt models on proprietary data while keeping datasets, gradients, checkpoints, and evaluation traces inside the boundary.',
     tag: 'Training',
     mockup: 'training',
   },
@@ -39,7 +39,7 @@ const solutionRows = [
     title: 'Private AI data',
     href: '/solutions/private-ai-data',
     icon: Database,
-    text: 'Move models to sensitive data and return approved outputs without exposing raw records.',
+    text: 'Move models to sensitive records and return approved outputs without exposing raw data to the model operator.',
     tag: 'Data',
     mockup: 'data',
   },
@@ -51,23 +51,30 @@ function ModelsMockup() {
     ['Qwen3 Coder', '$0.40/M', '256K', '/confidential-ai-models/qwen.svg'],
     ['Llama 3.3 70B', '$0.15/M', '128K', '/confidential-ai-models/meta.svg'],
     ['GPT OSS 120B', '$0.10/M', '128K', '/confidential-ai-models/openai.svg'],
+    ['Claude Sonnet 4.5', '$3.00/M', '200K', '/confidential-ai-models/claude.svg'],
+    ['Gemini 2.5 Pro', '$1.25/M', '1M', '/confidential-ai-models/google.svg'],
   ]
 
   return (
-    <div className="grid h-full gap-px bg-white/10 p-px sm:grid-cols-2">
+    <div className="grid h-full gap-px border border-black/10 bg-black/10 sm:grid-cols-3">
       {models.map(([name, price, context, icon]) => (
-        <div key={name} className="bg-[#101310] p-5 text-white">
-          <div className="mb-8 flex items-start justify-between">
-            <div className="flex size-10 items-center justify-center border border-white/15 bg-white p-2">
+        <div
+          key={name}
+          className="group flex min-h-[160px] flex-col bg-[#fbfcf8] p-4 transition-colors duration-300 hover:bg-primary"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex size-9 items-center justify-center border border-black/10 bg-white p-2">
               <img src={icon} alt="" className="h-full w-full object-contain" />
             </div>
-            <span className="bg-primary px-2 py-1 text-xs font-medium text-black">
+            <span className="bg-[#e7efd8] px-2 py-1 text-[11px] font-medium text-[#111412] group-hover:bg-white/70">
               encrypted
             </span>
           </div>
-          <h4 className="text-xl font-semibold leading-tight">{name}</h4>
-          <p className="mt-4 text-sm text-white/55">{context}</p>
-          <p className="mt-1 text-sm text-white/55">{price} input</p>
+          <h4 className="mt-auto text-[18px] font-semibold leading-tight text-[#111412]">
+            {name}
+          </h4>
+          <p className="mt-3 text-sm leading-5 text-[#5b5d58]">{context}</p>
+          <p className="text-sm leading-5 text-[#5b5d58]">{price} input</p>
         </div>
       ))}
     </div>
@@ -75,7 +82,7 @@ function ModelsMockup() {
 }
 
 function AgentsMockup() {
-  const [frame, setFrame] = useState(0)
+  const [agentIndex, setAgentIndex] = useState(0)
   const agents = [
     {
       src: 'claude-logo.png',
@@ -99,141 +106,173 @@ function AgentsMockup() {
       apps: ['gmail', 'whatsapp', 'x_twitter', 'outlook', 'hackernews'],
     },
   ]
-  const agent = agents[Math.floor(frame / 6) % agents.length]
-  const step = frame % 6
-  const showCenter = step <= 4
-  const showApps = step >= 1 && step <= 3
-  const collapseApps = step === 4
-  const showCloud = step === 5
+
+  const agent = agents[agentIndex]
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setFrame((value) => value + 1)
-    }, 900)
+      setAgentIndex((value) => (value + 1) % agents.length)
+    }, 3600)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [agents.length])
 
   return (
-    <div className="relative h-full min-h-[380px] overflow-hidden bg-[#070908] text-white">
+    <div className="relative h-full overflow-hidden border border-black/10 bg-white">
       <style>{`
-        @keyframes clawdi-orbit {
+        @keyframes clawdiOrbit {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
       `}</style>
-      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:38px_38px]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(197,255,46,.18),transparent_32%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute top-5 left-5 border border-black/10 bg-[#fbfcf8] px-3 py-2 font-mono text-[11px] text-[#5b5d58]">
+        agent runtime
+      </div>
 
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div
-          className={`relative flex size-44 items-center justify-center rounded-full border bg-white text-black shadow-[0_20px_80px_rgba(0,0,0,.45)] transition-all duration-500 ease-out ${
-            showCenter ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
-          }`}
-          style={{
-            backgroundColor: agent.bg,
-            borderColor: agent.border ?? 'rgba(255,255,255,.18)',
-            borderWidth: agent.border ? 4 : 1,
-          }}
-        >
-          <img
-            src={`/confidential-ai-models/solution-assets/clawdi-agent/${agent.src}`}
-            alt=""
-            className="size-[72%] rounded-full object-contain"
-          />
-          {agent.apps.map((app, index) => {
-            const count = agent.apps.length
-            const angle = (index / count) * Math.PI * 2
-            const radius = collapseApps ? 0 : 132
-            const revealed = showApps && index <= Math.max(0, (step - 1) * 2)
-            return (
-              <div
-                key={app}
-                className={`absolute flex size-14 items-center justify-center rounded-full border border-white/15 bg-white shadow-lg transition-all duration-500 ease-out ${
-                  revealed || collapseApps
-                    ? collapseApps
-                      ? 'scale-0 opacity-0'
-                      : 'scale-100 opacity-100'
-                    : 'scale-0 opacity-0'
-                }`}
-                style={{
-                  transform: `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
-                }}
-              >
-                <img
-                  src={`/confidential-ai-models/solution-assets/clawdi-agent/logos/${app}.png`}
-                  alt=""
-                  className="size-8 object-contain"
-                />
-              </div>
-            )
-          })}
+      <div className="absolute inset-0 grid place-items-center">
+        <div className="relative size-[320px]">
+          <div
+            className="absolute inset-0"
+            style={{ animation: 'clawdiOrbit 18s linear infinite' }}
+          >
+            {agent.apps.map((app, index) => {
+              const angle = (index / agent.apps.length) * Math.PI * 2
+              const radius = 148
+
+              return (
+                <div
+                  key={app}
+                  className="absolute flex size-16 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-all duration-500"
+                  style={{
+                    left: `calc(50% + ${Math.cos(angle) * radius}px - 32px)`,
+                    top: `calc(50% + ${Math.sin(angle) * radius}px - 32px)`,
+                  }}
+                >
+                  <img
+                    src={`/confidential-ai-models/solution-assets/clawdi-agent/logos/${app}.png`}
+                    alt=""
+                    className="size-10 object-contain"
+                  />
+                </div>
+              )
+            })}
+          </div>
+
+          <div
+            className="absolute top-1/2 left-1/2 z-20 flex size-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-[0_18px_60px_rgba(0,0,0,.18)] transition-all duration-500"
+            style={{
+              backgroundColor: agent.bg,
+              borderColor: agent.border ?? 'rgba(0,0,0,.12)',
+              borderWidth: agent.border ? 4 : 1,
+            }}
+          >
+            <img
+              src={`/confidential-ai-models/solution-assets/clawdi-agent/${agent.src}`}
+              alt=""
+              className="size-[72%] rounded-full object-contain"
+            />
+          </div>
+
+          <div
+            className="absolute top-[58%] left-[58%] z-10 flex size-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center opacity-20 transition-all duration-700"
+          >
+            <img
+              src="/confidential-ai-models/solution-assets/clawdi-agent/cloud2.png"
+              alt=""
+              className="size-full object-contain"
+            />
+          </div>
         </div>
       </div>
 
-      <div
-        className={`absolute inset-0 flex items-center justify-center transition-transform duration-700 ${
-          showCloud ? 'scale-100' : 'scale-0'
-        }`}
-      >
-        <img
-          src="/confidential-ai-models/solution-assets/clawdi-agent/cloud2.png"
-          alt=""
-          className="h-72 w-72 object-contain"
-        />
-      </div>
-
-      <div className="absolute right-5 bottom-5 left-5 border border-white/12 bg-black/55 p-4 font-mono text-xs">
-        <p className="text-white/45">agent runtime</p>
-        <p className="mt-2">
-          <span className="text-primary">$</span>{' '}
-          {step < 3
-            ? 'connect tools'
-            : step < 6
-              ? 'seal memory + keys'
-              : 'return attestation'}
-        </p>
+      <div className="absolute right-5 bottom-5 left-5 grid grid-cols-[1fr_auto] items-center border border-black/10 bg-[#fbfcf8] p-4 font-mono text-xs">
+        <span className="text-[#5b5d58]">
+          connect tools, memory, and keys inside a verified runtime
+        </span>
+        <span className="bg-primary px-2 py-1 text-black">verified</span>
       </div>
     </div>
   )
 }
 
 function TrainingMockup() {
+  const stages = [
+    ['dataset', 'sealed'],
+    ['fine-tune', 'running'],
+    ['eval', 'private'],
+    ['checkpoint', 'verified'],
+  ]
+
   return (
-    <div className="relative h-full min-h-[360px] overflow-hidden bg-[#070908] p-6 text-white">
-      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:32px_32px]" />
-      <div className="relative z-10 grid h-full grid-cols-[1fr_180px] gap-4">
-        <div className="self-end border border-white/12 bg-[#101310] p-5">
-          <p className="font-mono text-xs text-white/45">private fine-tune</p>
-          <h4 className="mt-4 text-3xl leading-none">
-            Observe without exposing.
-          </h4>
-          <div className="mt-8 grid gap-3 font-mono text-xs">
-            {['dataset sealed', 'gradients private', 'checkpoint verified'].map(
-              (item, index) => (
-                <div key={item} className="grid grid-cols-[120px_1fr] gap-3">
-                  <span className="text-white/55">{item}</span>
-                  <span className="h-2 self-center bg-white/10">
-                    <span
-                      className="block h-full bg-primary"
-                      style={{ width: `${72 + index * 8}%` }}
-                    />
-                  </span>
-                </div>
-              ),
-            )}
+    <div className="relative h-full overflow-hidden border border-black/10 bg-[#fbfcf8] p-5">
+      <style>{`
+        @keyframes trainFlow {
+          0% { transform: translateX(-8%); opacity: .2; }
+          45% { opacity: 1; }
+          100% { transform: translateX(108%); opacity: .2; }
+        }
+        @keyframes trainGrow {
+          0%, 100% { transform: scaleY(.42); }
+          50% { transform: scaleY(1); }
+        }
+      `}</style>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.035)_1px,transparent_1px)] bg-[size:28px_28px]" />
+      <div className="relative z-10 grid h-full grid-rows-[auto_1fr_auto] gap-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs text-[#6b6d67]">private training run</p>
+            <h4 className="mt-2 text-3xl leading-none text-[#111412]">
+              Observe without exposing weights.
+            </h4>
           </div>
+          <span className="bg-primary px-3 py-2 font-mono text-xs text-black">
+            H100 CC
+          </span>
         </div>
-        <div className="grid content-end gap-3">
-          {[52, 84, 68, 92, 76].map((height, index) => (
-            <div key={index} className="border border-white/12 bg-[#101310] p-3">
-              <div className="flex h-20 items-end bg-white/5">
-                <div
-                  className="block w-full bg-[#df842a]"
-                  style={{ height: `${height}%` }}
-                />
-              </div>
+
+        <div className="relative grid items-center gap-3 md:grid-cols-4">
+          <div className="absolute top-1/2 right-8 left-8 hidden h-px bg-black/15 md:block">
+            <span
+              className="absolute top-1/2 h-1 w-16 -translate-y-1/2 bg-primary"
+              style={{ animation: 'trainFlow 3.2s ease-in-out infinite' }}
+            />
+          </div>
+          {stages.map(([title, state], index) => (
+            <div
+              key={title}
+              className="relative z-10 border border-black/10 bg-white p-4 shadow-[0_12px_34px_rgba(0,0,0,.07)]"
+            >
+              <p className="font-mono text-[11px] text-[#6b6d67]">
+                0{index + 1}
+              </p>
+              <h5 className="mt-8 text-xl leading-tight text-[#111412]">
+                {title}
+              </h5>
+              <p className="mt-2 font-mono text-xs text-emerald-700">{state}</p>
             </div>
           ))}
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-[1.15fr_.85fr]">
+          <div className="border border-black/10 bg-white p-4">
+            <p className="font-mono text-xs text-[#6b6d67]">loss curve</p>
+            <div className="mt-4 flex h-24 items-end gap-2">
+              {[42, 58, 72, 54, 84, 76, 92, 66, 88].map((height, index) => (
+                <span
+                  key={index}
+                  className="block flex-1 origin-bottom bg-[#6f73ff]"
+                  style={{
+                    height: `${height}%`,
+                    animation: `trainGrow ${1.9 + index * 0.12}s ease-in-out infinite`,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="grid content-between border border-black/10 bg-[#111412] p-4 text-white">
+            <p className="font-mono text-xs text-white/55">proof attached</p>
+            <p className="font-mono text-xl text-primary">attestation.json</p>
+          </div>
         </div>
       </div>
     </div>
@@ -242,26 +281,82 @@ function TrainingMockup() {
 
 function DataMockup() {
   return (
-    <div className="relative h-full min-h-[360px] overflow-hidden bg-[#070908] p-6 text-white">
-      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:32px_32px]" />
-      <div className="relative z-10 flex h-full items-center justify-between gap-5">
+    <div className="relative h-full overflow-hidden border border-black/10 bg-[#fbfcf8] p-5">
+      <style>{`
+        @keyframes dataPacket {
+          0% { offset-distance: 0%; opacity: 0; }
+          12% { opacity: 1; }
+          88% { opacity: 1; }
+          100% { offset-distance: 100%; opacity: 0; }
+        }
+        @keyframes dataPulse {
+          0%, 100% { transform: scale(.96); opacity: .75; }
+          50% { transform: scale(1.04); opacity: 1; }
+        }
+      `}</style>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.035)_1px,transparent_1px)] bg-[size:28px_28px]" />
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 720 430" aria-hidden="true">
+        <path
+          id="data-flow-path"
+          d="M120 118 C245 92 265 190 358 208 C470 230 496 142 610 164"
+          fill="none"
+          stroke="#111412"
+          strokeDasharray="6 7"
+          strokeWidth="1.5"
+          opacity=".32"
+        />
+        <path
+          d="M120 292 C250 322 282 238 360 220 C472 194 495 284 610 264"
+          fill="none"
+          stroke="#111412"
+          strokeDasharray="6 7"
+          strokeWidth="1.5"
+          opacity=".32"
+        />
+      </svg>
+      <span
+        className="absolute size-3 rounded-full bg-primary"
+        style={{
+          offsetPath:
+            'path("M120 118 C245 92 265 190 358 208 C470 230 496 142 610 164")',
+          animation: 'dataPacket 3.4s linear infinite',
+        }}
+      />
+      <span
+        className="absolute size-3 rounded-full bg-[#6f73ff]"
+        style={{
+          offsetPath:
+            'path("M120 292 C250 322 282 238 360 220 C472 194 495 284 610 264")',
+          animation: 'dataPacket 3.8s linear infinite .6s',
+        }}
+      />
+
+      <div className="relative z-10 grid h-full grid-cols-[1fr_1.15fr_1fr] items-center gap-4">
         <div className="grid gap-3">
           {['EHR data', 'Customer records', 'Internal docs'].map((item) => (
-            <div key={item} className="border border-white/12 bg-[#101310] px-4 py-3 font-mono text-xs">
-              {item}
+            <div key={item} className="border border-black/10 bg-white px-4 py-3">
+              <p className="font-mono text-xs text-[#6b6d67]">source</p>
+              <p className="mt-1 text-lg leading-tight">{item}</p>
             </div>
           ))}
         </div>
-        <div className="relative flex size-48 items-center justify-center border border-primary/70 bg-primary/15">
-          <div className="absolute inset-4 border border-primary/40" />
+        <div
+          className="relative grid aspect-square place-items-center border border-primary/70 bg-primary/20"
+          style={{ animation: 'dataPulse 2.6s ease-in-out infinite' }}
+        >
+          <div className="absolute inset-5 border border-primary/60" />
           <div className="text-center">
-            <p className="font-mono text-xs text-primary">TEE clean room</p>
-            <p className="mt-3 text-sm text-white/65">encrypted in use</p>
+            <p className="font-mono text-xs text-[#4d6f00]">TEE clean room</p>
+            <h4 className="mt-3 text-3xl leading-none">query without raw access</h4>
           </div>
         </div>
-        <div className="border border-white/12 bg-white px-4 py-3 text-black">
-          <p className="font-mono text-xs">approved output</p>
-          <p className="mt-2 text-sm text-black/55">aggregate only</p>
+        <div className="border border-black/10 bg-white p-4">
+          <p className="font-mono text-xs text-[#6b6d67]">approved output</p>
+          <h5 className="mt-8 text-2xl leading-none">aggregate only</h5>
+          <div className="mt-5 grid gap-2 font-mono text-xs">
+            <span className="bg-[#eef0ea] px-2 py-1">no row export</span>
+            <span className="bg-[#eef0ea] px-2 py-1">proof linked</span>
+          </div>
         </div>
       </div>
     </div>
@@ -293,9 +388,8 @@ const ForEnterprises = () => {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            The model endpoint is one entry point. The same privacy primitive
-            extends to agents, data workflows, and training when the AI system
-            needs stronger boundaries.
+            The private model endpoint is the first entry point. The same
+            privacy primitive extends to agents, data workflows, and training.
           </p>
         </div>
 
@@ -307,61 +401,46 @@ const ForEnterprises = () => {
             return (
               <div
                 key={solution.href}
-                className={`grid overflow-hidden border border-black/10 ${
+                className={`grid min-h-[520px] overflow-hidden border border-black/10 bg-[#eceee7] ${
                   reverse
-                    ? 'bg-[#070908] text-white'
-                    : 'bg-[#eceee7] text-[#111412]'
-                } ${
-                  reverse
-                    ? 'lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)]'
-                    : 'lg:grid-cols-[minmax(0,0.64fr)_minmax(0,0.36fr)]'
+                    ? 'lg:grid-cols-[minmax(0,0.62fr)_minmax(0,0.38fr)]'
+                    : 'lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]'
                 }`}
               >
                 <div
-                  className={`min-h-[380px] p-4 ${
+                  className={`flex flex-col justify-between p-8 lg:p-10 ${
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
-                  <div className="h-full overflow-hidden border border-white/12 bg-[#070908]">
-                    <SolutionMockup type={solution.mockup} />
-                  </div>
-                </div>
-                <div className="flex min-h-[380px] flex-col justify-between p-8 lg:p-10">
                   <div>
-                    <div className="mb-12 flex items-start justify-between gap-4">
-                      <div
-                        className={`flex size-12 items-center justify-center border ${
-                          reverse
-                            ? 'border-white/15 bg-white/5'
-                            : 'border-black/10 bg-white'
-                        }`}
-                      >
+                    <div className="mb-16 flex items-start justify-between gap-4">
+                      <div className="flex size-12 items-center justify-center border border-black/10 bg-white">
                         <Icon className="size-5 text-primary" />
                       </div>
-                      <span
-                        className={`font-mono text-xs ${
-                          reverse ? 'text-white/45' : 'text-muted-foreground'
-                        }`}
-                      >
+                      <span className="font-mono text-xs text-muted-foreground">
                         {solution.tag}
                       </span>
                     </div>
-                    <h3 className="text-4xl leading-none">{solution.title}</h3>
-                    <p
-                      className={`mt-5 max-w-md text-base leading-7 ${
-                        reverse ? 'text-white/60' : 'text-muted-foreground'
-                      }`}
-                    >
+                    <h3 className="font-display text-5xl leading-[0.94]">
+                      {solution.title}
+                    </h3>
+                    <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">
                       {solution.text}
                     </p>
                   </div>
                   <Link
                     href={solution.href}
-                    className="mt-10 inline-flex w-fit items-center gap-2 text-sm font-semibold"
+                    className="mt-10 inline-flex w-fit items-center gap-2 border border-black bg-black px-5 py-3 text-sm font-semibold text-white"
                   >
                     Open solution
                     <ArrowRight className="size-4" />
                   </Link>
+                </div>
+
+                <div className="bg-[#070908] p-5 lg:p-7">
+                  <div className="h-full min-h-[420px] overflow-hidden">
+                    <SolutionMockup type={solution.mockup} />
+                  </div>
                 </div>
               </div>
             )
