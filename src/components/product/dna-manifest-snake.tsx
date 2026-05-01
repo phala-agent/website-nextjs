@@ -53,7 +53,11 @@ const AI_PRIVACY_MANIFEST: ManifestLines = [
 ]
 
 const AI_PRIVACY_COMPACT_MANIFEST: ManifestLines = [
-  [{ text: 'AI needs privacy', highlight: 'white', size: 'hero' }],
+  [
+    { text: 'AI prompts', highlight: 'white', size: 'hero' },
+    { text: 'carry' },
+    { text: 'secrets', size: 'hero' },
+  ],
   [
     { text: 'prompts,' },
     { text: 'keys,' },
@@ -61,17 +65,21 @@ const AI_PRIVACY_COMPACT_MANIFEST: ManifestLines = [
     { text: 'memory' },
   ],
   [
-    { text: 'are' },
-    { text: 'sensitive' },
-    { text: 'runtime' },
-    { text: 'state.' },
+    { text: 'should' },
+    { text: 'stay' },
+    { text: 'inside' },
+    { text: 'the' },
+    { text: 'runtime.' },
   ],
-  [{ text: 'Verified runtime', highlight: 'green', size: 'hero' }],
   [
-    { text: 'public proof', highlight: 'orange', size: 'wide' },
-    { text: 'with' },
-    { text: 'hardware' },
-    { text: 'receipts.' },
+    { text: 'Proof follows', highlight: 'green', size: 'hero' },
+    { text: 'the call', size: 'wide' },
+  ],
+  [
+    { text: 'hardware receipt', highlight: 'orange', size: 'wide' },
+    { text: 'for' },
+    { text: 'every' },
+    { text: 'answer.' },
   ],
 ]
 
@@ -245,7 +253,7 @@ export function DnaManifestSnake({
         isWarm
           ? 'border border-black/10 bg-[#f3f5ef] text-[#111412]'
           : 'border border-[#1b1b18] bg-[#090b0a] text-white'
-      } ${compact ? 'min-h-[560px]' : 'min-h-[760px]'}`}
+      } ${compact ? 'min-h-[620px]' : 'min-h-[760px]'}`}
       onPointerMove={(event) => {
         moveSnake(event.clientX, event.clientY)
       }}
@@ -278,15 +286,17 @@ export function DnaManifestSnake({
         }
       />
       <div
-        className={`absolute inset-x-8 top-12 z-20 flex flex-col justify-start gap-2 md:inset-x-10 md:top-14 ${
-          showCards ? 'bottom-56 md:bottom-60' : 'bottom-10 md:bottom-12'
+        className={`absolute inset-x-8 z-20 flex flex-col gap-3 md:inset-x-10 ${
+          showCards
+            ? 'top-12 bottom-56 justify-start md:top-14 md:bottom-60'
+            : 'top-10 bottom-10 justify-center md:top-12 md:bottom-12'
         }`}
       >
         {manifestLines.map((line, lineIndex) => (
           <p
             key={lineIndex}
-            className={`flex max-w-[1220px] flex-wrap items-baseline gap-x-4 gap-y-2 leading-[.96] ${
-              isWarm ? 'font-display' : 'font-mono'
+            className={`flex max-w-[1220px] flex-wrap items-baseline gap-x-3 gap-y-2 leading-[1.02] ${
+              isWarm ? 'font-sans' : 'font-mono'
             }`}
           >
             {line.map((token, tokenIndex) => {
@@ -308,11 +318,11 @@ export function DnaManifestSnake({
                               : 'text-white'
               const sizeClass =
                 compact && token.size === 'hero'
-                  ? 'text-[clamp(28px,2.8vw,38px)]'
+                  ? 'text-[clamp(30px,3vw,44px)] font-semibold'
                   : compact && token.size === 'wide'
-                    ? 'text-[clamp(24px,2.6vw,34px)]'
+                    ? 'text-[clamp(25px,2.6vw,36px)] font-semibold'
                     : compact
-                      ? 'text-[clamp(19px,2.05vw,28px)]'
+                      ? 'text-[clamp(18px,1.8vw,25px)] font-medium'
                       : token.size === 'hero'
                         ? 'text-[clamp(38px,4.6vw,62px)]'
                         : token.size === 'wide'

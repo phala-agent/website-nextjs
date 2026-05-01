@@ -1,12 +1,29 @@
-import { Lock } from 'lucide-react'
+'use client'
+
+import { ArrowLeft, ArrowRight, ChevronRight, Lock } from 'lucide-react'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { getModelProviderIcon, type Model } from '@/lib/ai-models'
+import { Button } from '@/components/ui/button'
+import {
+  Carousel,
+  type CarouselApi,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel'
+import {
+  getModelProviderIcon,
+  iconMap,
+  type Icon,
+  type Model,
+} from '@/lib/ai-models'
 
 interface ModelCardProps {
   model: Model
 }
+
+const thumbnails: Icon[] = ['openai', 'google', 'deepseek', 'meta', 'qwen']
 
 const formatContextLength = (length: number) => {
   if (length >= 1000000) {
@@ -20,7 +37,6 @@ const formatContextLength = (length: number) => {
 const formatPrice = (price: string) => {
   if (!price || price === '0' || price === '0.0' || price === '0.00')
     return 'Free'
-  // Convert to number and format with appropriate precision
   const numPrice = parseFloat(price)
   if (Number.isNaN(numPrice)) return price
   return `${(numPrice * 1000000).toFixed(2)}/M`
@@ -34,10 +50,9 @@ const ModelCard = ({ model }: ModelCardProps) => {
       rel="noopener noreferrer"
       className="block"
     >
-      <div className="bg-background overflow-hidden rounded-sm flex flex-col p-6 relative min-h-[380px] hover:shadow-md transition-shadow">
-        {/* Logo/Icon with Lock Badge */}
-        <div className="bg-background rounded-full size-16 flex items-center justify-center border mb-6 sm:mb-12 shrink-0 relative">
-          <Avatar className="size-10">
+      <div className="relative flex h-[430px] w-[310px] shrink-0 flex-col overflow-hidden rounded-sm bg-background p-7">
+        <div className="relative mb-14 flex size-18 shrink-0 items-center justify-center rounded-full border bg-background xl:mb-20">
+          <Avatar className="size-11">
             <AvatarImage
               src={getModelProviderIcon(model.slug.split('/')[0] || model.provider)}
               alt={model.name}
@@ -46,46 +61,34 @@ const ModelCard = ({ model }: ModelCardProps) => {
               {model.provider.slice(0, 2).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <div className="absolute -bottom-0.5 -right-0.5 bg-white border border-border rounded-full p-1 shadow-sm">
+          <div className="-right-0.5 -bottom-0.5 absolute rounded-full border bg-card p-1">
             <Lock className="size-3 text-primary" />
           </div>
         </div>
 
-        {/* Content - grows to fill available space */}
-        <div className="flex-1 flex flex-col">
-          {/* Title */}
-          <div className="font-semibold text-lg leading-7 mb-3 xl:text-xl xl:leading-7">
+        <div className="flex flex-1 flex-col">
+          <div className="mb-3 text-xl font-semibold leading-7">
             {model.name}
           </div>
-
-          {/* Context */}
-          <div className="text-sm leading-5 font-medium mb-3">
+          <div className="mb-3 text-sm font-medium leading-5">
             {formatContextLength(model.contextLength)} context
           </div>
-
-          {/* Pricing */}
-          <div className="space-y-1 mb-6">
+          <div className="mb-6 space-y-1">
             {model.promptPrice && model.promptPrice !== '0' && (
-              <div className="text-sm leading-5 text-muted-foreground">
+              <div className="text-muted-foreground text-sm leading-5">
                 ${formatPrice(model.promptPrice)} input tokens
               </div>
             )}
             {model.completionPrice && model.completionPrice !== '0' && (
-              <div className="text-sm leading-5 text-muted-foreground">
+              <div className="text-muted-foreground text-sm leading-5">
                 ${formatPrice(model.completionPrice)} output tokens
-              </div>
-            )}
-            {model.imagePrice && model.imagePrice !== '0' && (
-              <div className="text-sm leading-5 text-muted-foreground">
-                ${formatPrice(model.imagePrice)} image tokens
               </div>
             )}
           </div>
 
-          {/* Encrypted Badge */}
           {model.verifiable && (
             <div className="mt-auto">
-              <div className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-50 border border-green-200 text-xs leading-4 font-medium text-green-700">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-2 py-1 font-medium text-green-700 text-xs leading-4">
                 <Lock className="size-3" />
                 Encrypted
               </div>
@@ -102,6 +105,23 @@ interface ModelsListProps {
 }
 
 const ModelsList = ({ models }: ModelsListProps) => {
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+
+  useEffect(() => {
+    if (!carouselApi) return
+    const updateSelection = () => {
+      setCanScrollPrev(carouselApi.canScrollPrev())
+      setCanScrollNext(carouselApi.canScrollNext())
+    }
+    updateSelection()
+    carouselApi.on('select', updateSelection)
+    return () => {
+      carouselApi.off('select', updateSelection)
+    }
+  }, [carouselApi])
+
   return (
     <section id="models" className="py-20 md:py-24">
       <div className="container">
@@ -115,41 +135,106 @@ const ModelsList = ({ models }: ModelsListProps) => {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            Use models that feel like normal third-party APIs, but with a
-            privacy and verification layer designed for sensitive agent,
-            customer, and business workflows.
+            The catalog keeps the landing-page model language, but gives it more
+            room for comparison and scanning.
           </p>
         </div>
 
-        {/* Models Grid */}
-        {models.length > 0 ? (
-          <div className="border border-black/10 bg-black/5 p-3 md:p-5">
-            <div className="grid grid-cols-1 gap-px bg-black/10 md:grid-cols-2 xl:grid-cols-3">
-              {models.map((model) => (
-                <ModelCard key={model.id} model={model} />
-              ))}
+        <div className="grid overflow-hidden rounded-lg bg-card sm:grid-cols-2 lg:grid-cols-[32rem_1fr]">
+          <div className="flex flex-col justify-between p-8 lg:p-12">
+            <div>
+              <div className="mb-4 text-muted-foreground text-xs leading-4 lg:text-base lg:leading-6">
+                CONFIDENTIAL AI MODELS
+              </div>
+              <h3 className="font-display mb-2 text-xl font-semibold leading-7 lg:text-3xl lg:leading-none">
+                <span className="text-muted-foreground">
+                  Private LLM models
+                </span>{' '}
+                ready to call
+              </h3>
+              <p className="text-muted-foreground text-sm leading-5 lg:text-base lg:leading-6 xl:text-lg xl:leading-7">
+                OpenAI-compatible models with hardware-backed privacy and
+                verification.
+              </p>
+              <div className="mt-4 flex flex-wrap -space-x-2">
+                {thumbnails.map((icon) => (
+                  <Avatar
+                    key={icon}
+                    className="size-8 border-2 bg-background p-1"
+                  >
+                    <AvatarImage src={iconMap.get(icon)} alt={icon} />
+                  </Avatar>
+                ))}
+              </div>
+            </div>
+            <div className="mt-6 sm:mt-8">
+              <Button variant="outline" asChild>
+                <Link href="https://redpill.ai/models">
+                  Explore models
+                  <ChevronRight className="ml-1 h-4" />
+                </Link>
+              </Button>
             </div>
           </div>
-        ) : (
-            <div className="mt-16 flex flex-col items-center justify-center text-center">
-              <h3 className="text-xl font-medium">No Models Found</h3>
-              <p className="text-muted-foreground mt-2 max-w-md">
-                No models are currently available. Please check back later.
-              </p>
-            </div>
-          )}
 
-        {/* View All Models Button */}
-        {/* <div className="mt-8 text-center">
-          <a
-            href="https://redpill.ai/models"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2"
-          >
-            View All Models →
-          </a>
-        </div> */}
+          <div className="relative order-first overflow-hidden bg-gradient-to-r from-blue-300 to-blue-400 py-5 sm:order-last">
+            {models.length === 0 ? (
+              <div className="flex h-72 items-center justify-center">
+                <div className="text-lg text-white">No models available</div>
+              </div>
+            ) : (
+              <Carousel
+                setApi={setCarouselApi}
+                opts={{
+                  align: 'start',
+                  dragFree: true,
+                }}
+              >
+                <CarouselContent className="ml-0">
+                  {models.map((model) => (
+                    <CarouselItem
+                      key={model.id}
+                      className="basis-auto pl-5 last:pr-5"
+                    >
+                      <ModelCard model={model} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+            )}
+
+            {models.length > 0 && (
+              <div className="absolute right-5 bottom-8 flex gap-2">
+                <Button
+                  size="icon"
+                  variant="secondary"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    carouselApi?.scrollPrev()
+                  }}
+                  disabled={!canScrollPrev}
+                  className="h-8 w-8 bg-white/90 shadow-sm hover:bg-white disabled:opacity-30"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="icon"
+                  variant="secondary"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    carouselApi?.scrollNext()
+                  }}
+                  disabled={!canScrollNext}
+                  className="h-8 w-8 bg-white/90 shadow-sm hover:bg-white disabled:opacity-30"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   )

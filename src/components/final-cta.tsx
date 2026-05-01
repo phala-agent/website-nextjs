@@ -5,7 +5,21 @@ import {
   ProofPanel,
 } from '@/components/product/marketing'
 
-export default function FinalCTA() {
+type FinalCTAProps = {
+  commandTitle?: string
+  commands?: string[]
+  commandResult?: string
+}
+
+export default function FinalCTA({
+  commandTitle = 'Useful next commands',
+  commands = [
+    'phala apps --status running',
+    'phala logs --cvm-id my-app',
+    'phala cvms get my-app',
+  ],
+  commandResult = 'Operate the workload from CLI after the first deploy.',
+}: FinalCTAProps) {
   return (
     <section className="py-20 md:py-28">
       <div className="container">
@@ -38,13 +52,9 @@ export default function FinalCTA() {
           </div>
           <ProductVisualStack>
             <CommandPanel
-              title="Useful next commands"
-              command={[
-                'phala apps --status running',
-                'phala logs --cvm-id my-app',
-                'phala cvms get my-app',
-              ]}
-              result="Operate the workload from CLI after the first deploy."
+              title={commandTitle}
+              command={commands}
+              result={commandResult}
             />
             <ProofPanel />
           </ProductVisualStack>

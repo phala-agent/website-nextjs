@@ -74,6 +74,21 @@ function AiModelFontStyles() {
         background: #070908;
         color: #f7f8f3;
       }
+
+      @keyframes aiFlow {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(220%); }
+      }
+
+      @keyframes aiPulseLine {
+        0%, 100% { stroke-dashoffset: 0; opacity: .38; }
+        50% { stroke-dashoffset: -18; opacity: .78; }
+      }
+
+      @keyframes aiNodeFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
     `}</style>
   )
 }
@@ -105,7 +120,15 @@ export default async function ConfidentialAiModelsPage() {
           <Integrate />
           <ForEnterprises />
           <Faq />
-          <FinalCTA />
+          <FinalCTA
+            commandTitle="Useful next commands"
+            commands={[
+              'export OPENAI_BASE_URL=https://api.redpill.ai/v1',
+              'export OPENAI_API_KEY=<redpill-key>',
+              'model=phala/deepseek-chat-v3-0324',
+            ]}
+            commandResult="Use the OpenAI-compatible endpoint from the Confidential AI docs, then verify the response proof."
+          />
         </div>
       </div>
     </>

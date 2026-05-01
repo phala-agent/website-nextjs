@@ -40,6 +40,7 @@ const graphModes = {
     alt: 'Traditional AI call',
     nodes: ['App', 'Provider API', 'Model'],
     note: 'Easy to integrate, but sensitive runtime state crosses into a provider boundary.',
+    risk: ['provider logs', 'opaque runtime', 'policy audit'],
   },
   privateLlm: {
     title: 'Phala private LLM',
@@ -48,6 +49,7 @@ const graphModes = {
     alt: 'Confidential AI call',
     nodes: ['App', 'TEE endpoint', 'Model + proof'],
     note: 'The API path stays familiar while the model call runs inside a verifiable hardware boundary.',
+    risk: ['encrypted prompt', 'TEE runtime', 'proof receipt'],
   },
 } as const
 
@@ -93,8 +95,9 @@ function MethodGraph() {
           </span>
         </div>
 
-        <div className="bg-[#fbfcf8] p-5">
-          <div className="flex items-center gap-3">
+        <div className="relative overflow-hidden bg-[#fbfcf8] p-5">
+          <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(17,20,18,.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.04)_1px,transparent_1px)] [background-size:30px_30px]" />
+          <div className="relative flex items-center gap-3">
             {active.nodes.map((node, index) => (
               <div key={node} className="flex min-w-0 flex-1 items-center gap-3">
                 <div
@@ -107,13 +110,19 @@ function MethodGraph() {
                   {node}
                 </div>
                 {index < active.nodes.length - 1 ? (
-                  <div className="h-px w-8 shrink-0 bg-black/30" />
+                  <div className="relative h-px w-8 shrink-0 overflow-hidden bg-black/20">
+                    <span
+                      className={`absolute inset-y-0 left-0 w-1/2 animate-[aiFlow_1.8s_linear_infinite] ${
+                        mode === 'privateLlm' ? 'bg-primary' : 'bg-black'
+                      }`}
+                    />
+                  </div>
                 ) : null}
               </div>
             ))}
           </div>
 
-          <div className="mt-5 border border-black/10 bg-white p-4">
+          <div className="relative mt-5 border border-black/10 bg-white p-4">
             <Image
               src={active.image}
               alt={active.alt}
@@ -121,6 +130,21 @@ function MethodGraph() {
               height={887}
               className="mx-auto max-h-[300px] w-auto object-contain"
             />
+          </div>
+
+          <div className="relative mt-4 grid grid-cols-3 gap-px border border-black/10 bg-black/10">
+            {active.risk.map((item) => (
+              <div
+                key={item}
+                className={
+                  mode === 'privateLlm'
+                    ? 'bg-primary/15 p-3 text-center font-mono text-[11px]'
+                    : 'bg-white p-3 text-center font-mono text-[11px] text-muted-foreground'
+                }
+              >
+                {item}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -152,7 +176,7 @@ const Benefits = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-[0.58fr_1fr_1fr]">
+        <div className="grid gap-6 xl:grid-cols-[0.58fr_1.12fr_1fr]">
           <div className="grid gap-px border border-black/10 bg-black/10 xl:min-h-[620px]">
             {features.map((item, index) => (
               <div key={item.label} className="bg-[#fbfcf8] p-6">

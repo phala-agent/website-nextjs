@@ -1,97 +1,121 @@
 'use client'
 
-import { CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react'
+import { ExternalLink, ShieldCheck } from 'lucide-react'
 import Lottie from 'lottie-react'
-
-import { iconMap } from '@/lib/ai-models'
 
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
-const verificationRows = [
+const evidenceNodes = [
   {
-    title: 'TEE hardware verified',
-    detail: 'Intel TDX, SGX, and GPU attestations prove the runtime boundary.',
+    title: 'App TEE Hardware',
+    proof: 'UpToDate',
+    detail: 'Intel TDX and GPU attestation identify the secure hardware.',
+    x: 8,
+    y: 22,
   },
   {
-    title: 'Source code verified',
-    detail: 'The report links execution to measured images and build inputs.',
+    title: 'App Source Code',
+    proof: 'compose_hash',
+    detail: 'Docker compose and image measurements bind the deployed app.',
+    x: 48,
+    y: 10,
   },
   {
-    title: 'Runtime measurements',
-    detail: 'Startup and runtime state are compared before trust is granted.',
+    title: 'App OS',
+    proof: 'rtmr0-3',
+    detail: 'dstack OS, kernel, command line, and rootfs are measured.',
+    x: 44,
+    y: 52,
   },
   {
-    title: 'Network encrypted',
-    detail: 'Traffic can bind back to the same verified enclave path.',
+    title: 'Runtime Event Log',
+    proof: 'event_log_3',
+    detail: 'Boot, KMS, OS image hash, and app IDs connect the chain.',
+    x: 66,
+    y: 34,
   },
 ]
 
-const modelRows = [
-  { provider: 'deepseek', name: 'DeepSeek V3.1', price: '$0.27 / $1.10' },
-  { provider: 'qwen', name: 'Qwen3 Coder 480B', price: '$0.90 / $1.50' },
-  { provider: 'openai', name: 'GPT OSS 120B', price: '$0.14 / $0.49' },
-] as const
-
-function TrustCenterMockup() {
+function TrustEvidenceGraph() {
   return (
-    <div className="ai-flat-panel overflow-hidden bg-[#fbfcf8]">
-      <div className="grid gap-px bg-black/10 md:grid-cols-[0.82fr_1.18fr]">
-        <div className="bg-[#f3f5ef] p-6">
-          <p className="text-sm text-muted-foreground">App</p>
-          <h3 className="mt-2 text-3xl leading-tight">Private LLM Call</h3>
+    <div className="ai-flat-panel relative min-h-[620px] overflow-hidden bg-[#fbfcf8]">
+      <div className="absolute inset-0 [background-image:radial-gradient(rgba(17,20,18,.22)_1px,transparent_1px)] [background-size:22px_22px]" />
+      <svg
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M18 34 C 34 22, 38 20, 48 22 C 58 27, 54 46, 46 58 C 62 50, 70 42, 79 42"
+          fill="none"
+          stroke="rgba(17,20,18,.32)"
+          strokeDasharray="3 3"
+          strokeWidth="0.7"
+          style={{ animation: 'aiPulseLine 2.8s linear infinite' }}
+        />
+        <path
+          d="M53 29 C 64 34, 72 35, 80 41"
+          fill="none"
+          stroke="rgba(197,255,46,.95)"
+          strokeWidth="0.55"
+          style={{ animation: 'aiPulseLine 2.2s linear infinite' }}
+        />
+      </svg>
+
+      <div className="relative z-10 grid h-full min-h-[620px] grid-cols-[0.72fr_1fr]">
+        <div className="border-black/10 border-r bg-white/85 p-6 backdrop-blur">
+          <p className="text-sm text-muted-foreground">Audit trail</p>
+          <h3 className="mt-2 text-3xl leading-tight">
+            Easy to inspect. Hard to fake.
+          </h3>
+          <p className="mt-5 text-sm leading-6 text-muted-foreground">
+            Trust Center turns attestation evidence into a graph: hardware,
+            source, OS, event logs, and runtime measurements connect into one
+            proof path.
+          </p>
+
           <div className="mt-8 space-y-4 border-black/10 border-t pt-6 font-mono text-sm">
+            <div className="flex justify-between gap-4">
+              <span className="text-muted-foreground">report</span>
+              <span>attestation.json</span>
+            </div>
             <div className="flex justify-between gap-4">
               <span className="text-muted-foreground">app id</span>
               <span>0x530f...7bd8</span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">creator</span>
-              <span>0x10f2...adcf</span>
+              <span className="text-muted-foreground">status</span>
+              <span className="text-emerald-700">verified</span>
             </div>
-            <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">report</span>
-              <span>attestation.json</span>
-            </div>
-          </div>
-          <div className="mt-12 flex items-end justify-between gap-6">
-            <div>
-              <p className="text-muted-foreground">Sovereign level</p>
-              <div className="mt-4 grid grid-cols-5 gap-2">
-                {[0, 1, 2, 3, 4].map((item) => (
-                  <span
-                    key={item}
-                    className={
-                      item < 4 ? 'h-3 bg-primary' : 'h-3 bg-black/10'
-                    }
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="text-7xl leading-none">76</div>
           </div>
         </div>
 
-        <div className="grid gap-px bg-black/10 sm:grid-cols-2">
-          {verificationRows.map((row) => (
-            <div key={row.title} className="bg-white p-5">
-              <div className="flex items-start justify-between gap-3">
+        <div className="relative">
+          {evidenceNodes.map((node, index) => (
+            <div
+              key={node.title}
+              className="absolute w-[200px] border border-primary/70 bg-white/92 p-4 shadow-[0_8px_30px_rgba(17,20,18,.08)] backdrop-blur"
+              style={{
+                left: `${node.x}%`,
+                top: `${node.y}%`,
+                animation: `aiNodeFloat ${3.2 + index * 0.4}s ease-in-out infinite`,
+              }}
+            >
+              <div className="mb-4 flex items-start justify-between gap-3">
                 <h4 className="text-lg font-semibold leading-tight">
-                  {row.title}
+                  {node.title}
                 </h4>
-                <CheckCircle2 className="mt-1 size-5 shrink-0 text-emerald-700" />
+                <span className="mt-1 size-2 rounded-full bg-primary" />
               </div>
-              <p className="mt-8 text-sm leading-6 text-muted-foreground">
-                {row.detail}
+              <p className="border-black/10 border-t pt-3 font-mono text-xs">
+                {node.proof}
+              </p>
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                {node.detail}
               </p>
             </div>
           ))}
         </div>
-      </div>
-      <div className="flex items-center justify-between gap-4 bg-black px-5 py-4 text-white">
-        <span>Every result can carry inspectable runtime state.</span>
-        <span className="bg-primary px-3 py-1 font-mono text-sm text-black">
-          report.json
-        </span>
       </div>
     </div>
   )
@@ -107,25 +131,34 @@ const Integrate = () => {
               Integrate in minutes
             </p>
             <h2 className="font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-6xl">
-              Change the endpoint. Keep the SDK.
+              Same SDK. Change endpoint.
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            Phala private LLMs are built for developers who already use
-            OpenAI-compatible clients. Swap the base URL, select a private
-            model, then verify the runtime receipt when trust matters.
+            Keep your OpenAI-compatible client. Point it at the private
+            endpoint, choose a Phala model slug, and read the proof when the
+            output needs an audit trail.
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div className="grid gap-8">
-            <div className="ai-flat-panel p-6">
-              <div className="h-[260px]">
-                <Lottie animationData={traditionalAiAnimation} loop={true} />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+          <div className="ai-flat-panel relative min-h-[620px] overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="absolute inset-0 flex items-center justify-center opacity-90">
+              <div className="h-[560px] w-full">
+                <Lottie
+                  animationData={traditionalAiAnimation}
+                  loop={true}
+                  rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
+                  style={{
+                    height: '100%',
+                    width: '100%',
+                    transform: 'scale(1.12)',
+                  }}
+                />
               </div>
             </div>
 
-            <div className="ai-black-panel overflow-hidden">
+            <div className="absolute inset-x-6 bottom-6 overflow-hidden border border-white/10 bg-[#070908] text-white shadow-[0_22px_55px_rgba(17,20,18,.24)]">
               <div className="border-white/10 border-b px-5 py-4 font-mono text-sm text-white/55">
                 private-llm.ts
               </div>
@@ -135,45 +168,22 @@ const Integrate = () => {
                   OPENAI_BASE_URL=https://api.redpill.ai/v1
                 </p>
                 <p>
-                  <span className="text-primary">$</span> model:
+                  <span className="text-primary">$</span> export
+                  OPENAI_API_KEY=&lt;redpill-key&gt;
+                </p>
+                <p>
+                  <span className="text-primary">$</span> model
                   phala/deepseek-chat-v3-0324
                 </p>
                 <p className="text-white/55">
-                  response.proof verifies hardware, image, and runtime state.
+                  Same SDK shape. Private endpoint. Verifiable response path.
                 </p>
               </div>
-            </div>
-
-            <div className="grid gap-px border border-black/10 bg-black/10">
-              {modelRows.map((model) => (
-                <div
-                  key={model.name}
-                  className="flex items-center gap-4 bg-[#fbfcf8] px-4 py-3"
-                >
-                  {/* biome-ignore lint/performance/noImgElement: provider SVGs */}
-                  <img
-                    src={iconMap.get(model.provider)}
-                    alt=""
-                    className="size-7"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium">
-                      {model.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      private endpoint
-                    </p>
-                  </div>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {model.price}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
 
           <div>
-            <TrustCenterMockup />
+            <TrustEvidenceGraph />
             <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href="https://trust.phala.com"

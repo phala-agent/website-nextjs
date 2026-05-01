@@ -53,16 +53,27 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="ai-flat-panel relative min-h-[520px] overflow-hidden bg-[#fbfcf8] p-0">
+          <div className="ai-flat-panel relative min-h-[560px] overflow-hidden bg-[#fbfcf8] p-0">
             <div className="absolute inset-x-0 top-0 h-12 border-black/10 border-b bg-white/70" />
             <div className="absolute top-4 left-5 flex gap-2">
               <span className="size-2 rounded-full bg-red-400" />
               <span className="size-2 rounded-full bg-yellow-300" />
               <span className="size-2 rounded-full bg-green-400" />
             </div>
-            <div className="flex min-h-[520px] items-center justify-center p-8 pt-16 md:p-12 md:pt-20">
-              <div className="w-full max-w-[620px]">
-                <Lottie animationData={chatAnimationData} loop={true} />
+            <div className="flex min-h-[560px] items-center justify-center overflow-hidden p-0 pt-12">
+              <div className="h-[520px] w-full">
+                <Lottie
+                  animationData={chatAnimationData}
+                  loop={true}
+                  rendererSettings={{
+                    preserveAspectRatio: 'xMidYMid meet',
+                  }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    transform: 'scale(1.08)',
+                  }}
+                />
               </div>
             </div>
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(197,255,46,.22),transparent_32%)]" />
