@@ -1,18 +1,11 @@
 'use client'
 
-import { ChevronRight, Lock } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import {
-  getModelProviderIcon,
-  iconMap,
-  type Icon,
-  type Model,
-} from '@/lib/ai-models'
-
-const thumbnails: Icon[] = ['openai', 'google', 'deepseek', 'meta', 'qwen']
+import { getModelProviderIcon, type Model } from '@/lib/ai-models'
 
 const formatContextLength = (length: number) => {
   if (length >= 1000000) {
@@ -134,49 +127,13 @@ const ModelsList = ({ models }: ModelsListProps) => {
           </p>
         </div>
 
-        <div className="grid overflow-hidden border border-border bg-card lg:grid-cols-[27rem_1fr]">
-          <div className="flex flex-col justify-between border-border border-b p-8 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
-            <div>
-              <div className="mb-4 text-muted-foreground text-xs leading-4 lg:text-base lg:leading-6">
-                Private LLM models
-              </div>
-              <h3 className="font-display mb-3 text-2xl font-medium leading-none lg:text-4xl">
-                Same model API. Private runtime.
-              </h3>
-              <p className="text-muted-foreground text-sm leading-5 lg:text-base lg:leading-7">
-                Call frontier and open models through a confidential endpoint.
-                The card action copies the full request; the UI stays short for
-                scanning.
-              </p>
-              <div className="mt-6 flex flex-wrap -space-x-2">
-                {thumbnails.map((icon) => (
-                  <Avatar
-                    key={icon}
-                    className="size-9 rounded-none border-2 border-card bg-background p-1"
-                  >
-                    <AvatarImage src={iconMap.get(icon)} alt={icon} />
-                    <AvatarFallback>{icon.slice(0, 2)}</AvatarFallback>
-                  </Avatar>
-                ))}
-              </div>
-            </div>
-            <Link
-              className="mt-8 inline-flex h-10 w-fit items-center justify-center rounded-[4px] border border-border bg-background px-4 text-sm font-medium transition hover:bg-white"
-              href="https://redpill.ai/models"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore all models
-              <ChevronRight className="ml-1 size-4" />
-            </Link>
-          </div>
-
+        <div className="overflow-hidden border border-border bg-card">
           {models.length === 0 ? (
             <div className="flex min-h-[480px] items-center justify-center bg-background p-8 text-muted-foreground">
               No models available
             </div>
           ) : (
-            <div className="grid bg-border sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            <div className="grid bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {models.slice(0, 12).map((model) => (
                 <ModelGridCard key={model.id} model={model} />
               ))}
