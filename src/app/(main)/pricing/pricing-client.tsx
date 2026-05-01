@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { Check, Clock, HardDrive, Cpu, CirclePause, Zap } from 'lucide-react'
+import { Check, CirclePause, Clock, Cpu, HardDrive, Zap } from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
 
 import {
   Accordion,
@@ -102,12 +102,12 @@ export default function PricingClient() {
       {/* Hero Section */}
       <section className="container py-16 md:py-24">
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            Simple, Transparent Pricing
+          <h1 className="font-display text-4xl font-semibold sm:text-5xl mb-4">
+            Price private AI compute clearly.
           </h1>
           <p className="text-lg text-muted-foreground mb-8">
-            Pay only for what you use. Per-minute billing with no minimums,
-            commitments, or hidden fees.
+            Pay for CVMs, GPU TEEs, and storage by usage. Start from CLI-first
+            deploys, then scale into reserved capacity when workloads grow.
           </p>
 
           {/* Billing Highlights */}
@@ -131,7 +131,9 @@ export default function PricingClient() {
             <span
               className={cn(
                 'text-sm transition-colors',
-                !isMonthly ? 'text-primary font-medium' : 'text-muted-foreground'
+                !isMonthly
+                  ? 'text-primary font-medium'
+                  : 'text-muted-foreground',
               )}
             >
               Hourly
@@ -140,7 +142,9 @@ export default function PricingClient() {
             <span
               className={cn(
                 'text-sm transition-colors',
-                isMonthly ? 'text-primary font-medium' : 'text-muted-foreground'
+                isMonthly
+                  ? 'text-primary font-medium'
+                  : 'text-muted-foreground',
               )}
             >
               Monthly (730 hrs)
@@ -175,7 +179,9 @@ export default function PricingClient() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" asChild>
-                <Link href="https://cloud.phala.com/register">Get Started</Link>
+                <Link href="https://cloud.phala.com/register">
+                  phala deploy
+                </Link>
               </Button>
             </CardFooter>
           </Card>
@@ -199,7 +205,9 @@ export default function PricingClient() {
                 {isMonthly ? 'per GPU/month' : 'per GPU/hour'} (H100, reserved)
               </p>
               <p className="text-xs text-muted-foreground mt-2">
-                H200 from ${formatPrice(2.56, isMonthly)}/{isMonthly ? 'mo' : 'hr'} | B200 from ${formatPrice(5.63, isMonthly)}/{isMonthly ? 'mo' : 'hr'}
+                H200 from ${formatPrice(2.56, isMonthly)}/
+                {isMonthly ? 'mo' : 'hr'} | B200 from $
+                {formatPrice(5.63, isMonthly)}/{isMonthly ? 'mo' : 'hr'}
               </p>
             </CardContent>
             <CardFooter>
@@ -301,20 +309,23 @@ export default function PricingClient() {
                     <div className="flex justify-between">
                       <span>Compute</span>
                       <span>
-                        ${isMonthly ? formatPrice(0.139, true) : '0.139'}/{isMonthly ? 'mo' : 'hr'}
+                        ${isMonthly ? formatPrice(0.139, true) : '0.139'}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span>Storage (100GB)</span>
                       <span>
-                        ${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
+                        ${isMonthly ? '10.00' : '0.014'}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </span>
                     </div>
                     <Separator className="my-2" />
                     <div className="flex justify-between font-semibold">
                       <span>Total</span>
                       <span>
-                        ~${isMonthly ? formatPrice(0.153, true) : '0.153'}/{isMonthly ? 'mo' : 'hr'}
+                        ~${isMonthly ? formatPrice(0.153, true) : '0.153'}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </span>
                     </div>
                   </div>
@@ -334,14 +345,16 @@ export default function PricingClient() {
                     <div className="flex justify-between">
                       <span>Storage (100GB)</span>
                       <span>
-                        ${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
+                        ${isMonthly ? '10.00' : '0.014'}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </span>
                     </div>
                     <Separator className="my-2" />
                     <div className="flex justify-between font-semibold">
                       <span>Total</span>
                       <span>
-                        ~${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
+                        ~${isMonthly ? '10.00' : '0.014'}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </span>
                     </div>
                   </div>
@@ -374,7 +387,7 @@ export default function PricingClient() {
                   key={instance.name}
                   className={cn(
                     'relative',
-                    instance.popular && 'border-primary ring-1 ring-primary'
+                    instance.popular && 'border-primary ring-1 ring-primary',
                   )}
                 >
                   {instance.popular && (
@@ -413,7 +426,9 @@ export default function PricingClient() {
                   </CardContent>
                   <CardFooter>
                     <Button className="w-full" size="sm" asChild>
-                      <Link href="https://cloud.phala.com/register">Deploy</Link>
+                      <Link href="https://cloud.phala.com/register">
+                        Deploy
+                      </Link>
                     </Button>
                   </CardFooter>
                 </Card>
@@ -448,7 +463,7 @@ export default function PricingClient() {
                   key={instance.name}
                   className={cn(
                     'relative',
-                    instance.popular && 'border-primary ring-1 ring-primary'
+                    instance.popular && 'border-primary ring-1 ring-primary',
                   )}
                 >
                   {instance.popular && (
@@ -470,7 +485,9 @@ export default function PricingClient() {
                         /GPU/{isMonthly ? 'month' : 'hour'} (reserved)
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        On-demand: ${formatPrice(instance.priceOnDemand, isMonthly)}/{isMonthly ? 'mo' : 'hr'}
+                        On-demand: $
+                        {formatPrice(instance.priceOnDemand, isMonthly)}/
+                        {isMonthly ? 'mo' : 'hr'}
                       </p>
                     </div>
                     <div className="text-sm space-y-1">
@@ -484,7 +501,9 @@ export default function PricingClient() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Savings</span>
-                        <span className="text-green-600">{instance.savings}</span>
+                        <span className="text-green-600">
+                          {instance.savings}
+                        </span>
                       </div>
                     </div>
                   </CardContent>
@@ -546,10 +565,9 @@ export default function PricingClient() {
               Do you offer free credits?
             </AccordionTrigger>
             <AccordionContent className="text-muted-foreground">
-              Yes!{' '}
-              <strong className="text-foreground">$20 free credits</strong> when
-              you verify your account. Credits work for CVM usage (not GPU),
-              never expire, and are used before your balance.
+              Yes! <strong className="text-foreground">$20 free credits</strong>{' '}
+              when you verify your account. Credits work for CVM usage (not
+              GPU), never expire, and are used before your balance.
             </AccordionContent>
           </AccordionItem>
 
@@ -597,7 +615,7 @@ export default function PricingClient() {
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/contact">Contact Sales</Link>
+                <Link href="/contact">Contact sales</Link>
               </Button>
             </div>
             <p className="text-xs text-muted-foreground mt-6">

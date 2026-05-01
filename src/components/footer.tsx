@@ -43,7 +43,10 @@ const navigation = [
       { name: 'Private AI Data', href: '/solutions/private-ai-data' },
       { name: 'Private AI Inference', href: '/solutions/private-ai-inference' },
       { name: 'Fine-Tuned Models', href: '/solutions/fine-tuned-models' },
-      { name: 'Confidential Training', href: '/solutions/confidential-training' },
+      {
+        name: 'Confidential Training',
+        href: '/solutions/confidential-training',
+      },
       { name: 'AI Agents', href: '/solutions/ai-agents' },
     ],
   },
@@ -51,7 +54,10 @@ const navigation = [
     title: 'Use Cases',
     links: [
       { name: 'Success Stories', href: '/success-stories' },
-      { name: 'Financial Services', href: '/success-stories/financial-services' },
+      {
+        name: 'Financial Services',
+        href: '/success-stories/financial-services',
+      },
       { name: 'Healthcare', href: '/success-stories/healthcare-research' },
       { name: 'AI SaaS', href: '/success-stories/ai-saas-platform' },
       { name: 'Decentralized AI', href: '/success-stories/decentralized-ai' },
@@ -96,21 +102,45 @@ const navigation = [
   {
     title: 'Basics',
     links: [
-      { name: 'What is Confidential AI?', href: '/learn/what-is-confidential-ai' },
+      {
+        name: 'What is Confidential AI?',
+        href: '/learn/what-is-confidential-ai',
+      },
       { name: 'What is TEE?', href: '/learn/what-is-tee' },
-      { name: 'What is Private AI Cloud?', href: '/learn/what-is-private-ai-cloud' },
-      { name: 'What is Confidential VM?', href: '/learn/what-is-confidential-vm' },
-      { name: 'What is Confidential Computing?', href: '/learn/what-is-confidential-computing' },
+      {
+        name: 'What is Private AI Cloud?',
+        href: '/learn/what-is-private-ai-cloud',
+      },
+      {
+        name: 'What is Confidential VM?',
+        href: '/learn/what-is-confidential-vm',
+      },
+      {
+        name: 'What is Confidential Computing?',
+        href: '/learn/what-is-confidential-computing',
+      },
     ],
   },
   {
     title: 'Tips & Guides',
     links: [
-      { name: 'Getting Started Guide', href: '/learn/getting-started-with-confidential-computing' },
-      { name: 'Deploying Confidential VMs', href: '/learn/deploying-confidential-vms-guide' },
-      { name: 'Private AI Cloud Guide', href: '/learn/phala-private-ai-cloud-guide' },
+      {
+        name: 'Getting Started Guide',
+        href: '/learn/getting-started-with-confidential-computing',
+      },
+      {
+        name: 'Deploying Confidential VMs',
+        href: '/learn/deploying-confidential-vms-guide',
+      },
+      {
+        name: 'Private AI Cloud Guide',
+        href: '/learn/phala-private-ai-cloud-guide',
+      },
       { name: 'TEE Verification', href: '/learn/how-tee-verification-works' },
-      { name: 'CISO Guide', href: '/learn/ciso-guide-to-confidential-computing' },
+      {
+        name: 'CISO Guide',
+        href: '/learn/ciso-guide-to-confidential-computing',
+      },
     ],
   },
   {
@@ -120,7 +150,10 @@ const navigation = [
       { name: 'Partnerships', href: '/partnerships' },
       { name: 'Blog', href: '/blog' },
       { name: 'Careers', href: 'https://wellfound.com/company/phala-network' },
-      { name: 'Responsible Disclosure', href: 'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md' },
+      {
+        name: 'Responsible Disclosure',
+        href: 'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md',
+      },
     ],
   },
 ]
@@ -189,7 +222,7 @@ const SiteFooter: React.FC = () => {
             </Logo>
 
             <p className="mb-8 text-base text-muted-foreground">
-              Build AI People Can Trust.
+              Private execution. Verifiable results.
             </p>
 
             <p className="mb-2 font-medium">Subscribe to our newsletter</p>
@@ -314,7 +347,8 @@ const SiteFooter: React.FC = () => {
           suppressHydrationWarning
           className="mt-8 sm:mt-12 max-sm:text-center sm:pl-3 text-sm"
         >
-          © {new Date().getFullYear()} Hashforest Technology. All rights reserved.{' '}
+          © {new Date().getFullYear()} Hashforest Technology. All rights
+          reserved.{' '}
           <Link
             href="/privacy"
             className="text-foreground underline underline-offset-4 transition-colors"

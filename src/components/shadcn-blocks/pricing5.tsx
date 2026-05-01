@@ -73,12 +73,12 @@ const Pricing5 = () => {
     <section className="py-32">
       <div className="container max-w-5xl">
         <div className="flex flex-col items-center gap-4 text-center">
-          <h2 className="mb-2 text-3xl font-semibold lg:text-5xl">
-            Simple, Transparent Pricing
+          <h2 className="mb-2 font-display text-3xl font-semibold lg:text-5xl">
+            Pricing for private AI compute
           </h2>
           <p className="text-muted-foreground lg:text-lg max-w-2xl">
-            Pay-as-you-go pricing for every scale. Only pay for what you use,
-            billed by the hour.
+            Pay as you go for CVMs and GPU TEEs. Scale into reserved capacity
+            when private workloads grow.
           </p>
         </div>
         <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:gap-0">
@@ -105,7 +105,7 @@ const Pricing5 = () => {
             <CardFooter>
               <Button className="w-full" asChild>
                 <Link href="https://cloud.phala.com/register">
-                  Get Started
+                  phala deploy
                 </Link>
               </Button>
             </CardFooter>

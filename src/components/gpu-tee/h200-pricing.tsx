@@ -27,12 +27,18 @@ export function H200Pricing() {
           <Card className="flex w-full flex-col justify-between gap-8 text-center lg:rounded-r-none lg:border-r-0">
             <CardHeader>
               <CardTitle className="font-display">On-Demand</CardTitle>
-              <p className="font-display text-sm leading-5 text-muted-foreground">Pay only for what you use</p>
+              <p className="font-display text-sm leading-5 text-muted-foreground">
+                Pay only for what you use
+              </p>
             </CardHeader>
             <CardContent>
               <div className="mb-2">
-                <span className="font-display text-5xl font-bold leading-none">$3.50</span>
-                <span className="font-display text-base leading-6 text-muted-foreground">/GPU/hr</span>
+                <span className="font-display text-5xl font-bold leading-none">
+                  $3.50
+                </span>
+                <span className="font-display text-base leading-6 text-muted-foreground">
+                  /GPU/hr
+                </span>
               </div>
               <p className="mt-3 font-display text-sm leading-5 text-muted-foreground">
                 24-hour minimum billing
@@ -59,7 +65,7 @@ export function H200Pricing() {
             <CardFooter>
               <Button asChild className="w-full font-medium">
                 <Link href="https://cloud.phala.com/dashboard/gpu-tee">
-                  Deploy Now
+                  Deploy H200
                 </Link>
               </Button>
             </CardFooter>
@@ -74,12 +80,18 @@ export function H200Pricing() {
                 SAVE 27%
               </div>
               <CardTitle className="font-display">Reserved</CardTitle>
-              <p className="font-display text-sm leading-5 text-muted-foreground">6-month commitment</p>
+              <p className="font-display text-sm leading-5 text-muted-foreground">
+                6-month commitment
+              </p>
             </CardHeader>
             <CardContent>
               <div className="mb-2">
-                <span className="font-display text-5xl font-bold leading-none">$2.56</span>
-                <span className="font-display text-base leading-6 text-muted-foreground">/GPU/hr</span>
+                <span className="font-display text-5xl font-bold leading-none">
+                  $2.56
+                </span>
+                <span className="font-display text-base leading-6 text-muted-foreground">
+                  /GPU/hr
+                </span>
               </div>
               <p className="mt-3 font-display text-sm leading-5 text-muted-foreground">
                 Best value for sustained workloads
@@ -105,7 +117,7 @@ export function H200Pricing() {
             </CardContent>
             <CardFooter>
               <Button asChild variant="default" className="w-full font-medium">
-                <Link href="https://phala.com/contact">Contact Sales</Link>
+                <Link href="/contact">Contact sales</Link>
               </Button>
             </CardFooter>
           </Card>

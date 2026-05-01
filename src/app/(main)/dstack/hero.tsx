@@ -1,7 +1,11 @@
-import Image from 'next/image'
-import { FaGithub, FaStar } from 'react-icons/fa'
-
-import { Button } from '@/components/ui/button'
+import {
+  CommandPanel,
+  ProductHero,
+  ProductVisualStack,
+  ProofPanel,
+} from '@/components/product/marketing'
+import { MotionArt } from '@/components/product/motion-art'
+import cvmArchitectureAnimation from '../confidential-vm/cvm-architecture-animation.json'
 
 interface Hero24Props {
   starCount: number
@@ -9,70 +13,66 @@ interface Hero24Props {
 }
 
 const Hero24 = ({ starCount, isStandalone = false }: Hero24Props) => {
+  const formattedStars =
+    starCount > 0 ? new Intl.NumberFormat('en-US').format(starCount) : null
+
   return (
-    <section className="py-24 max-w-6xl mx-auto">
-      <div className="container">
-        <div className="flex flex-col items-center text-center">
-          <Image
-            src="/dstack/logo.svg"
-            alt="dstack Logo"
-            className="mx-auto mb-7 h-8 md:h-12"
-            width={410}
-            height={106}
+    <ProductHero
+      eyebrow="dstack"
+      title="Open-source confidential apps."
+      subtitle="Deploy Docker workloads. Serve RA-HTTPS. Prove runtime state."
+      description={
+        <>
+          dstack is the portable root of trust for confidential applications.
+          {formattedStars ? ` ${formattedStars} GitHub stars.` : ''}
+        </>
+      }
+      primaryCta={{
+        label: 'Open GitHub',
+        href: 'https://github.com/Dstack-TEE/dstack',
+        external: true,
+      }}
+      secondaryCta={{
+        label: 'Read docs',
+        href: 'https://docs.phala.com/dstack/overview',
+        external: true,
+      }}
+      tertiaryCta={
+        isStandalone
+          ? undefined
+          : {
+              label: 'Need a TEE?',
+              href: 'https://cloud.phala.com/',
+              external: true,
+            }
+      }
+      visual={
+        <ProductVisualStack>
+          <MotionArt
+            animationData={cvmArchitectureAnimation}
+            title="Application runtime proof"
+            caption="Container metadata, app key, and TEE quote bind into one report."
           />
-          <h1 className="font-display font-semibold text-foreground text-3xl leading-none sm:text-5xl md:text-6xl mt-4 text-balance">
-            Open-Source<br />Confidential Compute
-          </h1>
-          <p className="mt-8 font-display text-muted-foreground max-w-3xl mx-auto text-xl leading-7 font-medium">
-            Deploy secure applications with hardware-guaranteed privacy using
-            TEE technology. Built for confidential AI, private cloud compute,
-            and secure data processing.
-          </p>
-          <div className="mt-8 flex gap-8 justify-center flex-col">
-            <Button
-              className="mt-4 border-black/50 border-2 shadow-primary/50 shadow-md"
-              variant="outline"
-              size="lg"
-              asChild
-            >
-              <a
-                href="https://github.com/Dstack-TEE/dstack"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <FaGithub className="size-5" />
-                <span>Dstack-TEE/dstack</span>
-                {starCount > 0 && (
-                  <div className="flex items-center gap-2 ml-1 border-l border-black/40 pl-2">
-                    <FaStar className="size-4 text-yellow-400" />
-                    <span className="text-sm text-muted-foreground font-medium">
-                      {new Intl.NumberFormat('en-US').format(starCount)}
-                    </span>
-                  </div>
-                )}
-              </a>
-            </Button>
-            {!isStandalone && (
-              <Button
-                variant="link"
-                className="text-foreground underline"
-                size="lg"
-                asChild
-              >
-                <a
-                  href="https://cloud.phala.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Don't own a TEE yet?
-                </a>
-              </Button>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
+          <CommandPanel
+            title="Get a quote from inside the CVM"
+            command={[
+              'curl -X POST --unix-socket /var/run/dstack.sock',
+              "-H 'Content-Type: application/json'",
+              'http://dstack/GetQuote | jq .',
+            ]}
+            result="Real dstack flow: request an attestation quote over the guest socket."
+          />
+          <ProofPanel
+            title="Runtime proof"
+            items={[
+              { label: 'image hash', value: 'measured' },
+              { label: 'app key', value: 'bound' },
+              { label: 'RA-HTTPS', value: 'served' },
+            ]}
+          />
+        </ProductVisualStack>
+      }
+    />
   )
 }
 

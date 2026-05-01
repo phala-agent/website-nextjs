@@ -16,12 +16,11 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
         <div className="grid grid-cols-1 flex-col gap-10 rounded-lg border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
           <div>
             <h1 className="font-display mb-2 text-2xl font-semibold leading-none lg:text-3xl">
-              Ready for Confidential Computing?
+              Build apps that can prove where they ran.
             </h1>
             <p className="font-display text-muted-foreground leading-6">
-              Join the open-source community building the future of secure
-              computing. Get started with confidential AI and private cloud
-              applications.
+              Deploy Docker workloads, bind HTTPS to attestation, and give users
+              verifiable runtime proof.
             </p>
             <div className="mt-8 flex flex-col items-center gap-2 sm:flex-row">
               <Button className="w-full sm:w-auto" asChild>
@@ -30,7 +29,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Get Started
+                  Run dstack
                   <ArrowRight className="ml-2 size-4" />
                 </a>
               </Button>

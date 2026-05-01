@@ -114,14 +114,14 @@ const Feature221 = () => {
           <div>
             <Button className="rounded-full" asChild>
               <Link href="https://cloud.phala.com/dashboard/gpu-tee">
-                Deploy Now
+                Deploy GPU TEE
                 <ArrowRight />
               </Link>
             </Button>
           </div>
         </div>
         <div className="grid w-full grid-cols-1 grid-rows-[auto] gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {GPU_CONFIGS.map((config, i) => {
+          {GPU_CONFIGS.map((config) => {
             const IconComponent = ICONS[config.icon]
             return (
               <Card
@@ -149,8 +149,8 @@ const Feature221 = () => {
 
                 <CardContent className="p-0 space-y-4">
                   <div className="space-y-2">
-                    {config.specs.map((spec, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-sm">
+                    {config.specs.map((spec) => (
+                      <div key={spec} className="flex items-start gap-2 text-sm">
                         <span className="text-primary mt-0.5">✓</span>
                         <span className="text-muted-foreground font-medium">
                           {spec}
@@ -232,7 +232,8 @@ const Feature221 = () => {
             <span className="font-semibold text-foreground">
               Intel TDX + NVIDIA Confidential Computing
             </span>{' '}
-            protection. On-demand includes 24-hour minimum billing. Volume discounts available.{' '}
+            protection. On-demand includes 24-hour minimum billing. Volume
+            discounts available.{' '}
             <Link
               href="https://phala.com/contact"
               className="text-primary hover:underline"

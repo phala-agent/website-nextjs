@@ -109,7 +109,7 @@ const Feature51 = () => {
               </ul>
               <Button asChild>
                 <Link href="https://cloud.phala.com/dashboard/gpu-tee">
-                  Deploy CVM Now
+                  phala deploy
                 </Link>
               </Button>
             </div>
@@ -182,7 +182,7 @@ const Feature51 = () => {
                 </li>
               </ul>
               <Button asChild>
-                <Link href="https://phala.com/contact">Contact Sales</Link>
+                <Link href="/contact">Contact sales</Link>
               </Button>
             </div>
           </TabsContent>

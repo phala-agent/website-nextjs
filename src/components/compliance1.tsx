@@ -1,7 +1,6 @@
-import { ArrowRight, Check, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -15,10 +14,6 @@ const Compliance1 = ({ className }: Compliance1Props) => {
       <div className="container max-w-7xl">
         <div className="grid gap-9 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <Badge variant="outline" className="w-fit gap-1.5 bg-background">
-              <span className="size-1.5 rounded-full bg-green-500" />
-              Compliance
-            </Badge>
             <h2 className="font-display text-3xl font-semibold text-balance md:text-4xl lg:text-5xl">
               Enterprise-Grade Compliance & Security
             </h2>
@@ -29,29 +24,7 @@ const Compliance1 = ({ className }: Compliance1Props) => {
               enterprise regulatory and data protection requirements, including
               GDPR.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-6">
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                  <Check className="size-4 text-green-600" />
-                </div>
-                <span className="font-medium">SOC 2 Type I</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                  <Check className="size-4 text-green-600" />
-                </div>
-                <span className="font-medium">HIPAA</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/30">
-                  <Clock className="size-4 text-orange-600" />
-                </div>
-                <span className="font-medium text-muted-foreground">
-                  ISO 27001
-                </span>
-              </div>
-            </div>
-            <div className="mt-2">
+            <div className="mt-4">
               <Button asChild variant="outline">
                 <Link href="/trust">
                   Visit Trust Center <ArrowRight className="ml-2 size-4" />

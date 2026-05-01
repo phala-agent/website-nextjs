@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Cpu, Filter, Zap } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { GlobeErrorBoundary } from '@/components/globe-error-boundary'
 import { Badge } from '@/components/ui/badge'
@@ -37,6 +37,9 @@ export function PhalaNodeMap() {
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null)
   const [filterType, setFilterType] = useState<'all' | 'GPU' | 'CPU'>('all')
   const [globeInstance, setGlobeInstance] = useState<any>(null)
+  const handleGlobeReady = useCallback((globe: any) => {
+    setGlobeInstance((current: any) => current ?? globe)
+  }, [])
 
   // Get unique locations
   const locations = Array.from(
@@ -73,77 +76,64 @@ export function PhalaNodeMap() {
   ).size
 
   return (
-    <section className="py-32 bg-background relative overflow-hidden">
+    <section className="relative overflow-hidden bg-background py-12 md:py-16">
       <div className="container">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="bg-muted mb-4 inline-block rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-wider">
-            GLOBAL INFRASTRUCTURE
-          </p>
-          <h2 className="font-display font-semibold text-foreground mb-4 text-3xl leading-tight md:text-4xl md:leading-tight lg:text-5xl lg:leading-tight">
-            Phala Cloud Worldwide Network
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Our distributed infrastructure spans multiple continents, providing
-            low-latency access to confidential computing resources globally
-          </p>
-        </div>
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+          <div>
+            <p className="mb-5 text-muted-foreground text-sm">
+              Global infrastructure
+            </p>
+            <h2 className="cvm-section-title text-foreground">
+              Phala Cloud Worldwide Network
+            </h2>
+          </div>
+          <div className="lg:pt-8">
+            <p className="max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+              Distributed CVM and GPU capacity across multiple continents for
+              low-latency confidential compute.
+            </p>
 
-        {/* Stats */}
-        <div className="grid gap-6 md:grid-cols-3 mb-16">
-          <Card className="p-6">
-            <div className="flex flex-col items-center justify-center text-center">
-              <div className="rounded-full bg-primary/10 p-3 mb-3">
-                <Cpu className="h-6 w-6 text-primary" />
-              </div>
-              <p className="text-4xl font-bold text-foreground mb-1">
-                {totalVCPUs}
-              </p>
-              <p className="text-sm text-muted-foreground">Total vCPUs</p>
+            {/* Stats */}
+            <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-3">
+              {[
+                { label: 'vCPUs', value: totalVCPUs, icon: Cpu },
+                { label: 'H200 GPUs', value: totalGPUs, icon: Zap },
+                { label: 'locations', value: uniqueLocations, icon: null },
+              ].map((item) => {
+                const Icon = item.icon
+
+                return (
+                  <div
+                    key={item.label}
+                    className="grid min-h-20 grid-cols-[32px_1fr] items-center gap-3 bg-background p-3"
+                  >
+                    <div className="flex size-8 items-center justify-center bg-primary/10 text-primary">
+                      {Icon ? (
+                        <Icon className="size-4" />
+                      ) : (
+                        <span className="font-mono text-base">◎</span>
+                      )}
+                    </div>
+                    <div>
+                      <p className="text-2xl leading-none text-foreground">
+                        {item.value}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {item.label}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
-          </Card>
-          <Card className="p-6">
-            <div className="flex flex-col items-center justify-center text-center">
-              <div className="rounded-full bg-primary/10 p-3 mb-3">
-                <Zap className="h-6 w-6 text-primary" />
-              </div>
-              <p className="text-4xl font-bold text-foreground mb-1">
-                {totalGPUs}
-              </p>
-              <p className="text-sm text-muted-foreground">Total H200 GPUs</p>
-            </div>
-          </Card>
-          <Card className="p-6">
-            <div className="flex flex-col items-center justify-center text-center">
-              <div className="rounded-full bg-primary/10 p-3 mb-3">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <p className="text-4xl font-bold text-foreground mb-1">
-                {uniqueLocations}
-              </p>
-              <p className="text-sm text-muted-foreground">Global Locations</p>
-            </div>
-          </Card>
+          </div>
         </div>
 
         {/* Globe and Controls Layout */}
-        <div className="flex gap-8 mb-16">
-          {/* Globe.gl Globe - Square, 50% width */}
+        <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.48fr)_minmax(300px,0.52fr)] lg:gap-8">
+          {/* Globe.gl Globe */}
           <div
-            className="relative rounded-xl border overflow-hidden bg-background flex-shrink-0"
-            style={{ width: '50%', aspectRatio: '1/1' }}
+            className="relative aspect-[1.55/1] w-full overflow-hidden border border-border bg-background"
             suppressHydrationWarning
           >
             <GlobeErrorBoundary>
@@ -155,21 +145,15 @@ export function PhalaNodeMap() {
                   setSelectedNodeName(node.name)
                   setSelectedLocation(node.location.city)
                 }}
-                onGlobeReady={(globe) => {
-                  console.log('Globe ready, setting instance')
-                  setGlobeInstance(globe)
-                }}
+                onGlobeReady={handleGlobeReady}
               />
             </GlobeErrorBoundary>
           </div>
 
           {/* Right Side Panel - Same height as globe */}
-          <div
-            className="flex flex-col gap-4 flex-1"
-            style={{ aspectRatio: '1/1' }}
-          >
+          <div className="flex h-[360px] flex-col gap-4 md:h-[420px] lg:h-[390px]">
             {/* Node Details Card - Always visible, takes full height */}
-            <Card className="p-6 flex flex-col h-full">
+            <Card className="flex h-full flex-col rounded-none border-border bg-[#f7f8f3] p-3 shadow-none md:p-4">
               {selectedNode ? (
                 <>
                   <div className="flex items-center gap-2 mb-4">
@@ -185,7 +169,7 @@ export function PhalaNodeMap() {
                       <ArrowLeft className="h-4 w-4" />
                       Back
                     </Button>
-                    <h3 className="text-lg font-bold">Node Details</h3>
+                    <h3 className="text-lg">Node Details</h3>
                   </div>
                   <div className="space-y-3 flex-1 overflow-y-auto">
                     <div>
@@ -234,13 +218,13 @@ export function PhalaNodeMap() {
               ) : (
                 <>
                   {/* Header with Filter */}
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xl font-bold">
+                  <div className="mb-3 flex items-center justify-between border-border border-b pb-3">
+                    <h3 className="text-lg leading-none">
                       Nodes ({filteredNodes.length})
                     </h3>
                     <Popover>
                       <PopoverTrigger asChild>
-                        <Button variant="outline" size="sm" className="gap-2">
+                        <Button variant="outline" size="sm" className="h-8 gap-2 rounded-none bg-background">
                           <Filter className="h-4 w-4" />
                           Filter
                         </Button>
@@ -255,7 +239,7 @@ export function PhalaNodeMap() {
                             <div className="flex gap-2">
                               <button
                                 onClick={() => setFilterType('all')}
-                                className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                                className={`rounded-[4px] px-4 py-2 text-sm transition-colors ${
                                   filterType === 'all'
                                     ? 'bg-primary text-primary-foreground'
                                     : 'bg-muted hover:bg-muted/80'
@@ -265,7 +249,7 @@ export function PhalaNodeMap() {
                               </button>
                               <button
                                 onClick={() => setFilterType('GPU')}
-                                className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                                className={`rounded-[4px] px-4 py-2 text-sm transition-colors ${
                                   filterType === 'GPU'
                                     ? 'bg-blue-500 text-white'
                                     : 'bg-muted hover:bg-muted/80'
@@ -275,7 +259,7 @@ export function PhalaNodeMap() {
                               </button>
                               <button
                                 onClick={() => setFilterType('CPU')}
-                                className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                                className={`rounded-[4px] px-4 py-2 text-sm transition-colors ${
                                   filterType === 'CPU'
                                     ? 'bg-green-400 text-black'
                                     : 'bg-muted hover:bg-muted/80'
@@ -292,7 +276,7 @@ export function PhalaNodeMap() {
                             <div className="flex flex-wrap gap-2">
                               <button
                                 onClick={() => setSelectedLocation(null)}
-                                className={`px-3 py-1 rounded-full text-sm transition-colors ${
+                                className={`rounded-[4px] px-3 py-1 text-sm transition-colors ${
                                   selectedLocation === null
                                     ? 'bg-primary text-primary-foreground'
                                     : 'bg-muted hover:bg-muted/80'
@@ -304,7 +288,7 @@ export function PhalaNodeMap() {
                                 <button
                                   key={location}
                                   onClick={() => setSelectedLocation(location)}
-                                  className={`px-3 py-1 rounded-full text-sm transition-colors ${
+                                  className={`rounded-[4px] px-3 py-1 text-sm transition-colors ${
                                     selectedLocation === location
                                       ? 'bg-primary text-primary-foreground'
                                       : 'bg-muted hover:bg-muted/80'
@@ -321,7 +305,7 @@ export function PhalaNodeMap() {
                   </div>
 
                   {/* Node List */}
-                  <div className="space-y-2 flex-1 overflow-y-auto pr-2">
+                  <div className="max-h-[300px] overflow-y-auto border border-border bg-border md:max-h-[332px]">
                     {filteredNodes.map((node) => (
                       <button
                         key={node.name}
@@ -340,18 +324,18 @@ export function PhalaNodeMap() {
                             ) // 1000ms transition
                           }
                         }}
-                        className={`w-full p-3 rounded-lg border-2 transition-all text-left hover:border-primary hover:shadow-md ${
+                        className={`w-full border-0 border-b border-border p-2.5 text-left transition last:border-b-0 hover:bg-background ${
                           selectedNodeName === node.name
-                            ? 'border-primary bg-primary/5'
-                            : 'border-border bg-background'
+                            ? 'bg-primary/18'
+                            : 'bg-[#f7f8f3]'
                         }`}
                       >
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xl">
+                        <div className="mb-1 flex items-center gap-2">
+                          <span className="text-base leading-none">
                             {countryFlags[node.location.countryCode]}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <p className="font-semibold text-sm truncate">
+                            <p className="truncate text-sm leading-5">
                               {node.productName}
                             </p>
                             <p className="text-xs text-muted-foreground">
@@ -369,11 +353,11 @@ export function PhalaNodeMap() {
                             {node.serverType === 'GPU TEE' ? 'GPU' : 'CPU'}
                           </Badge>
                         </div>
-                        <div className="text-xs text-muted-foreground">
+                        <div className="truncate font-mono text-[11px] text-muted-foreground">
                           {node.hardware}
-                          {node.cores && ` • ${node.cores} cores`}
+                          {node.cores && ` / ${node.cores} cores`}
                           {node.gpuCount &&
-                            ` • ${node.gpuType} x${node.gpuCount}`}
+                            ` / ${node.gpuType} x${node.gpuCount}`}
                         </div>
                       </button>
                     ))}

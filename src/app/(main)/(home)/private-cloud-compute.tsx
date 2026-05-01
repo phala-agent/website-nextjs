@@ -9,6 +9,7 @@ import {
   Terminal,
   TypingAnimation,
 } from '@/components/magicui/terminal'
+import { ProofPanel } from '@/components/product/marketing'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { getBackgroundImage } from '@/lib/image'
@@ -396,18 +397,16 @@ export default function PrivateCloudCompute() {
                   </span>{' '}
                   — no one else, not even us.
                 </h4>
-                <div className="absolute top-2/5 left-0 bottom-0 pt-3 bg-[#AFBEFE]/50 w-full">
-                  <div className="w-full h-full bg-[#9DA9F0]">
-                    <video
-                      src="/home/flow-tee.mp4"
-                      autoPlay
-                      loop
-                      muted
-                      preload="auto"
-                      playsInline
-                      className="w-full h-full object-cover object-left-bottom"
-                    />
-                  </div>
+                <div className="absolute top-2/5 left-0 right-0 bottom-0 p-4">
+                  <ProofPanel
+                    className="h-full rounded-t-lg"
+                    title="Access proof"
+                    items={[
+                      { label: 'operator', value: 'blocked' },
+                      { label: 'secrets', value: 'sealed' },
+                      { label: 'workload', value: 'attested' },
+                    ]}
+                  />
                 </div>
               </div>
               <div className="h-110 rounded-lg bg-card relative overflow-hidden px-6 xl:px-8 py-8">

@@ -10,7 +10,6 @@ import {
   Brain,
   Briefcase,
   ChartBar,
-  Cpu,
   Database,
   ExternalLink,
   FileCode,
@@ -26,7 +25,6 @@ import {
   Server,
   ShieldCheck,
   Sparkles,
-  Target,
   Users,
   Wallet,
   X,
@@ -439,7 +437,9 @@ const ProductsMenu = () => (
             <div className="flex-1">
               <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
                 {trustCenter.title}
-                {isExternalLink(trustCenter.href) && <ExternalLink className="size-3 opacity-50" />}
+                {isExternalLink(trustCenter.href) && (
+                  <ExternalLink className="size-3 opacity-50" />
+                )}
               </div>
               <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
                 {trustCenter.description}
@@ -553,7 +553,9 @@ const SolutionsMenu = () => (
               <div className="flex-1">
                 <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
                   {solution.title}
-                  {isExternalLink(solution.href) && <ExternalLink className="size-3 opacity-50" />}
+                  {isExternalLink(solution.href) && (
+                    <ExternalLink className="size-3 opacity-50" />
+                  )}
                 </div>
                 <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
                   {solution.description}
@@ -585,7 +587,9 @@ const DevelopersMenu = () => (
         <div className="ml-4 flex-1">
           <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
             {item.title}
-            {isExternalLink(item.href) && <ExternalLink className="size-3 opacity-50" />}
+            {isExternalLink(item.href) && (
+              <ExternalLink className="size-3 opacity-50" />
+            )}
           </div>
           <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
             {item.description}
@@ -621,7 +625,9 @@ const ResourcesMenu = () => (
             <div className="flex-1">
               <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
                 {resource.title}
-                {isExternalLink(resource.href) && <ExternalLink className="size-3 opacity-50" />}
+                {isExternalLink(resource.href) && (
+                  <ExternalLink className="size-3 opacity-50" />
+                )}
               </div>
               <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
                 {resource.description}
@@ -653,7 +659,9 @@ const ResourcesMenu = () => (
             <div className="flex-1">
               <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
                 {resource.title}
-                {isExternalLink(resource.href) && <ExternalLink className="size-3 opacity-50" />}
+                {isExternalLink(resource.href) && (
+                  <ExternalLink className="size-3 opacity-50" />
+                )}
               </div>
               <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
                 {resource.description}
@@ -737,7 +745,7 @@ const PhalaNavbar4 = () => {
                   <li key={item.id}>
                     <a href={item.href}>{item.title}</a>
                   </li>
-                ))
+                )),
               )}
             </ul>
           </li>
@@ -832,7 +840,7 @@ const PhalaNavbar4 = () => {
                 <a href="https://cloud.phala.com/login">Sign in</a>
               </Button>
               <Button className="hidden md:block" asChild>
-                <a href="https://cloud.phala.com/register">Sign up</a>
+                <a href="https://cloud.phala.com/register">Start building</a>
               </Button>
               <Button
                 variant="outline"
@@ -932,7 +940,7 @@ const PhalaNavbar4 = () => {
               {/* Mobile menu footer */}
               <div className="mx-[2rem] mt-auto flex flex-col items-center gap-8 py-24">
                 <Button asChild>
-                  <a href="https://cloud.phala.com">Dashboard</a>
+                  <a href="https://cloud.phala.com">Start building</a>
                 </Button>
               </div>
             </div>

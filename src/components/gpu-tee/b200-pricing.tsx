@@ -59,7 +59,7 @@ export function B200Pricing() {
             <CardFooter>
               <Button asChild className="w-full">
                 <Link href="https://cloud.phala.com/dashboard/gpu-tee">
-                  Deploy Now
+                  Deploy B200
                 </Link>
               </Button>
             </CardFooter>

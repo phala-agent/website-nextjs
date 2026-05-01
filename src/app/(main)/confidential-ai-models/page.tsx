@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import FinalCTA from '@/components/final-cta'
+import { DnaManifestSnake } from '@/components/product/dna-manifest-snake'
 import SolutionsCTA from '@/components/solutions-cta'
 import { fetchAiModels } from '@/lib/ai-models'
 import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
@@ -50,6 +51,11 @@ export default async function ConfidentialAiModelsPage() {
       <div className="w-full bg-card">
         <div className="mx-auto max-w-(--breakpoint-2xl)">
           <Hero />
+          <section className="overflow-hidden border-border border-y bg-background py-14 md:py-20">
+            <div className="container max-w-7xl">
+              <DnaManifestSnake />
+            </div>
+          </section>
           <ModelsMarquee models={models} />
           <Benefits />
           <Integrate />

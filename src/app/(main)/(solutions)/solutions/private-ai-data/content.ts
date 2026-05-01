@@ -370,7 +370,7 @@ if (verification.verified) {
     title: 'Ready to unlock your data?',
     description:
       "Deploy confidential data workloads on Phala's trusted execution environment. Start with our free tier or talk to our team about enterprise deployments.",
-    buttonText: 'Get Started',
+    buttonText: 'phala deploy',
     buttonUrl: 'https://cloud.phala.com',
     items: [
       'Deploy in minutes',
