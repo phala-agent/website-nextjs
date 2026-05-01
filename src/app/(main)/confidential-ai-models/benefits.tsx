@@ -46,17 +46,20 @@ function MethodGraph() {
   const active = graphModes[mode]
 
   return (
-    <div className="ai-flat-panel relative min-h-[650px] overflow-hidden p-5 md:p-7">
-      <div className="relative z-10 flex flex-wrap items-start justify-between gap-5">
-        <div>
+    <div className="ai-flat-panel relative overflow-hidden p-5 md:p-7">
+      <div className="relative z-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+        <div className="max-w-xl">
           <p className="font-mono text-xs text-muted-foreground">
             {active.eyebrow}
           </p>
           <h3 className="mt-2 text-3xl leading-none md:text-4xl">
             {active.title}
           </h3>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
+            {active.note}
+          </p>
         </div>
-        <div className="grid grid-cols-2 border border-black/15 bg-white p-1">
+        <div className="grid w-fit grid-cols-2 border border-black/15 bg-white p-1">
           {[
             ['thirdParty', 'Third-party API'],
             ['privateLlm', 'Private LLM'],
@@ -77,7 +80,7 @@ function MethodGraph() {
         </div>
       </div>
 
-      <div className="relative mt-8 min-h-[430px] overflow-hidden border border-black/10 bg-white">
+      <div className="relative mx-auto mt-8 min-h-[430px] max-w-[820px] overflow-hidden border border-black/10 bg-white">
         <div
           className={`absolute top-7 right-7 z-20 px-3 py-2 font-mono text-xs transition-all duration-700 ${
             mode === 'privateLlm'
@@ -124,13 +127,6 @@ function MethodGraph() {
             }`}
           />
         </div>
-
-      </div>
-
-      <div className="mt-5 border-black/10 border-t pt-5">
-        <p className="max-w-3xl text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
-          {active.note}
-        </p>
       </div>
     </div>
   )
