@@ -52,6 +52,29 @@ const AI_PRIVACY_MANIFEST: ManifestLines = [
   ],
 ]
 
+const AI_PRIVACY_COMPACT_MANIFEST: ManifestLines = [
+  [{ text: 'AI needs privacy', highlight: 'white', size: 'hero' }],
+  [
+    { text: 'prompts,' },
+    { text: 'keys,' },
+    { text: 'tools,' },
+    { text: 'memory' },
+  ],
+  [
+    { text: 'are' },
+    { text: 'sensitive' },
+    { text: 'runtime' },
+    { text: 'state.' },
+  ],
+  [{ text: 'Verified runtime', highlight: 'green', size: 'hero' }],
+  [
+    { text: 'public proof', highlight: 'orange', size: 'wide' },
+    { text: 'with' },
+    { text: 'hardware' },
+    { text: 'receipts.' },
+  ],
+]
+
 const TEE_MANIFEST: ManifestLines = [
   [{ text: 'What is TEE', highlight: 'white', size: 'hero' }],
   [
@@ -103,13 +126,20 @@ export function DnaManifestSnake({
   variant = 'ai-privacy',
   compact = false,
   showCards = true,
+  tone = 'dark',
 }: {
   variant?: 'ai-privacy' | 'tee'
   compact?: boolean
   showCards?: boolean
+  tone?: 'dark' | 'warm'
 }) {
+  const isWarm = tone === 'warm'
   const manifestLines =
-    variant === 'tee' ? TEE_MANIFEST : AI_PRIVACY_MANIFEST
+    variant === 'tee'
+      ? TEE_MANIFEST
+      : compact && isWarm
+        ? AI_PRIVACY_COMPACT_MANIFEST
+        : AI_PRIVACY_MANIFEST
   const panelRef = useRef<HTMLDivElement | null>(null)
   const snakeRefs = useRef<Array<HTMLImageElement | null>>([])
   const charRefs = useRef<Array<HTMLSpanElement | null>>([])
@@ -211,9 +241,11 @@ export function DnaManifestSnake({
   return (
     <div
       ref={panelRef}
-      className={`dna-manifest-snake relative overflow-hidden border border-[#1b1b18] bg-[#090b0a] text-white ${
-        compact ? 'min-h-[560px]' : 'min-h-[760px]'
-      }`}
+      className={`dna-manifest-snake relative overflow-hidden ${
+        isWarm
+          ? 'border border-black/10 bg-[#f3f5ef] text-[#111412]'
+          : 'border border-[#1b1b18] bg-[#090b0a] text-white'
+      } ${compact ? 'min-h-[560px]' : 'min-h-[760px]'}`}
       onPointerMove={(event) => {
         moveSnake(event.clientX, event.clientY)
       }}
@@ -238,7 +270,13 @@ export function DnaManifestSnake({
         }
       `}</style>
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.08),transparent_28%),linear-gradient(to_right,rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]" />
+      <div
+        className={
+          isWarm
+            ? 'absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.24),transparent_30%),linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]'
+            : 'absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.08),transparent_28%),linear-gradient(to_right,rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]'
+        }
+      />
       <div
         className={`absolute inset-x-8 top-12 z-20 flex flex-col justify-start gap-2 md:inset-x-10 md:top-14 ${
           showCards ? 'bottom-56 md:bottom-60' : 'bottom-10 md:bottom-12'
@@ -247,17 +285,27 @@ export function DnaManifestSnake({
         {manifestLines.map((line, lineIndex) => (
           <p
             key={lineIndex}
-            className="flex max-w-[1220px] flex-wrap items-baseline gap-x-4 gap-y-2 font-mono leading-[.96]"
+            className={`flex max-w-[1220px] flex-wrap items-baseline gap-x-4 gap-y-2 leading-[.96] ${
+              isWarm ? 'font-display' : 'font-mono'
+            }`}
           >
             {line.map((token, tokenIndex) => {
               const highlightClass =
-                token.highlight === 'white'
-                  ? 'snake-highlight bg-white px-2 text-[#090b0a]'
-                  : token.highlight === 'green'
-                    ? 'snake-highlight bg-[#c5ff2e] px-2 text-[#090b0a]'
-                    : token.highlight === 'orange'
-                      ? 'snake-highlight bg-[#df842a] px-2 text-[#090b0a]'
-                      : 'text-white'
+                isWarm && token.highlight === 'white'
+                  ? 'snake-highlight bg-[#111412] px-2 text-[#f7f8f3]'
+                  : isWarm && token.highlight === 'green'
+                    ? 'snake-highlight bg-[#c5ff2e] px-2 text-[#111412]'
+                    : isWarm && token.highlight === 'orange'
+                      ? 'snake-highlight bg-[#df842a] px-2 text-[#111412]'
+                      : isWarm
+                        ? 'text-[#111412]'
+                        : token.highlight === 'white'
+                          ? 'snake-highlight bg-white px-2 text-[#090b0a]'
+                          : token.highlight === 'green'
+                            ? 'snake-highlight bg-[#c5ff2e] px-2 text-[#090b0a]'
+                            : token.highlight === 'orange'
+                              ? 'snake-highlight bg-[#df842a] px-2 text-[#090b0a]'
+                              : 'text-white'
               const sizeClass =
                 compact && token.size === 'hero'
                   ? 'text-[clamp(28px,2.8vw,38px)]'
@@ -316,7 +364,11 @@ export function DnaManifestSnake({
             }}
             src={chip}
             alt=""
-            className="snake-chip pointer-events-none absolute z-30 drop-shadow-[0_18px_20px_rgba(0,0,0,.45)]"
+            className={`snake-chip pointer-events-none absolute z-30 ${
+              isWarm
+                ? 'drop-shadow-[0_18px_20px_rgba(17,20,18,.22)]'
+                : 'drop-shadow-[0_18px_20px_rgba(0,0,0,.45)]'
+            }`}
             style={
               {
                 left: `${18 - index * 1.05}%`,
