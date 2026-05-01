@@ -107,7 +107,7 @@ const evidenceNodes = [
 
 function TrustEvidenceGraph() {
   const [selected, setSelected] = useState(evidenceNodes[0])
-  const [zoom, setZoom] = useState(0.9)
+  const [zoom, setZoom] = useState(0.88)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const dragRef = useRef<{
     startX: number
@@ -141,53 +141,26 @@ function TrustEvidenceGraph() {
 
   return (
     <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8]">
-      <div className="relative z-10 grid min-h-[430px] lg:grid-cols-[238px_1fr]">
-        <div className="border-black/10 bg-white p-4 lg:border-r">
-          <p className="font-mono text-xs text-muted-foreground">Audit trail</p>
-          <h3 className="mt-2 text-2xl leading-tight">
-            Inspectable proof graph.
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Click a node to inspect the evidence object. Drag and zoom the
-            canvas like a Trust Center workspace.
-          </p>
-
-          <div className="mt-5 grid max-h-[150px] gap-px overflow-y-auto border border-black/10 bg-black/10">
-            {evidenceNodes.map((node) => (
-              <button
-                key={node.id}
-                type="button"
-                onClick={() => setSelected(node)}
-                className={`bg-white p-3 text-left transition-colors ${
-                  selected.id === node.id ? 'bg-primary/20' : 'hover:bg-black/5'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-semibold">{node.title}</span>
-                  <span
-                    className="size-2 rounded-full"
-                    style={{ backgroundColor: node.color }}
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between gap-3 font-mono text-[11px]">
-                  <span className="text-muted-foreground">{node.proof}</span>
-                  <span className="text-emerald-700">
-                    {node.receipt}
-                  </span>
-                </div>
-              </button>
-            ))}
+      <div className="relative z-10 grid min-h-[360px] lg:grid-cols-[190px_1fr]">
+        <div className="flex flex-col border-black/10 bg-white p-3 lg:border-r">
+          <div className="flex items-center justify-between gap-3 border-black/10 border-b pb-3">
+            <div>
+              <p className="font-mono text-[11px] text-muted-foreground">
+                selected proof
+              </p>
+              <h3 className="mt-1 text-lg leading-tight">{selected.title}</h3>
+            </div>
+            <span
+              className="size-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: selected.color }}
+            />
           </div>
 
-          <div className="mt-4 border-black/10 border-t pt-4">
-            <p className="font-mono text-xs text-muted-foreground">
-              selected proof
-            </p>
-            <h4 className="mt-2 text-xl leading-tight">{selected.title}</h4>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          <div className="py-3">
+            <p className="text-xs leading-5 text-muted-foreground">
               {selected.detail}
             </p>
-            <div className="mt-3 grid grid-cols-[68px_1fr] gap-y-2 font-mono text-xs">
+            <div className="mt-3 grid grid-cols-[54px_1fr] gap-y-1.5 font-mono text-[11px]">
               <span className="text-muted-foreground">report</span>
               <span>{selected.proof}</span>
               <span className="text-muted-foreground">receipt</span>
@@ -195,14 +168,15 @@ function TrustEvidenceGraph() {
               <span className="text-muted-foreground">status</span>
               <span className="text-emerald-700">verified</span>
             </div>
-            <div className="mt-3 border border-black/10 bg-[#fbfcf8] p-3 font-mono text-[11px] leading-5">
-              {selected.fields.slice(0, 4).map((field) => (
-                <div key={field} className="flex justify-between gap-3">
-                  <span className="text-muted-foreground">{field}</span>
-                  <span>linked</span>
-                </div>
-              ))}
-            </div>
+          </div>
+
+          <div className="mt-auto border border-black/10 bg-[#fbfcf8] p-2.5 font-mono text-[10px] leading-5">
+            {selected.fields.slice(0, 4).map((field) => (
+              <div key={field} className="flex justify-between gap-3">
+                <span className="text-muted-foreground">{field}</span>
+                <span>linked</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -214,23 +188,23 @@ function TrustEvidenceGraph() {
           onPointerCancel={endDrag}
         >
           <div className="absolute inset-0 [background-image:radial-gradient(rgba(17,20,18,.22)_1px,transparent_1px)] [background-size:18px_18px]" />
-          <div className="absolute top-4 left-4 z-30 bg-white/90 px-3 py-2 font-mono text-[11px] text-muted-foreground">
-            drag canvas · click proof · zoom
+          <div className="absolute top-3 left-3 z-30 bg-white/90 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground">
+            drag · zoom · click node
           </div>
-          <div className="absolute top-4 right-4 z-30 flex border border-black/10 bg-white">
+          <div className="absolute top-3 right-3 z-30 flex border border-black/10 bg-white">
             {[
               ['-', () => setZoom((value) => Math.max(0.82, value - 0.12))],
               ['reset', () => {
-                setZoom(0.9)
+                setZoom(0.88)
                 setPan({ x: 0, y: 0 })
               }],
-              ['+', () => setZoom((value) => Math.min(1.32, value + 0.12))],
+              ['+', () => setZoom((value) => Math.min(1.2, value + 0.12))],
             ].map(([label, action]) => (
               <button
                 key={label as string}
                 type="button"
                 onClick={action as () => void}
-                className="h-9 border-black/10 border-r px-3 font-mono text-xs last:border-r-0 hover:bg-black/5"
+                className="h-8 border-black/10 border-r px-2.5 font-mono text-[11px] last:border-r-0 hover:bg-black/5"
               >
                 {label as string}
               </button>
@@ -381,9 +355,9 @@ function TrustEvidenceGraph() {
 
 const Integrate = () => {
   return (
-    <section className="border-y border-black/10 py-12 md:py-14">
+    <section className="border-y border-black/10 py-10 md:py-12">
       <div className="container">
-        <div className="mb-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="mb-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
               Integrate in minutes
@@ -399,43 +373,38 @@ const Integrate = () => {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.74fr)_minmax(0,1.26fr)]">
-          <div className="ai-flat-panel grid min-h-[430px] overflow-hidden bg-[#fbfcf8] p-0">
-            <div className="relative min-h-[220px] overflow-hidden border-black/10 border-b bg-[#e6e7e0]">
-              <div className="absolute -inset-x-10 -top-24 flex h-[400px] items-center justify-center opacity-95">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)]">
+          <div className="ai-flat-panel overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="relative h-[190px] overflow-hidden border-black/10 border-b bg-[#e6e7e0]">
+              <div className="absolute inset-0 flex items-center justify-center opacity-95">
                 <Lottie
                   animationData={traditionalAiAnimation}
                   loop={true}
-                  rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
+                  rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
                   style={{
                     height: '100%',
                     width: '100%',
-                    transform: 'scale(1.32)',
                   }}
                 />
               </div>
             </div>
 
-            <div className="m-4 mt-0 overflow-hidden border border-white/10 bg-[#070908] text-white shadow-[0_18px_40px_rgba(17,20,18,.18)]">
-              <div className="flex items-center justify-between border-white/10 border-b px-5 py-4 font-mono text-sm text-white/55">
+            <div className="overflow-hidden bg-[#070908] text-white">
+              <div className="flex items-center justify-between border-white/10 border-b px-4 py-3 font-mono text-[12px] text-white/55">
                 <span>private-llm.ts</span>
                 <span className="text-primary">OpenAI-compatible</span>
               </div>
-              <div className="space-y-3 p-5 font-mono text-sm leading-6">
+              <div className="space-y-2.5 p-4 font-mono text-[12px] leading-5">
                 <p>
                   <span className="text-primary">$</span> export
                   OPENAI_BASE_URL=https://api.redpill.ai/v1
                 </p>
                 <p>
-                  <span className="text-primary">$</span> export
-                  OPENAI_API_KEY=&lt;redpill-key&gt;
-                </p>
-                <p>
-                  <span className="text-primary">$</span> model
-                  phala/deepseek-chat-v3-0324
+                  <span className="text-primary">$</span> curl /v1/chat/completions
+                  -d model=phala/deepseek-chat-v3
                 </p>
                 <p className="text-white/55">
-                  Same SDK shape. Private endpoint. Verifiable response path.
+                  Same SDK shape. Private endpoint. Proof receipt returned.
                 </p>
               </div>
             </div>
