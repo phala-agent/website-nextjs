@@ -6,6 +6,11 @@ import { useRef, useState, type PointerEvent } from 'react'
 
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
+const privateLlmCommand =
+  'curl https://api.redpill.ai/v1/chat/completions -d model=phala/deepseek-chat-v3'
+
+const traditionalAiSegment: [number, number] = [136, 540]
+
 const evidenceNodes = [
   {
     id: 'gateway',
@@ -16,8 +21,8 @@ const evidenceNodes = [
     receipt: 'gateway_app_id',
     fields: ['app_id', 'endpoint', 'policy', 'app_cert'],
     color: '#77bfff',
-    x: 16,
-    y: 48,
+    x: 12,
+    y: 38,
   },
   {
     id: 'gateway-code',
@@ -28,8 +33,8 @@ const evidenceNodes = [
     receipt: 'git_commit',
     fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
     color: '#77bfff',
-    x: 16,
-    y: 80,
+    x: 12,
+    y: 88,
   },
   {
     id: 'gateway-report',
@@ -40,8 +45,8 @@ const evidenceNodes = [
     receipt: 'quote_valid',
     fields: ['tee_tcb_svn', 'mrtd', 'rtmr0', 'rtmr1', 'rtmr2', 'rtmr3'],
     color: '#77bfff',
-    x: 44,
-    y: 60,
+    x: 42,
+    y: 57,
   },
   {
     id: 'rtmr',
@@ -52,8 +57,8 @@ const evidenceNodes = [
     receipt: 'rtmr_digest',
     fields: ['event_log_0', 'event_log_1', 'event_log_2', 'event_log_3', 'rtmr0'],
     color: '#8f79ff',
-    x: 44,
-    y: 24,
+    x: 42,
+    y: 12,
   },
   {
     id: 'kms',
@@ -64,8 +69,8 @@ const evidenceNodes = [
     receipt: 'key_policy_ok',
     fields: ['blockchain', 'cert_pubkey', 'gateway_app_id', 'wallet_pubkey'],
     color: '#57dc8a',
-    x: 74,
-    y: 42,
+    x: 78,
+    y: 27,
   },
   {
     id: 'kms-code',
@@ -76,8 +81,8 @@ const evidenceNodes = [
     receipt: 'version_lock',
     fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
     color: '#57dc8a',
-    x: 76,
-    y: 76,
+    x: 80,
+    y: 88,
   },
   {
     id: 'model-runtime',
@@ -89,7 +94,7 @@ const evidenceNodes = [
     fields: ['model_slug', 'gpu_quote', 'image_hash', 'policy_id'],
     color: '#d7a2ff',
     x: 58,
-    y: 83,
+    y: 82,
   },
   {
     id: 'receipt',
@@ -100,14 +105,14 @@ const evidenceNodes = [
     receipt: 'result_verified',
     fields: ['request_id', 'model_slug', 'runtime_hash', 'proof_url'],
     color: '#c5ff2e',
-    x: 90,
-    y: 63,
+    x: 94,
+    y: 55,
   },
 ]
 
 function TrustEvidenceGraph() {
   const [selected, setSelected] = useState(evidenceNodes[0])
-  const [zoom, setZoom] = useState(0.88)
+  const [zoom, setZoom] = useState(0.8)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const dragRef = useRef<{
     startX: number
@@ -141,7 +146,7 @@ function TrustEvidenceGraph() {
 
   return (
     <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8]">
-      <div className="relative z-10 grid min-h-[360px] lg:grid-cols-[190px_1fr]">
+      <div className="relative z-10 grid min-h-[380px] lg:grid-cols-[170px_1fr]">
         <div className="flex flex-col border-black/10 bg-white p-3 lg:border-r">
           <div className="flex items-center justify-between gap-3 border-black/10 border-b pb-3">
             <div>
@@ -193,12 +198,12 @@ function TrustEvidenceGraph() {
           </div>
           <div className="absolute top-3 right-3 z-30 flex border border-black/10 bg-white">
             {[
-              ['-', () => setZoom((value) => Math.max(0.82, value - 0.12))],
+              ['-', () => setZoom((value) => Math.max(0.72, value - 0.12))],
               ['reset', () => {
-                setZoom(0.88)
+                setZoom(0.8)
                 setPan({ x: 0, y: 0 })
               }],
-              ['+', () => setZoom((value) => Math.min(1.2, value + 0.12))],
+              ['+', () => setZoom((value) => Math.min(1.16, value + 0.12))],
             ].map(([label, action]) => (
               <button
                 key={label as string}
@@ -235,7 +240,7 @@ function TrustEvidenceGraph() {
                 </marker>
               </defs>
               <path
-                d="M16 48 C 24 48, 32 42, 44 60"
+                d="M12 38 C 22 42, 31 45, 42 57"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -243,7 +248,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M16 80 C 26 76, 34 70, 44 60"
+                d="M12 88 C 25 80, 33 68, 42 57"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -251,7 +256,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M44 24 C 44 36, 44 48, 44 60"
+                d="M42 12 C 42 28, 42 44, 42 57"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -259,7 +264,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M44 60 C 55 52, 64 46, 74 42"
+                d="M42 57 C 55 48, 66 36, 78 27"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -267,7 +272,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M74 42 C 73 58, 73 67, 76 76"
+                d="M78 27 C 78 52, 79 70, 80 88"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -275,7 +280,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M76 76 C 67 80, 61 82, 58 83"
+                d="M80 88 C 70 87, 63 84, 58 82"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -283,7 +288,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M58 83 C 70 82, 82 75, 90 63"
+                d="M58 82 C 73 78, 86 68, 94 55"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
                 stroke="rgba(17,20,18,.32)"
@@ -291,7 +296,7 @@ function TrustEvidenceGraph() {
                 strokeWidth="0.7"
               />
               <path
-                d="M16 48 C 31 44, 36 52, 44 60 C 56 68, 64 56, 74 42 C 82 35, 88 47, 90 63"
+                d="M12 38 C 30 35, 35 50, 42 57 C 56 70, 67 49, 78 27 C 88 17, 94 42, 94 55"
                 fill="none"
                 stroke="rgba(197,255,46,.75)"
                 strokeDasharray="7 8"
@@ -304,7 +309,7 @@ function TrustEvidenceGraph() {
               key={node.title}
               type="button"
               onClick={() => setSelected(node)}
-              className="absolute w-[132px] border bg-white p-2.5 text-left shadow-[0_8px_22px_rgba(17,20,18,.07)] transition-colors hover:bg-[#fbfcf8]"
+              className="absolute w-[116px] border bg-white p-2 text-left shadow-[0_8px_22px_rgba(17,20,18,.07)] transition-colors hover:bg-[#fbfcf8]"
               style={{
                 borderColor:
                   selected.id === node.id ? node.color : 'rgba(17,20,18,.14)',
@@ -325,8 +330,8 @@ function TrustEvidenceGraph() {
                 className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full border border-white"
                 style={{ backgroundColor: node.color }}
               />
-              <div className="mb-2 flex items-start justify-between gap-2 border-black/10 border-b pb-2">
-                <h4 className="text-xs font-semibold leading-tight">
+              <div className="mb-1.5 flex items-start justify-between gap-2 border-black/10 border-b pb-1.5">
+                <h4 className="text-[11px] font-semibold leading-tight">
                   {node.title}
                 </h4>
                 <span
@@ -334,14 +339,14 @@ function TrustEvidenceGraph() {
                   style={{ backgroundColor: node.color }}
                 />
               </div>
-              <div className="space-y-1 font-mono text-[10px] leading-4">
-                {node.fields.slice(0, 4).map((field) => (
+              <div className="space-y-0.5 font-mono text-[9.5px] leading-[14px]">
+                {node.fields.slice(0, 3).map((field) => (
                   <p key={field} className="truncate">
                     {field}
                   </p>
                 ))}
               </div>
-              <p className="mt-2 border-black/10 border-t pt-2 font-mono text-[10px] text-muted-foreground">
+              <p className="mt-1.5 truncate border-black/10 border-t pt-1.5 font-mono text-[9px] text-muted-foreground">
                 {node.proof}
               </p>
             </button>
@@ -366,46 +371,38 @@ const Integrate = () => {
               Same SDK. Change endpoint.
             </h2>
           </div>
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            Keep your OpenAI-compatible client. Point it at the private
-            endpoint, choose a Phala model slug, and read the proof when the
-            output needs an audit trail.
-          </p>
+          <div className="max-w-2xl lg:justify-self-end">
+            <p className="text-base leading-7 text-muted-foreground">
+              Keep your OpenAI-compatible client. Point it at the private
+              endpoint, choose a Phala model slug, and read the proof when the
+              output needs an audit trail.
+            </p>
+            <button
+              type="button"
+              onClick={() => navigator.clipboard.writeText(privateLlmCommand)}
+              className="mt-4 inline-flex max-w-full items-center gap-3 border border-black bg-[#070908] px-4 py-3 text-left font-mono text-[12px] leading-none text-white"
+            >
+              <span className="text-primary">$</span>
+              <span className="truncate">curl /v1/chat/completions</span>
+              <span className="text-white/45">copy</span>
+            </button>
+          </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)]">
-          <div className="ai-flat-panel overflow-hidden bg-[#fbfcf8] p-0">
-            <div className="relative h-[190px] overflow-hidden border-black/10 border-b bg-[#e6e7e0]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.54fr)_minmax(0,1.46fr)]">
+          <div className="ai-flat-panel aspect-square overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="relative size-full overflow-hidden bg-[#f1f2eb]">
               <div className="absolute inset-0 flex items-center justify-center opacity-95">
                 <Lottie
                   animationData={traditionalAiAnimation}
+                  initialSegment={traditionalAiSegment}
                   loop={true}
                   rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
                   style={{
-                    height: '100%',
-                    width: '100%',
+                    height: '112%',
+                    width: '112%',
                   }}
                 />
-              </div>
-            </div>
-
-            <div className="overflow-hidden bg-[#070908] text-white">
-              <div className="flex items-center justify-between border-white/10 border-b px-4 py-3 font-mono text-[12px] text-white/55">
-                <span>private-llm.ts</span>
-                <span className="text-primary">OpenAI-compatible</span>
-              </div>
-              <div className="space-y-2.5 p-4 font-mono text-[12px] leading-5">
-                <p>
-                  <span className="text-primary">$</span> export
-                  OPENAI_BASE_URL=https://api.redpill.ai/v1
-                </p>
-                <p>
-                  <span className="text-primary">$</span> curl /v1/chat/completions
-                  -d model=phala/deepseek-chat-v3
-                </p>
-                <p className="text-white/55">
-                  Same SDK shape. Private endpoint. Proof receipt returned.
-                </p>
               </div>
             </div>
           </div>
