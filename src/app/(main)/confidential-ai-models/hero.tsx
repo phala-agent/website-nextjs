@@ -13,41 +13,40 @@ const Hero = () => {
   return (
     <ProductHero
       eyebrow="Confidential AI Models"
-      title="Private model APIs."
-      subtitle="OpenAI-compatible. Verifiable at runtime."
-      description="Send prompts to frontier models through private endpoints. Keep inputs and outputs protected, then verify the model ran inside TEE-backed infrastructure."
+      title="Private LLMs without on-prem complexity."
+      subtitle="OpenAI-compatible inference with hardware-backed privacy and runtime proof."
+      description="Use frontier models without sending sensitive prompts into a black-box provider or operating your own GPU stack. Phala keeps prompts, tools, memory, and outputs protected inside TEEs."
       primaryCta={{
-        label: 'Call model API',
+        label: 'Call a private LLM',
         href: 'https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api',
         external: true,
       }}
       secondaryCta={{
-        label: 'Try private chat',
-        href: 'https://chat.redpill.ai/',
-        external: true,
+        label: 'View models',
+        href: '#models',
       }}
-      tertiaryCta={{ label: 'Talk to experts', href: '/contact' }}
+      tertiaryCta={{ label: 'Talk to sales', href: '/contact' }}
       visual={
-        <ProductVisualStack>
+        <ProductVisualStack className="ai-flat-panel bg-[#fbfcf8]">
           <MotionArt
             animationData={chatAnimationData}
             title="Private model call"
-            caption="Prompts and responses move through a protected endpoint."
+            caption="The request stays private while the runtime produces a verifiable result."
           />
           <CommandPanel
-            title="OpenAI-compatible API"
+            title="Private LLM endpoint"
             command={[
-              "curl -X POST 'https://api.redpill.ai/v1/chat/completions'",
-              "-H 'Authorization: Bearer <API_KEY>'",
-              '-d \'{"model":"phala/deepseek-chat-v3-0324","messages":[...]}\'',
+              'base_url=https://api.redpill.ai/v1',
+              'model=phala/deepseek-chat-v3-0324',
+              'verify=response.proof',
             ]}
-            result="Real model API flow from the Confidential AI docs."
+            result="Keep the OpenAI SDK shape. Change the endpoint, choose a private model, verify the receipt."
           />
           <ProofPanel
             items={[
-              { label: 'prompt', value: 'private' },
-              { label: 'endpoint', value: 'TEE backed' },
-              { label: 'result', value: 'verifiable' },
+              { label: 'prompt', value: 'encrypted' },
+              { label: 'runtime', value: 'attested' },
+              { label: 'result', value: 'receipted' },
             ]}
           />
         </ProductVisualStack>

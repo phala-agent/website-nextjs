@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 
 import FinalCTA from '@/components/final-cta'
-import { DnaManifestSnake } from '@/components/product/dna-manifest-snake'
-import SolutionsCTA from '@/components/solutions-cta'
 import { fetchAiModels } from '@/lib/ai-models'
 import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
 import Benefits from './benefits'
@@ -11,7 +10,6 @@ import ForEnterprises from './for-enterprises'
 import Hero from './hero'
 import Integrate from './integrate'
 import ModelsList from './models-list'
-import ModelsMarquee from './models-marquee'
 
 export const revalidate = 7200
 
@@ -19,7 +17,7 @@ export const revalidate = 7200
 export const metadata: Metadata = {
   title: makeTitle('Confidential AI Models - Private LLM Inference'),
   description: makeDescription(
-    'Access frontier AI models with proven privacy. Hardware-secured LLM inference with TEE protection. Deploy confidential AI models on-prem or cloud with compliance guarantees.',
+    'Run private LLM inference with OpenAI-compatible APIs, hardware-backed privacy, runtime attestation, and a faster path than operating on-prem model infrastructure.',
   ),
   keywords: [
     'confidential AI inferernce',
@@ -28,6 +26,56 @@ export const metadata: Metadata = {
     'on prem AI',
     'compliance AI',
   ],
+}
+
+const aiModelPageStyle = {
+  '--ai-model-heading':
+    '"Ivar Display", Georgia, "Times New Roman", Times, serif',
+  '--ai-model-body':
+    '"Inter", "Geist", "Helvetica Neue", Arial, sans-serif',
+  '--ai-model-mono':
+    '"IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
+} as CSSProperties
+
+function AiModelFontStyles() {
+  return (
+    <style>{`
+      .ai-models-v3 {
+        background: #f7f8f3;
+        color: #111412;
+        font-family: var(--ai-model-body);
+      }
+
+      .ai-models-v3 .font-display,
+      .ai-models-v3 h1,
+      .ai-models-v3 h2,
+      .ai-models-v3 h3 {
+        font-family: var(--ai-model-heading);
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+
+      .ai-models-v3 .font-mono,
+      .ai-models-v3 code,
+      .ai-models-v3 pre {
+        font-family: var(--ai-model-mono);
+      }
+
+      .ai-models-v3 .ai-flat-panel {
+        border: 1px solid rgba(17, 20, 18, 0.12);
+        border-radius: 0;
+        background: #fbfcf8;
+        box-shadow: none;
+      }
+
+      .ai-models-v3 .ai-black-panel {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 0;
+        background: #070908;
+        color: #f7f8f3;
+      }
+    `}</style>
+  )
 }
 
 export default async function ConfidentialAiModelsPage() {
@@ -42,25 +90,19 @@ export default async function ConfidentialAiModelsPage() {
 
   return (
     <>
+      <AiModelFontStyles />
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
-      <div className="w-full bg-card">
+      <div className="ai-models-v3 w-full" style={aiModelPageStyle}>
         <div className="mx-auto max-w-(--breakpoint-2xl)">
           <Hero />
-          <section className="overflow-hidden border-border border-y bg-background py-14 md:py-20">
-            <div className="container max-w-7xl">
-              <DnaManifestSnake />
-            </div>
-          </section>
-          <ModelsMarquee models={models} />
           <Benefits />
-          <Integrate />
           <ModelsList models={models.slice(0, 12)} />
-          <SolutionsCTA />
+          <Integrate />
           <ForEnterprises />
           <Faq />
           <FinalCTA />

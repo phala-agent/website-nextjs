@@ -1,61 +1,68 @@
-import { Badge } from '@/components/ui/badge'
-
 const faqs = [
   {
-    question: 'How does Confidential AI ensure my data is truly private?',
+    question: 'How is this different from a normal LLM API?',
     answer:
-      'We use Trusted Execution Environments (TEEs) that create cryptographically secure enclaves. Your data is encrypted and processed inside these hardware-protected environments where even we cannot access it. Each computation generates a cryptographic proof that you can verify independently.',
+      'A normal LLM API asks you to trust the provider boundary. Phala runs the model call inside hardware-backed TEEs and can attach runtime proof showing what protected the request.',
   },
   {
-    question: 'Is there any performance impact compared to regular AI APIs?',
+    question: 'How is this different from running models on-prem?',
     answer:
-      'Minimal performance impact. Our confidential computing infrastructure is optimized for speed while maintaining the highest security standards.',
+      'On-prem gives control, but you operate GPUs, model serving, upgrades, and capacity. Phala keeps the API workflow while adding private execution and verifiable runtime state.',
   },
   {
     question:
-      'How difficult is it to integrate Confidential AI into my existing application?',
+      'How difficult is it to integrate private LLMs into my existing app?',
     answer:
-      'Very easy! Simply replace your API endpoint. Zero code changes required. Works with existing SDKs and frameworks.',
+      'Use the OpenAI-compatible API shape: change the base URL, select a private model slug, and keep your existing SDK or agent framework.',
   },
   {
-    question: 'What models are available through Confidential AI?',
+    question: 'What model types are available?',
     answer:
-      'We support all major AI providers including OpenAI, Anthropic, Meta, Google, Mistral, and Alibaba models.',
+      'The catalog includes coding, reasoning, general chat, and open-weight model families from providers such as DeepSeek, Qwen, Meta, Mistral, Google, and OpenAI OSS.',
   },
   {
-    question: 'How can I verify that my data was actually protected?',
+    question: 'How can customers verify that data was protected?',
     answer:
-      'Every request generates cryptographic proof that you can verify independently. Our Trust Center provides real-time proof generation and audit-ready documentation.',
+      'The Trust Center turns attestation reports into an inspectable view of hardware, source, runtime, and network verification state.',
   },
   {
-    question: 'What are the pricing differences compared to standard AI APIs?',
+    question: 'When should I use a dedicated private stack?',
     answer:
-      'Our pricing matches leading inference providers. Privacy protection comes at no additional cost - we believe security should be accessible to everyone, not a premium feature.',
+      'Use a dedicated stack when you need custom models, reserved GPUs, customer-specific deployments, or a stronger compliance and audit boundary than shared inference.',
   },
 ]
 
 export default function Faq() {
   return (
-    <section className="w-full py-24 max-w-7xl mx-auto">
+    <section className="w-full border-t border-black/10 py-20 md:py-24">
       <div className="container mx-auto">
-        <div className="text-center">
-          <Badge className="text-xs leading-4 font-medium">FAQ</Badge>
-          <h2 className="font-display mt-4 font-semibold text-foreground text-3xl leading-tight md:text-4xl lg:text-5xl">
-            Common Questions & Answers
-          </h2>
-          <p className="mt-4 text-lg leading-7 md:text-xl font-display font-medium text-muted-foreground">
-            Everything you need to know about Confidential AI
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div>
+            <p className="mb-5 text-sm font-medium text-muted-foreground">
+              Questions
+            </p>
+            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-6xl">
+              What teams ask before they switch.
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
+            Private LLMs are not just another endpoint. They are a deployment
+            choice between SaaS convenience and self-operated AI infrastructure.
           </p>
         </div>
-        <div className="mx-auto mt-14 grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="mx-auto mt-12 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2">
           {faqs.map((faq, index) => (
-            <div key={faq.question} className="flex gap-4">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-muted font-mono text-sm leading-5 text-muted-foreground font-semibold">
+            <div key={faq.question} className="flex gap-4 bg-[#fbfcf8] p-6">
+              <span className="flex size-8 shrink-0 items-center justify-center bg-black font-mono text-sm font-semibold leading-5 text-white">
                 {index + 1}
               </span>
               <div>
-                <h3 className="font-semibold text-lg leading-7">{faq.question}</h3>
-                <p className="text-muted-foreground text-base leading-6">{faq.answer}</p>
+                <h3 className="text-lg font-semibold leading-7">
+                  {faq.question}
+                </h3>
+                <p className="mt-3 text-base leading-6 text-muted-foreground">
+                  {faq.answer}
+                </p>
               </div>
             </div>
           ))}

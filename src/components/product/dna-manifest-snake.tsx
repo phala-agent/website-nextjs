@@ -101,8 +101,12 @@ function charBaseFor(
 
 export function DnaManifestSnake({
   variant = 'ai-privacy',
+  compact = false,
+  showCards = true,
 }: {
   variant?: 'ai-privacy' | 'tee'
+  compact?: boolean
+  showCards?: boolean
 }) {
   const manifestLines =
     variant === 'tee' ? TEE_MANIFEST : AI_PRIVACY_MANIFEST
@@ -207,7 +211,9 @@ export function DnaManifestSnake({
   return (
     <div
       ref={panelRef}
-      className="dna-manifest-snake relative min-h-[760px] overflow-hidden border border-[#1b1b18] bg-[#090b0a] text-white"
+      className={`dna-manifest-snake relative overflow-hidden border border-[#1b1b18] bg-[#090b0a] text-white ${
+        compact ? 'min-h-[560px]' : 'min-h-[760px]'
+      }`}
       onPointerMove={(event) => {
         moveSnake(event.clientX, event.clientY)
       }}
@@ -233,7 +239,11 @@ export function DnaManifestSnake({
       `}</style>
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.08),transparent_28%),linear-gradient(to_right,rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.03)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]" />
-      <div className="absolute inset-x-8 top-12 bottom-56 z-20 flex flex-col justify-start gap-2 md:inset-x-10 md:top-14 md:bottom-60">
+      <div
+        className={`absolute inset-x-8 top-12 z-20 flex flex-col justify-start gap-2 md:inset-x-10 md:top-14 ${
+          showCards ? 'bottom-56 md:bottom-60' : 'bottom-10 md:bottom-12'
+        }`}
+      >
         {manifestLines.map((line, lineIndex) => (
           <p
             key={lineIndex}
@@ -249,11 +259,17 @@ export function DnaManifestSnake({
                       ? 'snake-highlight bg-[#df842a] px-2 text-[#090b0a]'
                       : 'text-white'
               const sizeClass =
-                token.size === 'hero'
-                  ? 'text-[clamp(38px,4.6vw,62px)]'
-                  : token.size === 'wide'
-                    ? 'text-[clamp(32px,4.2vw,56px)]'
-                    : 'text-[clamp(25px,3.2vw,42px)]'
+                compact && token.size === 'hero'
+                  ? 'text-[clamp(28px,2.8vw,38px)]'
+                  : compact && token.size === 'wide'
+                    ? 'text-[clamp(24px,2.6vw,34px)]'
+                    : compact
+                      ? 'text-[clamp(19px,2.05vw,28px)]'
+                      : token.size === 'hero'
+                        ? 'text-[clamp(38px,4.6vw,62px)]'
+                        : token.size === 'wide'
+                          ? 'text-[clamp(32px,4.2vw,56px)]'
+                          : 'text-[clamp(25px,3.2vw,42px)]'
               const charBase = charBaseFor(
                 manifestLines,
                 lineIndex,
@@ -316,26 +332,34 @@ export function DnaManifestSnake({
         )
       })}
 
-      <div className="relative z-20 flex min-h-[760px] flex-col justify-end p-6 md:p-10">
-        <div className="mt-auto grid gap-px border border-white/10 bg-white/10 md:grid-cols-3">
-          {[
-            ['privacy', 'TEE memory keeps secrets away from hosts and operators.'],
-            [
-              'verified runtime',
-              'Attestation binds hardware, OS, VM, image, and app config.',
-            ],
-            ['public proof', 'Agents can attach an inspectable proof to the output.'],
-          ].map(([title, body], index) => (
-            <div key={title} className="bg-[#090b0a]/90 p-4 backdrop-blur">
-              <p className="font-mono text-[#df842a] text-[11px]">
-                {String(index + 1).padStart(2, '0')}
-              </p>
-              <h3 className="mt-4 text-lg leading-6 text-white">{title}</h3>
-              <p className="mt-3 text-white/55 text-sm leading-6">{body}</p>
-            </div>
-          ))}
+      {showCards ? (
+        <div className="relative z-20 flex min-h-[760px] flex-col justify-end p-6 md:p-10">
+          <div className="mt-auto grid gap-px border border-white/10 bg-white/10 md:grid-cols-3">
+            {[
+              [
+                'privacy',
+                'TEE memory keeps secrets away from hosts and operators.',
+              ],
+              [
+                'verified runtime',
+                'Attestation binds hardware, OS, VM, image, and app config.',
+              ],
+              [
+                'public proof',
+                'Agents can attach an inspectable proof to the output.',
+              ],
+            ].map(([title, body], index) => (
+              <div key={title} className="bg-[#090b0a]/90 p-4 backdrop-blur">
+                <p className="font-mono text-[#df842a] text-[11px]">
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <h3 className="mt-4 text-lg leading-6 text-white">{title}</h3>
+                <p className="mt-3 text-white/55 text-sm leading-6">{body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
     </div>
   )
 }

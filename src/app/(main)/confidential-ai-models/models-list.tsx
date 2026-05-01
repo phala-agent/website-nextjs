@@ -103,26 +103,34 @@ interface ModelsListProps {
 
 const ModelsList = ({ models }: ModelsListProps) => {
   return (
-    <section className="py-24">
+    <section id="models" className="py-20 md:py-24">
       <div className="container">
-        <h2 className="font-display text-center font-semibold text-foreground text-3xl leading-tight md:text-4xl lg:text-5xl mb-6">
-          Available Models
-        </h2>
-        <p className="font-display text-center text-muted-foreground leading-6 mb-10 max-w-2xl mx-auto">
-          Access the latest frontier AI models with cryptographic privacy
-          protection
-        </p>
+        <div className="mb-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="mb-5 text-sm font-medium text-muted-foreground">
+              Private LLM catalog
+            </p>
+            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-6xl">
+              Frontier models with private runtime.
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
+            Use models that feel like normal third-party APIs, but with a
+            privacy and verification layer designed for sensitive agent,
+            customer, and business workflows.
+          </p>
+        </div>
 
         {/* Models Grid */}
         {models.length > 0 ? (
-          <div className="bg-gradient-to-r from-blue-300 to-blue-400 rounded-lg p-8 md:p-12">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {models.map((model) => (
-                  <ModelCard key={model.id} model={model} />
-                ))}
-              </div>
+          <div className="border border-black/10 bg-black/5 p-3 md:p-5">
+            <div className="grid grid-cols-1 gap-px bg-black/10 md:grid-cols-2 xl:grid-cols-3">
+              {models.map((model) => (
+                <ModelCard key={model.id} model={model} />
+              ))}
             </div>
-          ) : (
+          </div>
+        ) : (
             <div className="mt-16 flex flex-col items-center justify-center text-center">
               <h3 className="text-xl font-medium">No Models Found</h3>
               <p className="text-muted-foreground mt-2 max-w-md">
