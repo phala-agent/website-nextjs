@@ -8,46 +8,106 @@ import traditionalAiAnimation from './traditional-ai-animation.json'
 
 const evidenceNodes = [
   {
-    id: 'request',
-    title: 'Model request',
-    proof: 'request_id',
-    detail: 'The SDK request is bound to the model slug, timestamp, and customer policy.',
-    receipt: 'req_9c2a',
-    x: 18,
-    y: 68,
+    id: 'gateway',
+    title: 'Private LLM Gateway',
+    proof: 'tls_endpoint',
+    detail:
+      'The OpenAI-compatible endpoint terminates inside the verified gateway boundary.',
+    receipt: 'gateway_app_id',
+    fields: ['app_id', 'endpoint', 'policy', 'app_cert'],
+    color: '#77bfff',
+    x: 16,
+    y: 48,
   },
   {
-    id: 'hardware',
-    title: 'TEE hardware',
+    id: 'gateway-code',
+    title: 'Gateway Code',
+    proof: 'compose_hash',
+    detail:
+      'The gateway service is linked to a source repo, compose file, version, and commit.',
+    receipt: 'git_commit',
+    fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
+    color: '#77bfff',
+    x: 16,
+    y: 80,
+  },
+  {
+    id: 'gateway-report',
+    title: 'Gateway Attestation',
+    proof: 'reportdata',
+    detail:
+      'The gateway attestation binds TCB, measurements, runtime config, and RTMR logs.',
+    receipt: 'quote_valid',
+    fields: ['tee_tcb_svn', 'mrtd', 'rtmr0', 'rtmr1', 'rtmr2', 'rtmr3'],
+    color: '#77bfff',
+    x: 44,
+    y: 60,
+  },
+  {
+    id: 'rtmr',
+    title: 'Event Logs for RTMRs',
+    proof: 'event_log_0..12',
+    detail:
+      'Measured boot logs explain how each runtime register reached its final value.',
+    receipt: 'rtmr_digest',
+    fields: ['event_log_0', 'event_log_1', 'event_log_2', 'event_log_3', 'rtmr0'],
+    color: '#8f79ff',
+    x: 44,
+    y: 24,
+  },
+  {
+    id: 'kms',
+    title: 'Key Management Service',
+    proof: 'intel_attestation_report',
+    detail:
+      'KMS controls encryption keys inside a TEE and only releases them to verified workloads.',
+    receipt: 'key_policy_ok',
+    fields: ['blockchain', 'cert_pubkey', 'gateway_app_id', 'wallet_pubkey'],
+    color: '#57dc8a',
+    x: 74,
+    y: 42,
+  },
+  {
+    id: 'kms-code',
+    title: 'KMS Code',
+    proof: 'compose_hash',
+    detail:
+      'The KMS runtime is linked to source, compose hash, version, and build artifacts.',
+    receipt: 'version_lock',
+    fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
+    color: '#57dc8a',
+    x: 76,
+    y: 76,
+  },
+  {
+    id: 'model-runtime',
+    title: 'Model Runtime',
     proof: 'gpu_quote',
-    detail: 'NVIDIA GPU TEE and CPU TEE measurements identify the secure hardware path.',
+    detail:
+      'The model worker runs on confidential CPU and GPU resources with verifiable hardware state.',
     receipt: 'H100_CC_ON',
-    x: 40,
-    y: 34,
+    fields: ['model_slug', 'gpu_quote', 'image_hash', 'policy_id'],
+    color: '#d7a2ff',
+    x: 58,
+    y: 83,
   },
   {
-    id: 'runtime',
-    title: 'Runtime image',
-    proof: 'image_hash',
-    detail: 'Container image, OS, runtime flags, and dependency measurements are linked.',
-    receipt: 'sha256:7fd9',
-    x: 60,
-    y: 70,
-  },
-  {
-    id: 'output',
-    title: 'Output receipt',
+    id: 'receipt',
+    title: 'Response Receipt',
     proof: 'attestation.json',
-    detail: 'The response can carry the runtime receipt so downstream systems can inspect it.',
-    receipt: 'valid',
-    x: 82,
-    y: 36,
+    detail:
+      'The final model response can carry the proof chain needed by downstream systems.',
+    receipt: 'result_verified',
+    fields: ['request_id', 'model_slug', 'runtime_hash', 'proof_url'],
+    color: '#c5ff2e',
+    x: 90,
+    y: 63,
   },
 ]
 
 function TrustEvidenceGraph() {
   const [selected, setSelected] = useState(evidenceNodes[0])
-  const [zoom, setZoom] = useState(1)
+  const [zoom, setZoom] = useState(0.9)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const dragRef = useRef<{
     startX: number
@@ -81,18 +141,18 @@ function TrustEvidenceGraph() {
 
   return (
     <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8]">
-      <div className="relative z-10 grid min-h-[500px] lg:grid-cols-[280px_1fr]">
-        <div className="border-black/10 bg-white p-5 lg:border-r">
+      <div className="relative z-10 grid min-h-[430px] lg:grid-cols-[238px_1fr]">
+        <div className="border-black/10 bg-white p-4 lg:border-r">
           <p className="font-mono text-xs text-muted-foreground">Audit trail</p>
           <h3 className="mt-2 text-2xl leading-tight">
-            Connected runtime proof.
+            Inspectable proof graph.
           </h3>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">
-            Each receipt points to the next evidence item, from model request to
-            hardware-backed output.
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Click a node to inspect the evidence object. Drag and zoom the
+            canvas like a Trust Center workspace.
           </p>
 
-          <div className="mt-6 grid gap-px border border-black/10 bg-black/10">
+          <div className="mt-5 grid max-h-[150px] gap-px overflow-y-auto border border-black/10 bg-black/10">
             {evidenceNodes.map((node) => (
               <button
                 key={node.id}
@@ -104,7 +164,10 @@ function TrustEvidenceGraph() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold">{node.title}</span>
-                  <span className="size-2 rounded-full bg-primary" />
+                  <span
+                    className="size-2 rounded-full"
+                    style={{ backgroundColor: node.color }}
+                  />
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-3 font-mono text-[11px]">
                   <span className="text-muted-foreground">{node.proof}</span>
@@ -116,21 +179,29 @@ function TrustEvidenceGraph() {
             ))}
           </div>
 
-          <div className="mt-5 border-black/10 border-t pt-5">
+          <div className="mt-4 border-black/10 border-t pt-4">
             <p className="font-mono text-xs text-muted-foreground">
               selected proof
             </p>
             <h4 className="mt-2 text-xl leading-tight">{selected.title}</h4>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {selected.detail}
             </p>
-            <div className="mt-4 grid grid-cols-[72px_1fr] gap-y-2 font-mono text-xs">
+            <div className="mt-3 grid grid-cols-[68px_1fr] gap-y-2 font-mono text-xs">
               <span className="text-muted-foreground">report</span>
               <span>{selected.proof}</span>
               <span className="text-muted-foreground">receipt</span>
               <span>{selected.receipt}</span>
               <span className="text-muted-foreground">status</span>
               <span className="text-emerald-700">verified</span>
+            </div>
+            <div className="mt-3 border border-black/10 bg-[#fbfcf8] p-3 font-mono text-[11px] leading-5">
+              {selected.fields.slice(0, 4).map((field) => (
+                <div key={field} className="flex justify-between gap-3">
+                  <span className="text-muted-foreground">{field}</span>
+                  <span>linked</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -142,7 +213,7 @@ function TrustEvidenceGraph() {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
-          <div className="absolute inset-0 [background-image:radial-gradient(rgba(17,20,18,.18)_1px,transparent_1px)] [background-size:22px_22px]" />
+          <div className="absolute inset-0 [background-image:radial-gradient(rgba(17,20,18,.22)_1px,transparent_1px)] [background-size:18px_18px]" />
           <div className="absolute top-4 left-4 z-30 bg-white/90 px-3 py-2 font-mono text-[11px] text-muted-foreground">
             drag canvas · click proof · zoom
           </div>
@@ -150,10 +221,10 @@ function TrustEvidenceGraph() {
             {[
               ['-', () => setZoom((value) => Math.max(0.82, value - 0.12))],
               ['reset', () => {
-                setZoom(1)
+                setZoom(0.9)
                 setPan({ x: 0, y: 0 })
               }],
-              ['+', () => setZoom((value) => Math.min(1.35, value + 0.12))],
+              ['+', () => setZoom((value) => Math.min(1.32, value + 0.12))],
             ].map(([label, action]) => (
               <button
                 key={label as string}
@@ -190,69 +261,114 @@ function TrustEvidenceGraph() {
                 </marker>
               </defs>
               <path
-                d="M18 68 L40 34"
+                d="M16 48 C 24 48, 32 42, 44 60"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
-                stroke="rgba(17,20,18,.38)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
                 strokeWidth="0.7"
               />
               <path
-                d="M40 34 L60 70"
+                d="M16 80 C 26 76, 34 70, 44 60"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
-                stroke="rgba(17,20,18,.38)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
                 strokeWidth="0.7"
               />
               <path
-                d="M60 70 L82 36"
+                d="M44 24 C 44 36, 44 48, 44 60"
                 fill="none"
                 markerEnd="url(#trust-arrow)"
-                stroke="rgba(17,20,18,.38)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
                 strokeWidth="0.7"
               />
               <path
-                d="M18 68 L40 34 L60 70 L82 36"
+                d="M44 60 C 55 52, 64 46, 74 42"
                 fill="none"
-                stroke="rgba(197,255,46,.95)"
-                strokeDasharray="6 8"
-                strokeWidth="0.55"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
               />
               <path
-                d="M40 34 C 48 25, 59 25, 68 35 C 72 39, 76 39, 82 36"
+                d="M74 42 C 73 58, 73 67, 76 76"
                 fill="none"
-                stroke="rgba(17,20,18,.18)"
-                strokeDasharray="2 3"
-                strokeWidth="0.45"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M76 76 C 67 80, 61 82, 58 83"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M58 83 C 70 82, 82 75, 90 63"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M16 48 C 31 44, 36 52, 44 60 C 56 68, 64 56, 74 42 C 82 35, 88 47, 90 63"
+                fill="none"
+                stroke="rgba(197,255,46,.75)"
+                strokeDasharray="7 8"
+                strokeWidth="0.5"
               />
             </svg>
 
-          {evidenceNodes.map((node, index) => (
+          {evidenceNodes.map((node) => (
             <button
               key={node.title}
               type="button"
               onClick={() => setSelected(node)}
-              className={`absolute w-[154px] border bg-white p-3 text-left shadow-[0_8px_24px_rgba(17,20,18,.08)] transition-colors ${
-                selected.id === node.id
-                  ? 'border-primary bg-primary/15'
-                  : 'border-black/15 hover:border-primary'
-              }`}
+              className="absolute w-[132px] border bg-white p-2.5 text-left shadow-[0_8px_22px_rgba(17,20,18,.07)] transition-colors hover:bg-[#fbfcf8]"
               style={{
+                borderColor:
+                  selected.id === node.id ? node.color : 'rgba(17,20,18,.14)',
+                boxShadow:
+                  selected.id === node.id
+                    ? `0 0 0 1px ${node.color}, 0 14px 32px rgba(17,20,18,.12)`
+                    : undefined,
                 left: `${node.x}%`,
                 top: `${node.y}%`,
                 transform: 'translate(-50%, -50%)',
               }}
             >
-              <div className="mb-3 flex items-start justify-between gap-3">
-                <h4 className="text-sm font-semibold leading-tight">
+              <span
+                className="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rounded-full border border-white"
+                style={{ backgroundColor: node.color }}
+              />
+              <span
+                className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full border border-white"
+                style={{ backgroundColor: node.color }}
+              />
+              <div className="mb-2 flex items-start justify-between gap-2 border-black/10 border-b pb-2">
+                <h4 className="text-xs font-semibold leading-tight">
                   {node.title}
                 </h4>
-                <span className="mt-1 size-2 rounded-full bg-primary" />
+                <span
+                  className="mt-1 size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: node.color }}
+                />
               </div>
-              <p className="border-black/10 border-t pt-2 font-mono text-[11px] text-muted-foreground">
+              <div className="space-y-1 font-mono text-[10px] leading-4">
+                {node.fields.slice(0, 4).map((field) => (
+                  <p key={field} className="truncate">
+                    {field}
+                  </p>
+                ))}
+              </div>
+              <p className="mt-2 border-black/10 border-t pt-2 font-mono text-[10px] text-muted-foreground">
                 {node.proof}
-              </p>
-              <p className="mt-2 truncate font-mono text-[11px] text-emerald-700">
-                {node.receipt}
               </p>
             </button>
           ))}
@@ -265,9 +381,9 @@ function TrustEvidenceGraph() {
 
 const Integrate = () => {
   return (
-    <section className="border-y border-black/10 py-14 md:py-16">
+    <section className="border-y border-black/10 py-12 md:py-14">
       <div className="container">
-        <div className="mb-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="mb-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
               Integrate in minutes
@@ -283,18 +399,18 @@ const Integrate = () => {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
-          <div className="ai-flat-panel grid min-h-[500px] overflow-hidden bg-[#fbfcf8] p-0">
-            <div className="relative min-h-[260px] overflow-hidden border-black/10 border-b">
-              <div className="absolute inset-x-0 top-[-70px] flex h-[370px] items-center justify-center opacity-90">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.74fr)_minmax(0,1.26fr)]">
+          <div className="ai-flat-panel grid min-h-[430px] overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="relative min-h-[220px] overflow-hidden border-black/10 border-b bg-[#e6e7e0]">
+              <div className="absolute -inset-x-10 -top-24 flex h-[400px] items-center justify-center opacity-95">
                 <Lottie
                   animationData={traditionalAiAnimation}
                   loop={true}
-                  rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
+                  rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
                   style={{
                     height: '100%',
                     width: '100%',
-                    transform: 'scale(1.08)',
+                    transform: 'scale(1.32)',
                   }}
                 />
               </div>
@@ -327,7 +443,7 @@ const Integrate = () => {
 
           <div>
             <TrustEvidenceGraph />
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="https://trust.phala.com"
                 target="_blank"
