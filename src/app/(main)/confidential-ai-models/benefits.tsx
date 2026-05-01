@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useState } from 'react'
 
 import { DnaManifestSnake } from '@/components/product/dna-manifest-snake'
@@ -35,21 +34,25 @@ const features = [
 const graphModes = {
   thirdParty: {
     title: 'Third-party LLM',
-    badge: 'policy trust',
-    image: '/confidential-ai-models/before.png',
-    alt: 'Traditional AI call',
-    nodes: ['App', 'Provider API', 'Model'],
-    note: 'Easy to integrate, but sensitive runtime state crosses into a provider boundary.',
-    risk: ['provider logs', 'opaque runtime', 'policy audit'],
+    eyebrow: 'Policy boundary',
+    badge: 'provider-visible',
+    image: '/confidential-ai-models/privacy-switch/private-llm.svg',
+    accent: 'bg-[#315cf6]',
+    tint: 'bg-[#eef1ff]',
+    line: 'bg-[#315cf6]',
+    note: 'The app is easy to ship, but prompts, tools, keys, and memory cross into a third-party runtime boundary.',
+    proof: ['App', 'Provider API', 'Opaque runtime'],
   },
   privateLlm: {
     title: 'Phala private LLM',
-    badge: 'runtime proof',
-    image: '/confidential-ai-models/after.png',
-    alt: 'Confidential AI call',
-    nodes: ['App', 'TEE endpoint', 'Model + proof'],
-    note: 'The API path stays familiar while the model call runs inside a verifiable hardware boundary.',
-    risk: ['encrypted prompt', 'TEE runtime', 'proof receipt'],
+    eyebrow: 'TEE boundary',
+    badge: 'hardware receipt',
+    image: '/confidential-ai-models/privacy-switch/third-party.svg',
+    accent: 'bg-primary',
+    tint: 'bg-primary/15',
+    line: 'bg-primary',
+    note: 'The SDK path stays familiar, but inference runs inside a hardware-backed TEE and returns proof with the result.',
+    proof: ['Same SDK', 'TEE endpoint', 'Model + proof'],
   },
 } as const
 
@@ -60,98 +63,138 @@ function MethodGraph() {
   const active = graphModes[mode]
 
   return (
-    <div className="ai-flat-panel flex min-h-[620px] flex-col p-5 md:p-6">
-      <div className="flex flex-wrap gap-2">
-        {[
-          ['thirdParty', 'Third-party API'],
-          ['privateLlm', 'Private LLM'],
-        ].map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setMode(key as GraphMode)}
-            className={`h-10 border px-4 text-sm font-semibold transition-colors ${
-              mode === key
-                ? 'border-black bg-black text-white'
-                : 'border-black/15 bg-white text-foreground hover:bg-black/5'
+    <div className="ai-flat-panel relative min-h-[650px] overflow-hidden p-5 md:p-7">
+      <div className="relative z-10 flex flex-wrap items-start justify-between gap-5">
+        <div>
+          <p className="font-mono text-xs text-muted-foreground">
+            {active.eyebrow}
+          </p>
+          <h3 className="mt-2 text-3xl leading-none md:text-4xl">
+            {active.title}
+          </h3>
+        </div>
+        <div className="grid grid-cols-2 border border-black/15 bg-white p-1">
+          {[
+            ['thirdParty', 'Third-party API'],
+            ['privateLlm', 'Private LLM'],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setMode(key as GraphMode)}
+              className={`h-10 px-4 text-sm font-medium transition-all duration-500 ${
+                mode === key
+                  ? 'bg-black text-white shadow-sm'
+                  : 'text-muted-foreground hover:bg-black/5 hover:text-foreground'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative mt-8 min-h-[430px] overflow-hidden border border-black/10 bg-[#fbfcf8]">
+        <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] [background-size:34px_34px]" />
+        <div
+          className={`absolute top-7 right-7 z-20 px-3 py-2 font-mono text-xs transition-all duration-700 ${
+            mode === 'privateLlm'
+              ? 'bg-primary text-black'
+              : 'bg-black text-white'
+          }`}
+        >
+          {active.badge}
+        </div>
+
+        <div className="absolute top-8 left-8 z-20 grid max-w-[360px] gap-px border border-black/10 bg-black/10">
+          {active.proof.map((item, index) => (
+            <div
+              key={item}
+              className={`flex items-center gap-3 bg-white/95 px-4 py-3 text-sm transition-all duration-700 ${
+                index === 1 ? active.tint : ''
+              }`}
+            >
+              <span
+                className={`size-2.5 shrink-0 rounded-full transition-colors duration-700 ${active.accent}`}
+              />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="absolute inset-0">
+          <img
+            src={graphModes.thirdParty.image}
+            alt=""
+            className={`absolute inset-0 h-full w-full object-contain transition-all duration-700 ease-out ${
+              mode === 'thirdParty'
+                ? 'scale-100 opacity-100'
+                : 'scale-[1.015] opacity-0'
             }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6 grid gap-px border border-black/10 bg-black/10">
-        <div className="flex items-center justify-between gap-4 bg-white px-4 py-3">
-          <h3 className="text-xl">{active.title}</h3>
-          <span
-            className={
+          />
+          <img
+            src={graphModes.privateLlm.image}
+            alt=""
+            className={`absolute inset-0 h-full w-full object-contain transition-all duration-700 ease-out ${
               mode === 'privateLlm'
-                ? 'bg-primary px-2 py-1 font-mono text-[11px] text-black'
-                : 'bg-black px-2 py-1 font-mono text-[11px] text-white'
-            }
-          >
-            {active.badge}
-          </span>
+                ? 'scale-100 opacity-100'
+                : 'scale-[.985] opacity-0'
+            }`}
+          />
         </div>
 
-        <div className="relative overflow-hidden bg-[#fbfcf8] p-5">
-          <div className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(17,20,18,.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.04)_1px,transparent_1px)] [background-size:30px_30px]" />
-          <div className="relative flex items-center gap-3">
-            {active.nodes.map((node, index) => (
-              <div key={node} className="flex min-w-0 flex-1 items-center gap-3">
-                <div
-                  className={`flex min-h-20 flex-1 items-center justify-center border p-3 text-center text-sm font-semibold ${
-                    mode === 'privateLlm' && index === 1
-                      ? 'border-primary bg-primary/20'
-                      : 'border-black/15 bg-white'
-                  }`}
-                >
-                  {node}
-                </div>
-                {index < active.nodes.length - 1 ? (
-                  <div className="relative h-px w-8 shrink-0 overflow-hidden bg-black/20">
-                    <span
-                      className={`absolute inset-y-0 left-0 w-1/2 animate-[aiFlow_1.8s_linear_infinite] ${
-                        mode === 'privateLlm' ? 'bg-primary' : 'bg-black'
-                      }`}
-                    />
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-
-          <div className="relative mt-5 border border-black/10 bg-white p-4">
-            <Image
-              src={active.image}
-              alt={active.alt}
-              width={630}
-              height={887}
-              className="mx-auto max-h-[300px] w-auto object-contain"
-            />
-          </div>
-
-          <div className="relative mt-4 grid grid-cols-3 gap-px border border-black/10 bg-black/10">
-            {active.risk.map((item) => (
-              <div
-                key={item}
-                className={
-                  mode === 'privateLlm'
-                    ? 'bg-primary/15 p-3 text-center font-mono text-[11px]'
-                    : 'bg-white p-3 text-center font-mono text-[11px] text-muted-foreground'
-                }
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+        <div className="pointer-events-none absolute right-[17%] bottom-[18%] left-[18%] z-10 h-px overflow-hidden bg-black/15">
+          <span
+            className={`absolute inset-y-0 left-0 w-1/3 animate-[aiFlow_2.2s_linear_infinite] ${active.line}`}
+          />
         </div>
       </div>
 
-      <p className="mt-auto border-black/10 border-t pt-5 text-sm leading-6 text-muted-foreground">
-        {active.note}
-      </p>
+      <div className="mt-5 grid gap-3 md:grid-cols-[1fr_260px] md:items-start">
+        <p className="text-sm leading-6 text-muted-foreground md:text-base md:leading-7">
+          {active.note}
+        </p>
+        <div className="grid grid-cols-3 gap-px border border-black/10 bg-black/10 text-center font-mono text-[11px]">
+          {features.map((item) => (
+            <div key={item.label} className="bg-white px-2 py-3">
+              {item.label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FeatureRail() {
+  return (
+    <div className="grid gap-px border border-black/10 bg-black/10 md:grid-cols-3">
+      {features.map((item, index) => (
+        <div key={item.label} className="bg-[#fbfcf8] p-5">
+          <p className="font-mono text-xs text-muted-foreground">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <h3 className="mt-4 text-2xl leading-none">{item.label}</h3>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            {item.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function PrivacyMotion() {
+  return (
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_390px]">
+      <div className="grid gap-6">
+        <MethodGraph />
+        <FeatureRail />
+      </div>
+
+      <div className="xl:min-h-[650px]">
+        <DnaManifestSnake compact showCards={false} tone="warm" />
+      </div>
     </div>
   )
 }
@@ -176,25 +219,7 @@ const Benefits = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-[0.58fr_1.12fr_1fr]">
-          <div className="grid gap-px border border-black/10 bg-black/10 xl:min-h-[620px]">
-            {features.map((item, index) => (
-              <div key={item.label} className="bg-[#fbfcf8] p-6">
-                <p className="font-mono text-xs text-muted-foreground">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3 className="mt-5 text-3xl">{item.label}</h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <DnaManifestSnake compact showCards={false} tone="warm" />
-
-          <MethodGraph />
-        </div>
+        <PrivacyMotion />
 
         <div className="hidden">
           <h3>Traditional AI</h3>

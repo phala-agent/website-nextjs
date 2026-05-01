@@ -1,17 +1,10 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, ChevronRight, Lock } from 'lucide-react'
+import { ChevronRight, Lock } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-} from '@/components/ui/carousel'
 import {
   getModelProviderIcon,
   iconMap,
@@ -19,84 +12,101 @@ import {
   type Model,
 } from '@/lib/ai-models'
 
-interface ModelCardProps {
-  model: Model
-}
-
 const thumbnails: Icon[] = ['openai', 'google', 'deepseek', 'meta', 'qwen']
 
 const formatContextLength = (length: number) => {
   if (length >= 1000000) {
-    return `${(length / 1000000).toFixed(1)}M`
-  } else if (length >= 1000) {
+    return `${Number.isInteger(length / 1000000) ? length / 1000000 : (length / 1000000).toFixed(1)}M`
+  }
+  if (length >= 1000) {
     return `${(length / 1000).toFixed(0)}K`
   }
   return length.toString()
 }
 
 const formatPrice = (price: string) => {
-  if (!price || price === '0' || price === '0.0' || price === '0.00')
+  if (!price || price === '0' || price === '0.0' || price === '0.00') {
     return 'Free'
+  }
   const numPrice = parseFloat(price)
   if (Number.isNaN(numPrice)) return price
-  return `${(numPrice * 1000000).toFixed(2)}/M`
+  return `$${(numPrice * 1000000).toFixed(2)}/M input`
 }
 
-const ModelCard = ({ model }: ModelCardProps) => {
+function modelCurlCommand(model: Model) {
+  return `curl -s -X POST 'https://api.redpill.ai/v1/chat/completions' \\
+  -H 'Authorization: Bearer <API_KEY>' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "model": "${model.slug}",
+    "messages": [
+      {"role": "user", "content": "Run this privately and return a short answer."}
+    ]
+  }'`
+}
+
+function CopyModelApiButton({ model }: { model: Model }) {
+  const [copied, setCopied] = useState(false)
+
   return (
-    <a
-      href={`https://redpill.ai/models/${model.slug}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block"
+    <button
+      className="inline-flex h-10 min-w-0 items-center justify-center rounded-[4px] bg-base-1000 px-3 font-mono text-[12px] font-medium text-base-50 transition group-hover:bg-[#083fd1] group-hover:text-base-50"
+      onClick={async () => {
+        await navigator.clipboard.writeText(modelCurlCommand(model))
+        setCopied(true)
+        window.setTimeout(() => setCopied(false), 1400)
+      }}
+      type="button"
     >
-      <div className="relative flex h-[430px] w-[310px] shrink-0 flex-col overflow-hidden rounded-sm bg-background p-7">
-        <div className="relative mb-14 flex size-18 shrink-0 items-center justify-center rounded-full border bg-background xl:mb-20">
-          <Avatar className="size-11">
+      <span className="mr-2 text-primary">$</span>
+      <span>{copied ? 'copied' : 'Copy API'}</span>
+    </button>
+  )
+}
+
+function ModelGridCard({ model }: { model: Model }) {
+  const providerKey = model.slug.split('/')[0] || model.provider
+
+  return (
+    <div className="group min-h-[260px] border-border border-r border-b bg-background p-5 transition-colors hover:bg-[#e8eeff]">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex size-14 items-center justify-center border border-border bg-card transition group-hover:bg-white">
+          <Avatar className="size-8 rounded-none">
             <AvatarImage
-              src={getModelProviderIcon(model.slug.split('/')[0] || model.provider)}
+              src={getModelProviderIcon(providerKey)}
               alt={model.name}
             />
             <AvatarFallback>
               {model.provider.slice(0, 2).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <div className="-right-0.5 -bottom-0.5 absolute rounded-full border bg-card p-1">
-            <Lock className="size-3 text-primary" />
-          </div>
         </div>
 
-        <div className="flex flex-1 flex-col">
-          <div className="mb-3 text-xl font-semibold leading-7">
-            {model.name}
-          </div>
-          <div className="mb-3 text-sm font-medium leading-5">
-            {formatContextLength(model.contextLength)} context
-          </div>
-          <div className="mb-6 space-y-1">
-            {model.promptPrice && model.promptPrice !== '0' && (
-              <div className="text-muted-foreground text-sm leading-5">
-                ${formatPrice(model.promptPrice)} input tokens
-              </div>
-            )}
-            {model.completionPrice && model.completionPrice !== '0' && (
-              <div className="text-muted-foreground text-sm leading-5">
-                ${formatPrice(model.completionPrice)} output tokens
-              </div>
-            )}
-          </div>
-
-          {model.verifiable && (
-            <div className="mt-auto">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-2 py-1 font-medium text-green-700 text-xs leading-4">
-                <Lock className="size-3" />
-                Encrypted
-              </div>
-            </div>
-          )}
-        </div>
+        <span className="bg-primary px-3 py-1.5 text-[13px] font-medium text-primary-foreground transition group-hover:bg-[#083fd1] group-hover:text-white">
+          encrypted
+        </span>
       </div>
-    </a>
+
+      <p className="mt-9 text-[20px] font-medium leading-6 transition-colors group-hover:text-base-1000">
+        {model.name}
+      </p>
+      <div className="mt-5 grid gap-1 text-[14px] leading-5 text-muted-foreground transition-colors group-hover:text-base-700">
+        <p>{formatContextLength(model.contextLength)} context</p>
+        <p>{formatPrice(model.promptPrice)}</p>
+      </div>
+
+      <div className="mt-7 grid grid-cols-[minmax(0,1fr)_112px] gap-2">
+        <Link
+          className="inline-flex h-10 items-center justify-center rounded-[4px] border border-border bg-card px-3 text-[13px] font-medium text-foreground transition group-hover:border-[#083fd1]/30 group-hover:bg-white group-hover:text-base-1000"
+          href={`https://redpill.ai/models/${model.slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Check detail
+        </Link>
+        <CopyModelApiButton model={model} />
+      </div>
+    </div>
   )
 }
 
@@ -105,23 +115,6 @@ interface ModelsListProps {
 }
 
 const ModelsList = ({ models }: ModelsListProps) => {
-  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
-  const [canScrollPrev, setCanScrollPrev] = useState(false)
-  const [canScrollNext, setCanScrollNext] = useState(false)
-
-  useEffect(() => {
-    if (!carouselApi) return
-    const updateSelection = () => {
-      setCanScrollPrev(carouselApi.canScrollPrev())
-      setCanScrollNext(carouselApi.canScrollNext())
-    }
-    updateSelection()
-    carouselApi.on('select', updateSelection)
-    return () => {
-      carouselApi.off('select', updateSelection)
-    }
-  }, [carouselApi])
-
   return (
     <section id="models" className="py-20 md:py-24">
       <div className="container">
@@ -135,105 +128,66 @@ const ModelsList = ({ models }: ModelsListProps) => {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            The catalog keeps the landing-page model language, but gives it more
-            room for comparison and scanning.
+            OpenAI-compatible models with hardware-backed privacy and
+            verification. Keep your SDK flow, change the endpoint, and copy the
+            real call when you need it.
           </p>
         </div>
 
-        <div className="grid overflow-hidden rounded-lg bg-card sm:grid-cols-2 lg:grid-cols-[32rem_1fr]">
-          <div className="flex flex-col justify-between p-8 lg:p-12">
+        <div className="grid overflow-hidden border border-border bg-card lg:grid-cols-[27rem_1fr]">
+          <div className="flex flex-col justify-between border-border border-b p-8 lg:border-r lg:border-b-0 lg:p-10 xl:p-12">
             <div>
               <div className="mb-4 text-muted-foreground text-xs leading-4 lg:text-base lg:leading-6">
-                CONFIDENTIAL AI MODELS
+                Private LLM models
               </div>
-              <h3 className="font-display mb-2 text-xl font-semibold leading-7 lg:text-3xl lg:leading-none">
-                <span className="text-muted-foreground">
-                  Private LLM models
-                </span>{' '}
-                ready to call
+              <h3 className="font-display mb-3 text-2xl font-medium leading-none lg:text-4xl">
+                Same model API. Private runtime.
               </h3>
-              <p className="text-muted-foreground text-sm leading-5 lg:text-base lg:leading-6 xl:text-lg xl:leading-7">
-                OpenAI-compatible models with hardware-backed privacy and
-                verification.
+              <p className="text-muted-foreground text-sm leading-5 lg:text-base lg:leading-7">
+                Call frontier and open models through a confidential endpoint.
+                The card action copies the full request; the UI stays short for
+                scanning.
               </p>
-              <div className="mt-4 flex flex-wrap -space-x-2">
+              <div className="mt-6 flex flex-wrap -space-x-2">
                 {thumbnails.map((icon) => (
                   <Avatar
                     key={icon}
-                    className="size-8 border-2 bg-background p-1"
+                    className="size-9 rounded-none border-2 border-card bg-background p-1"
                   >
                     <AvatarImage src={iconMap.get(icon)} alt={icon} />
+                    <AvatarFallback>{icon.slice(0, 2)}</AvatarFallback>
                   </Avatar>
                 ))}
               </div>
             </div>
-            <div className="mt-6 sm:mt-8">
-              <Button variant="outline" asChild>
-                <Link href="https://redpill.ai/models">
-                  Explore models
-                  <ChevronRight className="ml-1 h-4" />
-                </Link>
-              </Button>
+            <Link
+              className="mt-8 inline-flex h-10 w-fit items-center justify-center rounded-[4px] border border-border bg-background px-4 text-sm font-medium transition hover:bg-white"
+              href="https://redpill.ai/models"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Explore all models
+              <ChevronRight className="ml-1 size-4" />
+            </Link>
+          </div>
+
+          {models.length === 0 ? (
+            <div className="flex min-h-[480px] items-center justify-center bg-background p-8 text-muted-foreground">
+              No models available
             </div>
-          </div>
+          ) : (
+            <div className="grid bg-border sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {models.slice(0, 12).map((model) => (
+                <ModelGridCard key={model.id} model={model} />
+              ))}
+            </div>
+          )}
+        </div>
 
-          <div className="relative order-first overflow-hidden bg-gradient-to-r from-blue-300 to-blue-400 py-5 sm:order-last">
-            {models.length === 0 ? (
-              <div className="flex h-72 items-center justify-center">
-                <div className="text-lg text-white">No models available</div>
-              </div>
-            ) : (
-              <Carousel
-                setApi={setCarouselApi}
-                opts={{
-                  align: 'start',
-                  dragFree: true,
-                }}
-              >
-                <CarouselContent className="ml-0">
-                  {models.map((model) => (
-                    <CarouselItem
-                      key={model.id}
-                      className="basis-auto pl-5 last:pr-5"
-                    >
-                      <ModelCard model={model} />
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-              </Carousel>
-            )}
-
-            {models.length > 0 && (
-              <div className="absolute right-5 bottom-8 flex gap-2">
-                <Button
-                  size="icon"
-                  variant="secondary"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    event.stopPropagation()
-                    carouselApi?.scrollPrev()
-                  }}
-                  disabled={!canScrollPrev}
-                  className="h-8 w-8 bg-white/90 shadow-sm hover:bg-white disabled:opacity-30"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </Button>
-                <Button
-                  size="icon"
-                  variant="secondary"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    event.stopPropagation()
-                    carouselApi?.scrollNext()
-                  }}
-                  disabled={!canScrollNext}
-                  className="h-8 w-8 bg-white/90 shadow-sm hover:bg-white disabled:opacity-30"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            )}
-          </div>
+        <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <Lock className="size-4 text-primary" />
+          Model requests are routed through confidential AI providers with TEE
+          support.
         </div>
       </div>
     </section>
