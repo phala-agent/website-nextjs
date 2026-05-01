@@ -43,7 +43,7 @@ function CopyModelApiButton({ model }: { model: Model }) {
 
   return (
     <button
-      className="inline-flex h-10 min-w-0 items-center justify-center rounded-[4px] bg-base-1000 px-3 font-mono text-[12px] font-medium text-base-50 transition group-hover:bg-[#083fd1] group-hover:text-base-50"
+      className="inline-flex h-9 min-w-0 items-center justify-center bg-base-1000 px-3 font-mono text-[11px] font-medium text-base-50 transition group-hover:bg-[#083fd1] group-hover:text-base-50"
       onClick={async () => {
         await navigator.clipboard.writeText(modelCurlCommand(model))
         setCopied(true)
@@ -61,10 +61,10 @@ function ModelGridCard({ model }: { model: Model }) {
   const providerKey = model.slug.split('/')[0] || model.provider
 
   return (
-    <div className="group min-h-[260px] border-border border-r border-b bg-background p-5 transition-colors hover:bg-[#e8eeff]">
+    <div className="group min-h-[218px] border-border border-r border-b bg-background p-4 transition-colors hover:bg-[#e8eeff]">
       <div className="flex items-start justify-between gap-4">
-        <div className="flex size-14 items-center justify-center border border-border bg-card transition group-hover:bg-white">
-          <Avatar className="size-8 rounded-none">
+        <div className="flex size-11 items-center justify-center border border-border bg-card transition group-hover:bg-white">
+          <Avatar className="size-7 rounded-none">
             <AvatarImage
               src={getModelProviderIcon(providerKey)}
               alt={model.name}
@@ -75,22 +75,22 @@ function ModelGridCard({ model }: { model: Model }) {
           </Avatar>
         </div>
 
-        <span className="bg-primary px-3 py-1.5 text-[13px] font-medium text-primary-foreground transition group-hover:bg-[#083fd1] group-hover:text-white">
+        <span className="bg-primary px-2.5 py-1 text-[12px] font-medium text-primary-foreground transition group-hover:bg-[#083fd1] group-hover:text-white">
           encrypted
         </span>
       </div>
 
-      <p className="mt-9 text-[20px] font-medium leading-6 transition-colors group-hover:text-base-1000">
+      <p className="mt-7 text-[18px] font-medium leading-6 transition-colors group-hover:text-base-1000">
         {model.name}
       </p>
-      <div className="mt-5 grid gap-1 text-[14px] leading-5 text-muted-foreground transition-colors group-hover:text-base-700">
+      <div className="mt-4 grid gap-1 text-[13px] leading-5 text-muted-foreground transition-colors group-hover:text-base-700">
         <p>{formatContextLength(model.contextLength)} context</p>
         <p>{formatPrice(model.promptPrice)}</p>
       </div>
 
-      <div className="mt-7 grid grid-cols-[minmax(0,1fr)_112px] gap-2">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_100px] gap-2">
         <Link
-          className="inline-flex h-10 items-center justify-center rounded-[4px] border border-border bg-card px-3 text-[13px] font-medium text-foreground transition group-hover:border-[#083fd1]/30 group-hover:bg-white group-hover:text-base-1000"
+          className="inline-flex h-9 items-center justify-center border border-border bg-card px-3 text-[12px] font-medium text-foreground transition group-hover:border-[#083fd1]/30 group-hover:bg-white group-hover:text-base-1000"
           href={`https://redpill.ai/models/${model.slug}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -109,14 +109,14 @@ interface ModelsListProps {
 
 const ModelsList = ({ models }: ModelsListProps) => {
   return (
-    <section id="models" className="py-20 md:py-24">
+    <section id="models" className="bg-[#f7f8f3] py-16 md:py-20">
       <div className="container">
-        <div className="mb-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="mb-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
               Private LLM catalog
             </p>
-            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-6xl">
+            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-[58px]">
               Frontier models with private runtime.
             </h2>
           </div>

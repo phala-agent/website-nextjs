@@ -30,20 +30,45 @@ export const metadata: Metadata = {
 
 const aiModelPageStyle = {
   '--ai-model-heading':
-    '"Ivar Display", Georgia, "Times New Roman", Times, serif',
+    '"ABCArizonaFlare", Georgia, "Times New Roman", Times, serif',
   '--ai-model-body':
-    '"Inter", "Geist", "Helvetica Neue", Arial, sans-serif',
+    '"ABCDiatype", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif',
   '--ai-model-mono':
-    '"IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
+    '"SuisseIntlMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
 } as CSSProperties
 
 function AiModelFontStyles() {
   return (
     <style>{`
+      @font-face {
+        font-family: 'ABCArizonaFlare';
+        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'ABCDiatype';
+        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'SuisseIntlMono';
+        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
       .ai-models-v3 {
         background: #f7f8f3;
         color: #111412;
         font-family: var(--ai-model-body);
+        font-weight: 400;
       }
 
       .ai-models-v3 .font-display,
@@ -52,7 +77,15 @@ function AiModelFontStyles() {
       .ai-models-v3 h3 {
         font-family: var(--ai-model-heading);
         letter-spacing: 0;
-        font-weight: 500;
+        font-weight: 400;
+      }
+
+      .ai-models-v3 h3,
+      .ai-models-v3 p,
+      .ai-models-v3 a,
+      .ai-models-v3 button {
+        font-family: var(--ai-model-body);
+        font-weight: 400;
       }
 
       .ai-models-v3 .font-mono,

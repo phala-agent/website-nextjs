@@ -360,7 +360,7 @@ function TrustEvidenceGraph() {
 
 const Integrate = () => {
   return (
-    <section className="border-y border-black/10 py-10 md:py-12">
+    <section className="bg-[#eceee7] py-12 md:py-14">
       <div className="container">
         <div className="mb-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
@@ -399,8 +399,8 @@ const Integrate = () => {
                   loop={true}
                   rendererSettings={{ preserveAspectRatio: 'xMidYMid meet' }}
                   style={{
-                    height: '112%',
-                    width: '112%',
+                    height: '106%',
+                    width: '106%',
                   }}
                 />
               </div>
