@@ -104,13 +104,13 @@ function MethodGraph() {
   const secure = mode === 'privateLlm'
 
   return (
-    <div className="relative mx-auto max-w-[720px] overflow-hidden border border-white/12 bg-[#f6f5f1] p-4 text-[#161513] md:p-5">
-      <div className="mb-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <div className="relative mx-auto w-full max-w-[940px] overflow-hidden border border-white/12 bg-[#f6f5f1] p-5 text-[#161513] md:p-6">
+      <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8a8780]">
             {active.eyebrow}
           </p>
-          <h3 className="mt-2 text-2xl font-semibold leading-none tracking-[-0.01em]">
+          <h3 className="mt-2 text-3xl font-semibold leading-none tracking-[-0.01em]">
             {active.title}
           </h3>
         </div>
@@ -129,7 +129,7 @@ function MethodGraph() {
               type="button"
               aria-pressed={mode === key}
               onClick={() => setMode(key as GraphMode)}
-              className={`relative z-10 h-9 px-3 text-[13px] font-medium transition-colors duration-300 ${
+              className={`relative z-10 h-10 px-4 text-sm font-medium transition-colors duration-300 ${
                 mode === key ? 'text-white' : 'text-[#4b4944]'
               }`}
             >
@@ -139,12 +139,12 @@ function MethodGraph() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[150px_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
         <div className="grid content-start gap-px border border-[#e2dfd7] bg-[#e2dfd7]">
           {active.proof.map((item, index) => (
             <div
               key={item}
-              className={`flex items-center gap-2.5 bg-white px-3 py-3 text-[13px] font-medium transition-colors duration-500 ${
+              className={`flex items-center gap-3 bg-white px-4 py-4 text-sm font-medium transition-colors duration-500 ${
                 !secure && index > 0 ? 'text-[#8a8780]' : 'text-[#161513]'
               }`}
             >
@@ -174,11 +174,11 @@ function MethodGraph() {
             aria-hidden="true"
           >
             {[
-              'M267 134V235',
-              'M128 187C165 187 175 210 175 235',
-              'M406 187C369 187 359 210 359 235',
-              'M150 352V394',
-              'M384 352V394',
+              'M267 134L267 235',
+              'M98 187C132 187 142 210 142 235',
+              'M436 187C402 187 392 210 392 235',
+              'M150 352L150 394',
+              'M384 352L384 394',
             ].map((d) => (
               <path
                 key={d}
@@ -187,7 +187,23 @@ function MethodGraph() {
                 stroke={secure ? '#161513' : '#6e6b64'}
                 strokeDasharray="3 3"
                 strokeLinecap="round"
-                strokeWidth="1.5"
+                strokeWidth="2"
+                className="transition-all duration-700"
+              />
+            ))}
+            {[
+              [267, 235],
+              [142, 235],
+              [392, 235],
+              [150, 394],
+              [384, 394],
+            ].map(([cx, cy]) => (
+              <circle
+                key={`${cx}-${cy}`}
+                cx={cx}
+                cy={cy}
+                r="3.5"
+                fill={secure ? '#c5ff2e' : '#6e6b64'}
                 className="transition-all duration-700"
               />
             ))}
@@ -258,7 +274,7 @@ function MethodGraph() {
           ].map(([label, position]) => (
             <span
               key={label}
-                className={`absolute z-30 border border-[#c7402a]/25 bg-[#fff4ee] px-2 py-1 font-mono text-[10px] text-[#c7402a] transition-all duration-500 ${position} ${
+              className={`absolute z-30 border border-[#c7402a]/25 bg-[#fff4ee] px-2 py-1 font-mono text-[10px] text-[#c7402a] transition-all duration-500 ${position} ${
                 secure ? 'translate-y-2 opacity-0' : 'translate-y-0 opacity-100'
               }`}
             >
@@ -275,10 +291,10 @@ function MethodGraph() {
           >
             <div className="grid h-full grid-cols-[1fr_92px] items-center gap-3 px-5">
               <div>
-                <p className="text-[14px] font-semibold">{active.heroTitle}</p>
+                <p className="text-[15px] font-semibold">{active.heroTitle}</p>
                 <p className="mt-1 text-xs text-[#4b4944]">{active.heroSub}</p>
               </div>
-              <div className="relative h-14">
+              <div className="relative h-16">
                 <div
                   className={`absolute inset-0 grid grid-cols-3 grid-rows-2 gap-1 transition-all duration-700 ${
                     secure ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
@@ -343,10 +359,10 @@ function MethodGraph() {
 
 function PrivacyMotion() {
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,760px)_390px] xl:justify-between">
+    <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,940px)_370px] xl:justify-between">
       <MethodGraph />
 
-      <div className="xl:min-h-[560px]">
+      <div className="xl:min-h-[520px]">
         <DnaManifestSnake compact showCards={false} tone="dark" />
       </div>
     </div>

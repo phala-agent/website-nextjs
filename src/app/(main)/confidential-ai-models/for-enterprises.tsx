@@ -8,7 +8,7 @@ import {
   WandSparkles,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 
 const solutionRows = [
   {
@@ -123,6 +123,11 @@ function AgentsMockup() {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
+        .agent-app-orbit {
+          left: 50%;
+          top: 50%;
+          transform: translate(calc(-50% + var(--app-x)), calc(-50% + var(--app-y)));
+        }
       `}</style>
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] bg-[size:32px_32px]" />
       <div className="absolute top-5 left-5 border border-black/10 bg-[#fbfcf8] px-3 py-2 font-mono text-[11px] text-[#5b5d58]">
@@ -142,11 +147,13 @@ function AgentsMockup() {
               return (
                 <div
                   key={app}
-                  className="absolute flex size-16 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-all duration-500"
-                  style={{
-                    left: `calc(50% + ${Math.cos(angle) * radius}px - 32px)`,
-                    top: `calc(50% + ${Math.sin(angle) * radius}px - 32px)`,
-                  }}
+                  className="agent-app-orbit absolute flex size-16 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,.12)] transition-all duration-500"
+                  style={
+                    {
+                      '--app-x': `${(Math.cos(angle) * radius).toFixed(3)}px`,
+                      '--app-y': `${(Math.sin(angle) * radius).toFixed(3)}px`,
+                    } as CSSProperties
+                  }
                 >
                   <img
                     src={`/confidential-ai-models/solution-assets/clawdi-agent/logos/${app}.png`}
