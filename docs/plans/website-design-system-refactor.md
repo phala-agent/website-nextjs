@@ -6,6 +6,40 @@ Scope: every public page under `src/app`, plus shared navigation, footer, CTA, c
 
 Goal: make the Phala website clean, neat, focused, and consistent across all pages. The new site should present Phala as AI infrastructure first: CLI/API first for vibe coders and agent builders, dashboard second, sales CTAs still available but lower in hierarchy.
 
+## Page Architecture Guardrail
+
+The V3 redesign should not put finished product pages into monolithic route files.
+
+Required structure:
+
+- `page.tsx` is the composition layer only: metadata/data fetching, page shell, and ordered section components.
+- Route-specific sections live beside the route, either as `hero.tsx`, `models-list.tsx`, `integrate.tsx`, etc. or inside a `sections/` folder during migration.
+- Reusable visuals and behaviors live under `src/components/product/`, for example DNA/proof motion, product mockups, command buttons, trust-center graphs, model cards, and cloud dashboards.
+- Design tokens should be shared through route wrappers or product components, not copied into each new page with different names.
+- Any file over roughly 700 lines should trigger an extraction pass before more feature work continues.
+
+Typography scale:
+
+- Only the first hero claim should use oversized display type.
+- Product-page section titles after the hero should use the Exa-style editorial scale: `clamp(30px, 2.8vw, 46px)` with roughly `1.08` line-height.
+- Avoid `lg:text-6xl`, `lg:text-7xl`, or 56px+ section headings below the hero unless the section is intentionally a full-viewport editorial statement.
+- Supporting copy should carry hierarchy through spacing and layout, not by making every section title hero-sized.
+
+Motion asset layout:
+
+- Lottie sections should adapt the page layout to the source asset ratio instead of zooming/cropping the animation to fill arbitrary boxes.
+- Use the asset's native `w / h` ratio as the wrapper `aspect-ratio` whenever possible, and use `preserveAspectRatio: xMidYMid meet`.
+- Avoid `scale(...)`, `slice`, and overlay cards on top of explanatory Lottie motion unless the overlay is part of the animation design.
+- If a motion feels too small, change the surrounding grid, panel width, or section rhythm first; do not crop the animation.
+
+Current V3 status:
+
+- `/confidential-ai-models` follows the intended structure.
+- `/confidential-vm` now has a thin route entry and route-local section files; `sections/content.tsx` is only a barrel export.
+- `/` now has a thin route entry and route-local landing section files; `/art-direction-demo` reuses that implementation instead of owning it.
+- `/dstack` now follows the same route-local section pattern: `dstack-client.tsx` is a thin wrapper, `sections/content.tsx` composes the page, and section files own hero, architecture, features, demo surfaces, audit, and final CTA.
+- Next cleanup target: extract shared typography/style wrappers and repeated product primitives into `src/components/product/` as more pages adopt the same V3 tokens.
+
 ## Product Direction
 
 Phala should be framed around three AI-first product pillars:
@@ -686,7 +720,8 @@ Deliverables:
 - `ProductHero`
 - `ProductPillarSection`
 - `ProofGrid`
-- `CommandPanel`
+- `CommandPanel`: shared full terminal/API copy panel, square border, black fill, mono text, one useful command by default.
+- `InlineCommandButton`: shared compact command-copy CTA for hero/product/model cards; short visible label, copied full command.
 - `AttestationPanel`
 - `GpuProductTemplate`
 - `SolutionPageTemplate`
