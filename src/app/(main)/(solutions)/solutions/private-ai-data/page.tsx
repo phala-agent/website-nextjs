@@ -6,6 +6,8 @@ import { Casestudies3 } from '@/components/solutions/casestudies3'
 import { Codeexample1 } from '@/components/solutions/codeexample1'
 import { Codeexample5 } from '@/components/solutions/codeexample5'
 import { Compliance5 } from '@/components/solutions/compliance5'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
 import { Cta4 } from '@/components/solutions/cta4'
 import { Faq14 } from '@/components/solutions/faq14'
 import { Feature206 } from '@/components/solutions/feature206'
@@ -69,6 +71,14 @@ export default function PrivateAIDataPage() {
 
       {/* Encryption Showcase - feature282 */}
       <Feature282 />
+
+      {/* How Confidential AI Works - interactive dstack flow */}
+      <HowItWorksSection
+        title="How Compute-to-Data Works on dstack"
+        subtitle="Sealed datasets stay at source while attested CVMs bring the model to them — with multi-owner authorization enforced on-chain."
+      >
+        <PrivateAIDataCard />
+      </HowItWorksSection>
 
       {/* How It Works - feature172 */}
       <Codeexample5 />

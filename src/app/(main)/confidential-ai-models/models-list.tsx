@@ -1,107 +1,7 @@
-'use client'
-
 import { Lock } from 'lucide-react'
-import Link from 'next/link'
-import { useState } from 'react'
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { getModelProviderIcon, type Model } from '@/lib/ai-models'
-
-const formatContextLength = (length: number) => {
-  if (length >= 1000000) {
-    return `${Number.isInteger(length / 1000000) ? length / 1000000 : (length / 1000000).toFixed(1)}M`
-  }
-  if (length >= 1000) {
-    return `${(length / 1000).toFixed(0)}K`
-  }
-  return length.toString()
-}
-
-const formatPrice = (price: string) => {
-  if (!price || price === '0' || price === '0.0' || price === '0.00') {
-    return 'Free'
-  }
-  const numPrice = parseFloat(price)
-  if (Number.isNaN(numPrice)) return price
-  return `$${(numPrice * 1000000).toFixed(2)}/M input`
-}
-
-function modelCurlCommand(model: Model) {
-  return `curl -s -X POST 'https://api.redpill.ai/v1/chat/completions' \\
-  -H 'Authorization: Bearer <API_KEY>' \\
-  -H 'Content-Type: application/json' \\
-  -d '{
-    "model": "${model.slug}",
-    "messages": [
-      {"role": "user", "content": "Run this privately and return a short answer."}
-    ]
-  }'`
-}
-
-function CopyModelApiButton({ model }: { model: Model }) {
-  const [copied, setCopied] = useState(false)
-
-  return (
-    <button
-      className="inline-flex h-9 min-w-0 items-center justify-center bg-base-1000 px-3 font-mono text-[11px] font-medium text-base-50 transition group-hover:bg-[#083fd1] group-hover:text-base-50"
-      onClick={async () => {
-        await navigator.clipboard.writeText(modelCurlCommand(model))
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 1400)
-      }}
-      type="button"
-    >
-      <span className="mr-2 text-primary">$</span>
-      <span>{copied ? 'copied' : 'Copy API'}</span>
-    </button>
-  )
-}
-
-function ModelGridCard({ model }: { model: Model }) {
-  const providerKey = model.slug.split('/')[0] || model.provider
-
-  return (
-    <div className="group min-h-[218px] border-border border-r border-b bg-background p-4 transition-colors hover:bg-[#e8eeff]">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex size-11 items-center justify-center border border-border bg-card transition group-hover:bg-white">
-          <Avatar className="size-7 rounded-none">
-            <AvatarImage
-              src={getModelProviderIcon(providerKey)}
-              alt={model.name}
-            />
-            <AvatarFallback>
-              {model.provider.slice(0, 2).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
-        </div>
-
-        <span className="bg-primary px-2.5 py-1 text-[12px] font-medium text-primary-foreground transition group-hover:bg-[#083fd1] group-hover:text-white">
-          encrypted
-        </span>
-      </div>
-
-      <p className="mt-7 text-[18px] font-medium leading-6 transition-colors group-hover:text-base-1000">
-        {model.name}
-      </p>
-      <div className="mt-4 grid gap-1 text-[13px] leading-5 text-muted-foreground transition-colors group-hover:text-base-700">
-        <p>{formatContextLength(model.contextLength)} context</p>
-        <p>{formatPrice(model.promptPrice)}</p>
-      </div>
-
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_100px] gap-2">
-        <Link
-          className="inline-flex h-9 items-center justify-center border border-border bg-card px-3 text-[12px] font-medium text-foreground transition group-hover:border-[#083fd1]/30 group-hover:bg-white group-hover:text-base-1000"
-          href={`https://redpill.ai/models/${model.slug}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Check detail
-        </Link>
-        <CopyModelApiButton model={model} />
-      </div>
-    </div>
-  )
-}
+import { ModelCatalogGrid } from '@/components/product/model-card'
+import type { Model } from '@/lib/ai-models'
 
 interface ModelsListProps {
   models: Model[]
@@ -133,11 +33,7 @@ const ModelsList = ({ models }: ModelsListProps) => {
               No models available
             </div>
           ) : (
-            <div className="grid bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {models.slice(0, 12).map((model) => (
-                <ModelGridCard key={model.id} model={model} />
-              ))}
-            </div>
+            <ModelCatalogGrid models={models.slice(0, 12)} />
           )}
         </div>
 

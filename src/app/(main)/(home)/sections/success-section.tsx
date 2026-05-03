@@ -1,0 +1,48 @@
+import { successStories } from '@/data/success-stories-data'
+
+export function SuccessSection() {
+  return (
+    <section className="border-border border-b bg-card py-20 md:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="mb-12 max-w-4xl">
+          <h2 className="demo-heading demo-section-title">
+            Real-World Success Stories
+          </h2>
+          <p className="mt-4 text-[16px] leading-7 text-muted-foreground">
+            Discover how leading companies are leveraging Phala's confidential
+            AI to build exceptional digital experiences, while maintaining
+            complete data privacy and regulatory compliance.
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {successStories.slice(0, 4).map((story) => (
+            <article
+              className="overflow-hidden border border-border bg-background"
+              key={story.id}
+            >
+              <div className="relative h-48 overflow-hidden border-border border-b bg-muted">
+                <img
+                  alt=""
+                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  src={story.bgImage}
+                />
+              </div>
+              <div className="p-4">
+                <p className="mb-8 whitespace-pre-line text-[13px] text-muted-foreground">
+                  {story.category}
+                </p>
+                <h3 className="text-[24px] font-medium leading-tight">
+                  {story.title}
+                </h3>
+                <p className="mt-4 line-clamp-3 text-[15px] leading-6 text-muted-foreground">
+                  {story.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

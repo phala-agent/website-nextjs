@@ -5,6 +5,8 @@ import { makeDescription, makeTitle } from '@/lib/seo'
 import AIAgentsFAQ from '@/components/solutions/ai-agents-faq'
 import { Casestudies1Agents } from '@/components/solutions/casestudies1-agents'
 import { Compliance5 } from '@/components/solutions/compliance5'
+import AIAgentsCard from '@/components/solutions/confidential-flow/ai-agents-card'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { Feature3Frameworks } from '@/components/solutions/feature3-frameworks'
 import { Feature22 } from '@/components/solutions/feature22'
 import { Feature44 } from '@/components/solutions/feature44'
@@ -33,6 +35,12 @@ export default function AIAgentsPage() {
     <>
       <Hero230 />
       <Feature76Agents />
+      <HowItWorksSection
+        title="How Confidential Agents Work on dstack"
+        subtitle="Walk a multi-agent pipeline through attested launch, sealed credentials, RA-TLS handshakes, and a signed action audit trail."
+      >
+        <AIAgentsCard />
+      </HowItWorksSection>
       <Feature3Frameworks />
       <Feature64 />
       <Feature22 />

@@ -13,6 +13,11 @@ Important correction: DNA is not a reason to place chip images everywhere. Chip 
 
 ## Global Rules
 
+- Page architecture must follow the V3 composition rule:
+  - `page.tsx` stays thin: metadata/data plus ordered section composition only.
+  - Route-local sections live next to the page, for example `hero.tsx`, `benefits.tsx`, `integrate.tsx`, `faq.tsx`, or a `sections/` folder during larger migrations.
+  - Reusable visual systems live under `src/components/product/` and are imported by pages instead of being redefined inside route files.
+  - Avoid 1,000+ line route files. If a section needs complex motion, move that motion into a named component with a clear product meaning.
 - Replace decorative visuals with product artifacts: CLI, API request, attestation report, GPU SKU state, verifier output, model endpoint, runtime status.
 - Preserve existing useful assets and re-compose them before deleting anything:
   - Lottie/motion files should explain deploy, verification, or runtime state instead of acting as decoration.
@@ -26,6 +31,7 @@ Important correction: DNA is not a reason to place chip images everywhere. Chip 
 - Use Exa-style page rhythm:
   - short headline,
   - large editorial type,
+  - one oversized hero claim followed by quieter section titles capped around `clamp(30px, 2.8vw, 46px)`,
   - one strong visual per section,
   - restrained off-white/black panels,
   - thin borders and dense but readable grids,
@@ -53,12 +59,14 @@ Tasks:
 - `MetricRail`: animated number + bar pattern for scale/performance.
 - `ProductHero`: update spacing/type/button defaults to match landing demo.
 - `CTAGroup`: standard order: CLI/deploy first, dashboard/pricing second, sales third.
-- `ModelCommandButton`: visible short label, copied full command.
+- `CommandPanel`: the only full-width CLI/API terminal surface; square border, black fill, mono text, copy affordance, no separate verification card unless the section is explicitly about proof.
+- `InlineCommandButton`: the only compact CLI/API copy CTA; square border, mono text, visible short label, copied full command.
+- `ModelCommandButton`: use `InlineCommandButton` behavior; visible short label, copied full command.
 
 Acceptance:
 - Shared components work on light and black sections.
 - No component requires chip imagery.
-- CLI/API buttons have consistent height, radius, font, copy behavior.
+- CLI/API buttons and panels have consistent square radius, mono font, copy behavior, and command-first hierarchy across pages.
 
 ## Landing Reference Decisions
 
@@ -68,13 +76,22 @@ The landing page now sets the direction for the rest of the refactor:
 
 - Typography follows the Exa reference: large serif display for the main claim, clean sans for product text, mono only for commands and technical artifacts.
 - Primary CTA is developer-first. CLI/API copy buttons must copy the real command even when the visible label is short.
+- Product final CTAs should show one immediately useful command by default. Avoid multi-line setup blocks unless the section is a docs/tutorial surface.
 - DNA is only a hero-level brand system and proof-line metaphor. Do not spread chip art through unrelated components.
 - Product visuals must answer one question: what does Phala let a developer run, verify, buy, or call?
 - Motion is acceptable when it explains a process: vibe-coding deploy loop, attestation/verifier state, runtime performance, network scale.
+- Lottie/motion panels should respect the asset's native aspect ratio and use layout to give it space. Do not make motions fit by arbitrary zoom/crop unless the source art was designed for that crop.
 
 ## Current Implementation Focus: Confidential VM
 
 Status: in progress.
+
+Implementation architecture update:
+- `/confidential-ai-models` already follows the target pattern: a thin route page composes route-local section files.
+- `/confidential-vm` now follows that pattern: the route entry composes exported section files, while `sections/content.tsx` is only a compatibility barrel.
+- `/` now follows that pattern: the route entry imports home section composition, and the large landing implementation has been split into route-local section files.
+- `/art-direction-demo` is now a wrapper around the production landing content, not the source of truth.
+- Follow-up cleanup should move shared font/style wrappers into common product design-system components once more pages adopt the same tokens.
 
 Confidential VM should become the product-page template for deployable infrastructure:
 

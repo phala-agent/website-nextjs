@@ -5,6 +5,8 @@ import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import * as THREE from 'three'
 
+import { useWebGLSupport } from '@/components/product/webgl-support'
+
 type ChipAsset = {
   category: 'CPU' | 'GPU' | 'SoC' | 'TPU'
   label: string
@@ -395,6 +397,47 @@ function DnaScene({
   )
 }
 
+function ComputeGenomeFallback() {
+  const fallbackChips = chipAssets.slice(0, 9)
+
+  return (
+    <div className="absolute inset-0 z-[2] overflow-hidden">
+      <div className="absolute inset-y-[-12%] right-[-8%] w-[68%]">
+        <div className="absolute inset-0 rounded-[50%] border-[18px] border-[#c5ff2e]/35 blur-[1px] [clip-path:polygon(8%_0,100%_0,100%_100%,22%_100%)]" />
+        <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#151915]/85 shadow-[0_38px_110px_rgba(0,0,0,.16)]" />
+        <div className="absolute left-[18%] top-[18%] h-[62%] w-[50%] rotate-[17deg] rounded-[50%] border-[14px] border-[#c5ff2e]/80" />
+
+        {fallbackChips.map((chip, index) => {
+          const top = 8 + index * 9.6
+          const left = index % 2 === 0 ? 26 + index * 2.2 : 47 + index * 1.4
+          const scale = index < 3 ? 1.22 : index < 6 ? 1.02 : 0.86
+
+          return (
+            <img
+              alt=""
+              className="absolute drop-shadow-[0_20px_24px_rgba(0,0,0,.28)]"
+              key={chip.url}
+              src={chip.url}
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                transform: `translate(-50%, -50%) rotate(${index * 11 - 28}deg) scale(${scale})`,
+                width: index < 2 ? '118px' : '92px',
+              }}
+            />
+          )
+        })}
+      </div>
+      <div className="absolute right-[18%] bottom-[18%] border border-[#c5ff2e]/35 bg-[#080b05]/90 px-4 py-3 text-white shadow-[0_20px_60px_rgba(0,0,0,.22)]">
+        <div className="demo-mono text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]">
+          Secured Hardware
+        </div>
+        <div className="mt-1 text-[15px]">DNA visual fallback</div>
+      </div>
+    </div>
+  )
+}
+
 export function ComputeGenomeHero({
   backgroundColor = '#f7f8f3',
 }: {
@@ -402,6 +445,7 @@ export function ComputeGenomeHero({
 }) {
   const [hoveredChip, setHoveredChip] = useState<SceneChip | null>(null)
   const [pinnedChip, setPinnedChip] = useState<SceneChip | null>(null)
+  const webglSupported = useWebGLSupport()
   const activeChip = hoveredChip ?? pinnedChip
 
   return (
@@ -412,23 +456,28 @@ export function ComputeGenomeHero({
       <div className="absolute inset-0 bg-[var(--compute-bg)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_73%_43%,rgba(197,255,46,.18),transparent_31%),linear-gradient(90deg,var(--compute-bg)_0%,var(--compute-bg)_43%,rgba(247,248,243,.7)_60%,rgba(247,248,243,.06)_100%)]" />
 
-      <div className="pointer-events-auto absolute inset-0 z-[2] opacity-[.18] sm:opacity-100">
-        <Canvas
-          camera={{ fov: 38, position: [0, 0, 24] }}
-          className="absolute inset-0"
-          dpr={[1, 1.35]}
-          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-          onPointerMissed={() => setPinnedChip(null)}
-        >
-          <ambientLight intensity={0.72} />
-          <directionalLight intensity={1.1} position={[6, 8, 10]} />
-          <directionalLight color="#bfd1ff" intensity={0.45} position={[-8, -2, -4]} />
-          <pointLight color={brand} intensity={0.55} position={[0, 0, 6]} />
-          <DnaScene activeChip={activeChip} onActivate={setPinnedChip} onHover={setHoveredChip} />
-        </Canvas>
-      </div>
+      {webglSupported === false ? (
+        <ComputeGenomeFallback />
+      ) : (
+        <div className="pointer-events-auto absolute inset-0 z-[2] opacity-[.18] sm:opacity-100">
+          <Canvas
+            camera={{ fov: 38, position: [0, 0, 24] }}
+            className="absolute inset-0"
+            dpr={[1, 1.35]}
+            fallback={<ComputeGenomeFallback />}
+            gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+            onPointerMissed={() => setPinnedChip(null)}
+          >
+            <ambientLight intensity={0.72} />
+            <directionalLight intensity={1.1} position={[6, 8, 10]} />
+            <directionalLight color="#bfd1ff" intensity={0.45} position={[-8, -2, -4]} />
+            <pointLight color={brand} intensity={0.55} position={[0, 0, 6]} />
+            <DnaScene activeChip={activeChip} onActivate={setPinnedChip} onHover={setHoveredChip} />
+          </Canvas>
+        </div>
+      )}
 
-      {activeChip ? (
+      {webglSupported !== false && activeChip ? (
         <div className="pointer-events-none absolute right-[8vw] bottom-24 z-[4] w-[260px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-5 text-white shadow-[0_30px_80px_rgba(0,0,0,.35),inset_0_0_60px_rgba(197,255,46,.08)] backdrop-blur">
           <div className="demo-mono mb-3 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-[0_0_12px_#c5ff2e]" />

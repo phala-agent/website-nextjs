@@ -37,6 +37,9 @@ const aiModelPageStyle = {
     '"SuisseIntlMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
 } as CSSProperties
 
+const PRIVATE_LLM_CURL =
+  'curl https://api.redpill.ai/v1/chat/completions -H "Authorization: Bearer $REDPILL_API_KEY" -H "Content-Type: application/json" -d \'{"model":"phala/deepseek-chat-v3-0324","messages":[{"role":"user","content":"Say hello from a private LLM."}]}\''
+
 function AiModelFontStyles() {
   return (
     <style>{`
@@ -92,6 +95,11 @@ function AiModelFontStyles() {
       .ai-models-v3 code,
       .ai-models-v3 pre {
         font-family: var(--ai-model-mono);
+      }
+
+      .ai-models-v3 h2 {
+        font-size: clamp(30px, 2.8vw, 46px);
+        line-height: 1.08;
       }
 
       .ai-models-v3 .ai-flat-panel {
@@ -154,13 +162,9 @@ export default async function ConfidentialAiModelsPage() {
           <ForEnterprises />
           <Faq />
           <FinalCTA
-            commandTitle="Useful next commands"
-            commands={[
-              'export OPENAI_BASE_URL=https://api.redpill.ai/v1',
-              'export OPENAI_API_KEY=<redpill-key>',
-              'model=phala/deepseek-chat-v3-0324',
-            ]}
-            commandResult="Use the OpenAI-compatible endpoint from the Confidential AI docs, then verify the response proof."
+            commandTitle="private-llm.ts"
+            commands={PRIVATE_LLM_CURL}
+            commandResult="One OpenAI-compatible call. Set REDPILL_API_KEY, copy, and run."
           />
         </div>
       </div>

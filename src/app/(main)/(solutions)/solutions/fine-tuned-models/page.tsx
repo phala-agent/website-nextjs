@@ -5,6 +5,8 @@ import { makeDescription, makeTitle } from '@/lib/seo'
 import { Casestudies3 } from '@/components/solutions/casestudies3'
 import { Codeexample5Finetune } from '@/components/solutions/codeexample5-finetune'
 import { Compliance5 } from '@/components/solutions/compliance5'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import ModelWeightsCard from '@/components/solutions/confidential-flow/model-weights-card'
 import { Cta4 } from '@/components/solutions/cta4'
 import { Faq14 } from '@/components/solutions/faq14'
 import { Feature206 } from '@/components/solutions/feature206'
@@ -53,6 +55,12 @@ export default function FineTunedModelsPage() {
         ]}
       />
       <Feature245Finetune />
+      <HowItWorksSection
+        title="How Model Weights Stay Sealed on dstack"
+        subtitle="Watch a fine-tuned model travel from registry to TDX-encrypted memory, gated by on-chain authorization at every step."
+      >
+        <ModelWeightsCard />
+      </HowItWorksSection>
       <Codeexample5Finetune />
       <Casestudies3
         featuredCasestudy={{

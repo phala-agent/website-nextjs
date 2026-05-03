@@ -7,9 +7,9 @@ import chatAnimationData from './chat-animation.json'
 
 const Hero = () => {
   return (
-    <section className="border-black/10 border-b py-20 md:py-28">
+    <section className="border-black/10 border-b pt-10 pb-16 md:pt-14 md:pb-24">
       <div className="container">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(520px,1fr)]">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(520px,1fr)]">
           <div className="max-w-2xl">
             <p className="mb-6 text-sm font-medium text-muted-foreground">
               Confidential AI Models
@@ -53,26 +53,22 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="ai-flat-panel relative min-h-[560px] overflow-hidden bg-[#fbfcf8] p-0">
+          <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8] p-0">
             <div className="absolute inset-x-0 top-0 h-12 border-black/10 border-b bg-white/70" />
             <div className="absolute top-4 left-5 flex gap-2">
               <span className="size-2 rounded-full bg-red-400" />
               <span className="size-2 rounded-full bg-yellow-300" />
               <span className="size-2 rounded-full bg-green-400" />
             </div>
-            <div className="flex min-h-[560px] items-center justify-center overflow-hidden p-0 pt-12">
-              <div className="h-[520px] w-full">
+            <div className="overflow-hidden p-0 pt-12">
+              <div className="aspect-[1.524/1] w-full bg-[linear-gradient(to_right,rgba(17,20,18,.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.04)_1px,transparent_1px)] bg-[size:22px_22px]">
                 <Lottie
                   animationData={chatAnimationData}
                   loop={true}
                   rendererSettings={{
                     preserveAspectRatio: 'xMidYMid meet',
                   }}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    transform: 'scale(1.08)',
-                  }}
+                  className="h-full w-full"
                 />
               </div>
             </div>

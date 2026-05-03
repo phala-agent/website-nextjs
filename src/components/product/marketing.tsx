@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ArrowRight,
   CheckCircle2,
@@ -6,6 +8,7 @@ import {
   Terminal,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -175,41 +178,97 @@ export function CommandPanel({
   result = 'private workload deployed, attestation ready',
   className,
 }: CommandPanelProps) {
+  const [copied, setCopied] = useState(false)
+  const copyText = Array.isArray(command) ? command.join('\n') : command
+
+  async function copyCommand() {
+    await navigator.clipboard.writeText(copyText)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1400)
+  }
+
   return (
-    <div
+    <button
+      type="button"
+      onClick={copyCommand}
       className={cn(
-        'overflow-hidden rounded-lg border bg-[#0c0f0e] text-white shadow-sm',
+        'group block w-full overflow-hidden rounded-none border border-border bg-[#070908] text-left font-mono text-white shadow-none transition hover:border-primary/70',
         className,
       )}
     >
       <div className="flex items-center justify-between border-white/10 border-b px-4 py-3">
-        <div className="flex items-center gap-2 text-white/70 text-xs">
-          <span className="size-2 rounded-full bg-red-400" />
-          <span className="size-2 rounded-full bg-yellow-300" />
-          <span className="size-2 rounded-full bg-green-400" />
-          <span className="ml-2">{title}</span>
+        <div className="flex items-center gap-2 text-white/62 text-xs">
+          <Terminal className="size-4 text-primary" />
+          <span>{title}</span>
         </div>
-        <Copy className="size-4 text-white/45" />
+        <span className="inline-flex items-center gap-2 font-mono text-[12px] text-white/45 group-hover:text-primary">
+          {copied ? 'copied' : 'copy'}
+          <Copy className="size-4" />
+        </span>
       </div>
       <div className="space-y-4 p-5 font-mono text-sm leading-6">
         {Array.isArray(command) ? (
           <div className="space-y-2">
             {command.map((line) => (
               <p key={line}>
-                <span className="text-green-300">$</span>{' '}
-                <span className="text-white">{line}</span>
+                <span className="text-primary">$</span>{' '}
+                <span className="break-words text-white">{line}</span>
               </p>
             ))}
           </div>
         ) : (
           <p>
-            <span className="text-green-300">$</span>{' '}
-            <span className="text-white">{command}</span>
+            <span className="text-primary">$</span>{' '}
+            <span className="break-words text-white">{command}</span>
           </p>
         )}
-        <p className="text-white/55">{result}</p>
+        {result ? <p className="text-white/55">{result}</p> : null}
       </div>
-    </div>
+    </button>
+  )
+}
+
+type InlineCommandButtonProps = {
+  command: string
+  label?: string
+  prefix?: string
+  variant?: 'solid' | 'outline'
+  className?: string
+}
+
+export function InlineCommandButton({
+  command,
+  label,
+  prefix = '$',
+  variant = 'solid',
+  className,
+}: InlineCommandButtonProps) {
+  const [copied, setCopied] = useState(false)
+
+  async function copyCommand() {
+    await navigator.clipboard.writeText(command)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1400)
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copyCommand}
+      className={cn(
+        'inline-flex h-11 max-w-full items-center justify-center gap-2 overflow-hidden !rounded-none border px-4 font-mono text-[14px] leading-none tracking-normal transition',
+        variant === 'outline'
+          ? 'border-border bg-background text-foreground hover:border-foreground'
+          : 'border-[#070908] bg-[#070908] text-white hover:border-primary/70',
+        className,
+      )}
+    >
+      <Copy className="size-4 shrink-0 text-primary" />
+      {prefix ? <span className="shrink-0 text-primary">{prefix}</span> : null}
+      <span className="min-w-0 truncate">
+        {copied ? 'copied' : label ?? command}
+      </span>
+    </button>
   )
 }
 
@@ -229,11 +288,9 @@ export function ProofPanel({
   className,
 }: ProofPanelProps) {
   return (
-    <div
-      className={cn('rounded-lg border bg-background p-5 shadow-sm', className)}
-    >
+    <div className={cn('border border-border bg-background p-5', className)}>
       <div className="mb-4 flex items-center gap-2">
-        <div className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <div className="flex size-8 items-center justify-center bg-primary/10 text-primary">
           <ShieldCheck className="size-4" />
         </div>
         <h3 className="font-display text-base font-semibold">{title}</h3>
@@ -242,7 +299,7 @@ export function ProofPanel({
         {items.map((item) => (
           <div
             key={item.label}
-            className="flex items-center justify-between gap-4 rounded-md bg-muted/60 px-3 py-2"
+            className="flex items-center justify-between gap-4 bg-muted/60 px-3 py-2"
           >
             <span className="text-muted-foreground text-xs">{item.label}</span>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium">
@@ -266,7 +323,7 @@ export function ProductVisualStack({
   className,
 }: ProductVisualStackProps) {
   return (
-    <div className={cn('rounded-xl border bg-muted/30 p-3 md:p-4', className)}>
+    <div className={cn('rounded-none border bg-muted/30 p-3 md:p-4', className)}>
       <div className="grid gap-3">{children}</div>
     </div>
   )

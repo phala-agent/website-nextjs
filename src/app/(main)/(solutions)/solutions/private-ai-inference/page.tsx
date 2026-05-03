@@ -6,6 +6,8 @@ import SolutionsCTA from '@/components/solutions-cta'
 import { ApiCodeExamplesPhala } from '@/components/solutions/api-code-examples-phala'
 import { Casestudies3 } from '@/components/solutions/casestudies3'
 import { Compliance5 } from '@/components/solutions/compliance5'
+import PrivateInferenceCard from '@/components/solutions/confidential-flow/private-inference-card'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { Cta4 } from '@/components/solutions/cta4'
 import { Faq14 } from '@/components/solutions/faq14'
 import { Feature206 } from '@/components/solutions/feature206'
@@ -74,6 +76,12 @@ export default async function PrivateAIInferencePage() {
           'Zero-logging architecture',
         ]}
       />
+      <HowItWorksSection
+        title="How Private Inference Works on dstack"
+        subtitle="Walk through a single request — from RA-TLS handshake to attested response — and toggle off dstack to see what disappears."
+      >
+        <PrivateInferenceCard />
+      </HowItWorksSection>
       <ModelsList models={models} />
       <SuccessStoriesSection />
       <UnifiedInterfacePhala />

@@ -78,54 +78,52 @@ export function PhalaNodeMap() {
   return (
     <section className="relative overflow-hidden bg-background py-12 md:py-16">
       <div className="container">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
-          <div>
+        <div className="mb-8 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(420px,0.62fr)] lg:items-end">
+          <div className="max-w-3xl">
             <p className="mb-5 text-muted-foreground text-sm">
               Global infrastructure
             </p>
             <h2 className="cvm-section-title text-foreground">
               Phala Cloud Worldwide Network
             </h2>
-          </div>
-          <div className="lg:pt-8">
-            <p className="max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
               Distributed CVM and GPU capacity across multiple continents for
               low-latency confidential compute.
             </p>
+          </div>
 
-            {/* Stats */}
-            <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-3">
-              {[
-                { label: 'vCPUs', value: totalVCPUs, icon: Cpu },
-                { label: 'H200 GPUs', value: totalGPUs, icon: Zap },
-                { label: 'locations', value: uniqueLocations, icon: null },
-              ].map((item) => {
-                const Icon = item.icon
+          {/* Stats */}
+          <div className="grid gap-px border border-border bg-border sm:grid-cols-3">
+            {[
+              { label: 'vCPUs', value: totalVCPUs, icon: Cpu },
+              { label: 'H200 GPUs', value: totalGPUs, icon: Zap },
+              { label: 'locations', value: uniqueLocations, icon: null },
+            ].map((item) => {
+              const Icon = item.icon
 
-                return (
-                  <div
-                    key={item.label}
-                    className="grid min-h-20 grid-cols-[32px_1fr] items-center gap-3 bg-background p-3"
-                  >
-                    <div className="flex size-8 items-center justify-center bg-primary/10 text-primary">
-                      {Icon ? (
-                        <Icon className="size-4" />
-                      ) : (
-                        <span className="font-mono text-base">◎</span>
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-2xl leading-none text-foreground">
-                        {item.value}
-                      </p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {item.label}
-                      </p>
-                    </div>
+              return (
+                <div
+                  key={item.label}
+                  className="grid min-h-20 grid-cols-[32px_1fr] items-center gap-3 bg-background p-3"
+                >
+                  <div className="flex size-8 items-center justify-center bg-primary/10 text-primary">
+                    {Icon ? (
+                      <Icon className="size-4" />
+                    ) : (
+                      <span className="font-mono text-base">◎</span>
+                    )}
                   </div>
-                )
-              })}
-            </div>
+                  <div>
+                    <p className="text-2xl leading-none text-foreground">
+                      {item.value}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {item.label}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
 

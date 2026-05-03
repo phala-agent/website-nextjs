@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+import { InlineCommandButton } from '@/components/product/marketing'
+
 const tabs = [
   {
     title: 'AI Agents',
@@ -58,21 +60,13 @@ export function CopyCliButton({
   displayText?: string
   prefix?: string
 }) {
-  const [copied, setCopied] = useState(false)
-
   return (
-    <button
+    <InlineCommandButton
       className={className}
-      onClick={async () => {
-        await navigator.clipboard.writeText(command)
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 1400)
-      }}
-      type="button"
-    >
-      {prefix && <span className="mr-2 text-primary">{prefix}</span>}
-      {copied ? 'copied' : displayText ?? command}
-    </button>
+      command={command}
+      label={displayText}
+      prefix={prefix}
+    />
   )
 }
 

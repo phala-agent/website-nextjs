@@ -1,7 +1,6 @@
 import { ArchitectureSection } from './architecture-section'
-import { AuditSection } from './audit-section'
+import { ComparisonSection } from './comparison-section'
 import { dstackPageStyle, type DstackClientProps } from './data'
-import { DemoSection } from './demo-section'
 import { FeatureSection } from './feature-section'
 import { FinalCtaSection } from './final-cta-section'
 import { HeroSection } from './hero-section'
@@ -14,8 +13,7 @@ export function DstackPageContent({ starCount, isStandalone = false }: DstackCli
       <HeroSection starCount={starCount} isStandalone={isStandalone} />
       <ArchitectureSection />
       <FeatureSection />
-      <DemoSection />
-      <AuditSection />
+      <ComparisonSection />
       <FinalCtaSection isStandalone={isStandalone} />
     </main>
   )

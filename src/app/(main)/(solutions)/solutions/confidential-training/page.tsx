@@ -4,6 +4,8 @@ import SolutionsCTA from '@/components/solutions-cta'
 import { makeDescription, makeTitle } from '@/lib/seo'
 import { Codeexample3 } from '@/components/solutions/codeexample3'
 import { Compliance5 } from '@/components/solutions/compliance5'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import PrivateTrainingCard from '@/components/solutions/confidential-flow/private-training-card'
 import { Cta4 } from '@/components/solutions/cta4'
 import { Faq14 } from '@/components/solutions/faq14'
 import { Feature95Training } from '@/components/solutions/feature95-training'
@@ -53,6 +55,12 @@ export default function ConfidentialTrainingPage() {
         ]}
       />
       <Feature95Training />
+      <HowItWorksSection
+        title="How Confidential Training Works on dstack"
+        subtitle="Sealed datasets, attested training CVMs, on-chain authorization, and a signed manifest binding code, data, and the resulting model."
+      >
+        <PrivateTrainingCard />
+      </HowItWorksSection>
       <Feature251Training />
       <Codeexample3
         leftCode={{

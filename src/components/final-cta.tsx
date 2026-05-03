@@ -1,13 +1,11 @@
 import {
   CommandPanel,
   CTAGroup,
-  ProductVisualStack,
-  ProofPanel,
 } from '@/components/product/marketing'
 
 type FinalCTAProps = {
   commandTitle?: string
-  commands?: string[]
+  commands?: string | string[]
   commandResult?: string
 }
 
@@ -23,7 +21,7 @@ export default function FinalCTA({
   return (
     <section className="py-20 md:py-28">
       <div className="container">
-        <div className="grid items-center gap-10 rounded-lg border bg-background p-6 md:p-10 lg:grid-cols-[0.9fr_1fr] lg:p-12">
+        <div className="grid items-center gap-10 border border-border bg-background p-6 md:p-10 lg:grid-cols-[0.9fr_1fr] lg:p-12">
           <div>
             <p className="mb-4 text-xs font-medium uppercase tracking-normal text-muted-foreground">
               Start building
@@ -50,14 +48,11 @@ export default function FinalCTA({
               tertiary={{ label: 'Talk to sales', href: '/contact' }}
             />
           </div>
-          <ProductVisualStack>
-            <CommandPanel
-              title={commandTitle}
-              command={commands}
-              result={commandResult}
-            />
-            <ProofPanel />
-          </ProductVisualStack>
+          <CommandPanel
+            title={commandTitle}
+            command={commands}
+            result={commandResult}
+          />
         </div>
       </div>
     </section>
