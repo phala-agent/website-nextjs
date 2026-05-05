@@ -1,442 +1,512 @@
-'use client'
-
-import { motion } from 'motion/react'
-import { Github, Linkedin, Mail, Rocket, Twitter } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Rocket,
+  Twitter,
+} from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import type { ReactNode } from 'react'
 
-import { Community6 } from '@/components/community6'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { HeroCommits } from './hero-commits'
-import { PhalaMissionValues } from './phala-mission-values'
+import {
+  DnaManifestSnake,
+  type ManifestLines,
+} from '@/components/product/dna-manifest-snake'
+import { ExaSurface } from '@/components/product/exa-typography'
+import { AboutTimeline } from './about-timeline'
 import teamData from './phala-team-list.json'
 
-// Helper function to get team member photo
-function getImageFromFolder(
-  memberName: string,
-  _folder: 'commercial' | 'lifestyle',
-) {
-  const memberFolder = memberName.toLowerCase().replace(/\s+/g, '-')
-  const firstName = memberName.split(' ')[0].toLowerCase()
-
-  // Map specific known team member photos
-  const teamPhotos: { [key: string]: string } = {
-    'doyle-guo': '/team/doyle-guo/teamxudong.png',
-    'steven-liu': '/team/steven-liu/teamsteven.png',
-    lee: '/team/lee/teamlee.png',
-    'maggie-liu': '/team/maggie-liu/teammaggie.png',
-    'shanyu-juneja': '/team/shanyu-juneja/teamshanyu.png',
-    kinsley: '/team/kinsley/teamkingsley.png',
-    'zoe-meckbach': '/team/zoe-meckbach/teamzoe.png',
-    'zoé-meckbach': '/team/zoe-meckbach/teamzoe.png',
-    'xiaolu-huang': '/team/xiaolu-huang/teamxiaolu.png',
-    'joshua-waller': '/team/joshua-waller/teamjoshua.png',
-    'dylan-kawalec': '/team/dylan-kawalec/teamdylan.png',
-    'marvin-tong': '/team/marvin-tong/teammarvin.png',
-    'hang-yin': '/team/hang-yin/teamhang.jpg',
-    'kevin-wang': '/team/kevin-wang/teamkevin.png',
-    'jayson-mcquown': '/team/jayson-mcquown/teamjayson.png',
-    paco: '/team/paco/teampaco.png',
-    'hugo-quelin': '/team/hugo-quelin/teamhugo.png',
-    'shelven-zhou': '/team/shelven-zhou/teamshelven.jpeg',
-    'wenfeng-wang': '/team/wenfeng-wang/teamwenfeng.jpeg',
-  }
-
-  return (
-    teamPhotos[memberFolder] || `/team/${memberFolder}/team${firstName}.png`
-  )
+type TeamMember = {
+  name: string
+  role: string
+  github?: string
+  linkedin?: string
+  twitter?: string
+  description?: string
+  category: 'founders' | 'leadership' | 'engineering' | 'operations'
 }
 
-// Team member card with flip animation
-function TeamMemberCard({ member, index }: { member: any; index: number }) {
-  const [isFlipped, setIsFlipped] = useState(false)
-
-  // Get commercial image path
-  const commercialImage =
-    member.commercialImage || getImageFromFolder(member.name, 'commercial')
-
-  // Fallback to GitHub avatar if no custom photos
-  const githubAvatar = member.github
-    ? `https://github.com/${member.github}.png?size=400`
-    : null
-
-  // Deterministic emojis based on member name (to avoid hydration mismatch)
-  const personalityEmojis = [
-    '🚀',
-    '💡',
-    '🎯',
-    '⚡',
-    '🌟',
-    '🔥',
-    '💫',
-    '🎉',
-    '🌈',
-    '✨',
-    '🎨',
-    '🎪',
-    '🎭',
-    '🎸',
-    '🎮',
-    '📸',
-    '🏃‍♂️',
-    '🧠',
-    '💪',
-    '🌊',
-  ]
-
-  // Create deterministic "random" selection based on member name
-  const getPersonalityEmojis = (name: string) => {
-    const nameHash = name
-      .split('')
-      .reduce((acc, char) => acc + char.charCodeAt(0), 0)
-    const shuffledEmojis = [...personalityEmojis]
-
-    // Deterministic shuffle based on name hash
-    for (let i = shuffledEmojis.length - 1; i > 0; i--) {
-      const j = (nameHash + i) % (i + 1)
-      ;[shuffledEmojis[i], shuffledEmojis[j]] = [
-        shuffledEmojis[j],
-        shuffledEmojis[i],
-      ]
-    }
-
-    return shuffledEmojis.slice(0, 4)
-  }
-
-  const memberEmojis = getPersonalityEmojis(member.name)
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="h-[280px] sm:h-[320px] md:h-[380px] perspective-1000"
-    >
-      <motion.div
-        className="relative w-full h-full preserve-3d"
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.6, type: 'spring', stiffness: 100 }}
-        style={{ transformStyle: 'preserve-3d' }}
-      >
-        {/* A Side - Front Card (always show name and role, no hover effect) */}
-        <div
-          className="absolute inset-0 backface-hidden border-2 border-border hover:border-primary transition-colors duration-300 overflow-hidden rounded-lg bg-card cursor-pointer"
-          onClick={() => setIsFlipped(!isFlipped)}
-        >
-          <div className="relative w-full h-full">
-            {/* Main Photo - Commercial - Full card coverage */}
-            <Image
-              src={commercialImage}
-              alt={member.name}
-              fill
-              className="object-cover"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement
-                if (githubAvatar && target.src !== githubAvatar) {
-                  target.src = githubAvatar
-                } else {
-                  target.src = `data:image/svg+xml;base64,${btoa(`
-                    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-                      <rect width="400" height="400" fill="#f3f4f6"/>
-                      <circle cx="200" cy="150" r="60" fill="#d1d5db"/>
-                      <circle cx="200" cy="320" r="100" fill="#d1d5db"/>
-                      <text x="200" y="380" text-anchor="middle" font-family="Arial" font-size="20" fill="#6b7280">
-                        ${member.name
-                          .split(' ')
-                          .map((n: string) => n[0])
-                          .join('')}
-                      </text>
-                    </svg>
-                  `)}`
-                }
-              }}
-            />
-            {/* Overlay with name and role */}
-            <div className="absolute bottom-0 left-0 right-0 p-2 md:p-4 bg-gradient-to-t from-black/60 to-transparent">
-              <h3 className="font-display text-white text-sm md:text-lg font-bold leading-tight">
-                {member.name}
-              </h3>
-              <p className="font-display text-white/80 text-xs md:text-sm leading-5 line-clamp-1">
-                {member.role}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* B Side - Back Card (photo with emoji animation around it) */}
-        <Card className="absolute inset-0 backface-hidden rotate-y-180 border-2 bg-gradient-to-br from-primary/5 to-primary/10">
-          <CardContent className="p-2 md:p-4 h-full flex flex-col">
-            {/* Photo with floating emojis around it - clickable to flip back */}
-            <div
-              className="relative flex-1 w-full overflow-hidden mb-2 md:mb-4 rounded-lg cursor-pointer"
-              onClick={() => setIsFlipped(false)}
-            >
-              <Image
-                src={commercialImage}
-                alt={member.name}
-                fill
-                className="object-cover rounded-lg"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement
-                  if (githubAvatar && target.src !== githubAvatar) {
-                    target.src = githubAvatar
-                  } else {
-                    target.src = `data:image/svg+xml;base64,${btoa(`
-                      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-                        <rect width="400" height="400" fill="#f3f4f6"/>
-                        <circle cx="200" cy="150" r="60" fill="#d1d5db"/>
-                        <circle cx="200" cy="320" r="100" fill="#d1d5db"/>
-                        <text x="200" y="380" text-anchor="middle" font-family="Arial" font-size="20" fill="#6b7280">
-                          ${member.name
-                            .split(' ')
-                            .map((n: string) => n[0])
-                            .join('')}
-                        </text>
-                      </svg>
-                    `)}`
-                  }
-                }}
-              />
-
-              {/* Floating emojis around the photo */}
-              {memberEmojis.map((emoji, idx) => (
-                <motion.div
-                  key={idx}
-                  className="absolute text-lg md:text-2xl select-none z-10 hidden sm:block"
-                  style={{
-                    left:
-                      idx === 0
-                        ? '10px'
-                        : idx === 1
-                          ? 'calc(100% - 40px)'
-                          : idx === 2
-                            ? '10px'
-                            : 'calc(100% - 40px)',
-                    top:
-                      idx === 0
-                        ? '10px'
-                        : idx === 1
-                          ? '10px'
-                          : idx === 2
-                            ? 'calc(100% - 40px)'
-                            : 'calc(100% - 40px)',
-                  }}
-                  animate={{
-                    y: [0, -10, 0],
-                    x: [0, 5, -5, 0],
-                    rotate: [0, 10, -10, 0],
-                    scale: [1, 1.2, 0.8, 1],
-                  }}
-                  transition={{
-                    duration: 2 + idx * 0.3,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: idx * 0.2,
-                  }}
-                >
-                  {emoji}
-                </motion.div>
-              ))}
-
-              {/* Name overlay on photo */}
-              <div className="absolute bottom-0 left-0 right-0 p-2 md:p-3 bg-gradient-to-t from-black/70 to-transparent rounded-b-lg">
-                <h3 className="font-display text-white text-sm md:text-lg font-bold leading-tight">
-                  {member.name}
-                </h3>
-                <Badge className="font-display mt-0.5 md:mt-1 text-xs leading-5" variant="secondary">
-                  {member.role}
-                </Badge>
-              </div>
-            </div>
-
-            {/* Description - hide on small mobile */}
-            <div className="mb-2 md:mb-3 hidden sm:block">
-              <p className="font-display text-muted-foreground text-xs leading-relaxed line-clamp-2 md:line-clamp-3">
-                {member.description ||
-                  `${member.name} is a valued member of the Phala Network team, contributing to our mission of building the future of confidential computing.`}
-              </p>
-            </div>
-
-            {/* Social Links - with stopPropagation to prevent card flip */}
-            <div
-              className="flex gap-1 md:gap-2 justify-center flex-wrap"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {member.github && (
-                <Button size="sm" variant="outline" asChild>
-                  <a
-                    href={`https://github.com/${member.github}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Github className="h-3 w-3" />
-                  </a>
-                </Button>
-              )}
-              {member.linkedin && (
-                <Button size="sm" variant="outline" asChild>
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Linkedin className="h-3 w-3" />
-                  </a>
-                </Button>
-              )}
-              {member.twitter && (
-                <Button size="sm" variant="outline" asChild>
-                  <a
-                    href={member.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Twitter className="h-3 w-3" />
-                  </a>
-                </Button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    </motion.div>
-  )
+const teamPhotos: Record<string, string> = {
+  'doyle-guo': '/team/doyle-guo/teamxudong.png',
+  'steven-liu': '/team/steven-liu/teamsteven.png',
+  lee: '/team/lee/teamlee.png',
+  'maggie-liu': '/team/maggie-liu/teammaggie.png',
+  'shanyu-juneja': '/team/shanyu-juneja/teamshanyu.png',
+  kinsley: '/team/kinsley/teamkingsley.png',
+  'zoe-meckbach': '/team/zoe-meckbach/teamzoe.png',
+  'zoé-meckbach': '/team/zoe-meckbach/teamzoe.png',
+  'xiaolu-huang': '/team/xiaolu-huang/teamxiaolu.png',
+  'joshua-waller': '/team/joshua-waller/teamjoshua.png',
+  'dylan-kawalec': '/team/dylan-kawalec/teamdylan.png',
+  'marvin-tong': '/team/marvin-tong/teammarvin.png',
+  'hang-yin': '/team/hang-yin/teamhang.jpg',
+  'kevin-wang': '/team/kevin-wang/teamkevin.png',
+  'jayson-mcquown': '/team/jayson-mcquown/teamjayson.png',
+  paco: '/team/paco/teampaco.png',
+  'hugo-quelin': '/team/hugo-quelin/teamhugo.png',
+  'shelven-zhou': '/team/shelven-zhou/teamshelven.jpeg',
+  'wenfeng-wang': '/team/wenfeng-wang/teamwenfeng.jpeg',
 }
 
-export default function About() {
+const customOrder = [
+  'Marvin Tong',
+  'Hang Yin',
+  'Zoé Meckbach',
+  'Joshua Waller',
+  'Doyle Guo',
+  'Jayson McQuown',
+  'Dylan Kawalec',
+  'Kevin Wang',
+  'Kinsley',
+  'Xiaolu Huang',
+  'Hugo Quelin',
+  'Paco',
+  'Shelven Zhou',
+  'Wenfeng Wang',
+  'Lee',
+  'Steven Liu',
+  'Maggie Liu',
+  'Shanyu Juneja',
+]
+
+const ABOUT_MANIFEST: ManifestLines = [
+  [{ text: 'Dear curious internet wanderer,', highlight: 'white' }],
+  [
+    { text: 'Welcome to Phala.', highlight: 'green', size: 'hero' },
+    { text: 'We build' },
+    { text: 'verifiable private compute.', size: 'wide' },
+  ],
+  [
+    { text: 'AI is moving into' },
+    { text: 'agents,' },
+    { text: 'model APIs,' },
+    { text: 'data jobs,' },
+    { text: 'and GPU clusters.' },
+  ],
+  [
+    { text: 'The next interface is not a page.' },
+    { text: 'It is a runtime' },
+    { text: 'making decisions' },
+    { text: 'with private context.' },
+  ],
+  [
+    { text: 'Those workloads carry prompts,' },
+    { text: 'keys,' },
+    { text: 'memory,' },
+    { text: 'weights,' },
+    { text: 'and customer data.' },
+  ],
+  [
+    { text: 'Cloud logs,' },
+    { text: 'host shells,' },
+    { text: 'API traces,' },
+    { text: 'and admin panels' },
+    { text: 'should not become the trust model.' },
+  ],
+  [
+    { text: 'Private execution', highlight: 'orange', size: 'wide' },
+    { text: 'should not mean' },
+    { text: 'trust the cloud account.' },
+  ],
+  [
+    { text: 'A result should bring' },
+    { text: 'hardware receipts', highlight: 'green', size: 'wide' },
+    { text: 'with it.' },
+  ],
+  [
+    { text: 'Proof should travel with the answer,' },
+    { text: 'not sit in a dashboard' },
+    { text: 'only the provider controls.' },
+  ],
+  [
+    { text: 'The receipt binds' },
+    { text: 'hardware,' },
+    { text: 'runtime,' },
+    { text: 'image,' },
+    { text: 'compose,' },
+    { text: 'and output.' },
+  ],
+  [
+    { text: 'It should be useful to a developer,' },
+    { text: 'an auditor,' },
+    { text: 'a user,' },
+    { text: 'and another agent.' },
+  ],
+  [
+    { text: 'We want private AI to feel normal to build,' },
+    { text: 'and difficult to fake.' },
+  ],
+  [
+    { text: 'Builders should be able to' },
+    { text: 'verify what ran', highlight: 'green', size: 'wide' },
+    { text: 'without seeing the secret.' },
+  ],
+  [
+    { text: 'That is why Phala exists:' },
+    { text: 'public proof', highlight: 'orange', size: 'wide' },
+    { text: 'for private AI.' },
+  ],
+]
+
+const starSources = [
+  ['Phala-Network', '1,263'],
+  ['Dstack-TEE/dstack', '480'],
+  ['Calculated total', '1,743'],
+] as const
+
+const milestones = [
+  {
+    year: '2018',
+    title: 'Confidential compute for Web3',
+    copy: 'The founding team starts from one premise: computation should be private without becoming unverifiable.',
+    source: 'pre-public GitHub signal',
+    stars: 0,
+    milestone: 'research direction',
+    tone: '#dcecff',
+  },
+  {
+    year: '2020',
+    title: 'TEE network goes live',
+    copy: 'Phala ships decentralized TEE infrastructure and begins turning hardware attestation into a product surface.',
+    source: 'Phala-Network + dstack',
+    stars: 105,
+    milestone: 'first open-source traction',
+    tone: '#918df0',
+  },
+  {
+    year: '2024',
+    title: 'GPU TEE and AI workloads',
+    copy: 'The work expands from CPU enclaves into private inference, GPU capacity, and applied AI deployments.',
+    source: 'Phala-Network + dstack',
+    stars: 1049,
+    milestone: 'AI infra adoption',
+    tone: '#df842a',
+  },
+  {
+    year: 'Now',
+    title: 'dstack, Phala Cloud, public proof',
+    copy: 'The current stack packages confidential runtimes, deployment tooling, and verifiable AI paths for production teams.',
+    source: 'Phala-Network + dstack',
+    stars: 1743,
+    milestone: 'verifiable private AI stack',
+    tone: '#c5ff2e',
+  },
+] as const
+
+const principles = [
+  {
+    label: 'Root of trust',
+    title: 'Proof before platform trust.',
+    copy: 'Attestation, open source runtime paths, and public evidence are the product boundary.',
+    tone: 'bg-[#070908] text-white',
+  },
+  {
+    label: 'Builder path',
+    title: 'Make confidential compute usable.',
+    copy: 'Docker apps, GPU jobs, model APIs, and agent workloads should deploy without bespoke security plumbing.',
+    tone: 'bg-[#c5ff2e] text-[#070908]',
+  },
+  {
+    label: 'Ecosystem',
+    title: 'Portable across teams and clouds.',
+    copy: 'Phala works with AI, data, GPU, and Web3 teams that need verifiable private execution.',
+    tone: 'bg-[#dcecff] text-[#13263a]',
+  },
+] as const
+
+const galleryPhotos = [
+  ['IMG_4083.jpg', 'Team offsite'],
+  ['IMG_1691.jpg', 'Product planning'],
+  ['IMG_7446.jpg', 'Builder session'],
+  ['IMG_9884.jpg', 'Conference floor'],
+] as const
+
+function getTeamPhoto(name: string) {
+  const slug = name.toLowerCase().replace(/\s+/g, '-')
+  const firstName = name.split(' ')[0].toLowerCase()
+  return teamPhotos[slug] || `/team/${slug}/team${firstName}.png`
+}
+
+function getTeamMembers(): TeamMember[] {
   const { founders, leadership, engineering, business_operations } =
     teamData.phala_team
 
-  // Custom order: marvin, hang, zoe, joshua, doyle, jayson, dylan, kevin, kinsley, xiaolu, hugo, paco...
-  const customOrder = [
-    'Marvin Tong',
-    'Hang Yin',
-    'Zoé Meckbach',
-    'Joshua Waller',
-    'Doyle Guo',
-    'Jayson McQuown',
-    'Dylan Kawalec',
-    'Kevin Wang',
-    'Kinsley',
-    'Xiaolu Huang',
-    'Hugo Quelin',
-    'Paco',
-    // Add remaining members in original order
-    'Shelven Zhou',
-    'Wenfeng Wang',
-    'Lee',
-    'Steven Liu',
-    'Maggie Liu',
-    'Shanyu Juneja',
+  const allTeam: TeamMember[] = [
+    ...founders.map((member) => ({ ...member, category: 'founders' as const })),
+    ...leadership.map((member) => ({
+      ...member,
+      category: 'leadership' as const,
+    })),
+    ...engineering.map((member) => ({
+      ...member,
+      category: 'engineering' as const,
+    })),
+    ...business_operations.map((member) => ({
+      ...member,
+      category: 'operations' as const,
+    })),
   ]
 
-  const allTeam = [
-    ...founders.map((m) => ({ ...m, category: 'founders' })),
-    ...leadership.map((m) => ({ ...m, category: 'leadership' })),
-    ...engineering.map((m) => ({ ...m, category: 'engineering' })),
-    ...business_operations.map((m) => ({ ...m, category: 'operations' })),
-  ]
-
-  // Sort team members by custom order
-  const sortedTeam = allTeam.sort((a, b) => {
+  return allTeam.sort((a, b) => {
     const indexA = customOrder.indexOf(a.name)
     const indexB = customOrder.indexOf(b.name)
-
-    // If both are in custom order, sort by index
-    if (indexA !== -1 && indexB !== -1) {
-      return indexA - indexB
-    }
-
-    // If only one is in custom order, prioritize it
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB
     if (indexA !== -1) return -1
     if (indexB !== -1) return 1
-
-    // If neither is in custom order, maintain original order
     return 0
   })
+}
+
+export default function About() {
+  const team = getTeamMembers()
 
   return (
-    <div className="min-h-screen bg-background">
-      <style jsx global>{`
-        .perspective-1000 {
-          perspective: 1000px;
-        }
-        .preserve-3d {
-          transform-style: preserve-3d;
-        }
-        .backface-hidden {
-          backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-          transform: rotateY(180deg);
-        }
-      `}</style>
-
-      {/* Hero Section - Commits History */}
-      <HeroCommits />
-
-      {/* Mission & Values Section */}
-      <PhalaMissionValues />
-
-      {/* Team Section */}
-      <section
-        id="team"
-        className="py-10 md:py-20 container mx-auto px-4 md:px-6"
-      >
-        <div className="text-center mb-8 md:mb-12">
-          <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3 md:mb-4">
-            Meet Our Team
-          </h2>
-          <p className="font-display text-base md:text-xl leading-7 text-muted-foreground mb-6 md:mb-8">
-            Click on any profile to learn more about our talented team members
-          </p>
-        </div>
-
-        {/* Team Grid - Optimized cards without empty space */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
-          {sortedTeam.map((member, index) => (
-            <TeamMemberCard
-              key={`${member.name}-${index}`}
-              member={member}
-              index={index}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Community Section */}
-      <Community6 />
-
-      {/* CTA Section */}
-      <section className="py-20 container mx-auto px-6">
-        <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-background border-primary/20">
-          <CardContent className="p-12 text-center">
-            <h2 className="font-display text-3xl font-bold leading-tight mb-4">Join Our Mission</h2>
-            <p className="font-display text-xl leading-7 text-muted-foreground mb-8 max-w-2xl mx-auto">
-              We're always looking for talented individuals who share our
-              passion for privacy, decentralization, and cutting-edge
-              technology.
-            </p>
-            <div className="flex gap-4 justify-center">
-              <Button size="lg" className="font-medium" asChild>
-                <Link href="https://www.linkedin.com/company/phala-network/jobs/">
-                  <Rocket className="mr-2 h-4 w-4" />
-                  View Open Positions
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="font-medium" asChild>
-                <Link href="mailto:hire@phala.network">
-                  <Mail className="mr-2 h-4 w-4" />
-                  Contact Us
-                </Link>
-              </Button>
+    <ExaSurface className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
+          <div className="relative mx-auto w-full max-w-[1220px] overflow-hidden border border-border bg-[#f3f5ef]">
+            <div className="pointer-events-none absolute inset-x-5 top-5 z-40 flex flex-wrap items-center justify-between gap-3 sm:inset-x-8">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center bg-primary">
+                  <Image
+                    src="/logo.svg"
+                    alt=""
+                    width={22}
+                    height={22}
+                    className="object-contain"
+                  />
+                </span>
+                <span className="font-mono text-[15px] text-[#070908]">
+                  PHALA MANIFEST
+                </span>
+              </div>
+              <p className="font-mono text-[13px] text-[#070908]/62">
+                private compute · public proof
+              </p>
             </div>
-          </CardContent>
-        </Card>
-      </section>
-    </div>
+
+            <DnaManifestSnake
+              compact
+              copyClassName="!top-[86px] !bottom-[118px]"
+              manifestLines={ABOUT_MANIFEST}
+              minHeightClass="min-h-[620px] md:min-h-[680px]"
+              snakeHome={{ x: 78, y: 56 }}
+              showCards={false}
+            />
+
+            <div className="absolute inset-x-5 bottom-4 z-40 flex flex-wrap gap-3 sm:inset-x-8">
+              <Link
+                href="https://github.com/Phala-Network"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 border border-[#070908] bg-[#070908] px-4 text-[15px] text-white transition hover:bg-primary hover:text-[#070908]"
+              >
+                <Github className="size-4" />
+                View GitHub
+              </Link>
+              <Link
+                href="#team"
+                className="inline-flex h-11 items-center gap-2 border border-[#070908]/18 bg-[#f7f8f3]/86 px-4 text-[15px] text-[#070908] transition hover:border-[#070908]"
+              >
+                Meet the team
+                <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <AboutTimeline milestones={milestones} starSources={starSources} />
+
+        <section className="border-border border-b bg-[#070908] px-5 py-12 text-white sm:px-8 lg:px-12 lg:py-16">
+          <div className="mx-auto grid w-full max-w-[1220px] gap-px border border-white/12 bg-white/12 lg:grid-cols-[minmax(0,0.98fr)_minmax(360px,0.72fr)]">
+            <div className="min-w-0 bg-[#070908] p-5 sm:p-8">
+              <p className="exa-kicker font-mono text-primary">
+                What the company is built around
+              </p>
+              <h2 className="mt-4 max-w-2xl break-words text-[34px] leading-[1] text-white md:text-[52px]">
+                A small team building the proof layer private AI needs.
+              </h2>
+              <div className="mt-8 grid gap-px bg-white/12 sm:grid-cols-2">
+                {galleryPhotos.map(([file, label], index) => (
+                  <div
+                    key={file}
+                    className={
+                      index === 0
+                        ? 'relative min-h-[300px] bg-card sm:col-span-2'
+                        : 'relative min-h-40 bg-card'
+                    }
+                  >
+                    <Image
+                      src={`/team/mission-photos/${file}`}
+                      alt={`Phala ${label.toLowerCase()}`}
+                      fill
+                      className="object-cover"
+                    />
+                    <span className="absolute left-3 top-3 bg-[#070908]/84 px-2 py-1 font-mono text-[11px] text-primary">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-px bg-white/12">
+              {principles.map((principle, index) => (
+                <div
+                  key={principle.title}
+                  className={`${principle.tone} flex min-h-56 flex-col p-6`}
+                >
+                  <p className="font-mono text-[12px] opacity-60">
+                    0{index + 1} / {principle.label}
+                  </p>
+                  <h3 className="mt-8 text-[30px] leading-[1]">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-auto pt-8 text-[15px] leading-6 opacity-80">
+                    {principle.copy}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="team"
+          className="border-border border-b px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
+        >
+          <div className="mx-auto w-full max-w-[1180px]">
+            <div className="mb-8 grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-end">
+              <div>
+                <p className="exa-kicker font-mono">Team</p>
+                <h2 className="mt-4 break-words text-[34px] leading-[1] md:text-[52px]">
+                  Operators, engineers, and ecosystem builders.
+                </h2>
+              </div>
+              <p className="max-w-xl text-[17px] leading-7 text-muted-foreground lg:justify-self-end">
+                A compact group working across research, product, engineering,
+                developer relations, sales, and community.
+              </p>
+            </div>
+
+            <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {team.map((member) => (
+                <TeamCard key={member.name} member={member} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+          <div className="mx-auto grid w-full max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[0.72fr_1.28fr]">
+            <div className="bg-primary p-6 text-[#070908] md:p-8">
+              <p className="font-mono text-[12px]">Join Phala</p>
+              <h2 className="mt-5 max-w-md text-[42px] leading-[.95] md:text-[58px]">
+                Work on private AI infrastructure.
+              </h2>
+            </div>
+            <div className="grid gap-px bg-border sm:grid-cols-2">
+              <Link
+                href="https://www.linkedin.com/company/phala-network/jobs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-44 flex-col justify-between bg-[#070908] p-6 text-white transition hover:bg-black"
+              >
+                <Rocket className="size-5 text-primary" />
+                <span className="text-[24px] leading-tight">
+                  View open roles
+                </span>
+              </Link>
+              <Link
+                href="mailto:hire@phala.network"
+                className="group flex min-h-44 flex-col justify-between bg-card p-6 transition hover:bg-[#f7f8f3]"
+              >
+                <Mail className="size-5 text-foreground" />
+                <span className="text-[24px] leading-tight">
+                  Contact hiring
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </ExaSurface>
+  )
+}
+
+function TeamCard({ member }: { member: TeamMember }) {
+  return (
+    <article className="group bg-card p-4 transition hover:bg-[#f7f8f3]">
+      <div className="relative aspect-[4/4.6] overflow-hidden border border-border bg-[#f7f8f3]">
+        <Image
+          src={getTeamPhoto(member.name)}
+          alt={member.name}
+          fill
+          className="object-cover transition duration-500 group-hover:scale-[1.02]"
+        />
+      </div>
+      <div className="mt-4 border-border border-t pt-4">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="text-[22px] leading-tight">{member.name}</h3>
+            <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+              {member.role}
+            </p>
+          </div>
+          <div className="flex shrink-0 gap-1">
+            {member.github ? (
+              <SocialLink
+                href={`https://github.com/${member.github}`}
+                label={`${member.name} GitHub`}
+                icon={<Github className="size-3.5" />}
+              />
+            ) : null}
+            {member.linkedin ? (
+              <SocialLink
+                href={member.linkedin}
+                label={`${member.name} LinkedIn`}
+                icon={<Linkedin className="size-3.5" />}
+              />
+            ) : null}
+            {member.twitter ? (
+              <SocialLink
+                href={member.twitter}
+                label={`${member.name} X`}
+                icon={<Twitter className="size-3.5" />}
+              />
+            ) : null}
+          </div>
+        </div>
+        {member.description ? (
+          <p className="mt-4 line-clamp-3 text-[13px] leading-5 text-muted-foreground">
+            {member.description}
+          </p>
+        ) : null}
+      </div>
+    </article>
+  )
+}
+
+function SocialLink({
+  href,
+  label,
+  icon,
+}: {
+  href: string
+  label: string
+  icon: ReactNode
+}) {
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex size-8 items-center justify-center border border-border bg-card transition hover:border-foreground hover:bg-primary"
+    >
+      {icon}
+    </Link>
   )
 }

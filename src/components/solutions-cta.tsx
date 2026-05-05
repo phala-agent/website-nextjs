@@ -35,20 +35,12 @@ const solutions: Solution[] = [
     icon: ShieldCheck,
   },
   {
-    title: 'Fine-Tuned Models',
+    title: 'Private Training',
     description:
-      'Fine-tune and deploy private models without leaking proprietary data.',
-    href: '/solutions/fine-tuned-models',
-    proof: 'weights and data protected',
+      'Fine-tune for one customer or co-train across silos with multi-sig key release.',
+    href: '/solutions/private-training',
+    proof: 'datasets and weights protected',
     icon: FileCode2,
-  },
-  {
-    title: 'Confidential Training',
-    description:
-      'Train on sensitive data with hardware-backed privacy and proof.',
-    href: '/solutions/confidential-training',
-    proof: 'training jobs attested',
-    icon: Dumbbell,
   },
   {
     title: 'AI Agents',

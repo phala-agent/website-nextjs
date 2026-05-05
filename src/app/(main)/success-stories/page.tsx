@@ -1,15 +1,9 @@
+import { ArrowUpRight, FileText, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { successStories } from '@/data/success-stories-data'
 import { makeDescription, makeTitle } from '@/lib/seo'
 
@@ -62,48 +56,99 @@ export default function SuccessStoriesPage() {
   }
 
   return (
-    <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }}
-      />
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <script type="application/ld+json">
+        {JSON.stringify(collectionPageJsonLd)}
+      </script>
 
-      <section className="py-12 w-full max-w-md md:max-w-3xl xl:max-w-(--breakpoint-xl) px-4 md:px-6 mx-auto">
-        <div className="mb-8 md:mb-16">
-          <div className="flex flex-col gap-4 max-w-4xl">
-            {/* Breadcrumb */}
-            <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link href="/">Home</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Success Stories</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_420px]">
+            <div className="bg-background p-6 sm:p-8 lg:p-10">
+              <div className="exa-kicker mb-6 font-mono uppercase tracking-[.08em]">
+                Success stories
+              </div>
+              <h1 className="exa-hero-claim max-w-4xl text-balance">
+                Proof-backed private AI in production.
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                Case studies for teams that need private model calls, governed
+                data paths, and evidence that survives the vendor dashboard.
+              </p>
+            </div>
 
-          <h1 className="text-3xl font-semibold md:text-4xl">
-            Real-World Success Stories
-          </h1>
-          <p className="text-muted-foreground font-medium text-lg md:text-xl">
-            Discover how leading companies are leveraging Phala's confidential
-            AI to build exceptional digital experiences while maintaining
-            complete data privacy and regulatory compliance.
-          </p>
-        </div>
-      </div>
+            <div className="grid bg-[#070908] text-white sm:grid-cols-3 lg:grid-cols-1">
+              {[
+                ['05', 'field reports'],
+                ['03', 'regulated sectors'],
+                ['PDF', 'evidence packs'],
+              ].map(([value, label]) => (
+                <div
+                  key={label}
+                  className="border-white/14 border-b p-6 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-r-0"
+                >
+                  <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
+                    {label}
+                  </div>
+                  <div className="font-display mt-4 text-5xl leading-none">
+                    {value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-        {successStories.map((story) => (
-          <SuccessStoryCard key={story.id} story={story} />
-        ))}
-      </div>
-    </section>
-    </>
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border md:grid-cols-2">
+            <div className="flex items-start gap-4 bg-background p-5">
+              <ShieldCheck className="mt-1 size-5 shrink-0 text-primary" />
+              <div>
+                <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground">
+                  What to look for
+                </div>
+                <p className="mt-2 text-lg leading-snug">
+                  Workloads where privacy, compliance, and verifiable execution
+                  are buying criteria.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/contact"
+              className="group flex items-center justify-between gap-6 bg-background p-5 transition hover:bg-primary"
+            >
+              <div className="flex items-start gap-4">
+                <FileText className="mt-1 size-5 shrink-0" />
+                <div>
+                  <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground group-hover:text-[#070908]/62">
+                    Bring your case
+                  </div>
+                  <p className="mt-2 text-lg leading-snug">
+                    Map your private compute path with Phala.
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="size-5 shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+          </div>
+        </section>
+
+        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+          <div className="mx-auto max-w-[1220px]">
+            <div className="mb-6 flex items-end justify-between gap-6">
+              <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                Reports
+              </h2>
+              <div className="hidden h-px flex-1 bg-border sm:block" />
+            </div>
+            <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {successStories.map((story) => (
+                <SuccessStoryCard key={story.id} story={story} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+    </ExaSurface>
   )
 }

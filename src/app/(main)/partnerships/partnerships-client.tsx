@@ -10,21 +10,33 @@ interface PartnershipsClientProps {
   partnersData: PartnerItem[]
 }
 
+const priorityTags = ['AI', 'GPU', 'Data', 'Agent', 'Security', 'Blockchain']
+
 export default function PartnershipsClient({
   partnersData,
 }: PartnershipsClientProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 
-  // Get all unique tags from items
   const allTags = useMemo(() => {
     const tagSet = new Set<string>()
     partnersData.forEach((item) => {
-      item.tags.forEach((tag) => tagSet.add(tag))
+      item.tags.forEach((tag) => {
+        tagSet.add(tag)
+      })
     })
-    return Array.from(tagSet).sort()
+    return Array.from(tagSet).sort((a, b) => {
+      const aPriority = priorityTags.indexOf(a)
+      const bPriority = priorityTags.indexOf(b)
+      if (aPriority !== -1 || bPriority !== -1) {
+        return (
+          (aPriority === -1 ? 999 : aPriority) -
+          (bPriority === -1 ? 999 : bPriority)
+        )
+      }
+      return a.localeCompare(b)
+    })
   }, [partnersData])
 
-  // Filter items based on selected tags
   const filteredItems = useMemo(() => {
     if (selectedTags.length === 0) return partnersData
     return partnersData.filter((item) =>
@@ -38,25 +50,26 @@ export default function PartnershipsClient({
     )
   }
 
-  const handleClearAll = () => {
-    setSelectedTags([])
-  }
-
   return (
-    <>
-      {/* Tag Filter - Centered */}
-      <div className="mb-8 md:mb-14 lg:mb-16">
+    <div className="grid gap-8">
+      <div className="grid gap-5 lg:grid-cols-[320px_1fr] lg:items-end">
+        <div>
+          <p className="exa-kicker font-mono">Partner directory</p>
+          <h2 className="exa-section-title mt-4">
+            Filter by the work they make possible.
+          </h2>
+        </div>
         <PartnerTagFilter
           allTags={allTags}
           selectedTags={selectedTags}
           onTagToggle={handleTagToggle}
-          onClearAll={handleClearAll}
+          onClearAll={() => setSelectedTags([])}
           filteredCount={filteredItems.length}
           totalCount={partnersData.length}
         />
       </div>
 
       <PartnersGrid filteredItems={filteredItems} />
-    </>
+    </div>
   )
 }

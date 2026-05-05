@@ -2,14 +2,10 @@
 
 import { RefreshCcw } from 'lucide-react'
 import { useState, useTransition } from 'react'
-import Link from 'next/link'
-import { format } from 'date-fns'
 
-import { Badge } from '@/components/ui/badge'
+import PostCard from '@/components/post-card'
 import { Button } from '@/components/ui/button'
-import { CdnImage } from '@/components/ui/cdn-image'
 import { getLearnArticles } from '@/lib/actions/learn'
-import { buildCoverUrl } from '@/lib/image-url'
 import type { ParsedListPage } from '@/lib/notion-client'
 import { cn } from '@/lib/utils'
 
@@ -45,56 +41,26 @@ export default function LearnTagClient({
   return (
     <>
       {pages.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 border-border border-t border-l sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
-            <Link
-              key={page.id}
-              href={`/learn/${page.slug}`}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-background transition-all hover:shadow-lg hover:border-primary/50"
-            >
-              <div className="aspect-video overflow-hidden">
-                <CdnImage
-                  src={buildCoverUrl(page.id, page.lastEditedTime)}
-                  alt={page.title}
-                  width={1744}
-                  height={974}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
-                  {page.tags.slice(0, 2).map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
-                  {page.publishedDate && (
-                    <span suppressHydrationWarning className="ml-auto">
-                      {format(new Date(page.publishedDate), 'MMM dd, yyyy')}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mb-2 text-xl font-bold leading-tight group-hover:text-primary transition-colors line-clamp-2">
-                  {page.title}
-                </h3>
-              </div>
-            </Link>
+            <PostCard key={page.id} page={page} basePath="/learn" />
           ))}
         </div>
       ) : (
-        <div className="mt-8">
-          <p className="font-bold text-center text-gray-600">
+        <div className="border border-border bg-background p-8">
+          <p className="text-center text-muted-foreground">
             No articles found for this tag.
           </p>
         </div>
       )}
-      <div
-        className={cn('pt-20 pb-10 w-full flex items-center justify-center')}
-      >
+      <div className={cn('flex w-full items-center justify-center pt-10 pb-4')}>
         {cursor ? (
           <Button
             variant="outline"
-            className={cn(isPending ? 'opacity-75' : null)}
+            className={cn(
+              'rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-primary hover:text-[#070908]',
+              isPending ? 'opacity-75' : null,
+            )}
             onClick={loadMore}
             disabled={isPending}
           >

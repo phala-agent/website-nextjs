@@ -4,13 +4,14 @@
 // One ConfidentialAICard wrapper, eight node renderers, one animated edge,
 // step-by-step controls. Each card file contributes only data.
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ReactFlow,
   Background,
   BackgroundVariant,
   ReactFlowProvider,
   useReactFlow,
+  useNodesInitialized,
   Handle,
   Position,
   type NodeProps,
@@ -36,6 +37,8 @@ export interface DemoEdge {
   target: string
   color: string
   sourceHandle?: string
+  targetHandle?: string
+  dashed?: boolean
 }
 export interface DemoStep {
   id: string
@@ -53,7 +56,7 @@ export interface DemoData {
   label: string
   title: string
   subtitle: string
-  accentColor: 'cyan' | 'violet' | 'sky' | 'orange'
+  accentColor: 'cyan' | 'violet' | 'sky' | 'orange' | 'phalaBlue'
   steps: DemoStep[]
   graph: {
     protected: { nodes: DemoNode[]; edges: DemoEdge[] }
@@ -67,26 +70,28 @@ export const ACCENT: Record<
   string,
   { ring: string; soft: string; text: string }
 > = {
-  cyan: { ring: '#22d3ee', soft: 'rgba(34,211,238,0.12)', text: '#67e8f9' },
-  violet: { ring: '#a78bfa', soft: 'rgba(167,139,250,0.12)', text: '#c4b5fd' },
-  sky: { ring: '#38bdf8', soft: 'rgba(56,189,248,0.12)', text: '#7dd3fc' },
-  orange: { ring: '#fb923c', soft: 'rgba(251,146,60,0.12)', text: '#fdba74' },
+  cyan: { ring: '#06b6d4', soft: 'rgb(6 182 212 / 0.10)', text: '#0891b2' },
+  violet: { ring: '#8b5cf6', soft: 'rgb(139 92 246 / 0.10)', text: '#7c3aed' },
+  sky: { ring: '#0ea5e9', soft: 'rgb(14 165 233 / 0.10)', text: '#0284c7' },
+  orange: { ring: '#f97316', soft: 'rgb(249 115 22 / 0.10)', text: '#ea580c' },
+  // Matches landing page GPU/performance section (phala-blue scale)
+  phalaBlue: { ring: '#8b9fe0', soft: 'rgb(139 159 224 / 0.18)', text: '#6b80cc' },
 }
 
 // ===== Telemetry bar =====
 function TelemetryBar({ label, value }: { label: string; value: number }) {
   const pct = Math.round(value)
-  const color = pct > 85 ? '#f87171' : pct > 60 ? '#58a6ff' : '#34d399'
+  const color = pct > 85 ? '#dc2626' : pct > 60 ? '#0284c7' : '#059669'
   return (
     <div className="flex items-center gap-2">
-      <span className="w-7 text-[10px] font-mono text-[#777]">{label}</span>
-      <div className="flex-1 h-1 rounded-full bg-[#222] overflow-hidden">
+      <span className="w-7 text-[10px] font-mono text-muted-foreground">{label}</span>
+      <div className="flex-1 h-1 rounded-full bg-muted overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{ width: `${pct}%`, background: color }}
         />
       </div>
-      <span className="w-7 text-right text-[10px] font-mono text-[#777]">
+      <span className="w-7 text-right text-[10px] font-mono text-muted-foreground">
         {pct}%
       </span>
     </div>
@@ -104,8 +109,8 @@ function CVMShell({
   if (!isProtected) return <>{children}</>
   return (
     <div className="relative">
-      <div className="absolute -inset-2 rounded-2xl border border-dashed border-emerald-500/30 pointer-events-none" />
-      <div className="absolute -top-2.5 left-2 px-1.5 bg-[#0a0a0a] flex items-center gap-1 text-[9px] font-mono uppercase tracking-wider text-emerald-400/80">
+      <div className="absolute -inset-2 rounded-[2px] border border-dashed border-emerald-500/30 pointer-events-none" />
+      <div className="absolute -top-2.5 left-2 px-1.5 bg-background flex items-center gap-1 text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400/80">
         <svg
           width="9"
           height="9"
@@ -131,12 +136,12 @@ function CVMShell({
 function ClientNode({ data }: FlowNodeProps) {
   return (
     <div
-      className={`bg-[#1a1a1a] border rounded-xl p-3 w-[170px] text-[#d4d4d4] ${data.verifier ? 'border-emerald-500/30' : 'border-[#262626]'}`}
+      className={`bg-card border rounded-[2px] p-3 w-[170px] text-foreground ${data.verifier ? 'border-emerald-500/30' : 'border-border'}`}
     >
       <Handle
         type="source"
         position={Position.Right}
-        className="!bg-[#777] !w-1.5 !h-1.5 !border-0"
+        className="!bg-muted-foreground !w-1.5 !h-1.5 !border-0"
       />
       <Handle
         id="receipt-in"
@@ -152,9 +157,15 @@ function ClientNode({ data }: FlowNodeProps) {
           className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
         />
       )}
+      <Handle
+        id="verify-out"
+        type="source"
+        position={Position.Bottom}
+        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+      />
       <div className="flex items-center gap-2 mb-1.5">
         <svg
-          className="w-3.5 h-3.5 text-[#777]"
+          className="w-3.5 h-3.5 text-muted-foreground"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -168,8 +179,8 @@ function ClientNode({ data }: FlowNodeProps) {
         </svg>
         <span className="text-sm font-medium">{data.label ?? 'Client'}</span>
       </div>
-      <div className="text-[11px] text-[#777] mb-1.5">
-        <span className="text-[#d4d4d4] font-mono">{data.activeRequests}</span>{' '}
+      <div className="text-[11px] text-muted-foreground mb-1.5">
+        <span className="text-foreground font-mono">{data.activeRequests}</span>{' '}
         requests
       </div>
       {data.verifier && (
@@ -177,7 +188,7 @@ function ClientNode({ data }: FlowNodeProps) {
           {['dcap-qvl', 'on-chain', 'verify'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 rounded bg-emerald-950/30 text-emerald-400/70 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono"
             >
               {t}
             </span>
@@ -191,7 +202,7 @@ function ClientNode({ data }: FlowNodeProps) {
 function KMSNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={true}>
-      <div className="bg-[#1a1a1a] border border-emerald-500/40 rounded-xl p-3 w-[200px]">
+      <div className="bg-card border border-emerald-500/40 rounded-[2px] p-3 w-[200px]">
         <Handle
           type="target"
           position={Position.Bottom}
@@ -206,7 +217,7 @@ function KMSNode({ data }: FlowNodeProps) {
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-1.5">
             <svg
-              className="w-3.5 h-3.5 text-emerald-400"
+              className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -218,24 +229,24 @@ function KMSNode({ data }: FlowNodeProps) {
                 d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
               />
             </svg>
-            <span className="text-sm font-medium text-[#d4d4d4]">
+            <span className="text-sm font-medium text-foreground">
               {data.label || 'dstack-kms'}
             </span>
           </div>
-          <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-400">
+          <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Root of Trust
           </span>
         </div>
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">TDX quotes verified</span>
-            <span className="text-emerald-400 font-mono">
+            <span className="text-muted-foreground">TDX quotes verified</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-mono">
               {data.attestedCount}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">App keys derived</span>
-            <span className="text-emerald-400 font-mono">
+            <span className="text-muted-foreground">App keys derived</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-mono">
               {data.keysDistributed}
             </span>
           </div>
@@ -244,7 +255,7 @@ function KMSNode({ data }: FlowNodeProps) {
           {['dcap-qvl', 'On-chain', 'RA-TLS'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 rounded bg-emerald-950/30 text-emerald-400/70 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono"
             >
               {t}
             </span>
@@ -258,7 +269,7 @@ function KMSNode({ data }: FlowNodeProps) {
 function GatewayNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={true}>
-      <div className="bg-[#1a1a1a] border border-sky-500/40 rounded-xl p-3 w-[190px]">
+      <div className="bg-card border border-sky-500/40 rounded-[2px] p-3 w-[190px]">
         <Handle
           type="target"
           position={Position.Left}
@@ -277,7 +288,7 @@ function GatewayNode({ data }: FlowNodeProps) {
         />
         <div className="flex items-center gap-1.5 mb-2">
           <svg
-            className="w-3.5 h-3.5 text-sky-400"
+            className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -289,33 +300,35 @@ function GatewayNode({ data }: FlowNodeProps) {
               d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
             />
           </svg>
-          <span className="text-sm font-medium text-[#d4d4d4]">
+          <span className="text-sm font-medium text-foreground">
             dstack-gateway
           </span>
         </div>
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">TDX quote</span>
-            <span className="text-sky-400 font-mono">
+            <span className="text-muted-foreground">TDX quote</span>
+            <span className="text-sky-600 dark:text-sky-400 font-mono">
               {data.attestationVerified ? 'Verified' : 'Pending'}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">RA-TLS</span>
-            <span className="text-sky-400 font-mono">
+            <span className="text-muted-foreground">RA-TLS</span>
+            <span className="text-sky-600 dark:text-sky-400 font-mono">
               {data.raTlsBound ? 'Bound' : '—'}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">TLS term.</span>
-            <span className="text-[#58a6ff] font-mono">Inside CVM</span>
+            <span className="text-muted-foreground">TLS term.</span>
+            <span className="text-sky-700 dark:text-sky-300 font-mono">
+              Inside CVM
+            </span>
           </div>
         </div>
         <div className="flex gap-1 mt-2">
           {['ACME', 'RA-TLS', 'mTLS'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 rounded bg-sky-950/30 text-sky-400/70 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-300 font-mono"
             >
               {t}
             </span>
@@ -331,7 +344,7 @@ function CVMNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={protectedNode}>
       <div
-        className={`bg-[#1a1a1a] border rounded-xl p-3 w-[210px] ${protectedNode ? 'border-[#262626]' : 'border-red-500/30 bg-red-950/20'}`}
+        className={`bg-card border rounded-[2px] p-3 w-[210px] ${protectedNode ? 'border-border' : 'border-red-500/30 bg-red-500/10'}`}
         style={
           protectedNode
             ? {}
@@ -344,7 +357,7 @@ function CVMNode({ data }: FlowNodeProps) {
         <Handle
           type="target"
           position={Position.Left}
-          className="!bg-[#58a6ff] !w-1.5 !h-1.5 !border-0"
+          className="!bg-sky-500 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           id="telemetry"
@@ -371,15 +384,15 @@ function CVMNode({ data }: FlowNodeProps) {
             <div
               className={`w-1.5 h-1.5 rounded-full ${data.status === 'processing' ? 'bg-emerald-400 animate-pulse' : 'bg-emerald-400'}`}
             />
-            <span className="text-sm font-medium text-[#d4d4d4]">
+            <span className="text-sm font-medium text-foreground">
               {data.label || `App CVM ${data.id?.replace('cvm-', '')}`}
             </span>
           </div>
-          <span className="text-[10px] font-mono uppercase text-emerald-400">
+          <span className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400">
             {data.status}
           </span>
         </div>
-        <div className="text-[11px] text-[#777] font-mono mb-2">
+        <div className="text-[11px] text-muted-foreground font-mono mb-2">
           {data.modelLoaded}
         </div>
         <div className="space-y-0.5 mb-2">
@@ -387,9 +400,9 @@ function CVMNode({ data }: FlowNodeProps) {
           <TelemetryBar label="GPU" value={data.telemetry?.gpu ?? 0} />
           <TelemetryBar label="MEM" value={data.telemetry?.mem ?? 0} />
         </div>
-        <div className="flex justify-between text-[10px] text-[#777]">
+        <div className="flex justify-between text-[10px] text-muted-foreground">
           <span className="font-mono">{data.computeBadge ?? 'TDX + H100'}</span>
-          <span className={protectedNode ? '' : 'text-red-400 font-medium'}>
+          <span className={protectedNode ? '' : 'text-red-700 dark:text-red-400 font-medium'}>
             {protectedNode ? 'Attested' : 'Unattested'}
           </span>
         </div>
@@ -401,7 +414,7 @@ function CVMNode({ data }: FlowNodeProps) {
 function ModelRegistryNode({ data }: FlowNodeProps) {
   return (
     <div
-      className={`border rounded-xl p-3 w-[180px] ${data.encrypted ? 'bg-[#1a1a1a] border-violet-500/40' : 'bg-red-950/20 border-red-500/30'}`}
+      className={`border rounded-[2px] p-3 w-[180px] ${data.encrypted ? 'bg-card border-violet-500/40' : 'bg-red-500/10 border-red-500/30'}`}
     >
       <Handle
         type="source"
@@ -410,7 +423,7 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
       />
       <div className="flex items-center gap-1.5 mb-2">
         <svg
-          className="w-3.5 h-3.5 text-violet-400"
+          className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -422,21 +435,21 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
             d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
           />
         </svg>
-        <span className="text-sm font-medium text-[#d4d4d4]">
+        <span className="text-sm font-medium text-foreground">
           Model Registry
         </span>
       </div>
       <div className="space-y-1">
         <div className="flex justify-between text-[11px]">
-          <span className="text-[#777]">Model</span>
-          <span className="text-[#d4d4d4] font-mono text-[10px]">
+          <span className="text-muted-foreground">Model</span>
+          <span className="text-foreground font-mono text-[10px]">
             {data.modelName}
           </span>
         </div>
         <div className="flex justify-between text-[11px]">
-          <span className="text-[#777]">Weights</span>
+          <span className="text-muted-foreground">Weights</span>
           <span
-            className={`font-mono text-[10px] ${data.encrypted ? 'text-violet-400' : 'text-red-400 font-medium'}`}
+            className={`font-mono text-[10px] ${data.encrypted ? 'text-violet-600 dark:text-violet-400' : 'text-red-700 dark:text-red-400 font-medium'}`}
           >
             {data.encrypted ? 'Sealed (KMS-DEK)' : 'Plaintext'}
           </span>
@@ -447,14 +460,14 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
           {['AES-256', 'KMS-wrapped', 'Versioned'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 rounded bg-violet-950/30 text-violet-400/70 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-violet-500/10 text-violet-700 dark:text-violet-300 font-mono"
             >
               {t}
             </span>
           ))}
         </div>
       ) : (
-        <div className="text-[10px] text-red-400 mt-2">Stored unencrypted</div>
+        <div className="text-[10px] text-red-700 dark:text-red-400 mt-2">Stored unencrypted</div>
       )}
     </div>
   )
@@ -462,15 +475,15 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
 
 function DataSourceNode({ data }: FlowNodeProps) {
   return (
-    <div className="bg-[#1a1a1a] border border-sky-500/40 rounded-xl p-3 w-[180px]">
+    <div className="bg-card border border-phala-blue-400/50 rounded-[2px] p-3 w-[180px]">
       <Handle
         type="source"
         position={Position.Right}
-        className="!bg-sky-400 !w-1.5 !h-1.5 !border-0"
+        className="!bg-phala-blue-400 !w-1.5 !h-1.5 !border-0"
       />
       <div className="flex items-center gap-1.5 mb-2">
         <svg
-          className="w-3.5 h-3.5 text-sky-400"
+          className="w-3.5 h-3.5 text-phala-blue-500"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -482,20 +495,20 @@ function DataSourceNode({ data }: FlowNodeProps) {
             d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
           />
         </svg>
-        <span className="text-sm font-medium text-[#d4d4d4]">
+        <span className="text-sm font-medium text-foreground">
           {data.label || 'Data Source'}
         </span>
       </div>
       <div className="space-y-1">
         <div className="flex justify-between text-[11px]">
-          <span className="text-[#777]">Type</span>
-          <span className="text-[#d4d4d4] font-mono text-[10px]">
+          <span className="text-muted-foreground">Type</span>
+          <span className="text-foreground font-mono text-[10px]">
             {data.dataType}
           </span>
         </div>
         <div className="flex justify-between text-[11px]">
-          <span className="text-[#777]">Records</span>
-          <span className="text-[#d4d4d4] font-mono text-[10px]">
+          <span className="text-muted-foreground">Records</span>
+          <span className="text-foreground font-mono text-[10px]">
             {data.recordCount}
           </span>
         </div>
@@ -504,7 +517,7 @@ function DataSourceNode({ data }: FlowNodeProps) {
         {(data.tags ?? ['Sealed', 'Audited', 'GDPR']).map((t: string) => (
           <span
             key={t}
-            className="text-[9px] px-1 py-0.5 rounded bg-sky-950/30 text-sky-400/70 font-mono"
+            className="text-[9px] px-1 py-0.5 bg-phala-blue-300/20 text-phala-blue-500 font-mono"
           >
             {t}
           </span>
@@ -517,7 +530,7 @@ function DataSourceNode({ data }: FlowNodeProps) {
 function AgentNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={true}>
-      <div className="bg-[#1a1a1a] border border-orange-500/40 rounded-xl p-3 w-[180px]">
+      <div className="bg-card border border-orange-500/40 rounded-[2px] p-3 w-[180px]">
         <Handle
           type="target"
           position={Position.Left}
@@ -537,7 +550,7 @@ function AgentNode({ data }: FlowNodeProps) {
         <div className="flex items-center gap-1.5 mb-2">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <svg
-            className="w-3.5 h-3.5 text-orange-400"
+            className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -549,20 +562,20 @@ function AgentNode({ data }: FlowNodeProps) {
               d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
             />
           </svg>
-          <span className="text-sm font-medium text-[#d4d4d4]">
+          <span className="text-sm font-medium text-foreground">
             {data.agentName}
           </span>
         </div>
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">Status</span>
-            <span className="text-emerald-400 font-mono text-[10px] uppercase">
+            <span className="text-muted-foreground">Status</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[10px] uppercase">
               {data.status}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">Credentials</span>
-            <span className="text-orange-400 font-mono text-[10px]">
+            <span className="text-muted-foreground">Credentials</span>
+            <span className="text-orange-600 dark:text-orange-400 font-mono text-[10px]">
               {data.credentials} sealed
             </span>
           </div>
@@ -571,7 +584,7 @@ function AgentNode({ data }: FlowNodeProps) {
           {['CVM', 'RA-TLS', 'Scoped'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 rounded bg-orange-950/30 text-orange-400/70 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-orange-500/10 text-orange-700 dark:text-orange-300 font-mono"
             >
               {t}
             </span>
@@ -586,7 +599,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
   const multiSig = data.mode === 'multiSig'
   const owners: { name: string; approved: boolean }[] = data.owners ?? []
   return (
-    <div className="bg-[#1a1a1a] border border-amber-500/40 rounded-xl p-3 w-[210px]">
+    <div className="bg-card border border-amber-500/40 rounded-[2px] p-3 w-[210px]">
       <Handle
         type="target"
         position={Position.Top}
@@ -601,7 +614,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <svg
-            className="w-3.5 h-3.5 text-amber-400"
+            className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -613,17 +626,17 @@ function PolicyContractNode({ data }: FlowNodeProps) {
               d="M9 12l2 2 4-4M5 12a7 7 0 1014 0 7 7 0 00-14 0z"
             />
           </svg>
-          <span className="text-sm font-medium text-[#d4d4d4]">
+          <span className="text-sm font-medium text-foreground">
             {multiSig ? 'DstackApp.sol' : 'On-chain Policy'}
           </span>
         </div>
-        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-400">
+        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">
           {multiSig ? 'Multi-sig' : 'Ethereum'}
         </span>
       </div>
       {multiSig ? (
         <div className="space-y-1">
-          <div className="text-[10px] text-[#888] font-mono mb-1">
+          <div className="text-[10px] text-muted-foreground font-mono mb-1">
             Owner = multi-sig · {owners.filter((o) => o.approved).length}/
             {owners.length} approved
           </div>
@@ -632,9 +645,9 @@ function PolicyContractNode({ data }: FlowNodeProps) {
               key={o.name}
               className="flex items-center justify-between text-[11px]"
             >
-              <span className="text-[#777] font-mono">{o.name}</span>
+              <span className="text-muted-foreground font-mono">{o.name}</span>
               <span
-                className={`font-mono text-[10px] ${o.approved ? 'text-emerald-400' : 'text-[#555]'}`}
+                className={`font-mono text-[10px] ${o.approved ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground/60'}`}
               >
                 {o.approved ? '✓ approved' : '— pending'}
               </span>
@@ -644,14 +657,14 @@ function PolicyContractNode({ data }: FlowNodeProps) {
       ) : (
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">DstackKms.sol</span>
-            <span className="text-amber-400 font-mono">
+            <span className="text-muted-foreground">DstackKms.sol</span>
+            <span className="text-amber-600 dark:text-amber-400 font-mono">
               {data.osImages ?? 1}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
-            <span className="text-[#777]">DstackApp.sol</span>
-            <span className="text-amber-400 font-mono">{data.apps ?? 1}</span>
+            <span className="text-muted-foreground">DstackApp.sol</span>
+            <span className="text-amber-600 dark:text-amber-400 font-mono">{data.apps ?? 1}</span>
           </div>
         </div>
       )}
@@ -662,7 +675,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
         ).map((t) => (
           <span
             key={t}
-            className="text-[9px] px-1 py-0.5 rounded bg-amber-950/30 text-amber-400/70 font-mono"
+            className="text-[9px] px-1 py-0.5 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono"
           >
             {t}
           </span>
@@ -674,7 +687,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
 
 function SignedArtifactNode({ data }: FlowNodeProps) {
   return (
-    <div className="bg-[#1a1a1a] border border-amber-500/40 rounded-xl p-3 w-[200px]">
+    <div className="bg-card border border-amber-500/40 rounded-[2px] p-3 w-[200px]">
       <Handle
         type="target"
         position={Position.Left}
@@ -683,7 +696,7 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <svg
-            className="w-3.5 h-3.5 text-amber-400"
+            className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -695,19 +708,19 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
-          <span className="text-sm font-medium text-[#d4d4d4]">
+          <span className="text-sm font-medium text-foreground">
             {data.label || 'Signed Artifact'}
           </span>
         </div>
-        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-400">
+        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">
           Signed
         </span>
       </div>
       <div className="space-y-1">
         {(data.fields ?? []).map((f: { k: string; v: string }) => (
           <div key={f.k} className="flex justify-between text-[11px]">
-            <span className="text-[#777]">{f.k}</span>
-            <span className="text-[#d4d4d4] font-mono text-[10px]">{f.v}</span>
+            <span className="text-muted-foreground">{f.k}</span>
+            <span className="text-foreground font-mono text-[10px]">{f.v}</span>
           </div>
         ))}
       </div>
@@ -715,7 +728,7 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
         {(data.tags ?? ['Sign RPC', 'app-key', 'TDX root']).map((t: string) => (
           <span
             key={t}
-            className="text-[9px] px-1 py-0.5 rounded bg-amber-950/30 text-amber-400/70 font-mono"
+            className="text-[9px] px-1 py-0.5 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono"
           >
             {t}
           </span>
@@ -760,7 +773,8 @@ function AnimatedEdge(props: EdgeProps) {
     targetPosition,
     borderRadius: 16,
   })
-  const particleCount = data?.active ? 3 : 0
+  const isNew = !!data?.newInStep
+  const particleCount = data?.active ? (isNew ? 5 : 3) : 0
   const color = (data?.color as string) ?? '#22d3ee'
   const particles = useMemo(
     () =>
@@ -776,9 +790,12 @@ function AnimatedEdge(props: EdgeProps) {
         id={id}
         path={path}
         style={{
-          stroke: data?.active ? color : '#2a2a2a',
-          strokeWidth: 1.5,
-          opacity: data?.active ? 0.9 : 0.4,
+          stroke: data?.active ? color : 'rgba(127,127,127,0.45)',
+          strokeWidth: isNew ? 2.5 : 1.5,
+          opacity: data?.active ? (isNew ? 1 : 0.9) : 0.4,
+          strokeDasharray: data?.dashed ? '4 4' : undefined,
+          filter: isNew ? `drop-shadow(0 0 6px ${color})` : undefined,
+          transition: 'stroke-width 0.4s ease, opacity 0.4s ease, filter 0.4s ease',
         }}
       />
       {particles.length > 0 && (
@@ -812,16 +829,34 @@ function FlowInner({
   nodes,
   edges,
   currentStep,
+  containerRef,
 }: {
   nodes: Node[]
   edges: Edge[]
   currentStep: number
+  containerRef: React.RefObject<HTMLDivElement | null>
 }) {
   const { fitView } = useReactFlow()
+  const nodesInitialized = useNodesInitialized()
+
+  // Refit on step change once nodes have been measured.
   useEffect(() => {
-    const t = setTimeout(() => fitView({ padding: 0.25, duration: 400 }), 80)
+    if (!nodesInitialized) return
+    const t = setTimeout(() => fitView({ padding: 0.16, duration: 400 }), 50)
     return () => clearTimeout(t)
-  }, [currentStep, fitView, nodes.length, edges.length])
+  }, [nodesInitialized, currentStep, fitView])
+
+  // Refit on container resize (column reflow).
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      fitView({ padding: 0.16, duration: 0 })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [containerRef, fitView])
+
   return (
     <ReactFlow
       nodes={nodes}
@@ -829,17 +864,33 @@ function FlowInner({
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       fitView
-      fitViewOptions={{ padding: 0.25 }}
+      fitViewOptions={{ padding: 0.16 }}
+      onInit={(instance) => {
+        // Fire after one frame so the parent grid column has measured itself.
+        requestAnimationFrame(() =>
+          instance.fitView({ padding: 0.16, duration: 0 }),
+        )
+        // Retry once more — covers cases where node DOM measurement lags.
+        setTimeout(
+          () => instance.fitView({ padding: 0.16, duration: 0 }),
+          400,
+        )
+      }}
       panOnDrag
       zoomOnScroll
-      minZoom={0.4}
+      minZoom={0.3}
       maxZoom={1.5}
       nodesDraggable={false}
       nodesConnectable={false}
       elementsSelectable={false}
       proOptions={{ hideAttribution: true }}
     >
-      <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="#2a2a2a" />
+      <Background
+        variant={BackgroundVariant.Dots}
+        gap={24}
+        size={1}
+        color="rgba(127,127,127,0.18)"
+      />
     </ReactFlow>
   )
 }
@@ -847,11 +898,12 @@ function FlowInner({
 // ===== Public Card component =====
 export function ConfidentialAICard({
   demo,
-  height = 640,
+  height = 620,
 }: {
   demo: DemoData
   height?: number
 }) {
+  const flowContainerRef = useRef<HTMLDivElement>(null)
   const [isProtected, setIsProtected] = useState(true)
   const [currentStep, setCurrentStep] = useState(0)
   const accent = ACCENT[demo.accentColor] ?? ACCENT.cyan
@@ -878,29 +930,79 @@ export function ConfidentialAICard({
         activeNodeIds.add(e.target)
       }
     })
-    const ns: Node[] = graph.nodes.map((n) => ({
-      id: n.id,
-      type: n.type,
-      position: { x: n.x, y: n.y },
-      data: n.data,
-      style: activeNodeIds.has(n.id)
-        ? { opacity: 1, transition: 'opacity 0.4s ease, filter 0.4s ease' }
-        : {
-            opacity: 0.18,
-            filter: 'grayscale(1)',
-            transition: 'opacity 0.4s ease, filter 0.4s ease',
-          },
-    }))
+    // Provide width/height so xyflow can compute fitView bounds before DOM
+    // measurement completes (otherwise fitView may run on incomplete bounds
+    // and end up showing only one node in the viewport).
+    const NODE_DIMS: Record<string, { width: number; height: number }> = {
+      client: { width: 170, height: 110 },
+      kms: { width: 200, height: 140 },
+      gateway: { width: 190, height: 140 },
+      cvm: { width: 210, height: 180 },
+      modelRegistry: { width: 180, height: 130 },
+      dataSource: { width: 180, height: 130 },
+      agent: { width: 180, height: 130 },
+      policyContract: { width: 210, height: 180 },
+      signedArtifact: { width: 200, height: 150 },
+    }
+    // Track which edges are NEW in this step (not lit in any prior step) so
+    // we can pulse them and the nodes they touch — every step then has a
+    // clearly-visible "what changed" affordance.
+    const previousEdges = new Set<string>()
+    for (let i = 0; i < currentStep; i++) {
+      const list = isProtected
+        ? demo.steps[i].activeEdges
+        : demo.steps[i].activeEdgesUnprotected
+      list.forEach((e) => previousEdges.add(e))
+    }
+    const currentList = isProtected
+      ? demo.steps[currentStep].activeEdges
+      : demo.steps[currentStep].activeEdgesUnprotected
+    const newEdgeIds = new Set<string>(
+      currentList.filter((e) => !previousEdges.has(e)),
+    )
+    const newNodeIds = new Set<string>()
+    graph.edges.forEach((e) => {
+      if (newEdgeIds.has(e.id)) {
+        newNodeIds.add(e.source)
+        newNodeIds.add(e.target)
+      }
+    })
+
+    const isActive = (id: string) => activeNodeIds.has(id)
+    const ns: Node[] = graph.nodes.map((n) => {
+      const dims = NODE_DIMS[n.type] ?? { width: 200, height: 130 }
+      const active = isActive(n.id)
+      return {
+        id: n.id,
+        type: n.type,
+        position: { x: n.x, y: n.y },
+        data: n.data,
+        width: dims.width,
+        height: dims.height,
+        className: newNodeIds.has(n.id) ? 'exa-active-node' : undefined,
+        style: {
+          opacity: active ? 1 : 0.45,
+          filter: active ? undefined : 'grayscale(0.6)',
+          transition: 'opacity 0.4s ease, filter 0.4s ease',
+        },
+      }
+    })
     const es: Edge[] = graph.edges.map((e) => ({
       id: e.id,
       source: e.source,
       target: e.target,
       sourceHandle: e.sourceHandle,
+      targetHandle: e.targetHandle,
       type: 'animated',
-      data: { color: e.color, active: activeEdgeIds.has(e.id) },
+      data: {
+        color: e.color,
+        active: activeEdgeIds.has(e.id),
+        newInStep: newEdgeIds.has(e.id),
+        dashed: e.dashed,
+      },
     }))
     return { nodes: ns, edges: es }
-  }, [graph, activeEdgeIds])
+  }, [graph, activeEdgeIds, currentStep, demo.steps, isProtected])
 
   const next = useCallback(
     () => setCurrentStep((s) => Math.min(s + 1, demo.steps.length - 1)),
@@ -914,25 +1016,25 @@ export function ConfidentialAICard({
 
   return (
     <div
-      className="bg-[#0d0d0d] border border-[#1f1f1f] rounded-2xl overflow-hidden flex flex-col"
+      className="bg-card border border-border rounded-[2px] overflow-hidden flex flex-col"
       style={{ height }}
     >
-      <div className="px-5 py-4 border-b border-[#1f1f1f] flex items-center justify-between gap-4 bg-[#0a0a0a]">
+      <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-muted/30">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
             <span
               className="w-1.5 h-1.5 rounded-full"
               style={{ background: accent.ring }}
             />
-            <h2 className="text-[15px] font-medium text-[#e8e8e8] truncate">
+            <h2 className="font-display text-[15px] font-semibold text-foreground truncate">
               {demo.title}
             </h2>
           </div>
-          <p className="text-[12px] text-[#777] truncate">{demo.subtitle}</p>
+          <p className="text-[12px] text-muted-foreground truncate">{demo.subtitle}</p>
         </div>
         <button
           onClick={() => setIsProtected((p) => !p)}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl border transition-colors"
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] border transition-colors"
           style={{
             borderColor: isProtected
               ? accent.ring + '40'
@@ -961,13 +1063,15 @@ export function ConfidentialAICard({
             >
               dstack TEE
             </div>
-            <div className="text-[10px] text-[#777]">
+            <div className="text-[10px] text-muted-foreground">
               {isProtected ? 'Protection active' : 'Disabled'}
             </div>
           </div>
           <div
             className="ml-1 w-8 h-4 rounded-full relative transition-colors"
-            style={{ background: isProtected ? accent.ring : '#3a3a3a' }}
+            style={{
+              background: isProtected ? accent.ring : 'var(--muted-foreground)',
+            }}
           >
             <div
               className="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all"
@@ -977,38 +1081,40 @@ export function ConfidentialAICard({
         </button>
       </div>
 
-      <div className="flex-1 relative bg-[#0a0a0a]">
-        <ReactFlowProvider>
-          <FlowInner nodes={nodes} edges={edges} currentStep={currentStep} />
-        </ReactFlowProvider>
-      </div>
-
-      <div className="border-t border-[#1f1f1f] px-5 py-4 bg-[#0a0a0a]">
-        <div className="flex items-start gap-3 mb-3">
-          <div
-            className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 mt-0.5"
-            style={{ borderColor: accent.ring + '30', background: accent.soft }}
-          >
-            <span
-              className="text-[12px] font-bold"
-              style={{ color: accent.text }}
-            >
-              {currentStep + 1}
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="text-[14px] font-medium text-[#e8e8e8]">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(320px,400px)_1fr] grid-rows-[1fr] overflow-hidden">
+        <div className="flex flex-col bg-muted/30 border-b lg:border-b-0 lg:border-r border-border overflow-hidden">
+          <div className="flex-1 px-6 py-5 overflow-y-auto">
+            <div className="flex items-center gap-2 mb-4">
+              <div
+                className="w-9 h-9 rounded-[4px] border flex items-center justify-center shrink-0"
+                style={{
+                  borderColor: accent.ring + '30',
+                  background: accent.soft,
+                }}
+              >
+                <span
+                  className="text-[15px] font-bold"
+                  style={{ color: accent.text }}
+                >
+                  {currentStep + 1}
+                </span>
+              </div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                Step {currentStep + 1} / {demo.steps.length}
+              </span>
+            </div>
+            <h3 className="font-display text-[20px] font-semibold text-foreground leading-tight">
               {!isProtected && step.titleUnprotected
                 ? step.titleUnprotected
                 : step.title}
             </h3>
-            <p className="text-[12px] text-[#999] mt-0.5 leading-relaxed">
+            <p className="text-[14px] text-muted-foreground mt-3 leading-7">
               {!isProtected && step.descriptionUnprotected
                 ? step.descriptionUnprotected
                 : step.description}
             </p>
             <div
-              className="mt-2 px-2.5 py-1.5 rounded-md border text-[11px] leading-relaxed"
+              className="mt-4 px-3.5 py-2.5 rounded-[4px] border text-[13px] leading-6"
               style={{
                 background: isProtected
                   ? accent.soft
@@ -1020,12 +1126,14 @@ export function ConfidentialAICard({
               }}
             >
               <span className="font-semibold">
-                {isProtected
-                  ? 'With dstack: '
-                  : '⚠ Without dstack: '}
+                {isProtected ? 'With dstack: ' : '⚠ Without dstack: '}
               </span>
               <span
-                className={isProtected ? 'text-[#bbb]' : 'text-[#fca5a5]'}
+                className={
+                  isProtected
+                    ? 'text-foreground/80'
+                    : 'text-red-700 dark:text-red-300'
+                }
               >
                 {isProtected
                   ? step.withConfidentialAI
@@ -1033,62 +1141,67 @@ export function ConfidentialAICard({
               </span>
             </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={reset}
-            disabled={currentStep === 0}
-            className="px-2.5 py-1 rounded-md border border-[#262626] text-[11px] text-[#888] hover:bg-white/5 transition disabled:opacity-30"
-          >
-            Reset
-          </button>
-          <div className="flex-1 flex items-center justify-center gap-1.5">
-            {demo.steps.map((s, i) => (
-              <div key={s.id} className="flex items-center gap-1.5">
+          <div className="border-t border-border px-5 py-3 flex items-center gap-2">
+            <button
+              onClick={reset}
+              disabled={currentStep === 0}
+              className="px-2.5 py-1 rounded-[4px] border border-border text-[11px] text-muted-foreground hover:bg-muted transition disabled:opacity-30"
+            >
+              Reset
+            </button>
+            <div className="flex-1 flex items-center justify-center gap-1">
+              {demo.steps.map((s, i) => (
                 <button
+                  key={s.id}
                   onClick={() => setCurrentStep(i)}
-                  className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium transition-all hover:scale-110"
+                  className="w-5 h-5 rounded-[2px] flex items-center justify-center text-[10px] font-medium transition-all hover:scale-110"
                   style={
                     i < currentStep
-                      ? { background: accent.ring, color: '#0a0a0a' }
+                      ? { background: accent.ring, color: '#ffffff' }
                       : i === currentStep
                         ? {
                             background: accent.soft,
                             color: accent.text,
                             boxShadow: `0 0 0 1px ${accent.ring}80`,
                           }
-                        : { background: '#1a1a1a', color: '#666' }
+                        : {
+                            background: 'var(--muted)',
+                            color: 'var(--muted-foreground)',
+                          }
                   }
                 >
                   {i < currentStep ? '✓' : i + 1}
                 </button>
-                {i < demo.steps.length - 1 && (
-                  <div
-                    className="w-6 h-px"
-                    style={{
-                      background: i < currentStep ? accent.ring : '#222',
-                    }}
-                  />
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
+            <button
+              onClick={prev}
+              disabled={currentStep === 0}
+              className="px-3 py-1 rounded-[4px] border border-border text-[11px] text-foreground hover:bg-muted transition disabled:opacity-30"
+            >
+              Prev
+            </button>
+            <button
+              onClick={next}
+              disabled={currentStep === demo.steps.length - 1}
+              className="px-3 py-1 rounded-[4px] text-[11px] font-semibold transition disabled:opacity-30"
+              style={{ background: accent.ring, color: '#ffffff' }}
+            >
+              Next
+            </button>
           </div>
-          <button
-            onClick={prev}
-            disabled={currentStep === 0}
-            className="px-3 py-1 rounded-md border border-[#262626] text-[11px] text-[#ddd] hover:bg-white/5 transition disabled:opacity-30"
-          >
-            Prev
-          </button>
-          <button
-            onClick={next}
-            disabled={currentStep === demo.steps.length - 1}
-            className="px-3 py-1 rounded-md text-[11px] font-semibold transition disabled:opacity-30"
-            style={{ background: accent.ring, color: '#0a0a0a' }}
-          >
-            Next
-          </button>
+        </div>
+
+        <div ref={flowContainerRef} className="relative bg-background min-h-[420px] h-full w-full">
+          <ReactFlowProvider>
+            <FlowInner
+              nodes={nodes}
+              edges={edges}
+              currentStep={currentStep}
+              containerRef={flowContainerRef}
+            />
+          </ReactFlowProvider>
         </div>
       </div>
     </div>

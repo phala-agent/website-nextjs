@@ -4,6 +4,17 @@ const CLOUD_URL = 'https://cloud.phala.com'
 
 const redirects: NonNullable<NextConfig['redirects']> = async () => {
   return [
+    // Merged: fine-tuned-models + confidential-training → private-training.
+    {
+      source: '/solutions/fine-tuned-models',
+      destination: '/solutions/private-training',
+      statusCode: 301,
+    },
+    {
+      source: '/solutions/confidential-training',
+      destination: '/solutions/private-training',
+      statusCode: 301,
+    },
     {
       source: '/en',
       destination: '/',

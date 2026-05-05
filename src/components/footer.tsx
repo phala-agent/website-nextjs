@@ -42,11 +42,7 @@ const navigation = [
     links: [
       { name: 'Private AI Data', href: '/solutions/private-ai-data' },
       { name: 'Private AI Inference', href: '/solutions/private-ai-inference' },
-      { name: 'Fine-Tuned Models', href: '/solutions/fine-tuned-models' },
-      {
-        name: 'Confidential Training',
-        href: '/solutions/confidential-training',
-      },
+      { name: 'Private Training', href: '/solutions/private-training' },
       { name: 'AI Agents', href: '/solutions/ai-agents' },
     ],
   },

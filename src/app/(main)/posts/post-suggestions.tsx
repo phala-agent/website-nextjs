@@ -11,7 +11,11 @@ interface PostSuggestionsProps {
   basePath?: string
 }
 
-export default function PostSuggestions({ pages, type, basePath = '/posts' }: PostSuggestionsProps) {
+export default function PostSuggestions({
+  pages,
+  type,
+  basePath = '/posts',
+}: PostSuggestionsProps) {
   const pagesData = use(pages)
 
   if (pagesData.length === 0) {
@@ -21,22 +25,29 @@ export default function PostSuggestions({ pages, type, basePath = '/posts' }: Po
   const icon = type === 'recent' ? FiClock : FiTag
   const isLearn = basePath === '/learn'
   const contentType = isLearn ? 'Articles' : 'Posts'
-  const title = type === 'recent' ? `Recent ${contentType}` : `Related ${contentType}`
+  const title =
+    type === 'recent' ? `Recent ${contentType}` : `Related ${contentType}`
   const Icon = icon
 
   return (
-    <div className="rounded-2xl border p-6">
-      <h3 className="text-lg font-semibold mb-4 font-sans flex items-center gap-2">
-        <Icon className="w-5 h-5" />
+    <div className="border border-border bg-background p-5">
+      <h3 className="mb-5 flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+        <Icon className="size-4" />
         {title}
       </h3>
-      <div className="space-y-4">
+      <div className="space-y-px border border-border bg-border">
         {pagesData.map((page) => (
-          <Link href={`${basePath}/${page.slug}`} key={page.id} className="block">
-            <h4 className="font-medium line-clamp-2 mb-1">{page.title}</h4>
+          <Link
+            href={`${basePath}/${page.slug}`}
+            key={page.id}
+            className="block bg-background p-4 transition hover:bg-[#c5ff2e]"
+          >
+            <h4 className="mb-3 line-clamp-2 text-lg leading-tight">
+              {page.title}
+            </h4>
             {page.publishedTime && (
               <p
-                className="text-xs text-muted-foreground"
+                className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground"
                 suppressHydrationWarning
               >
                 {format(new Date(page.publishedTime), 'MMM dd, yyyy')}

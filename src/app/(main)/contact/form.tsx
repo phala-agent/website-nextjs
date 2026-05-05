@@ -1,14 +1,144 @@
 'use client'
 
-import Cal from '@calcom/embed-react'
+import { ArrowRight } from 'lucide-react'
+import { type FormEvent, useState } from 'react'
+
+const CONTACT_EMAIL = 'cloud@phala.network'
 
 export default function Form() {
+  const [status, setStatus] = useState('')
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const form = new FormData(event.currentTarget)
+    const name = String(form.get('name') || '')
+    const email = String(form.get('email') || '')
+    const company = String(form.get('company') || '')
+    const interest = String(form.get('interest') || '')
+    const message = String(form.get('message') || '')
+
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Company: ${company || '-'}`,
+      `Interest: ${interest || '-'}`,
+      '',
+      'Context:',
+      message,
+    ].join('\n')
+
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      'Phala contact request',
+    )}&body=${encodeURIComponent(body)}`
+
+    window.location.href = mailto
+    setStatus('Opening your email client...')
+  }
+
   return (
-    <Cal
-      className="w-full"
-      namespace="talk"
-      calLink="forms/1fb43c51-5d32-4040-8c38-0a8e3ee7cc00"
-      config={{ theme: 'light', layout: 'month_view' }}
-    />
+    <form onSubmit={handleSubmit} className="grid gap-px bg-border">
+      <div className="bg-card p-5 sm:p-6">
+        <p className="exa-kicker font-mono">Start here</p>
+        <h2 className="mt-3 text-[32px] leading-[1.04] sm:text-[40px]">
+          Tell us what you are building.
+        </h2>
+      </div>
+
+      <div className="grid gap-px bg-border md:grid-cols-2">
+        <Field label="Your name" name="name" autoComplete="name" required />
+        <Field
+          label="Work email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+        />
+      </div>
+
+      <div className="grid gap-px bg-border md:grid-cols-2">
+        <Field label="Company" name="company" autoComplete="organization" />
+        <label className="grid gap-3 bg-card p-5">
+          <span className="font-mono text-[11px] text-muted-foreground">
+            Interest
+          </span>
+          <select
+            name="interest"
+            className="h-11 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Select one
+            </option>
+            <option>Private AI</option>
+            <option>GPU TEE capacity</option>
+            <option>dstack</option>
+            <option>Security / compliance</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <label className="grid gap-3 bg-card p-5">
+        <span className="font-mono text-[11px] text-muted-foreground">
+          Context
+        </span>
+        <textarea
+          name="message"
+          required
+          rows={7}
+          placeholder="What needs to stay private? What needs to be proven?"
+          className="w-full resize-y border border-border bg-background px-3 py-3 text-[15px] leading-6 outline-none transition placeholder:text-muted-foreground focus:border-foreground"
+        />
+      </label>
+
+      <div className="flex flex-col gap-3 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[13px] leading-5 text-muted-foreground">
+          We usually reply from {CONTACT_EMAIL}.
+        </p>
+        <button
+          type="submit"
+          className="inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
+        >
+          Send request
+          <ArrowRight className="size-4" />
+        </button>
+      </div>
+
+      {status ? (
+        <p className="bg-card px-5 pb-5 text-[13px] text-muted-foreground">
+          {status}
+        </p>
+      ) : null}
+    </form>
+  )
+}
+
+function Field({
+  label,
+  name,
+  type = 'text',
+  autoComplete,
+  required,
+}: {
+  label: string
+  name: string
+  type?: string
+  autoComplete?: string
+  required?: boolean
+}) {
+  return (
+    <label className="grid gap-3 bg-card p-5">
+      <span className="font-mono text-[11px] text-muted-foreground">
+        {label}
+      </span>
+      <input
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required={required}
+        className="h-11 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
+      />
+    </label>
   )
 }

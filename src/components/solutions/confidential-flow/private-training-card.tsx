@@ -1,197 +1,333 @@
 import { ConfidentialAICard, type DemoData } from './_shared'
 
+// React Flow card for /solutions/private-training. Models a real TEE-GPU
+// cluster (4× H200 nodes in a 2×2 mesh) running a phase-aware training
+// pipeline (SFT / DPO / RLHF / PEFT / continued PT). Steps walk through:
+//   1. Owners seal datasets + register compose-hash
+//   2. Per-node TEE-GPU attestation across the cluster
+//   3. Multi-sig co-approval gates KMS key release
+//   4. Distributed training inside the attested cluster (NV-CSE encrypted
+//      NVLink, gradients in confidential memory, FSDP / DDP shards)
+//   5. Signed training manifest binds dataset hashes + compose-hash + model
+//      checksum + phase + hyperparameters
 const demo: DemoData = {
   id: 'private-training',
-  label: 'Private Training / Fine-tuning',
-  title: 'Confidential Training on dstack',
+  label: 'Private Training',
+  title: 'Sealed Training on a TEE-GPU Cluster',
   subtitle:
-    'Sealed datasets, attested training, signed Training Manifest binding code · data · model',
-  accentColor: 'sky',
+    'SFT · DPO · RLHF · PEFT · continued PT — encrypted gradients across attested H200 nodes, signed manifest out',
+  accentColor: 'phalaBlue',
   steps: [
     {
-      id: 'multi-owner-sealing',
-      title: 'Multi-Owner Sealing at Source',
-      titleUnprotected: 'Ship Data to a Central Pipeline',
+      id: 'seal-and-register',
+      title: 'Owners Seal Datasets · Compose-Hash Registered',
+      titleUnprotected: 'Ship Data to a Multi-Tenant GPU Cluster',
       description:
-        'Each data owner derives the wrap key locally: HKDF(kms_root_pubkey, training_app_id, training_compose_hash, owner_id). Encrypts their dataset, publishes the ciphertext + dataset_hash. Each owner co-registers approval on-chain — today, by signing through a multi-sig wallet that owns DstackApp.sol; native quorum approval is on the dstack roadmap. Plaintext keys never leave each owner’s environment.',
+        'Every data owner derives a wrap key locally: HKDF(kms_root_pubkey, training_app_id, training_compose_hash, owner_id), encrypts their shard, and publishes ciphertext. The training compose-hash pins the framework, training script, and hyperparameter file (TRL · Unsloth · HF Trainer). Approval is co-registered on-chain via a multi-sig that owns DstackApp.sol.',
       descriptionUnprotected:
-        'Owners ship raw datasets to a central training pipeline. Whoever runs the pipeline can read every row from every contributor. Privacy regulations (GDPR, HIPAA) make this approach legally hostile even when technically possible.',
+        'Owners hand plaintext shards to a centralized GPU cluster. The operator (or any compromised node) can read every contributor\'s rows.',
       withConfidentialAI:
-        'Sealing is owner-side and recipe-bound — owners never hand over keys, only ciphertext sealed against a future attested build they’ve reviewed. Multi-sig as DstackApp owner is how multi-owner approval works today; native k-of-n is roadmap.',
+        'Owners only ever release ciphertext sealed against a future attested build they reviewed.',
       withoutConfidentialAI:
-        'Centralized training means centralized blast radius. One compromised pipeline operator breaks every contributor’s dataset at once.',
-      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm'],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
+        'Centralized training = centralized blast radius. One operator breach gets everyone.',
+      activeEdges: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
+      activeEdgesUnprotected: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
     },
     {
-      id: 'training-cvm-attestation',
-      title: 'Training CVM Attestation',
-      titleUnprotected: 'GPU Cluster Provisioned',
+      id: 'cluster-attestation',
+      title: 'TEE-GPU Cluster Attestation (Per-Node TDX + H200)',
+      titleUnprotected: 'Standard GPU Cluster Provisioned',
       description:
-        'dstack-vmm boots the Training CVM. dstack-guest-agent generates a TDX quote covering MRTD + RTMR0–2 + RTMR3 (extended with app_id, compose-hash). The compose-hash pins the framework version (PyTorch / Unsloth), the data pipeline source, the hyperparameter file — every variable that could change behavior. On H100/H200/Blackwell the GPU contributes a combined CPU + GPU quote with Confidential mode as a measured field.',
+        'dstack-vmm boots 4× TEE-VMs across the cluster. Each dstack-guest-agent emits a combined CPU + GPU quote (TDX MRTD + RTMR0–3 + NVIDIA Confidential mode). compose-hash is identical across all ranks → cluster-wide build identity. NVLink between H200s runs NV-CSE encryption (per-link AES-GCM keys negotiated inside the TEEs).',
       descriptionUnprotected:
-        'A standard GPU cluster boots and loads the training framework the provider claims to be running. There is no hardware attestation step — what code actually runs is self-reported.',
+        'A standard multi-tenant cluster boots; the code that actually runs is self-reported by the provider. NVLink traffic crosses host memory in plaintext.',
       withConfidentialAI:
-        'A modified line in the data pipeline, a different optimizer flag, a swapped framework version — any of them produces a different compose-hash and fails attestation. The hardware signature pins behavior, not just identity.',
+        'Every rank attests independently and they all chain to the same compose-hash. One bad node fails closed.',
       withoutConfidentialAI:
-        '"We ran your training script" is an unsigned claim. A modified script that exfiltrates gradients leaves no cryptographic trail.',
-      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-kms'],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
-    },
-    {
-      id: 'co-approval-gate',
-      title: 'Co-Approval Gate at Unwrap Time',
-      titleUnprotected: 'Provider Manages Data Access',
-      description:
-        'Training CVM calls GetAppKey per dataset over RA-TLS. dstack-kms verifies the quote with dcap-qvl, then queries DstackApp.sol: are the registered approvers (today: multi-sig signers) all present for this exact compose-hash? Only if yes does KMS deterministically re-derive the per-dataset wrap key. Any single signer can withhold their signature to halt the run. Native k-of-n quorum without multi-sig wrapping is on the roadmap.',
-      descriptionUnprotected:
-        'Provider IAM policies grant decryption access. Whoever can edit the IAM can grant themselves access. Multi-party data sharing relies on bilateral DPAs, role bindings, and operational trust — none of it cryptographically enforceable.',
-      withConfidentialAI:
-        'Co-approval is on-chain and machine-checkable. KMS does not release any wrap key without seeing the registered approvers’ signatures. Revoking your approval is one transaction, not a phone call.',
-      withoutConfidentialAI:
-        'Multi-party governance is an email thread and a Confluence page. There is no cryptographic gate on cross-silo training data access.',
-      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-kms', 'e-kms-policy'],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
-    },
-    {
-      id: 'sealed-training-run',
-      title: 'Sealed Training Run',
-      titleUnprotected: 'Standard Training in Standard Memory',
-      description:
-        'Forward pass, backward pass, optimizer step — all in TDX-encrypted CPU memory and H100/H200/Blackwell-encrypted GPU memory. Intermediate gradients (which can leak training examples via inversion attacks) and partially-trained weights never leave the confidential boundary. dstack-guest-agent encrypts checkpoints to the CVM’s own key before disk write, so a process restart cannot leak partials.',
-      descriptionUnprotected:
-        'Training runs on standard GPU instances. Hypervisor and host OS have full read access to guest memory. Intermediate gradients, activations, and the dataset itself are visible to any operator with sufficient access.',
-      withConfidentialAI:
-        'Gradient inversion is a real, demonstrated attack — reconstructing training examples from intermediate gradients. Hardware memory encryption neutralizes it: gradients exist in plaintext only on the die.',
-      withoutConfidentialAI:
-        'A memory dump during training exposes raw data, gradients, and partially-trained weights. Everything an attacker needs to reconstruct the training set.',
-      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-kms', 'e-kms-policy'],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
-    },
-    {
-      id: 'signed-manifest',
-      title: 'Signed Training Manifest = Audit Artifact',
-      titleUnprotected: 'Mutable CSV of Training Logs',
-      description:
-        'When the run finishes, the training app calls dstack-guest-agent’s Sign RPC to emit a Training Manifest: { dataset_hashes, compose_hash, hyperparams, model_checksum, started_at, finished_at }. The signing key is the per-app key derived by dstack-kms from (app_id, compose_hash); the signature chains to Intel’s TDX root + the on-chain DstackApp.sol entry. The manifest is the regulatory artifact — auditors can answer "which datasets were used?" and "was the published config actually run?" without trusting Phala, the operator, or the model owner. (Note: the Sign RPC is shipped today; the manifest schema is what your training app composes on top.)',
-      descriptionUnprotected:
-        'Training logs are mutable CSV files in the provider’s logging system. There is no cryptographic guarantee they are complete, unaltered, or that the reported config matched what actually ran.',
-      withConfidentialAI:
-        'The manifest, not the model file, is the regulatory artifact. The signature chain is unforgeable; the contents bind code, data, and output. This is provenance you can give a regulator.',
-      withoutConfidentialAI:
-        '"Trust us, we trained it on the right data with the right config." Try giving that to an auditor.',
+        '"We ran your training script" is unsigned. A modified rank leaves no trail.',
       activeEdges: [
-        'e-dsA-cvm',
-        'e-dsB-cvm',
-        'e-cvm-kms',
-        'e-kms-policy',
-        'e-cvm-manifest',
+        'e-dsA-gpu0',
+        'e-dsB-gpu0',
+        'e-dsC-gpu0',
+        'e-gpu1-gpu0',
+        'e-gpu2-gpu0',
+        'e-gpu3-gpu0',
+        'e-gpu0-kms',
       ],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
+      activeEdgesUnprotected: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
+    },
+    {
+      id: 'multi-sig-unwrap',
+      title: 'Multi-Sig Co-Approval · KMS Per-Owner Key Release',
+      titleUnprotected: 'Provider IAM Decrypts',
+      description:
+        'Each rank calls GetAppKey per dataset over RA-TLS. KMS verifies the per-rank quote, then queries DstackApp.sol: are all multi-sig approvers present for this compose-hash? Only on quorum does KMS re-derive the per-owner wrap keys. Any signer can withhold or revoke to halt the entire run mid-step.',
+      descriptionUnprotected:
+        'Provider IAM unwraps datasets. Multi-party governance lives in DPAs and email — no cryptographic gate.',
+      withConfidentialAI:
+        'Co-approval is on-chain and machine-checkable. Revoking is one transaction.',
+      withoutConfidentialAI:
+        'Cross-silo joins live or die by the operator\'s posture.',
+      activeEdges: [
+        'e-dsA-gpu0',
+        'e-dsB-gpu0',
+        'e-dsC-gpu0',
+        'e-gpu1-gpu0',
+        'e-gpu2-gpu0',
+        'e-gpu3-gpu0',
+        'e-gpu0-kms',
+        'e-kms-policy',
+      ],
+      activeEdgesUnprotected: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
+    },
+    {
+      id: 'distributed-sealed-training',
+      title: 'Distributed Sealed Training (SFT · DPO · LoRA · PT)',
+      titleUnprotected: 'Standard FSDP Training in Plaintext Memory',
+      description:
+        'Forward / backward / optimizer step run in TDX-encrypted CPU memory + NVIDIA Confidential GPU memory on every rank. FSDP / DDP shards model weights across the 4 H200s; gradients exchanged over NV-CSE-encrypted NVLink and RA-TLS RDMA. Whatever phase you launched — TRL SFTTrainer, DPOTrainer, PEFT LoRA, or continued-PT loop — the loop code is unchanged.',
+      descriptionUnprotected:
+        'Standard FSDP. Gradients, activations, KV cache, and the dataset itself sit in hypervisor-readable memory and cross plaintext NVLink.',
+      withConfidentialAI:
+        'Gradient inversion is neutralized. Plaintext weights only exist on the die.',
+      withoutConfidentialAI:
+        'A memory dump during training reconstructs the training set.',
+      activeEdges: [
+        'e-dsA-gpu0',
+        'e-dsB-gpu0',
+        'e-dsC-gpu0',
+        'e-gpu1-gpu0',
+        'e-gpu2-gpu0',
+        'e-gpu3-gpu0',
+        'e-gpu0-kms',
+        'e-kms-policy',
+        'e-gpu0-gpu1',
+        'e-gpu1-gpu3',
+        'e-gpu2-gpu3',
+        'e-gpu0-gpu2',
+      ],
+      activeEdgesUnprotected: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
+    },
+    {
+      id: 'signed-training-manifest',
+      title: 'Signed Training Manifest = Audit Artifact',
+      titleUnprotected: 'Mutable Logs, Untrusted Checkpoint',
+      description:
+        'On run completion, rank-0 calls dstack-guest-agent\'s Sign-RPC to emit a Training Manifest: { phase: "SFT" | "DPO" | "RLHF" | "LoRA" | "QLoRA" | "PT", dataset_hashes[], compose_hash, hyperparams, model_checksum, ts }. Signature chains to Intel\'s TDX root + on-chain DstackApp.sol entry. Verify offline — Phala is not in the trust path.',
+      descriptionUnprotected:
+        '"Trust us, we trained the right model." Try giving that to an auditor.',
+      withConfidentialAI:
+        'The manifest, not the model file, is the regulatory artifact.',
+      withoutConfidentialAI:
+        'Mutable CSV logs. No cryptographic binding between code, data, and weights.',
+      activeEdges: [
+        'e-dsA-gpu0',
+        'e-dsB-gpu0',
+        'e-dsC-gpu0',
+        'e-gpu1-gpu0',
+        'e-gpu2-gpu0',
+        'e-gpu3-gpu0',
+        'e-gpu0-kms',
+        'e-kms-policy',
+        'e-gpu0-gpu1',
+        'e-gpu1-gpu3',
+        'e-gpu2-gpu3',
+        'e-gpu0-gpu2',
+        'e-gpu0-manifest',
+      ],
+      activeEdgesUnprotected: ['e-dsA-gpu0', 'e-dsB-gpu0', 'e-dsC-gpu0'],
     },
   ],
   graph: {
     protected: {
       nodes: [
+        // Three sealed dataset owners on the left
         {
           id: 'ds-a',
           type: 'dataSource',
-          x: 30,
-          y: 80,
+          x: 20,
+          y: 60,
           data: {
             label: 'Sealed · Hospital A',
-            dataType: 'EHR Records',
+            dataType: 'EHR · SFT pairs',
             recordCount: '820k',
-            tags: ['Sealed', 'HIPAA', 'owner-A'],
+            tags: ['HKDF', 'HIPAA', 'owner-A'],
           },
         },
         {
           id: 'ds-b',
           type: 'dataSource',
-          x: 30,
-          y: 420,
+          x: 20,
+          y: 230,
           data: {
             label: 'Sealed · Hospital B',
-            dataType: 'Imaging',
+            dataType: 'preference pairs',
             recordCount: '410k',
-            tags: ['Sealed', 'GDPR', 'owner-B'],
+            tags: ['HKDF', 'GDPR', 'owner-B'],
           },
         },
         {
-          id: 'cvm-1',
-          type: 'cvm',
-          x: 320,
-          y: 250,
+          id: 'ds-c',
+          type: 'dataSource',
+          x: 20,
+          y: 400,
           data: {
-            id: 'cvm-1',
-            label: 'Training CVM',
-            status: 'processing',
-            modelLoaded: 'Llama 3.1 8B (LoRA)',
-            telemetry: { cpu: 45, gpu: 92, mem: 78 },
-            attestationVerified: true,
-            computeBadge: 'TDX + H100',
+            label: 'Sealed · Bank C',
+            dataType: 'PT corpus · 1.2B tok',
+            recordCount: '1.2B',
+            tags: ['HKDF', 'PCI', 'owner-C'],
           },
         },
+
+        // KMS at top — root of trust
         {
           id: 'kms',
           type: 'kms',
-          x: 600,
-          y: 30,
+          x: 320,
+          y: 20,
           data: {
-            attestedCount: 1,
-            keysDistributed: 2,
+            attestedCount: 4,
+            keysDistributed: 3,
             label: 'dstack-kms',
           },
         },
+
+        // 2×2 TEE-GPU cluster — 4× H200 nodes in NVLink mesh. Rank-specific
+        // duties are short enough to fit the node card without truncation.
+        {
+          id: 'gpu0',
+          type: 'cvm',
+          x: 280,
+          y: 170,
+          data: {
+            id: 'gpu0',
+            label: 'rank 0 · leader',
+            status: 'processing',
+            modelLoaded: 'TRL · SFT · Llama-3.1-8B',
+            telemetry: { cpu: 38, gpu: 92, mem: 71 },
+            attestationVerified: true,
+            computeBadge: 'TDX + H200',
+          },
+        },
+        {
+          id: 'gpu1',
+          type: 'cvm',
+          x: 540,
+          y: 170,
+          data: {
+            id: 'gpu1',
+            label: 'rank 1',
+            status: 'processing',
+            modelLoaded: 'FSDP shard · params',
+            telemetry: { cpu: 36, gpu: 90, mem: 68 },
+            attestationVerified: true,
+            computeBadge: 'TDX + H200',
+          },
+        },
+        {
+          id: 'gpu2',
+          type: 'cvm',
+          x: 280,
+          y: 350,
+          data: {
+            id: 'gpu2',
+            label: 'rank 2',
+            status: 'processing',
+            modelLoaded: 'FSDP shard · grads',
+            telemetry: { cpu: 35, gpu: 88, mem: 66 },
+            attestationVerified: true,
+            computeBadge: 'TDX + H200',
+          },
+        },
+        {
+          id: 'gpu3',
+          type: 'cvm',
+          x: 540,
+          y: 350,
+          data: {
+            id: 'gpu3',
+            label: 'rank 3',
+            status: 'processing',
+            modelLoaded: 'FSDP shard · optimizer',
+            telemetry: { cpu: 37, gpu: 91, mem: 70 },
+            attestationVerified: true,
+            computeBadge: 'TDX + H200',
+          },
+        },
+
+        // Multi-sig DstackApp policy below the cluster
         {
           id: 'policy',
           type: 'policyContract',
-          x: 600,
-          y: 470,
+          x: 320,
+          y: 540,
           data: {
             mode: 'multiSig',
             owners: [
               { name: 'Hospital A', approved: true },
               { name: 'Hospital B', approved: true },
+              { name: 'Bank C', approved: true },
             ],
           },
         },
+
+        // Signed Training Manifest — output artifact on the right
         {
           id: 'manifest',
           type: 'signedArtifact',
-          x: 880,
-          y: 250,
+          x: 820,
+          y: 260,
           data: {
             label: 'Training Manifest',
             fields: [
-              { k: 'datasets', v: '2 hashes' },
-              { k: 'compose-hash', v: '0x4f2c…' },
+              { k: 'phase', v: 'SFT' },
+              { k: 'datasets', v: '3 hashes' },
+              { k: 'compose-hash', v: '0xa1b2…' },
               { k: 'model checksum', v: 'sha256 ✓' },
             ],
-            tags: ['Sign RPC', 'app-key', 'TDX root'],
+            tags: ['Sign-RPC', 'app-key', 'TDX root'],
           },
         },
       ],
       edges: [
+        // Datasets → cluster ingress (rank 0 streams shards to peers)
+        { id: 'e-dsA-gpu0', source: 'ds-a', target: 'gpu0', color: '#8b9fe0' },
+        { id: 'e-dsB-gpu0', source: 'ds-b', target: 'gpu0', color: '#8b9fe0' },
+        { id: 'e-dsC-gpu0', source: 'ds-c', target: 'gpu0', color: '#8b9fe0' },
+
+        // Cluster-level attestation: ranks 1–3 attest through the leader
+        // (rank 0) so the visual stays clean. The aggregated cluster quote
+        // ascends a single edge to KMS — that edge is `e-gpu0-kms`.
         {
-          id: 'e-dsA-cvm',
-          source: 'ds-a',
-          target: 'cvm-1',
-          color: '#38bdf8',
+          id: 'e-gpu1-gpu0',
+          source: 'gpu1',
+          target: 'gpu0',
+          color: '#34d399',
+          dashed: true,
         },
         {
-          id: 'e-dsB-cvm',
-          source: 'ds-b',
-          target: 'cvm-1',
-          color: '#38bdf8',
+          id: 'e-gpu2-gpu0',
+          source: 'gpu2',
+          target: 'gpu0',
+          color: '#34d399',
+          dashed: true,
         },
         {
-          id: 'e-cvm-kms',
-          source: 'cvm-1',
+          id: 'e-gpu3-gpu0',
+          source: 'gpu3',
+          target: 'gpu0',
+          color: '#34d399',
+          dashed: true,
+        },
+        {
+          id: 'e-gpu0-kms',
+          source: 'gpu0',
           target: 'kms',
           color: '#34d399',
           sourceHandle: 'kms',
         },
+
+        // KMS quorum check against on-chain DstackApp.sol
         {
           id: 'e-kms-policy',
           source: 'kms',
@@ -199,12 +335,20 @@ const demo: DemoData = {
           color: '#fbbf24',
           sourceHandle: 'keys-out',
         },
+
+        // NVLink mesh — encrypted gradient exchange between ranks (NV-CSE)
+        { id: 'e-gpu0-gpu1', source: 'gpu0', target: 'gpu1', color: '#c5ff2e' },
+        { id: 'e-gpu1-gpu3', source: 'gpu1', target: 'gpu3', color: '#c5ff2e' },
+        { id: 'e-gpu2-gpu3', source: 'gpu2', target: 'gpu3', color: '#c5ff2e' },
+        { id: 'e-gpu0-gpu2', source: 'gpu0', target: 'gpu2', color: '#c5ff2e' },
+
+        // Rank 0 → manifest (signed audit artifact out)
         {
-          id: 'e-cvm-manifest',
-          source: 'cvm-1',
+          id: 'e-gpu0-manifest',
+          source: 'gpu0',
           target: 'manifest',
           color: '#fbbf24',
-          sourceHandle: 'telemetry',
+          sourceHandle: 'receipt-out',
         },
       ],
     },
@@ -213,11 +357,11 @@ const demo: DemoData = {
         {
           id: 'ds-a',
           type: 'dataSource',
-          x: 30,
-          y: 80,
+          x: 20,
+          y: 60,
           data: {
             label: 'Plaintext · Hospital A',
-            dataType: 'EHR Records',
+            dataType: 'EHR · raw',
             recordCount: '820k',
             tags: ['Cleartext', 'IAM-only'],
           },
@@ -225,44 +369,47 @@ const demo: DemoData = {
         {
           id: 'ds-b',
           type: 'dataSource',
-          x: 30,
-          y: 420,
+          x: 20,
+          y: 230,
           data: {
             label: 'Plaintext · Hospital B',
-            dataType: 'Imaging',
+            dataType: 'preference pairs',
             recordCount: '410k',
             tags: ['Cleartext', 'IAM-only'],
           },
         },
         {
-          id: 'cvm-1',
-          type: 'cvm',
-          x: 320,
-          y: 250,
+          id: 'ds-c',
+          type: 'dataSource',
+          x: 20,
+          y: 400,
           data: {
-            id: 'cvm-1',
-            label: 'Training Pipeline',
+            label: 'Plaintext · Bank C',
+            dataType: 'PT corpus',
+            recordCount: '1.2B',
+            tags: ['Cleartext', 'IAM-only'],
+          },
+        },
+        {
+          id: 'gpu0',
+          type: 'cvm',
+          x: 400,
+          y: 230,
+          data: {
+            id: 'gpu0',
+            label: 'Standard GPU Cluster',
             status: 'processing',
             modelLoaded: 'unattested',
-            telemetry: { cpu: 45, gpu: 92, mem: 78 },
+            telemetry: { cpu: 38, gpu: 92, mem: 71 },
             attestationVerified: false,
-            computeBadge: 'Standard VM',
+            computeBadge: 'Standard A100/H100',
           },
         },
       ],
       edges: [
-        {
-          id: 'e-dsA-cvm',
-          source: 'ds-a',
-          target: 'cvm-1',
-          color: '#38bdf8',
-        },
-        {
-          id: 'e-dsB-cvm',
-          source: 'ds-b',
-          target: 'cvm-1',
-          color: '#38bdf8',
-        },
+        { id: 'e-dsA-gpu0', source: 'ds-a', target: 'gpu0', color: '#8b9fe0' },
+        { id: 'e-dsB-gpu0', source: 'ds-b', target: 'gpu0', color: '#8b9fe0' },
+        { id: 'e-dsC-gpu0', source: 'ds-c', target: 'gpu0', color: '#8b9fe0' },
       ],
     },
   },

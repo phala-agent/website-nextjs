@@ -156,19 +156,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: new URL('/solutions/confidential-training', BASE_URL).toString(),
+      url: new URL('/solutions/private-training', BASE_URL).toString(),
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: new URL('/solutions/ai-agents', BASE_URL).toString(),
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: new URL('/solutions/fine-tuned-models', BASE_URL).toString(),
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,

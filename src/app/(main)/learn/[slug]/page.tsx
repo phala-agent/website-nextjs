@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { Separator } from '@/components/ui/separator'
+import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
 import { buildCoverUrl, buildOptimizedImageUrl } from '@/lib/image-url'
 import {
@@ -85,32 +85,28 @@ export default async function LearnArticlePage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen py-12 md:py-24 max-w-7xl mx-auto">
-      {/* Add structured data for AI crawlers */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleStructuredData),
-        }}
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <script type="application/ld+json">
+        {JSON.stringify(articleStructuredData)}
+      </script>
+
+      <Post
+        url={baseUrl}
+        page={page}
+        basePath="/learn"
+        breadcrumbLabel="Learn"
       />
 
-      <div className="container">
-        <Post
-          url={baseUrl}
-          page={page}
-          basePath="/learn"
-          breadcrumbLabel="Learn"
-        />
+      <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto max-w-[1220px]">
+          <Suspense fallback={<PostNavigationSkeleton />}>
+            <PostNavigation navigation={navigation} basePath="/learn" />
+          </Suspense>
+        </div>
+      </section>
 
-        <Separator className="my-12" />
-
-        {/* Article Navigation with Suspense */}
-        <Suspense fallback={<PostNavigationSkeleton />}>
-          <PostNavigation navigation={navigation} />
-        </Suspense>
-
-        {/* Recent and Related Articles with Suspense */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+      <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto grid max-w-[1220px] grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
           <Suspense fallback={<PostsSectionSkeleton title="Recent Articles" />}>
             <PostSuggestions
               pages={recentPages}
@@ -129,7 +125,7 @@ export default async function LearnArticlePage({ params }: Props) {
             />
           </Suspense>
         </div>
-      </div>
-    </div>
+      </section>
+    </ExaSurface>
   )
 }

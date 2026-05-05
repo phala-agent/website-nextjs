@@ -22,8 +22,8 @@ export default function TagSearch({ tags, priorityTags }: Props) {
   const hasMoreTags = tags.length > availablePriorityTags.length
 
   return (
-    <div className="flex flex-col items-center mt-8 w-full">
-      <div className="flex flex-wrap gap-4 justify-center max-w-4xl">
+    <div className="mt-8 flex w-full flex-col items-center">
+      <div className="flex max-w-4xl flex-wrap justify-center gap-3">
         {displayTags.map((tag) => (
           <div key={tag}>
             <TagLink href={`/tags/${tag}`}>{tag}</TagLink>
@@ -35,7 +35,7 @@ export default function TagSearch({ tags, priorityTags }: Props) {
         <Button
           variant="outline"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-6"
+          className="mt-6 rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]"
         >
           {isExpanded ? 'Show Less' : `Show All (${tags.length})`}
         </Button>

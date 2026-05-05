@@ -27,7 +27,7 @@ export function HowItWorksSection({
           </h2>
           <p className="max-w-2xl text-lg text-muted-foreground">{subtitle}</p>
         </div>
-        <div className="mt-16 mx-auto max-w-6xl">{children}</div>
+        <div className="mt-16 mx-auto max-w-7xl">{children}</div>
       </div>
     </section>
   )

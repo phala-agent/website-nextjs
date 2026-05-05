@@ -1,0 +1,75 @@
+import type { Metadata } from 'next'
+
+import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
+import { ExaSurface } from '@/components/product/exa-typography'
+import { FinalCta } from '@/components/product/solution-blocks'
+import PrivateTrainingCard from '@/components/solutions/confidential-flow/private-training-card'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import { makeDescription, makeTitle } from '@/lib/seo'
+import { PrivateTrainingDeployModes } from './sections/deploy-modes'
+import { PrivateTrainingHero } from './sections/hero'
+import { PrivateTrainingProof } from './sections/proof'
+import { PrivateTrainingUseCases } from './sections/use-cases'
+
+export const metadata: Metadata = {
+  title: makeTitle('Private Training - Fine-Tune & Co-Train on Sealed Data'),
+  description: makeDescription(
+    'Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig DstackApp gate, signed manifest binding code · data · model. TDX + H100/H200/Blackwell.',
+  ),
+  keywords: [
+    'private training',
+    'private fine tune',
+    'confidential training',
+    'multi-party training',
+    'sealed model weights',
+    'HIPAA AI training',
+  ],
+}
+
+export default function PrivateTrainingPage() {
+  return (
+    <ExaSurface>
+      {/* 1. Hero */}
+      <PrivateTrainingHero />
+
+      {/* 2. Use cases — recipes (single-customer) + consortia (multi-party) */}
+      <PrivateTrainingUseCases />
+
+      {/* 3. How it works — interactive React Flow card */}
+      <HowItWorksSection
+        title="Walk a sealed training run end to end."
+        subtitle="Toggle dstack off to see exactly which guarantee disappears at each step."
+      >
+        <PrivateTrainingCard />
+      </HowItWorksSection>
+
+      {/* 4. Feature list — 4 modes + 2 major features */}
+      <PrivateTrainingDeployModes />
+
+      {/* 5. Case study + compliance */}
+      <PrivateTrainingProof />
+
+      {/* 6. Other AI solutions cross-link */}
+      <ForEnterprises compact />
+
+      {/* 7. Developer CTA */}
+      <FinalCta
+        eyebrow="Deploy private training"
+        title="Train on sealed data. Hand a regulator the manifest."
+        description="Fine-tune for one customer or co-train across silos. Per-owner HKDF, multi-sig DstackApp gate, signed manifest binding code, datasets, and model. TDX + H100/H200."
+        command="phala train --compose docker-compose.yaml --datasets s3://sealed/cohort-A.tar"
+        commandLabel="Deploy recipe"
+        docsLabel="View docs"
+        contactLabel="Talk to sales"
+        bullets={[
+          'LoRA / QLoRA via Unsloth',
+          'Owner-side HKDF dataset sealing',
+          'Multi-sig DstackApp co-approval',
+          'Sign-RPC training manifest',
+          'On-chain compose-hash revocation',
+          'Combined CPU + GPU TEE attestation',
+        ]}
+      />
+    </ExaSurface>
+  )
+}

@@ -27,7 +27,9 @@ export default function TagPageClient({
     if (isPending || !cursor) return
     setIsPending(true)
     try {
-      const res = await fetch(`/api/posts/tag/${encodeURIComponent(tag)}/${cursor}`)
+      const res = await fetch(
+        `/api/posts/tag/${encodeURIComponent(tag)}/${cursor}`,
+      )
       if (!res.ok) throw new Error('Failed to fetch')
       const result = await res.json()
       setPages([...pages, ...result.pages])
@@ -42,25 +44,26 @@ export default function TagPageClient({
   return (
     <>
       {pages.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 mt-8">
+        <div className="grid grid-cols-1 border-border border-t border-l sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
             <PostCard key={page.id} page={page} />
           ))}
         </div>
       ) : (
-        <div className="mt-8">
-          <p className="font-bold text-center text-gray-600">
+        <div className="border border-border bg-background p-8">
+          <p className="text-center text-muted-foreground">
             No posts found for this tag.
           </p>
         </div>
       )}
-      <div
-        className={cn('pt-20 pb-10 w-full flex items-center justify-center')}
-      >
+      <div className={cn('flex w-full items-center justify-center pt-10 pb-4')}>
         {cursor ? (
           <Button
             variant="outline"
-            className={cn(isPending ? 'opacity-75' : null)}
+            className={cn(
+              'rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-primary hover:text-[#070908]',
+              isPending ? 'opacity-75' : null,
+            )}
             onClick={loadMore}
             disabled={isPending}
           >

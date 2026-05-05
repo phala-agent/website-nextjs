@@ -29,7 +29,7 @@ const solutionRows = [
   },
   {
     title: 'Private model training',
-    href: '/solutions/fine-tuned-models',
+    href: '/solutions/private-training',
     icon: WandSparkles,
     text: 'Adapt models on proprietary data while keeping datasets, gradients, checkpoints, and evaluation traces inside the boundary.',
     tag: 'Training',
@@ -592,16 +592,16 @@ function SolutionMockup({
   return <DataMockup />
 }
 
-const ForEnterprises = () => {
+const ForEnterprises = ({ compact = false }: { compact?: boolean }) => {
   return (
-    <section className="bg-[#f7f8f3] py-16 md:py-20">
+    <section className={compact ? 'bg-[#f7f8f3] py-12 md:py-14' : 'bg-[#f7f8f3] py-16 md:py-20'}>
       <div className="container">
-        <div className="mb-12 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+        <div className={compact ? 'mb-9 grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:items-end' : 'mb-12 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'}>
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
               AI solution paths
             </p>
-            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-[58px]">
+            <h2 className={compact ? 'font-display max-w-3xl text-[36px] leading-[1.02] md:text-[44px] lg:text-[52px]' : 'font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-[58px]'}>
               Use private models where AI touches secrets.
             </h2>
           </div>
@@ -619,7 +619,7 @@ const ForEnterprises = () => {
             return (
               <div
                 key={solution.href}
-                className={`grid min-h-[520px] overflow-hidden border border-black/10 bg-[#eceee7] ${
+                className={`grid overflow-hidden border border-black/10 bg-[#eceee7] ${compact ? 'min-h-[430px]' : 'min-h-[520px]'} ${
                   reverse
                     ? 'lg:grid-cols-[minmax(0,0.62fr)_minmax(0,0.38fr)]'
                     : 'lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]'

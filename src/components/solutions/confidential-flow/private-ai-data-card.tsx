@@ -6,36 +6,36 @@ const demo: DemoData = {
   title: 'Compute-to-Data on dstack',
   subtitle:
     'Sealed data stays at source · the model travels · multi-owner approval gates every key release',
-  accentColor: 'cyan',
+  accentColor: 'phalaBlue',
   steps: [
     {
       id: 'seal-at-source',
       title: 'Sealing at Source',
       titleUnprotected: 'Ship Data to a Central Pipeline',
       description:
-        'Each owner runs a local sealing CLI and derives the wrap key: HKDF(kms_root_pubkey, analysis_app_id, analysis_compose_hash, owner_id). Encrypts the dataset, publishes ciphertext + dataset_hash. Owners never ship plaintext, never ship a key. The wrap key targets a specific future analysis recipe — change the recipe and the key no longer matches.',
+        'Each owner runs a local sealing CLI: HKDF(kms_root_pubkey, analysis_app_id, analysis_compose_hash, owner_id). Encrypts the dataset, publishes ciphertext. Owners never ship plaintext or keys. Change the recipe → key no longer matches.',
       descriptionUnprotected:
-        'Owners ship raw datasets to a central analytics pipeline. The pipeline operator becomes the new trusted party, with full access to every contributor’s rows. Privacy regulations (GDPR, HIPAA, banking secrecy) make this approach legally fraught even when technically possible.',
+        'Owners ship raw datasets to a central pipeline. The operator becomes the new trusted party.',
       withConfidentialAI:
-        'Sealing is owner-side and recipe-bound. Stolen ciphertext is useless because the wrap key only re-derives inside an attested CVM whose compose-hash matches what each owner sealed against.',
+        'Stolen ciphertext is useless. The wrap key only re-derives inside an attested CVM whose compose-hash matches.',
       withoutConfidentialAI:
-        'Centralization concentrates risk: one breach of the pipeline operator exposes every contributor at once.',
+        'Centralization concentrates risk: one operator breach exposes every contributor.',
       activeEdges: ['e-dsA-cvm', 'e-dsB-cvm'],
-      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm'],
+      activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-client'],
     },
     {
       id: 'compute-to-data',
       title: 'Compute Travels, Data Stays',
       titleUnprotected: 'Data Travels to the Compute',
       description:
-        'The analyst publishes the Analysis CVM: model + query + aggregation logic, all baked into a single docker-compose. The compose itself constrains output type — for example, only DP-aggregate metrics, never row-level data. compose-hash is the contract. The image is small and reviewable; the data is large and sensitive. Inverting the data flow is the win.',
+        'Analyst publishes the Analysis CVM: model + query + aggregation, all in one docker-compose. The compose constrains output type (e.g., DP-aggregate only). compose-hash is the contract. Image is small and reviewable; data is large and sensitive.',
       descriptionUnprotected:
-        'The analyst pulls each dataset into their own environment. Every owner must trust the analyst’s storage, network, and operators. There is no cryptographic constraint on what the analyst’s code does once data is local.',
+        'Analyst pulls each dataset locally. Every owner must trust the analyst’s entire stack.',
       withConfidentialAI:
-        'The analyst publishes a build, not a data request. Owners review the build itself — what model, what queries, what output shape. Their approval attaches to the build, not to a person.',
+        'Analyst publishes a build, not a data request. Owners review the build, not the person.',
       withoutConfidentialAI:
-        'Once data is centralized, you’re trusting the analyst’s entire infrastructure indefinitely. There is no machine-checkable constraint on subsequent re-use.',
-      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm'],
+        'Once data is centralized, you trust the analyst’s infrastructure indefinitely.',
+      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-kms'],
       activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-client'],
     },
     {
@@ -43,13 +43,13 @@ const demo: DemoData = {
       title: 'Multi-Owner Co-Approval On-Chain',
       titleUnprotected: 'Bilateral DPAs and Email Threads',
       description:
-        'Each owner reviews the analyst’s compose (publicly readable), then approves on-chain. Today this is implemented by setting the DstackApp owner to a multi-sig wallet with each data owner as a signer; the analyst’s compose-hash gets added to DstackApp.sol only after the multi-sig threshold is reached. Native k-of-n quorum primitives at the DstackApp.sol level are on the dstack roadmap. Either way: the compute cannot start until all required owners have approved this exact compose-hash.',
+        'Owners review the public compose, then approve on-chain. Today: DstackApp owner is a multi-sig wallet with each data owner as a signer; the compose-hash is added to DstackApp.sol only after the threshold is reached. (Native k-of-n quorum is roadmap.)',
       descriptionUnprotected:
-        'Multi-party data sharing relies on bilateral data-processing agreements, role bindings, and operational trust. Governance lives in Confluence. There is no machine-checkable, jointly-controlled gate on cross-silo joins.',
+        'Multi-party sharing lives in DPAs and Confluence. No machine-checkable gate on cross-silo joins.',
       withConfidentialAI:
-        'Co-approval is on-chain and machine-checkable. Any single owner can withhold or revoke their multi-sig signature to halt or kill an in-progress run, without coordinating with the others or with the operator.',
+        'Any single owner can withhold or revoke their multi-sig signature to halt the run — no coordination needed.',
       withoutConfidentialAI:
-        'Pre-approved cross-silo joins live or die by the central pipeline operator’s posture. Revocation is a phone call.',
+        'Cross-silo joins live or die by the central operator’s posture.',
       activeEdges: [
         'e-dsA-cvm',
         'e-dsB-cvm',
@@ -63,18 +63,19 @@ const demo: DemoData = {
       title: 'Authz-Gated Unwrap → Sealed Computation',
       titleUnprotected: 'Plaintext Join in a Standard Pipeline',
       description:
-        'The Analysis CVM boots and the dstack-guest-agent generates a TDX quote (with H100/H200/Blackwell contributing the GPU half — combined CPU + GPU quote). It calls GetAppKey per dataset over RA-TLS. dstack-kms verifies the quote, queries DstackApp.sol — is every required owner’s approval present for this exact compose-hash? Only if yes does KMS re-derive each owner’s per-dataset wrap key. Joins, embeddings, model passes, and aggregation all happen inside TDX-encrypted CPU memory and GPU-encrypted memory.',
+        'Analysis CVM boots; combined CPU + GPU TDX quote. Calls GetAppKey per dataset over RA-TLS. KMS verifies the quote, checks DstackApp.sol for every required owner’s approval, then re-derives each per-dataset key. Joins, embeddings, model passes — all in TDX + GPU encrypted memory.',
       descriptionUnprotected:
-        'In a centralized warehouse, datasets are decrypted in standard memory and joined in plaintext. Hypervisor, host OS, and any operator with sufficient access can read the merged corpus. A memory dump captures every contributor’s rows at once.',
+        'Centralized warehouse joins datasets in plaintext. A memory dump captures every contributor’s rows at once.',
       withConfidentialAI:
-        'TDX + Confidential GPU mean the join exists in plaintext only on the CPU/GPU die. Even a privileged host operator cannot observe the merged dataset.',
+        'The join exists in plaintext only on the CPU/GPU die — even a privileged host operator cannot observe it.',
       withoutConfidentialAI:
-        'Standard VMs offer no memory protection. The merged corpus is the most sensitive artifact in the pipeline; in a standard pipeline it is also the most exposed.',
+        'The merged corpus is the most sensitive artifact and the most exposed.',
       activeEdges: [
         'e-dsA-cvm',
         'e-dsB-cvm',
         'e-cvm-kms',
         'e-kms-policy',
+        'e-cvm-client',
       ],
       activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-client'],
     },
@@ -83,19 +84,20 @@ const demo: DemoData = {
       title: 'Signed Aggregate + Real-Time Revocation',
       titleUnprotected: 'Untraceable Output',
       description:
-        'Only the contract-allowed output leaves the CVM — an aggregate, an embedding, a DP statistic, a signed label. The output is signed via dstack-guest-agent’s Sign RPC with the per-app key derived from (app_id, compose_hash); the signature chains to Intel’s TDX root + the on-chain approvals. Each owner gets cryptographic proof: their data was used only in the approved compose, with the approved aggregation, and no row left the boundary. Any owner can withdraw their multi-sig signature on-chain to halt all subsequent compute — instantly, globally, with no operator coordination.',
+        'Only the contract-allowed output leaves the CVM — aggregate, embedding, DP statistic, or signed label. Signed via Sign RPC with the per-app key; signature chains to Intel’s TDX root + on-chain approvals. Any owner can withdraw their multi-sig signature on-chain to halt all subsequent compute — instantly, globally.',
       descriptionUnprotected:
-        'Outputs return over standard channels with no provenance. Owners cannot verify that only the agreed aggregate was emitted, that only the agreed code ran, or that no copies were retained downstream.',
+        'Outputs return with no provenance. Owners can’t verify what code actually ran or what was retained.',
       withConfidentialAI:
-        'The signed output IS the audit trail. Regulators and contributing owners verify exactly what code ran on what data, and that nothing else left the boundary — without trusting Phala, the analyst, or the operator.',
+        'The signed output IS the audit trail. Owners verify what ran on what data — without trusting Phala or the operator.',
       withoutConfidentialAI:
-        'A misbehaving pipeline can silently retain raw data, exfiltrate it later, or alter the reported aggregate. There is no way to prove otherwise after the fact.',
+        'A misbehaving pipeline can silently retain raw data and alter the reported aggregate.',
       activeEdges: [
         'e-dsA-cvm',
         'e-dsB-cvm',
         'e-cvm-kms',
         'e-kms-policy',
         'e-cvm-client',
+        'e-dsA-revoke',
       ],
       activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-client'],
     },
@@ -106,8 +108,8 @@ const demo: DemoData = {
         {
           id: 'ds-a',
           type: 'dataSource',
-          x: 30,
-          y: 80,
+          x: 20,
+          y: 50,
           data: {
             label: 'Sealed · Hospital A',
             dataType: 'EHR Records',
@@ -118,8 +120,8 @@ const demo: DemoData = {
         {
           id: 'ds-b',
           type: 'dataSource',
-          x: 30,
-          y: 420,
+          x: 20,
+          y: 360,
           data: {
             label: 'Sealed · Hospital B',
             dataType: 'Imaging',
@@ -130,8 +132,8 @@ const demo: DemoData = {
         {
           id: 'cvm-1',
           type: 'cvm',
-          x: 320,
-          y: 250,
+          x: 260,
+          y: 200,
           data: {
             id: 'cvm-1',
             label: 'Analysis CVM',
@@ -145,8 +147,8 @@ const demo: DemoData = {
         {
           id: 'client',
           type: 'client',
-          x: 880,
-          y: 250,
+          x: 720,
+          y: 200,
           data: {
             label: 'Analyst',
             activeRequests: 1,
@@ -156,8 +158,8 @@ const demo: DemoData = {
         {
           id: 'kms',
           type: 'kms',
-          x: 600,
-          y: 30,
+          x: 500,
+          y: 20,
           data: {
             attestedCount: 1,
             keysDistributed: 2,
@@ -167,8 +169,8 @@ const demo: DemoData = {
         {
           id: 'policy',
           type: 'policyContract',
-          x: 600,
-          y: 470,
+          x: 500,
+          y: 400,
           data: {
             mode: 'multiSig',
             owners: [
@@ -183,13 +185,13 @@ const demo: DemoData = {
           id: 'e-dsA-cvm',
           source: 'ds-a',
           target: 'cvm-1',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-dsB-cvm',
           source: 'ds-b',
           target: 'cvm-1',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-cvm-kms',
@@ -211,6 +213,14 @@ const demo: DemoData = {
           target: 'client',
           color: '#fbbf24',
           sourceHandle: 'receipt-out',
+          targetHandle: 'receipt-in',
+        },
+        {
+          id: 'e-dsA-revoke',
+          source: 'ds-a',
+          target: 'policy',
+          color: '#dc2626',
+          dashed: true,
         },
       ],
     },
@@ -219,8 +229,8 @@ const demo: DemoData = {
         {
           id: 'ds-a',
           type: 'dataSource',
-          x: 30,
-          y: 80,
+          x: 20,
+          y: 50,
           data: {
             label: 'Plaintext · Hospital A',
             dataType: 'EHR Records',
@@ -231,8 +241,8 @@ const demo: DemoData = {
         {
           id: 'ds-b',
           type: 'dataSource',
-          x: 30,
-          y: 420,
+          x: 20,
+          y: 360,
           data: {
             label: 'Plaintext · Hospital B',
             dataType: 'Imaging',
@@ -244,7 +254,7 @@ const demo: DemoData = {
           id: 'cvm-1',
           type: 'cvm',
           x: 320,
-          y: 250,
+          y: 200,
           data: {
             id: 'cvm-1',
             label: 'Central Pipeline',
@@ -258,8 +268,8 @@ const demo: DemoData = {
         {
           id: 'client',
           type: 'client',
-          x: 880,
-          y: 250,
+          x: 720,
+          y: 200,
           data: {
             label: 'Analyst',
             activeRequests: 1,
@@ -272,19 +282,19 @@ const demo: DemoData = {
           id: 'e-dsA-cvm',
           source: 'ds-a',
           target: 'cvm-1',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-dsB-cvm',
           source: 'ds-b',
           target: 'cvm-1',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-cvm-client',
           source: 'cvm-1',
           target: 'client',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
       ],
     },

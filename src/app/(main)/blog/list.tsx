@@ -36,18 +36,19 @@ export default function List({ initialPages, initialCursor }: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 mt-8">
+      <div className="grid grid-cols-1 border-border border-t border-l sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((page) => (
           <PostCard key={page.id} page={page} />
         ))}
       </div>
-      <div
-        className={cn('pt-20 pb-10 w-full flex items-center justify-center')}
-      >
+      <div className={cn('flex w-full items-center justify-center pt-10 pb-4')}>
         {cursor ? (
           <Button
             variant="outline"
-            className={cn(isPending ? 'opacity-75' : null)}
+            className={cn(
+              'rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]',
+              isPending ? 'opacity-75' : null,
+            )}
             onClick={loadMore}
             disabled={isPending}
           >

@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 
+import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
-import { queryDatabase } from '@/lib/notion-client'
 import type { ParsedListPage } from '@/lib/notion-client'
-import HeroBlog14 from './sections/hero-blog14'
-import WhatIsBlog1 from './sections/what-is-blog1'
-import TagsSkills2 from './sections/tags-skills2'
-import HowToBlog1 from './sections/how-to-blog1'
-import ComparisonsBlog24 from './sections/comparisons-blog24'
-import UseCasesSection from './sections/use-cases'
+import { queryDatabase } from '@/lib/notion-client'
 import AdvancedSection from './sections/advanced'
+import ComparisonsBlog24 from './sections/comparisons-blog24'
+import HeroBlog14 from './sections/hero-blog14'
+import HowToBlog1 from './sections/how-to-blog1'
+import TagsSkills2 from './sections/tags-skills2'
+import UseCasesSection from './sections/use-cases'
+import WhatIsBlog1 from './sections/what-is-blog1'
 
 export const revalidate = 7200
 
@@ -34,9 +35,7 @@ async function getLearnData() {
           },
         ],
       },
-      sorts: [
-        { property: 'Published Time', direction: 'descending' },
-      ],
+      sorts: [{ property: 'Published Time', direction: 'descending' }],
     },
     { tags: ['learn', 'learn-articles'] },
   )
@@ -61,7 +60,11 @@ async function getLearnData() {
     const tags = page.tags as string[]
 
     // Check for highlight/pinned first
-    if (tags.some(tag => ['Pinned', 'Weekly report', 'Monthly report'].includes(tag))) {
+    if (
+      tags.some((tag) =>
+        ['Pinned', 'Weekly report', 'Monthly report'].includes(tag),
+      )
+    ) {
       highlightArticles.push(page)
     }
 
@@ -85,7 +88,16 @@ async function getLearnData() {
 
   // Create tags array for Skills2 component
   const topTags = Object.entries(tagCounts)
-    .filter(([tag]) => !['Changelog', 'not-listed', 'Pinned', 'Weekly report', 'Monthly report'].includes(tag))
+    .filter(
+      ([tag]) =>
+        ![
+          'Changelog',
+          'not-listed',
+          'Pinned',
+          'Weekly report',
+          'Monthly report',
+        ].includes(tag),
+    )
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12) // Top 12 tags
     .map(([name, count]) => ({
@@ -109,14 +121,14 @@ async function getLearnData() {
 
 function getCategoryForTag(tag: string): string {
   const categoryMap: Record<string, string> = {
-    'Basic': 'fundamentals',
+    Basic: 'fundamentals',
     'what is': 'concepts',
     'How to': 'practical guides',
     'Tips & Guide': 'best practices',
-    'Usecases': 'applications',
-    'VS': 'comparisons',
-    'Advanced': 'in-depth',
-    'Advance': 'expert level',
+    Usecases: 'applications',
+    VS: 'comparisons',
+    Advanced: 'in-depth',
+    Advance: 'expert level',
   }
   return categoryMap[tag] || 'topic'
 }
@@ -131,30 +143,23 @@ export default async function LearnPage() {
   const data = await getLearnData()
 
   return (
-    <div className="min-h-screen">
-      {/* 1. Blog14-style Hero with Featured + Popular */}
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <HeroBlog14
         featuredArticle={data.featuredArticle}
         popularArticles={data.popularArticles}
       />
 
-      {/* 2. Blog1-style What Is Section */}
       <WhatIsBlog1 articles={data.whatIsArticles} />
 
-      {/* 3. Skills2-style Tags Showcase */}
       <TagsSkills2 tags={data.topTags} />
 
-      {/* 4. Blog1-style How To Section */}
       <HowToBlog1 articles={data.howToArticles} />
 
-      {/* 5. Blog24-style Comparisons */}
       <ComparisonsBlog24 articles={data.comparisonsArticles} />
 
-      {/* 6. Use Cases */}
       <UseCasesSection articles={data.useCasesArticles} />
 
-      {/* 7. Advanced Topics */}
       <AdvancedSection articles={data.advancedArticles} />
-    </div>
+    </ExaSurface>
   )
 }

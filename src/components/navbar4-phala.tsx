@@ -154,20 +154,13 @@ const solutionCategories = [
       },
       {
         id: 'solution-3',
-        title: 'Fine-Tuned Models',
-        description: 'Train and deploy custom AI models securely.',
-        href: '/solutions/fine-tuned-models',
+        title: 'Private Training',
+        description: 'Fine-tune or co-train on sealed datasets.',
+        href: '/solutions/private-training',
         icon: Sparkles,
       },
       {
         id: 'solution-4',
-        title: 'Confidential Training',
-        description: 'Train AI models with confidential data.',
-        href: '/solutions/confidential-training',
-        icon: Database,
-      },
-      {
-        id: 'solution-5',
         title: 'AI Agents',
         description: 'Build intelligent agents with privacy guarantees.',
         href: '/solutions/ai-agents',

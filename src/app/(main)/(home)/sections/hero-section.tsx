@@ -1,12 +1,12 @@
 import Link from 'next/link'
 
 import { CopyInstallButton } from '../../art-direction-demo/demo-interactions'
-import { ComputeGenomeHero } from '../../art-direction-demo/compute-genome-hero'
+import { ComputeGenomeHeroLoader } from './compute-genome-hero-loader'
 
 export function HeroSection() {
   return (
     <section className="relative min-h-[760px] overflow-hidden border-border border-b bg-[#f7f8f3]">
-      <ComputeGenomeHero backgroundColor="#f7f8f3" />
+      <ComputeGenomeHeroLoader backgroundColor="#f7f8f3" />
       <div className="pointer-events-none absolute left-[-8vw] top-[104px] z-[1] h-[560px] w-[min(820px,72vw)] rounded-[44%_56%_62%_38%/48%_42%_58%_52%] bg-[radial-gradient(circle_at_35%_38%,rgba(255,255,255,.96),rgba(255,255,255,.78)_36%,rgba(255,255,255,.42)_58%,rgba(255,255,255,0)_76%)] blur-[1px]" />
       <div className="pointer-events-none absolute left-[-11vw] top-[72px] z-[1] h-[660px] w-[min(940px,82vw)] rounded-[48%_52%_58%_42%/42%_50%_50%_58%] bg-[radial-gradient(circle_at_38%_42%,rgba(247,248,243,.78),rgba(247,248,243,.38)_48%,rgba(197,255,46,.08)_66%,rgba(247,248,243,0)_82%)] blur-[18px]" />
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[760px] max-w-[1440px] items-center overflow-hidden px-5 py-24 sm:px-8 lg:px-12 xl:px-16">

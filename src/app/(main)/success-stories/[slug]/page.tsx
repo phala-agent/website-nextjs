@@ -1,18 +1,10 @@
-import { DownloadIcon } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Download, FileText } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Feature13 } from '@/components/shadcn-blocks/feature13'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
-import { Button } from '@/components/ui/button'
+import { ExaSurface } from '@/components/product/exa-typography'
+import { SuccessStoryCard } from '@/components/success-story-card'
 import {
   getSuccessStoryBySlug,
   successStories,
@@ -43,7 +35,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${story.category.replace('\n', ' ')} + AI: ${story.title} -  Success Story`,
+    title: `${story.category.replace('\n', ' ')} + AI: ${story.title} - Success Story`,
     description: story.description,
   }
 }
@@ -58,96 +50,142 @@ export default async function SuccessStoryPage({
     notFound()
   }
 
-  // Get other success stories (exclude current one)
-  const otherStories = successStories
-    .filter((s) => s.slug !== slug)
-    .map((s) => ({
-      id: s.id,
-      heading: s.title,
-      label: s.category.replace('\n', ' ').toUpperCase(),
-      description: s.description,
-      image: s.bgImage,
-      url: `/success-stories/${s.slug}`,
-    }))
+  const otherStories = successStories.filter((s) => s.slug !== slug).slice(0, 4)
+  const category = story.category.replace('\n', ' ')
 
   return (
-    <div className="min-h-screen max-w-4xl mx-auto mt-8">
-      <div className="container mx-auto py-12">
-        {/* Breadcrumb */}
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/">Home</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/success-stories">Success Stories</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                {story.category.replace('\n', ' ')}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        {/* Header Section */}
-        <div className="mb-12 space-y-4">
-          <h1 className="text-3xl font-bold">
-            {story.category.replace('\n', ' ')} + AI: {story.title}
-          </h1>
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1220px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
 
-          <p className="text-muted-foreground">{story.description}</p>
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_380px]">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-6 font-mono uppercase tracking-[.08em]">
+                  {category} case study
+                </div>
+                <h1 className="exa-hero-claim max-w-4xl text-balance">
+                  {story.title}
+                </h1>
+                <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                  {story.description}
+                </p>
+              </div>
 
-          <div className="flex gap-4 flex-wrap">
-            {story.stats.map((stat, index) => (
-              <div
-                key={`${story.id}-stat-${index}`}
-                className="text-base text-muted-foreground flex items-center"
-              >
-                <span className="mr-2">•</span>
-                {stat.replace('• ', '')}
+              <div className="grid bg-[#070908] text-white">
+                {story.stats.map((stat, index) => (
+                  <div
+                    key={`${story.id}-stat-${index}`}
+                    className="border-white/14 border-b p-6 last:border-b-0"
+                  >
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
+                      Signal 0{index + 1}
+                    </div>
+                    <div className="mt-4 text-2xl leading-tight">
+                      {stat.replace('• ', '')}
+                    </div>
+                  </div>
+                ))}
+                <div className="p-6">
+                  <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
+                    Report
+                  </div>
+                  <div className="mt-4 flex gap-3">
+                    <a
+                      href={story.pdfPath}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center justify-center gap-2 border border-white/18 bg-white/10 px-4 text-sm transition hover:border-primary hover:bg-primary hover:text-[#070908]"
+                    >
+                      View
+                      <ArrowUpRight className="size-4" />
+                    </a>
+                    <a
+                      href={story.pdfPath}
+                      download
+                      className="inline-flex h-11 items-center justify-center gap-2 border border-white/18 px-4 text-sm transition hover:border-primary hover:bg-primary hover:text-[#070908]"
+                    >
+                      <Download className="size-4" />
+                      PDF
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border md:grid-cols-3">
+            {[
+              [
+                'Trust boundary',
+                'Private data and model context stay inside the measured runtime.',
+              ],
+              [
+                'Evidence path',
+                'The report packages the proof points buyers need to evaluate the deployment.',
+              ],
+              [
+                'Next step',
+                'Use the pattern as a reference for your own confidential AI workload.',
+              ],
+            ].map(([label, body]) => (
+              <div key={label} className="bg-background p-5">
+                <FileText className="mb-8 size-5 text-primary" />
+                <div className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                  {label}
+                </div>
+                <p className="mt-3 text-lg leading-snug">{body}</p>
               </div>
             ))}
           </div>
+        </section>
 
-          <div className="flex gap-4 items-center mt-8">
-            <Button asChild>
-              <a href={story.pdfPath} target="_blank" rel="noopener noreferrer">
-                View full report
-              </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href={story.pdfPath} download>
-                <DownloadIcon className="size-4" />
-                Download report
-              </a>
-            </Button>
+        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+          <div className="mx-auto max-w-[1220px]">
+            <div className="mb-6 flex items-end justify-between gap-6">
+              <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                Report preview
+              </h2>
+              <div className="hidden h-px flex-1 bg-border sm:block" />
+            </div>
+            <div className="overflow-hidden border border-border bg-background">
+              <iframe
+                src={story.pdfPath}
+                className="h-[72vh] min-h-[620px] w-full border-0 bg-background"
+                title={`${story.title} - ${category} Success Story`}
+                loading="lazy"
+              />
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* PDF Content */}
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-          <iframe
-            src={story.pdfPath}
-            className="w-full h-[calc(100vh-5rem)] border-0"
-            title={`${story.title} - ${story.category.replace('\n', ' ')} Success Story`}
-            loading="lazy"
-          />
-        </div>
-      </div>
-
-      {/* Other Success Stories */}
-      {otherStories.length > 0 && (
-        <Feature13
-          title="Explore Other Success Stories"
-          features={otherStories}
-        />
-      )}
-    </div>
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1220px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
   )
 }

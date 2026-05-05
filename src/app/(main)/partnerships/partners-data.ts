@@ -25,6 +25,42 @@ export const partnersData: PartnerItem[] = [
     tags: ['AI'],
   },
   {
+    name: 'Venice AI',
+    url: 'https://venice.ai/',
+    icon: '/partnerships/venice-ai.svg',
+    description:
+      'Venice AI is building private AI access for chat, image, and model workflows, with Phala providing verifiable private execution for trust-sensitive inference.',
+    tags: ['AI', 'Privacy'],
+    post: 'https://phala.com/posts/venice-ai-phala-tee-verifiable-private-ai',
+  },
+  {
+    name: 'Z.AI',
+    url: 'https://www.zhipuai.cn/en',
+    icon: '/partnerships/z-ai.svg',
+    description:
+      'Z.AI brings GLM models into production channels where Phala can help make AI execution private and verifiable.',
+    tags: ['AI'],
+    post: 'https://phala.com/posts/phala-zhipu-ai-glm-5',
+  },
+  {
+    name: 'OLLM',
+    url: 'https://ollm.com/',
+    icon: '/partnerships/ollm.png',
+    description:
+      'OLLM works with Phala on confidential AI cloud infrastructure for verifiable private model access.',
+    tags: ['AI', 'Privacy'],
+    post: 'https://phala.com/posts/phala-ollm',
+  },
+  {
+    name: 'Hash Hunter',
+    url: 'https://hashhunter.ai/',
+    icon: '/partnerships/hash-hunter.png',
+    description:
+      'Hash Hunter uses Phala TEE infrastructure for autonomous AI agents that need private execution and public evidence.',
+    tags: ['AI', 'Agent'],
+    post: 'https://phala.com/posts/phala-hashhunter',
+  },
+  {
     name: 'OODA',
     url: 'https://ooda.ai/',
     icon: '/partnerships/ooda.svg',
@@ -113,6 +149,15 @@ export const partnersData: PartnerItem[] = [
     tags: ['Security'],
   },
   {
+    name: 'Vijil',
+    url: 'https://vijil.ai/',
+    icon: '/partnerships/vijil.png',
+    description:
+      'Vijil builds automated AI security evaluation and audit workflows, with Phala adding confidential execution for agent review.',
+    tags: ['AI', 'Security', 'Agent'],
+    post: 'https://phala.com/posts/phala-vijil',
+  },
+  {
     name: '0G',
     url: 'https://0g.ai/',
     icon: '/partnerships/0g.svg',
@@ -167,6 +212,15 @@ export const partnersData: PartnerItem[] = [
     description:
       'Theoriq is the first decentralized protocol for governing and building multi-agent systems by integrating AI with blockchain technology. The platform is centered around an agnostic modular base layer that powers an ecosystem of dynamic AI Agent collectives that are interoperable, composable and decentralized.',
     tags: ['AI', 'Agent'],
+  },
+  {
+    name: 'AIMOverse',
+    url: 'https://github.com/AIMOverse/amico',
+    icon: '/partnerships/aimoverse.jpg',
+    description:
+      'AIMOverse integrates Phala TEE into user-owned agent workflows, giving agent operators a path to portable private execution.',
+    tags: ['AI', 'Agent'],
+    post: 'https://phala.com/posts/User-Owned-Agents-Everywhere',
   },
   {
     name: 'Aligned Layer',
@@ -231,6 +285,24 @@ export const partnersData: PartnerItem[] = [
     description:
       'Dmail Network is an AI-powered decentralized communication infrastructure built to provide encrypted emails, unified notifications, and targeted marketing across multiple chains and dApps for users, developers, and marketers.',
     tags: ['App'],
+  },
+  {
+    name: 'OpenMCP',
+    url: 'https://phala.com/posts/phala-x-openmcp-bringing-mcp-to-evm-with-secure-deployment',
+    icon: '/partnerships/openmcp.png',
+    description:
+      'OpenMCP works with Phala on secure MCP deployment patterns for EVM-connected agent infrastructure.',
+    tags: ['Agent', 'Blockchain'],
+    post: 'https://phala.com/posts/phala-x-openmcp-bringing-mcp-to-evm-with-secure-deployment',
+  },
+  {
+    name: 'DeMCP',
+    url: 'https://www.demcp.ai/',
+    icon: '/partnerships/demcp.svg',
+    description:
+      'DeMCP uses TEE-backed deployment with Phala for decentralized MCP network infrastructure.',
+    tags: ['Agent', 'Blockchain'],
+    post: 'https://phala.com/posts/phala-x-demcp-leveraging-tee-for-decentralized-mcp-network',
   },
   {
     name: 'Primus',
@@ -329,6 +401,15 @@ export const partnersData: PartnerItem[] = [
     tags: ['AI'],
   },
   {
+    name: 'Encifher',
+    url: 'https://phala.com/posts/Phala-Encifher',
+    icon: '/partnerships/encifher.jpg',
+    description:
+      'Encifher uses Phala TEE to enable programmable privacy for applications that need private computation and verifiable control.',
+    tags: ['Privacy', 'App'],
+    post: 'https://phala.com/posts/Phala-Encifher',
+  },
+  {
     name: 'Xtrace',
     url: 'https://xtrace.ai/',
     icon: 'https://pbs.twimg.com/profile_images/1884384610345537536/8gisKzpa_400x400.jpg',
@@ -367,6 +448,15 @@ export const partnersData: PartnerItem[] = [
     description:
       'Access ChatGPT and all other text and image models. Anonymous, private, pay-per-prompt using Nano, other crypto, or credit cards!',
     tags: ['AI'],
+  },
+  {
+    name: 'NOTAI',
+    url: 'https://www.notai.com/',
+    icon: '/partnerships/notai.png',
+    description:
+      'NOTAI partners with Phala to bring TEE-backed trustless AI infrastructure into AI application workflows.',
+    tags: ['AI'],
+    post: 'https://phala.com/posts/phala-network-and-notai-empowering-trustless-ai-with-tee-technology',
   },
   {
     name: 'Magic Link',

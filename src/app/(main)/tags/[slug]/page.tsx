@@ -1,13 +1,6 @@
 import type { Metadata } from 'next'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
+import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
 import { queryDatabase } from '@/lib/notion-client'
 import TagPageClient from './tag-page-client'
@@ -88,30 +81,38 @@ export default async function TagPage({ params }: Props) {
   const { initialPages, initialCursor } = await getTagData(tag)
 
   return (
-    <div className="min-h-screen">
-      <section className="py-12 md:py-32 max-w-7xl mx-auto">
-        <div className="container">
-          <div className="mb-8 md:mb-14 lg:mb-16">
-            <div>
-              <Breadcrumb className="mb-4">
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="capitalize">
-                      {tag}
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <h1 className="mb-4 w-full text-4xl font-bold md:mb-5 md:text-5xl lg:mb-6 capitalize">
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <section className="border-border border-b bg-[#f7f8f3] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div className="mx-auto max-w-[1220px]">
+          <a
+            href="/blog"
+            className="mb-6 inline-flex font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+          >
+            Blog
+          </a>
+          <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="bg-background p-6 sm:p-8 lg:p-10">
+              <div className="exa-kicker mb-6 font-mono uppercase tracking-[.08em]">
+                Tag
+              </div>
+              <h1 className="exa-hero-claim max-w-4xl text-balance capitalize">
                 {tag}
               </h1>
             </div>
+            <div className="flex min-h-[220px] flex-col justify-between bg-[#070908] p-6 text-white sm:p-8">
+              <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
+                Posts
+              </div>
+              <div className="font-display text-6xl leading-none">
+                {initialPages.length}
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
+      <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto max-w-[1220px]">
           <TagPageClient
             tag={tag}
             initialPages={initialPages}
@@ -119,6 +120,6 @@ export default async function TagPage({ params }: Props) {
           />
         </div>
       </section>
-    </div>
+    </ExaSurface>
   )
 }

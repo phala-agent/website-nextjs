@@ -9,29 +9,35 @@ interface PostNavigationProps {
     beforePages: ParsedListPage[]
     nextPages: ParsedListPage[]
   }>
+  basePath?: string
 }
 
-function PostNavigation({ navigation }: PostNavigationProps) {
+function PostNavigation({
+  navigation,
+  basePath = '/posts',
+}: PostNavigationProps) {
   const { beforePages, nextPages } = use(navigation)
 
-  const placeholder = <div className="flex-1 p-4" />
+  const placeholder = <div className="flex-1 p-4 max-sm:hidden" />
   if (beforePages.length === 0 && nextPages.length === 0) {
     return null
   }
 
   return (
-    <nav className="flex flex-col sm:flex-row gap-8">
+    <nav className="grid gap-px border border-border bg-border sm:grid-cols-2">
       {beforePages.length > 0 ? (
         <Link
-          href={`/posts/${beforePages[0].slug}`}
-          className="flex-1 p-4 border rounded-lg space-y-2"
+          href={`${basePath}/${beforePages[0].slug}`}
+          className="space-y-4 bg-background p-5 transition hover:bg-[#c5ff2e]"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <ArrowLeft size={16} />
-            <span className="text-sm uppercase">Previous</span>
+            <span>Previous</span>
           </div>
 
-          <div className="font-medium line-clamp-1">{beforePages[0].title}</div>
+          <div className="line-clamp-2 text-xl leading-tight">
+            {beforePages[0].title}
+          </div>
         </Link>
       ) : (
         placeholder
@@ -39,15 +45,15 @@ function PostNavigation({ navigation }: PostNavigationProps) {
 
       {nextPages.length > 0 ? (
         <Link
-          href={`/posts/${nextPages[0].slug}`}
-          className="flex-1 p-4 border rounded-lg space-y-2"
+          href={`${basePath}/${nextPages[0].slug}`}
+          className="space-y-4 bg-background p-5 text-right transition hover:bg-[#c5ff2e]"
         >
-          <div className="flex items-center gap-2 justify-end">
-            <span className="text-sm uppercase">Next</span>
+          <div className="flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+            <span>Next</span>
             <ArrowRight size={16} />
           </div>
 
-          <div className="font-medium line-clamp-1 text-right">
+          <div className="line-clamp-2 text-xl leading-tight">
             {nextPages[0].title}
           </div>
         </Link>

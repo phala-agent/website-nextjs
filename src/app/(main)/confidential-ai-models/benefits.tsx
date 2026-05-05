@@ -2,7 +2,10 @@
 
 import { useState } from 'react'
 
-import { DnaManifestSnake } from '@/components/product/dna-manifest-snake'
+import {
+  DnaManifestSnake,
+  type ManifestLines,
+} from '@/components/product/dna-manifest-snake'
 
 const traditionalAI = [
   'Prompts, tools, keys, and memory can become provider-visible state',
@@ -14,6 +17,93 @@ const confidentialAI = [
   'Inference runs inside TEE-backed infrastructure',
   'The runtime can be verified before the result is trusted',
   'Customers can inspect proof without operating on-prem GPUs',
+]
+
+const confidentialAiManifest: ManifestLines = [
+  [
+    { text: 'Private AI', size: 'hero' },
+    { text: 'calls', size: 'hero' },
+  ],
+  [
+    { text: 'prompts,' },
+    { text: 'keys,' },
+    { text: 'tools,' },
+    { text: 'and' },
+    { text: 'memory' },
+    { text: 'stay' },
+    { text: 'inside' },
+    { text: 'the' },
+    { text: 'runtime.' },
+  ],
+  [
+    { text: 'providers' },
+    { text: 'route' },
+    { text: 'the' },
+    { text: 'request' },
+    { text: 'without' },
+    { text: 'becoming' },
+    { text: 'the' },
+    { text: 'trust' },
+    { text: 'boundary.' },
+  ],
+  [
+    { text: 'Proof follows', size: 'wide' },
+    { text: 'the' },
+    { text: 'answer.' },
+  ],
+  [
+    { text: 'verify' },
+    { text: 'GPU,' },
+    { text: 'container,' },
+    { text: 'model' },
+    { text: 'route,' },
+    { text: 'and' },
+    { text: 'response.' },
+  ],
+  [
+    { text: 'same' },
+    { text: 'API' },
+    { text: 'shape,' },
+    { text: 'hardware-backed' },
+    { text: 'receipt,' },
+    { text: 'private' },
+    { text: 'inference.' },
+  ],
+  [
+    { text: 'streaming,' },
+    { text: 'tool' },
+    { text: 'calls,' },
+    { text: 'and' },
+    { text: 'agent' },
+    { text: 'memory' },
+    { text: 'keep' },
+    { text: 'their' },
+    { text: 'normal' },
+    { text: 'developer' },
+    { text: 'flow.' },
+  ],
+  [
+    { text: 'auditors' },
+    { text: 'can' },
+    { text: 'inspect' },
+    { text: 'evidence' },
+    { text: 'without' },
+    { text: 'reading' },
+    { text: 'the' },
+    { text: 'prompt.' },
+  ],
+  [
+    { text: 'users' },
+    { text: 'get' },
+    { text: 'answers' },
+    { text: 'plus' },
+    { text: 'runtime' },
+    { text: 'proof,' },
+    { text: 'not' },
+    { text: 'another' },
+    { text: 'black' },
+    { text: 'box.' },
+  ],
 ]
 
 const graphModes = {
@@ -306,7 +396,11 @@ function MethodGraph() {
                       className="grid place-items-center border border-black/10 bg-white/65 p-1"
                       style={{ transitionDelay: `${index * 45}ms` }}
                     >
-                      <img src={icon} alt="" className="size-full object-contain" />
+                      <img
+                        src={icon}
+                        alt=""
+                        className="size-full object-contain"
+                      />
                     </span>
                   ))}
                 </div>
@@ -359,11 +453,17 @@ function MethodGraph() {
 
 function PrivacyMotion() {
   return (
-    <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,940px)_370px] xl:justify-between">
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,900px)_minmax(460px,520px)] xl:items-stretch">
       <MethodGraph />
 
-      <div className="xl:min-h-[520px]">
-        <DnaManifestSnake compact showCards={false} tone="dark" />
+      <div className="min-h-[620px] xl:min-h-[720px]">
+        <DnaManifestSnake
+          copyClassName="!top-10 !bottom-10"
+          manifestLines={confidentialAiManifest}
+          minHeightClass="min-h-[620px] xl:min-h-[720px]"
+          showCards={false}
+          snakeHome={{ x: 70, y: 56 }}
+        />
       </div>
     </div>
   )

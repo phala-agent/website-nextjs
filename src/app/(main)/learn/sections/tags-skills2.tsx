@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 interface TagWithCount {
   name: string
@@ -15,33 +15,39 @@ export default function TagsSkills2({ tags }: TagsSkills2Props) {
   if (!tags.length) return null
 
   return (
-    <section id="topics" className="bg-white py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20">
-        <div className="mb-12">
-          <h2 className="font-display font-bold text-4xl sm:text-5xl leading-tight mb-4">
+    <section
+      id="topics"
+      className="border-border border-b px-5 py-12 sm:px-8 lg:px-12"
+    >
+      <div className="mx-auto max-w-[1220px]">
+        <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
+          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
             Browse by Topic
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Explore articles organized by key areas of confidential computing
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tags.map((tag, index) => (
+        <div className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {tags.map((tag) => (
             <Link
-              key={index}
+              key={tag.name}
               href={`/learn/tags/${tag.name}`}
-              className="group relative flex items-center justify-between p-6 rounded-lg border border-border bg-background hover:border-foreground/20 hover:shadow-sm transition-all"
+              className="group relative flex min-h-[148px] items-end justify-between gap-4 bg-background p-5 transition hover:bg-[#c5ff2e]"
             >
               <div className="flex-1">
-                <h3 className="font-display font-semibold text-lg mb-1 group-hover:text-foreground transition-colors">
+                <p className="mb-7 font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground group-hover:text-[#070908]/64">
+                  {tag.category}
+                </p>
+                <h3 className="mb-1 text-xl font-semibold transition-colors">
                   {tag.name}
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground group-hover:text-[#070908]/70">
                   {tag.count} {tag.count === 1 ? 'article' : 'articles'}
                 </p>
               </div>
-              <ArrowRight className="size-5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="mb-1 size-5 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-[#070908]" />
             </Link>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { Badge } from '@/components/ui/badge'
+import { ExaSurface } from '@/components/product/exa-typography'
 import TrustTabs from './trust-tabs'
 
 export const metadata: Metadata = {
@@ -28,29 +28,45 @@ export const metadata: Metadata = {
 
 export default function TrustPage() {
   return (
-    <main className="min-h-screen">
-      {/* Hero Section - Server Rendered */}
-      <section className="border-b bg-gradient-to-b from-muted/50 to-background">
-        <div className="container mx-auto max-w-6xl px-4 py-16 md:py-24">
-          <div className="flex flex-col items-center text-center">
-            <Badge className="mb-4">Trust Center</Badge>
-            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Security & Compliance
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
-              Transparency is at the core of our security commitment. Explore our compliance
-              certifications, security controls, and data processing practices.
-            </p>
+    <ExaSurface className="min-h-screen bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] pt-12 pb-14 md:pt-16 md:pb-20">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
+              <div>
+                <p className="exa-kicker font-mono">Trust Center</p>
+                <h1 className="exa-hero-claim mt-6 max-w-[340px] text-balance sm:max-w-[760px]">
+                  Security, compliance, and proof in one place.
+                </h1>
+              </div>
+              <div className="border border-border bg-card p-5">
+                <p className="font-mono text-[12px] text-muted-foreground">
+                  Trust artifacts
+                </p>
+                <div className="mt-4 grid gap-px border border-border bg-border">
+                  {['SOC 2 Type I report', 'HIPAA controls', 'Subprocessor register'].map(
+                    (item) => (
+                      <div key={item} className="bg-[#f7f8f3] px-4 py-3">
+                        <p className="font-mono text-[13px] text-foreground">
+                          {item}
+                        </p>
+                      </div>
+                    ),
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Tabs Section - Client Rendered with Suspense */}
-      <section className="container mx-auto max-w-6xl px-4 py-12">
-        <Suspense fallback={null}>
-          <TrustTabs />
-        </Suspense>
-      </section>
-    </main>
+        <section className="border-border border-b py-12 md:py-16">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+            <Suspense fallback={null}>
+              <TrustTabs />
+            </Suspense>
+          </div>
+        </section>
+      </main>
+    </ExaSurface>
   )
 }

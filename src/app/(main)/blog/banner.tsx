@@ -44,50 +44,49 @@ export default function Banners({ pages }: { pages: ParsedListPage[] }) {
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <Carousel setApi={setApi}>
         <CarouselContent>
           {pages.map((page) => (
             <CarouselItem key={page.id}>
-              <article
-                className={cn(
-                  'w-full bg-muted rounded-2xl border',
-                  'grid grid-cols-1 lg:grid-cols-2',
-                )}
-              >
-                <div className="p-2">
-                  <div className={cn('rounded-sm overflow-hidden')}>
-                    <Link href={`/posts/${page.slug}`}>
-                      <CdnImage
-                        className="w-full aspect-872/487"
-                        width={1744}
-                        height={974}
-                        src={buildCoverUrl(page.id, page.lastEditedTime)}
-                        alt={page.title}
-                      />
-                    </Link>
-                  </div>
-                </div>
+              <article className="grid w-full gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_420px]">
+                <Link
+                  href={`/posts/${page.slug}`}
+                  className="block overflow-hidden bg-background"
+                >
+                  <CdnImage
+                    className="aspect-872/487 w-full object-cover transition duration-300 hover:scale-[1.025]"
+                    width={1744}
+                    height={974}
+                    src={buildCoverUrl(page.id, page.lastEditedTime)}
+                    alt={page.title}
+                  />
+                </Link>
                 <div
                   className={cn(
-                    'flex flex-col justify-between',
-                    'p-8 min-h-60',
+                    'flex min-h-60 flex-col justify-between bg-[#070908] text-white',
+                    'p-6 sm:p-8',
                   )}
                 >
                   <div className="flex flex-col gap-y-4">
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex flex-wrap items-center gap-2">
                       {page.tags.map((tag, i) => (
                         <div key={`tag-${page.id}-${i}`}>
                           <TagLink href={`/tags/${tag}`}>{tag}</TagLink>
                         </div>
                       ))}
                     </div>
-                    <h2 className="font-bold text-2xl">
-                      <a href={`/posts/${page.slug}`}>{page.title}</a>
+                    <h2 className="text-pretty text-3xl font-semibold leading-tight">
+                      <Link
+                        href={`/posts/${page.slug}`}
+                        className="transition hover:text-[#c5ff2e]"
+                      >
+                        {page.title}
+                      </Link>
                     </h2>
                   </div>
                   {page.publishedDate && (
-                    <div className="text-sm">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-white/58">
                       <p suppressHydrationWarning>
                         {format(new Date(page.publishedDate), 'MMM dd, yyyy')}
                       </p>
@@ -99,7 +98,7 @@ export default function Banners({ pages }: { pages: ParsedListPage[] }) {
           ))}
         </CarouselContent>
       </Carousel>
-      <div className="text-center py-4">
+      <div className="py-4 text-center">
         <div className="flex justify-center gap-2">
           {pages.map((_, index) => (
             <button
@@ -110,8 +109,8 @@ export default function Banners({ pages }: { pages: ParsedListPage[] }) {
               type="button"
               onClick={() => scrollTo(index)}
               className={cn(
-                'w-3 h-3 rounded-full transition-colors border',
-                index === selectedIndex ? 'bg-primary-400' : 'bg-muted',
+                'h-2.5 w-8 border border-border transition-colors',
+                index === selectedIndex ? 'bg-[#c5ff2e]' : 'bg-background',
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

@@ -6,20 +6,20 @@ const demo: DemoData = {
   title: 'Private Inference on dstack',
   subtitle:
     'Two-hop RA-TLS into a fleet of attested model CVMs — verifiable, no-log by construction',
-  accentColor: 'cyan',
+  accentColor: 'phalaBlue',
   steps: [
     {
       id: 'verify-build',
       title: 'Verify the Build Before Sending One Byte',
       titleUnprotected: 'Trust the Provider',
       description:
-        'Client SDK fetches /models from dstack-gateway and pulls each candidate CVM’s TDX quote plus its on-chain compose-hash. dcap-qvl runs locally on the user’s machine: it confirms the gateway’s quote matches a registered no-log gateway build in DstackApp.sol *and* the chosen model CVM’s quote matches the registered no-log serving build for that model. The trust decision is made client-side — Phala is not asked to vouch for itself.',
+        'Client SDK fetches each candidate CVM’s TDX quote and runs dcap-qvl locally — confirms the build matches a no-log entry in DstackApp.sol. The trust decision is client-side; Phala is not asked to vouch for itself.',
       descriptionUnprotected:
-        'The client trusts the cloud provider’s API endpoint and certificate authority. There is no way to independently verify what software is running, what version, or whether logging is enabled.',
+        'The client trusts the provider’s endpoint and CA. No way to verify what software is running or whether logging is enabled.',
       withConfidentialAI:
-        'Client-side verification with dcap-qvl + on-chain reads means the user holds the trust root. The gateway and every model are auditable docker-compose files; the on-chain registration is anchored in Intel’s TDX hardware signature.',
+        'User holds the trust root, anchored in Intel’s TDX hardware signature.',
       withoutConfidentialAI:
-        'You see a model name in a dropdown. Whether that name corresponds to the binary actually serving you is a leap of faith — and there is no signal at all about logging or telemetry.',
+        'A model name in a dropdown is a leap of faith — no signal about logging.',
       activeEdges: ['e-client-gateway'],
       activeEdgesUnprotected: ['e-client-gateway'],
     },
@@ -28,13 +28,13 @@ const demo: DemoData = {
       title: 'Two-Hop RA-TLS — The Channel Terminates Inside the CVM',
       titleUnprotected: 'Standard TLS to a Load Balancer',
       description:
-        'Client opens RA-TLS to dstack-gateway: the gateway’s X.509 cert embeds its live TDX quote as a custom extension. The client verifies the cert *and* the hardware identity in one handshake — proving the TLS session and the gateway CVM are the same entity (no man-in-the-middle proxy can stand in front). Gateway then opens an inner RA-TLS hop to the chosen model CVM with the same binding. Plaintext exists only in three TDX-isolated memory regions: the user’s machine, the gateway CVM, and the model CVM. Host bus, hypervisor, and Phala operator see ciphertext at every wire.',
+        'Client opens RA-TLS to dstack-gateway; gateway opens RA-TLS to the chosen model CVM. Each cert embeds a live TDX quote — plaintext exists only inside three TDX-isolated memory regions: client, gateway CVM, model CVM.',
       descriptionUnprotected:
-        'TLS terminates at the provider’s load balancer or ingress. From there, plaintext travels over the provider’s internal network. There is no cryptographic guarantee that the entity decrypting the TLS session is the entity supposedly running the model.',
+        'TLS terminates at the provider’s load balancer. Plaintext travels the provider’s internal network with no cryptographic binding to running code.',
       withConfidentialAI:
-        'RA-TLS is the same idea as EKM-bound attestation: bind the session key to the hardware quote so a proxy cannot terminate TLS outside the enclave and relay traffic in. Without this binding, "encrypted in transit" is only as strong as the provider’s ingress.',
+        'RA-TLS binds the session key to the hardware quote — same idea as EKM-bound attestation. Defeats man-in-the-middle at the edge.',
       withoutConfidentialAI:
-        'Standard TLS proves you reached an endpoint with a valid cert. It says nothing about what software runs *behind* that endpoint, or whether your prompt is logged the moment TLS terminates.',
+        '"Encrypted in transit" is only as strong as the provider’s ingress, which sees plaintext.',
       activeEdges: ['e-client-gateway', 'e-gateway-m2'],
       activeEdgesUnprotected: ['e-client-gateway'],
     },
@@ -43,13 +43,13 @@ const demo: DemoData = {
       title: 'Inference Inside the Combined CPU + GPU TEE',
       titleUnprotected: 'Inference on Standard GPUs',
       description:
-        'vLLM tokenizes the prompt inside the model CVM’s TDX-encrypted CPU memory. Model weights, KV cache, attention math, and intermediate activations live in NVIDIA-Confidential-mode GPU memory (H100 / H200 / Blackwell). The combined CPU + GPU attestation quote includes the GPU’s "Confidential" mode as a measured field, so the client can verify the GPU is not in dev/passthrough mode. A memory dump of the host yields only ciphertext; a compromised hypervisor can schedule the CVM but cannot read its memory.',
+        'vLLM runs in TDX-encrypted CPU memory; weights, KV cache, attention live in NVIDIA-Confidential GPU memory (H100/H200/Blackwell). The combined quote includes the GPU’s Confidential mode as a measured field.',
       descriptionUnprotected:
-        'Inference runs in standard CPU and GPU memory. The hypervisor has full read access to guest memory; the cloud provider, host OS, and any operator with sufficient access can observe the prompt, the weights, and the response.',
+        'Inference runs in standard memory. Hypervisor, host OS, and any operator with access can observe the prompt, weights, and response.',
       withConfidentialAI:
-        'TDX + NVIDIA Confidential Computing means plaintext exists only on the CPU/GPU die itself. The attestation quote proves the GPU mode at boot — not just that the GPU is "an H100" but that it is *running confidentially*.',
+        'Plaintext exists only on the CPU/GPU die. The quote proves the GPU is running confidentially — not just that it is an H100.',
       withoutConfidentialAI:
-        'Memory dumps, cold-boot attacks, hypervisor compromises, and privileged operators all see runtime state. Hardware "supports TEE" is meaningless if the deployment doesn’t use it.',
+        'A memory dump captures everything. "Supports TEE" is meaningless if the deployment doesn’t use it.',
       activeEdges: [
         'e-client-gateway',
         'e-gateway-m2',
@@ -66,13 +66,13 @@ const demo: DemoData = {
       title: 'Signed Receipt — Independent Proof of the Inner Hop',
       titleUnprotected: 'Response Returned',
       description:
-        'Before the response leaves the model CVM, dstack-guest-agent appends a signed receipt: { model_id, prompt_hash, response_hash, app_id, compose_hash, in/out tokens, timestamp }. The signing key is derived deterministically by dstack-kms from (app_id, compose_hash) — it is unique to that exact build and chains to the on-chain DstackApp.sol entry plus Intel’s TDX root. Client verifies the receipt signature locally. The client did not have to trust the gateway to verify the inner hop — the receipt is the inner hop’s independent proof.',
+        'Before the response leaves the model CVM, dstack-guest-agent appends a signed receipt: { model_id, prompt_hash, response_hash, app_id, compose_hash, ts }. Signing key chains to the on-chain DstackApp.sol entry + Intel’s TDX root. Client verifies offline.',
       descriptionUnprotected:
-        'Plain HTTP/JSON response. No cryptographic binding between "the model card you saw" and "the binary that actually ran." Provider self-reports the model name; no audit trail.',
+        'Plain HTTP response. No cryptographic binding between "the model card you saw" and the binary that ran.',
       withConfidentialAI:
-        'A receipt that the user can verify offline turns "trust me" into a math problem. The signature chains from the model CVM’s per-app key all the way to silicon — no Phala signature in the chain, only the user’s independent verification.',
+        'The receipt is the inner hop’s independent proof — the client never trusts the gateway to verify the model CVM.',
       withoutConfidentialAI:
-        'Whatever the response says it came from is whatever the provider chooses to claim. There is no way to prove the binary, and no way to prove the model was the one advertised.',
+        'Whatever the response says it came from is whatever the provider chooses to claim.',
       activeEdges: [
         'e-client-gateway',
         'e-gateway-m2',
@@ -88,13 +88,13 @@ const demo: DemoData = {
       title: 'Mathematical No-Collection — Property of the Compose-Hash',
       titleUnprotected: 'Trust the Privacy Policy',
       description:
-        'Client matches receipt.compose_hash against the on-chain no-log entry in DstackApp.sol. Anyone can fetch the published compose: it has no /var/log volume mounts, no telemetry sidecar, no outbound S3/GCS/analytics credentials, vLLM is launched with --disable-log-stats. Therefore — by construction, not by promise — the version that ran your prompt physically *cannot* keep it. If a build leaks, anyone can prove it: the compose is public. To kill access globally, remove the compose-hash from DstackApp.sol; the next time any CVM running that build asks dstack-kms for keys, the contract check fails and KMS refuses — across every cluster, with no operator coordination needed.',
+        'Client matches receipt.compose_hash against the on-chain no-log entry. The compose is public — no log volumes, no telemetry, no exfil paths. By construction, the build that ran physically cannot retain. Revoke on-chain → KMS denies that build globally.',
       descriptionUnprotected:
-        '"Zero retention" is text on a marketing page. There is no way to verify what is logged, where it is sent, or how long it is retained. Revocation, if you ever needed it, is a support ticket.',
+        '"Zero retention" is text on a marketing page. Revocation is a support ticket.',
       withConfidentialAI:
-        'No-log becomes a property of the recipe, not the operator. The compose-hash is the contract; everyone can audit the recipe; KMS enforces the gate. Revocation is on-chain and instant.',
+        'No-log is a property of the recipe, not the operator. Revocation is on-chain and instant.',
       withoutConfidentialAI:
-        'Privacy policies depend on internal controls you cannot inspect. Revocation depends on a sales rep returning your call. Both are non-cryptographic.',
+        'Privacy policies depend on controls you cannot inspect.',
       activeEdges: [
         'e-client-gateway',
         'e-gateway-m2',
@@ -102,6 +102,7 @@ const demo: DemoData = {
         'e-m2-kms',
         'e-kms-policy',
         'e-m2-receipt',
+        'e-client-policy',
       ],
       activeEdgesUnprotected: ['e-client-gateway'],
     },
@@ -192,25 +193,25 @@ const demo: DemoData = {
           id: 'e-client-gateway',
           source: 'client',
           target: 'gateway',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-gateway-m1',
           source: 'gateway',
           target: 'm1',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-gateway-m2',
           source: 'gateway',
           target: 'm2',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-gateway-m3',
           source: 'gateway',
           target: 'm3',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
         {
           id: 'e-gateway-kms',
@@ -253,6 +254,15 @@ const demo: DemoData = {
           target: 'client',
           color: '#fbbf24',
           sourceHandle: 'receipt-out',
+          targetHandle: 'receipt-in',
+        },
+        {
+          id: 'e-client-policy',
+          source: 'client',
+          target: 'policy',
+          color: '#f59e0b',
+          sourceHandle: 'verify-out',
+          dashed: true,
         },
       ],
     },
@@ -286,7 +296,7 @@ const demo: DemoData = {
           id: 'e-client-gateway',
           source: 'client',
           target: 'gateway',
-          color: '#22d3ee',
+          color: '#8b9fe0',
         },
       ],
     },

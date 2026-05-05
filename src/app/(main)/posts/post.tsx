@@ -2,20 +2,11 @@
 
 import type { BlockObjectResponse } from '@notionhq/client/build/src/api-endpoints'
 import { format } from 'date-fns'
+import { Calendar, Check, Clock, Copy } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FiCalendar, FiCheck, FiClock, FiCopy } from 'react-icons/fi'
 
 import { renderBlocks } from '@/components/notion-render/Block'
 import TagLink from '@/components/tag-link'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
-import { Button } from '@/components/ui/button'
 import { CdnImage } from '@/components/ui/cdn-image'
 import { buildCoverUrl } from '@/lib/image-url'
 import type { ParsedPage } from '@/lib/notion-client'
@@ -66,7 +57,12 @@ const extractHeadings = (blocks: BlockObjectResponse[]) => {
   return extractedHeadings
 }
 
-export default function Post({ url, page, basePath = '/blog', breadcrumbLabel = 'Blog' }: Props) {
+export default function Post({
+  url,
+  page,
+  basePath = '/blog',
+  breadcrumbLabel = 'Blog',
+}: Props) {
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [isCopyingForAI, setIsCopyingForAI] = useState(false)
 
@@ -117,7 +113,7 @@ export default function Post({ url, page, basePath = '/blog', breadcrumbLabel = 
 
 **Published:** ${format(new Date(page.publishedTime), 'MMMM dd, yyyy')}
 **Tags:** ${page.tags.join(', ')}
-**URL:** ${url}/posts/${page.slug}
+**URL:** ${url}${basePath}/${page.slug}
 
 ---
 
@@ -129,7 +125,15 @@ ${page.markdown}`
       console.error('Failed to copy content for AI:', err)
       setIsCopyingForAI(false)
     }
-  }, [page.title, page.publishedTime, page.tags, page.slug, page.markdown, url])
+  }, [
+    page.title,
+    page.publishedTime,
+    page.tags,
+    page.slug,
+    page.markdown,
+    url,
+    basePath,
+  ])
 
   // Get cover image URL
   const coverImageUrl = buildCoverUrl(page.id, page.lastEditedTime)
@@ -139,18 +143,19 @@ ${page.markdown}`
     if (headings.length === 0) return null
 
     return (
-      <div>
-        <span className="font-semibold font-sans text-lg">On this page</span>
+      <div className="border border-border bg-background p-4">
+        <span className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+          On this page
+        </span>
         <nav className="mt-4">
-          <ul className="space-y-4">
+          <ul className="space-y-3">
             {headings.map((heading) => (
               <li key={heading.id}>
                 <a
                   href={`#${heading.id}`}
                   className={cn(
-                    'line-clamp-1 text-muted-foreground',
-                    activeSection === heading.id &&
-                      'font-medium text-foreground',
+                    'line-clamp-2 text-sm leading-snug text-muted-foreground transition hover:text-foreground',
+                    activeSection === heading.id && 'text-foreground',
                   )}
                 >
                   {heading.text}
@@ -165,107 +170,88 @@ ${page.markdown}`
 
   return (
     <section>
-      {/* Breadcrumb Navigation */}
-      <Breadcrumb className="mb-8">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href={basePath}>{breadcrumbLabel}</BreadcrumbLink>
-          </BreadcrumbItem>
-          {page.publishedTime && (
-            <>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage suppressHydrationWarning>
-                  {format(new Date(page.publishedTime), 'yyyy')}
-                </BreadcrumbPage>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage suppressHydrationWarning>
-                  {format(new Date(page.publishedTime), 'MMMM')}
-                </BreadcrumbPage>
-              </BreadcrumbItem>
-            </>
-          )}
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      {/* Article Header */}
-      <header className="mb-4 max-w-prose xl:max-w-3xl">
-        <h1 className="my-6 text-4xl font-bold">{page.title}</h1>
-
-        <div className="flex flex-wrap items-center justify-between">
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            {page.publishedTime && (
-              <div className="flex items-center gap-1">
-                <FiCalendar className="w-4 h-4" />
-                <span suppressHydrationWarning>
-                  {format(new Date(page.publishedTime), 'MMMM dd, yyyy')}
-                </span>
-              </div>
-            )}
-            <div className="flex items-center gap-1">
-              <FiClock className="w-4 h-4" />
-              <span>5 min read</span>
-            </div>
-          </div>
-
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={copyForAI}
-            disabled={isCopyingForAI}
-            title="Copy article content in markdown format for AI"
+      <header className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <div className="mx-auto max-w-[1220px]">
+          <a
+            href={basePath}
+            className="mb-6 inline-flex font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
           >
-            {isCopyingForAI ? (
-              <>
-                <FiCheck className="w-3 h-3" />
-                Copied!
-              </>
-            ) : (
-              <>
-                <FiCopy className="w-3 h-3" />
-                Copy for AI
-              </>
-            )}
-          </Button>
+            {breadcrumbLabel}
+          </a>
+          <h1 className="exa-hero-claim max-w-5xl text-balance">
+            {page.title}
+          </h1>
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border border-border bg-background p-4">
+            <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+              {page.publishedTime && (
+                <div className="flex items-center gap-1">
+                  <Calendar className="size-4" />
+                  <span suppressHydrationWarning>
+                    {format(new Date(page.publishedTime), 'MMMM dd, yyyy')}
+                  </span>
+                </div>
+              )}
+              <div className="flex items-center gap-1">
+                <Clock className="size-4" />
+                <span>5 min read</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={copyForAI}
+              disabled={isCopyingForAI}
+              title="Copy article content in markdown format for AI"
+              className="inline-flex h-10 items-center justify-center gap-2 border border-border bg-background px-4 font-mono text-xs uppercase tracking-[.08em] transition hover:bg-primary disabled:opacity-60"
+            >
+              {isCopyingForAI ? (
+                <>
+                  <Check className="size-3.5" />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Copy className="size-3.5" />
+                  Copy for AI
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Main Layout */}
-      <div className="flex gap-16 items-start max-lg:flex-col">
-        {/* Article Content */}
-        <article className="w-full max-w-prose xl:max-w-3xl">
+      <div className="mx-auto grid max-w-[1220px] gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,820px)_minmax(220px,1fr)] lg:px-12 lg:py-12">
+        <article className="w-full">
           {page.cover && (
             <CdnImage
               src={coverImageUrl}
               alt={page.title}
               width={1744}
               height={974}
-              className="mb-8 mt-0 aspect-video w-full rounded-lg border object-cover"
+              className="mb-8 aspect-video w-full border border-border object-cover"
             />
           )}
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="mb-8 flex flex-wrap gap-2">
             {page.tags
               .filter((tag) => tag !== 'Changelog')
               .map((tag) => (
-                <TagLink key={`tag-${tag}`} href={`/tags/${tag}`}>
+                <TagLink
+                  key={`tag-${tag}`}
+                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${tag}`}
+                >
                   {tag}
                 </TagLink>
               ))}
           </div>
 
-          {/* Article Content */}
-          <div className="prose prose-lg max-w-3xl">
+          <div className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-normal prose-a:text-foreground prose-a:underline prose-img:rounded-none prose-img:border prose-img:border-border">
             {renderBlocks(page.blocks)}
           </div>
         </article>
 
-        {/* Sidebar - Now only Table of Contents */}
-        <aside className="space-y-4 lg:sticky lg:top-20 flex-1 max-lg:hidden">
-          {/* Table of Contents */}
+        <aside className="space-y-4 lg:sticky lg:top-24 max-lg:hidden">
           {renderTableOfContents()}
         </aside>
       </div>
