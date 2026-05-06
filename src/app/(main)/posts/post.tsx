@@ -171,77 +171,80 @@ ${page.markdown}`
   return (
     <section>
       <header className="border-border border-b bg-[#f7f8f3] px-5 pt-8 pb-10 sm:px-8 lg:px-12 lg:pt-10">
-        <div className="mx-auto max-w-[880px]">
-          <a
-            href={basePath}
-            className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" />
-            {breadcrumbLabel}
-          </a>
-          <div className="flex flex-wrap gap-2">
-            {page.tags
-              .filter((tag) => tag !== 'Changelog')
-              .slice(0, 4)
-              .map((tag) => (
-                <TagLink
-                  key={`hero-tag-${tag}`}
-                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
-                >
-                  {tag}
-                </TagLink>
-              ))}
-          </div>
-          <h1 className="exa-blog-detail-title mt-5 max-w-[800px] text-balance">
-            {page.title}
-          </h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px] text-muted-foreground">
-            {page.publishedTime && (
-              <span
-                className="inline-flex items-center gap-2"
-                suppressHydrationWarning
-              >
-                <Calendar className="size-4" />
-                {format(new Date(page.publishedTime), 'MMM dd, yyyy')}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-2">
-              <Clock className="size-4" />5 min read
-            </span>
-            <button
-              type="button"
-              onClick={copyForAI}
-              disabled={isCopyingForAI}
-              title="Copy article content in markdown format for AI"
-              className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-[#c5ff2e] disabled:opacity-60"
+        <div className="mx-auto grid w-full max-w-[1180px] gap-8 lg:grid-cols-[minmax(0,820px)_240px] lg:gap-20">
+          <div>
+            <a
+              href={basePath}
+              className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
-              {isCopyingForAI ? (
-                <>
-                  <Check className="size-3.5" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3.5" />
-                  Copy for AI
-                </>
+              <ArrowLeft className="size-3.5" />
+              {breadcrumbLabel}
+            </a>
+            <div className="flex flex-wrap gap-2">
+              {page.tags
+                .filter((tag) => tag !== 'Changelog')
+                .slice(0, 4)
+                .map((tag) => (
+                  <TagLink
+                    key={`hero-tag-${tag}`}
+                    href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
+                  >
+                    {tag}
+                  </TagLink>
+                ))}
+            </div>
+            <h1 className="exa-blog-detail-title mt-5 max-w-[820px] text-balance">
+              {page.title}
+            </h1>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px] text-muted-foreground">
+              {page.publishedTime && (
+                <span
+                  className="inline-flex items-center gap-2"
+                  suppressHydrationWarning
+                >
+                  <Calendar className="size-4" />
+                  {format(new Date(page.publishedTime), 'MMM dd, yyyy')}
+                </span>
               )}
-            </button>
-          </div>
+              <span className="inline-flex items-center gap-2">
+                <Clock className="size-4" />5 min read
+              </span>
+              <button
+                type="button"
+                onClick={copyForAI}
+                disabled={isCopyingForAI}
+                title="Copy article content in markdown format for AI"
+                className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-[#c5ff2e] disabled:opacity-60"
+              >
+                {isCopyingForAI ? (
+                  <>
+                    <Check className="size-3.5" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-3.5" />
+                    Copy for AI
+                  </>
+                )}
+              </button>
+            </div>
 
-          {page.cover && (
-            <CdnImage
-              src={coverImageUrl}
-              alt={page.title}
-              width={1744}
-              height={974}
-              className="mt-8 aspect-[21/9] w-full rounded-[4px] border border-border object-cover max-md:aspect-[16/9]"
-            />
-          )}
+            {page.cover && (
+              <CdnImage
+                src={coverImageUrl}
+                alt={page.title}
+                width={1744}
+                height={974}
+                className="mt-8 aspect-[21/9] w-full rounded-[4px] border border-border object-cover max-md:aspect-[16/9]"
+              />
+            )}
+          </div>
+          <div className="hidden lg:block" aria-hidden="true" />
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1080px] gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,760px)_220px] lg:gap-16 lg:px-12 lg:py-12">
+      <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,820px)_240px] lg:gap-20 lg:px-12 lg:py-12">
         <article className="w-full">
           <div className="mb-8 flex flex-wrap gap-2 lg:hidden">
             {page.tags
@@ -256,12 +259,12 @@ ${page.markdown}`
               ))}
           </div>
 
-          <div className="exa-blog-prose prose max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-normal prose-h2:mt-12 prose-a:text-foreground prose-a:underline prose-img:rounded-[4px] prose-img:border prose-img:border-border">
+          <div className="exa-blog-prose prose max-w-[760px] prose-headings:font-display prose-headings:font-normal prose-headings:tracking-normal prose-h2:mt-12 prose-a:text-foreground prose-a:underline prose-img:rounded-[4px] prose-img:border prose-img:border-border">
             {renderBlocks(page.blocks)}
           </div>
         </article>
 
-        <aside className="space-y-4 lg:fixed lg:top-1/2 lg:right-[max(2rem,calc((100vw-1080px)/2))] lg:z-20 lg:w-[220px] lg:-translate-y-1/2 max-lg:hidden">
+        <aside className="space-y-4 lg:fixed lg:top-1/2 lg:right-[max(2rem,calc((100vw-1180px)/2))] lg:z-20 lg:w-[240px] lg:-translate-y-1/2 max-lg:hidden">
           {renderTableOfContents()}
         </aside>
       </div>

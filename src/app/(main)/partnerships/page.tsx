@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 
 import { ExaSurface } from '@/components/product/exa-typography'
+import FeaturedLogoFlip from './featured-logo-flip'
 import LatestNews from './latest-news'
-import PartnerLogo from './partner-logo'
-import { getPartnerTone } from './partner-theme'
 import { partnersData } from './partners-data'
 import PartnershipsClient from './partnerships-client'
 
@@ -89,25 +88,7 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
-              {featuredPartners.map((partner) => (
-                <a
-                  key={partner.name}
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block bg-card p-3 transition hover:bg-primary/12"
-                >
-                  <PartnerLogo
-                    name={partner.name}
-                    src={partner.icon}
-                    tone={getPartnerTone(partner.tags)}
-                    className="min-h-24 border-0 bg-transparent"
-                    imageClassName="max-h-10 max-w-40"
-                  />
-                </a>
-              ))}
-            </div>
+            <FeaturedLogoFlip partners={featuredPartners} />
           </div>
         </section>
 
