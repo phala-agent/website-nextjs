@@ -125,19 +125,19 @@ export function PhalaCloudProfessionalMockup() {
   ]
 
   return (
-    <div className="w-full overflow-hidden border border-[#d9d7ce] bg-white shadow-none">
-      <div className="flex h-9 items-center gap-2 border-[#d9d7ce] border-b bg-[#efeee8] px-3">
+    <div className="w-full overflow-hidden border border-[#d8d6cc] bg-white shadow-none">
+      <div className="flex h-9 items-center gap-2 border-[#d8d6cc] border-b bg-[#f7f8f3] px-3">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
         <span className="size-2.5 rounded-full bg-[#28ca42]" />
-        <div className="mx-auto flex h-5 min-w-[190px] items-center justify-center border border-[#d9d7ce] bg-white px-4 font-mono text-[10px] text-[#565a55]">
+        <div className="mx-auto flex h-5 min-w-[190px] items-center justify-center border border-[#d8d6cc] bg-white px-4 font-mono text-[10px] text-[#5c6059]">
           cloud.dstack.dev
         </div>
       </div>
 
       <div className="grid min-h-[420px] grid-cols-[148px_minmax(0,1fr)] bg-white">
-        <aside className="border-[#e3dfd0] border-r bg-[#faf9f3]">
-          <div className="flex items-center gap-2 border-[#e3dfd0] border-b px-3 py-3">
+        <aside className="border-[#d8d6cc] border-r bg-[#fbfcf8]">
+          <div className="flex items-center gap-2 border-[#d8d6cc] border-b px-3 py-3">
             <span className="grid size-7 place-items-center bg-primary font-mono text-[13px] font-bold text-black">
               P
             </span>
@@ -157,13 +157,13 @@ export function PhalaCloudProfessionalMockup() {
           </div>
         </aside>
 
-        <main className="min-w-0 bg-[#fbfaf4]">
-          <div className="flex items-center justify-between border-[#e3dfd0] border-b bg-white px-4 py-3">
+        <main className="min-w-0 bg-[#fbfcf8]">
+          <div className="flex items-center justify-between border-[#d8d6cc] border-b bg-white px-4 py-3">
             <div>
               <h3 className="dstack-heading text-[22px] leading-none">
                 Instances
               </h3>
-              <p className="mt-1 text-[12px] text-[#6f726d]">
+              <p className="mt-1 text-[12px] text-[#686b63]">
                 Confidential workloads
               </p>
             </div>
@@ -172,37 +172,37 @@ export function PhalaCloudProfessionalMockup() {
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-[#e3dfd0] border-b bg-white px-4 py-2.5">
+          <div className="flex items-center justify-between gap-3 border-[#d8d6cc] border-b bg-white px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2">
-              <div className="h-8 w-[210px] border border-[#d9d7ce] bg-white px-3 py-2 font-mono text-[10px] text-[#8b8b84]">
+              <div className="h-8 w-[210px] border border-[#d8d6cc] bg-white px-3 py-2 font-mono text-[10px] text-[#8b8b84]">
                 Search instances...
               </div>
-              <button className="h-8 border border-[#d9d7ce] bg-white px-3 text-[12px]">
+              <button className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]">
                 All instances
               </button>
-              <button className="h-8 border border-[#d9d7ce] bg-white px-3 text-[12px]">
+              <button className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]">
                 10 rows
               </button>
             </div>
             <div className="flex gap-2">
-              <button className="size-8 border border-[#d9d7ce] bg-white font-mono text-[12px]">
+              <button className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]">
                 EX
               </button>
-              <button className="size-8 border border-[#d9d7ce] bg-white font-mono text-[12px]">
+              <button className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]">
                 CL
               </button>
             </div>
           </div>
 
           <div className="space-y-3 p-4">
-            <div className="border border-[#d9d7ce] bg-white p-3">
+            <div className="border border-[#d8d6cc] bg-white p-3">
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-[15px]">Sessions by instance</p>
-                <div className="flex gap-3 font-mono text-[10px] text-[#6f726d]">
+                <div className="flex gap-3 font-mono text-[10px] text-[#686b63]">
                   <span className="before:mr-1 before:inline-block before:size-2 before:bg-[#28ca42]">
                     complete
                   </span>
-                  <span className="before:mr-1 before:inline-block before:size-2 before:bg-[#5b9eff]">
+                  <span className="before:mr-1 before:inline-block before:size-2 before:bg-[#aabbff]">
                     active
                   </span>
                   <span className="before:mr-1 before:inline-block before:size-2 before:bg-[#ff5f57]">
@@ -235,7 +235,7 @@ export function PhalaCloudProfessionalMockup() {
                         y={y}
                         width="30"
                         height={barHeight}
-                        fill="#e6e4dc"
+                        fill="#d8d6cc"
                       />
                       <rect
                         x={x}
@@ -249,7 +249,7 @@ export function PhalaCloudProfessionalMockup() {
                         y={base - completeHeight - activeHeight}
                         width="30"
                         height={activeHeight}
-                        fill="#5b9eff"
+                        fill="#aabbff"
                       />
                       <rect
                         x={x}
@@ -262,7 +262,7 @@ export function PhalaCloudProfessionalMockup() {
                         x={x + 15}
                         y="99"
                         textAnchor="middle"
-                        className="fill-[#7c7f79] font-mono text-[9px]"
+                        className="fill-[#5c6059] font-mono text-[9px]"
                       >
                         {label}
                       </text>
@@ -272,8 +272,8 @@ export function PhalaCloudProfessionalMockup() {
               </svg>
             </div>
 
-            <div className="overflow-hidden border border-[#d9d7ce] bg-white">
-              <div className="grid grid-cols-[1.45fr_1fr_1fr_.7fr_.8fr_.7fr] bg-[#f3f2ec] px-3 py-2 font-mono text-[9px] uppercase tracking-[.04em] text-[#666a64]">
+            <div className="overflow-hidden border border-[#d8d6cc] bg-white">
+              <div className="grid grid-cols-[1.45fr_1fr_1fr_.7fr_.8fr_.7fr] bg-[#f7f8f3] px-3 py-2 font-mono text-[9px] uppercase tracking-[.04em] text-[#5c6059]">
                 <span>Name</span>
                 <span>Type</span>
                 <span>Region</span>
@@ -284,16 +284,16 @@ export function PhalaCloudProfessionalMockup() {
               {rows.map(([name, type, region, sessions, last]) => (
                 <div
                   key={name}
-                  className="grid grid-cols-[1.45fr_1fr_1fr_.7fr_.8fr_.7fr] items-center border-[#efeee8] border-t px-3 py-2 text-[11px]"
+                  className="grid grid-cols-[1.45fr_1fr_1fr_.7fr_.8fr_.7fr] items-center border-[#f7f8f3] border-t px-3 py-2 text-[11px]"
                 >
                   <strong className="truncate font-normal">{name}</strong>
-                  <span className="truncate font-mono text-[11px] text-[#5f635d]">
+                  <span className="truncate font-mono text-[11px] text-[#5c6059]">
                     {type}
                   </span>
-                  <span className="truncate text-[#5f635d]">{region}</span>
+                  <span className="truncate text-[#5c6059]">{region}</span>
                   <span className="font-mono">{sessions}</span>
-                  <span className="text-[#5f635d]">{last}</span>
-                  <span className="w-fit bg-[#e8ff9f] px-2 py-1 font-mono text-[10px]">
+                  <span className="text-[#5c6059]">{last}</span>
+                  <span className="w-fit bg-[#edffad] px-2 py-1 font-mono text-[10px]">
                     Active
                   </span>
                 </div>
@@ -318,12 +318,12 @@ function MockNav({
   return (
     <div
       className={`flex items-center justify-between gap-2 px-3 py-1.5 text-[12px] ${
-        active ? 'bg-[#e4e6df]' : 'text-[#4e524d]'
+        active ? 'bg-[#d8d6cc]' : 'text-[#5c6059]'
       }`}
     >
       <span>{label}</span>
       {count ? (
-        <span className="bg-[#dfe1d8] px-1.5 font-mono text-[10px]">
+        <span className="bg-[#d8d6cc] px-1.5 font-mono text-[10px]">
           {count}
         </span>
       ) : null}
@@ -494,7 +494,7 @@ export function PhalaCloudAgentsMockup() {
 
 export function AuditPdfWindow() {
   return (
-    <div className="h-full min-h-[520px] border border-border bg-white">
+    <div className="h-full min-h-[360px] border border-border bg-white md:min-h-[420px]">
       <div className="flex items-center justify-between border-border border-b bg-[#f7f8f3] px-5 py-4">
         <div>
           <p className="font-mono text-[12px] text-muted-foreground">

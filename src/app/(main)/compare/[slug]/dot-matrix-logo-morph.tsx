@@ -138,7 +138,7 @@ export default function DotMatrixLogoMorph({
       aria-hidden="true"
     >
       {morphDots.length === 0 ? (
-        <div className="absolute inset-[22%] border border-[#c5ff2e]/45 bg-[#c5ff2e]/15" />
+        <div className="absolute inset-[22%] border border-[#c5ff2e]/45 bg-primary/15" />
       ) : (
         morphDots.map((dot, index) => (
           <span

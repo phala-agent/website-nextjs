@@ -48,9 +48,9 @@ const benefits = [
 
 export function FeatureSection() {
   return (
-    <section className="border-border border-b bg-[#f7f8f3] py-16 md:py-20">
+    <section className="border-border border-b bg-[#f7f8f3] py-12 md:py-16">
       <PageContainer>
-        <div className="grid gap-6 lg:grid-cols-[0.4fr_1fr] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[0.4fr_1fr] lg:items-center">
           <h2 className="dstack-section-title max-w-3xl text-foreground">
             Why Dstack
           </h2>
@@ -60,11 +60,11 @@ export function FeatureSection() {
             gateway access, GPU support, and governance.
           </p>
         </div>
-        <div className="mt-10 grid gap-8">
+        <div className="mt-8 grid gap-5">
           {benefits.map((benefit, index) => {
             const { Icon } = benefit
             const copy = (
-              <div className="flex flex-col justify-between p-2 md:p-4">
+              <div className="flex flex-col justify-between p-2 md:p-3">
                 <div>
                   <div className="flex items-center justify-between">
                     <p className="font-mono text-[12px] text-muted-foreground">
@@ -75,14 +75,14 @@ export function FeatureSection() {
                   <p className="mt-4 text-[14px] leading-none text-muted-foreground">
                     {benefit.label}
                   </p>
-                  <h3 className="dstack-heading mt-4 max-w-sm text-[31px] leading-[1.04]">
+                  <h3 className="dstack-heading mt-3 max-w-sm text-[27px] leading-[1.04]">
                     {benefit.title}
                   </h3>
-                  <p className="mt-5 max-w-sm text-[15px] leading-6 text-muted-foreground">
+                  <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted-foreground">
                     {benefit.copy}
                   </p>
                 </div>
-                <div className="mt-8 grid grid-cols-3 gap-px border border-border bg-border">
+                <div className="mt-6 grid grid-cols-3 gap-px border border-border bg-border">
                   {['compose', 'proof', 'policy'].map((item) => (
                     <div
                       key={item}
@@ -95,8 +95,8 @@ export function FeatureSection() {
               </div>
             )
             const visual = (
-              <div className="min-h-[430px] bg-[#070908] p-3 md:p-5">
-                <div className="h-full min-h-[390px] overflow-hidden">
+              <div className="min-h-[320px] bg-[#070908] p-3 md:min-h-[360px] md:p-4">
+                <div className="h-full min-h-[296px] overflow-hidden md:min-h-[328px]">
                   {benefit.visual}
                 </div>
               </div>
@@ -106,7 +106,7 @@ export function FeatureSection() {
             return (
               <article
                 key={benefit.title}
-                className={`grid gap-5 border border-border bg-background p-4 md:p-5 lg:items-stretch ${
+                className={`grid gap-4 border border-border bg-background p-3 md:p-4 lg:items-stretch ${
                   reversed
                     ? 'lg:grid-cols-[0.66fr_0.34fr]'
                     : 'lg:grid-cols-[0.34fr_0.66fr]'
@@ -167,7 +167,7 @@ function PolicyLifecycleVisual() {
   ] as const
 
   return (
-    <div className="h-full min-h-[520px] border border-border bg-[#fbfcf8]">
+    <div className="h-full min-h-[380px] border border-border bg-[#fbfcf8]">
       <div className="flex items-start justify-between gap-4 border-border border-b bg-white p-5">
         <div>
           <p className="font-mono text-[12px] text-muted-foreground">
@@ -181,7 +181,7 @@ function PolicyLifecycleVisual() {
           governed
         </span>
       </div>
-      <div className="relative min-h-[430px] overflow-hidden">
+      <div className="relative min-h-[300px] overflow-hidden md:min-h-[330px]">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.07)_1px,transparent_1px)] bg-[size:28px_28px]" />
         <svg
           className="absolute inset-0 h-full w-full"
@@ -205,7 +205,7 @@ function PolicyLifecycleVisual() {
               <path
                 d={d}
                 fill="none"
-                stroke={dashed ? '#6fa800' : '#111412'}
+                stroke={dashed ? '#7aaa00' : '#111412'}
                 strokeWidth={dashed ? 3 : 2}
                 strokeDasharray={dashed ? '7 7' : undefined}
                 markerEnd="url(#policy-arrow)"
@@ -225,7 +225,7 @@ function PolicyLifecycleVisual() {
               <text
                 x={x}
                 y={y}
-                className="fill-[#4f534e] font-mono text-[11px]"
+                className="fill-[#5c6059] font-mono text-[11px]"
               >
                 {label}
               </text>
@@ -284,7 +284,7 @@ function PolicyNode({
       <text
         x={x + 14}
         y={y + height - 16}
-        className="fill-[#656964] font-mono text-[10px]"
+        className="fill-[#686b63] font-mono text-[10px]"
       >
         {tone === 'decision' ? 'decision' : 'policy state'}
       </text>
@@ -294,7 +294,7 @@ function PolicyNode({
 
 function TrustCenterVisual() {
   return (
-    <div className="grid h-full min-h-[520px] border border-border bg-white lg:grid-cols-[0.42fr_0.58fr]">
+    <div className="grid h-full min-h-[380px] border border-border bg-white lg:grid-cols-[0.42fr_0.58fr]">
       <div className="border-border border-b p-5 lg:border-r lg:border-b-0">
         <p className="font-mono text-[12px] text-muted-foreground">
           Trust Center
@@ -318,7 +318,7 @@ function TrustCenterVisual() {
           </div>
         </div>
       </div>
-      <div className="relative min-h-[420px] overflow-hidden bg-[#fbfcf8]">
+      <div className="relative min-h-[300px] overflow-hidden bg-[#fbfcf8] md:min-h-[330px]">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(17,20,18,.2)_1px,transparent_1px)] bg-[size:18px_18px]" />
         <svg
           className="absolute inset-0 h-full w-full"
@@ -347,11 +347,11 @@ function TrustCenterVisual() {
           />
         </svg>
         {[
-          ['Gateway', 'tls_endpoint', 'left-[7%] top-[42%] border-[#7db9ff]'],
-          ['Code', 'compose_hash', 'left-[22%] top-[14%] border-[#7db9ff]'],
-          ['OS Image', 'rtmr0..3', 'left-[40%] top-[55%] border-[#c58cff]'],
-          ['KMS', 'app_key', 'left-[60%] top-[20%] border-[#7bf0a7]'],
-          ['Logs', 'event_log', 'left-[72%] top-[52%] border-[#7bf0a7]'],
+          ['Gateway', 'tls_endpoint', 'left-[7%] top-[42%] border-[#aabbff]'],
+          ['Code', 'compose_hash', 'left-[22%] top-[14%] border-[#aabbff]'],
+          ['OS Image', 'rtmr0..3', 'left-[40%] top-[55%] border-[#aabbff]'],
+          ['KMS', 'app_key', 'left-[60%] top-[20%] border-[#c5ff2e]'],
+          ['Logs', 'event_log', 'left-[72%] top-[52%] border-[#c5ff2e]'],
         ].map(([title, detail, position]) => (
           <div
             key={title}

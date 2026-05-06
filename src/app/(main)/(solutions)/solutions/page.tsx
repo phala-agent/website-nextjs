@@ -57,13 +57,13 @@ export default function SolutionsPage() {
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <section className="border-border border-b px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="bg-background p-6 sm:p-8 lg:p-10">
               <div className="mb-6 font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
                 Solutions
               </div>
-              <h1 className="max-w-4xl text-balance font-display text-5xl leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-4xl text-balance font-display text-[38px] leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
                 Private AI patterns for real workloads.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -96,7 +96,7 @@ export default function SolutionsPage() {
       </section>
 
       <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <div className="mb-6 flex items-end justify-between gap-6">
             <h2 className="font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
               Choose a path
@@ -110,7 +110,7 @@ export default function SolutionsPage() {
                 <Link
                   key={solution.href}
                   href={solution.href}
-                  className="group grid min-h-[300px] bg-background p-6 transition hover:bg-[#c5ff2e] sm:p-7"
+                  className="group grid min-h-[300px] bg-background p-6 transition hover:bg-primary sm:p-7"
                 >
                   <div className="flex items-start justify-between gap-6">
                     <div>

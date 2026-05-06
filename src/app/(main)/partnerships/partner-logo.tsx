@@ -39,7 +39,7 @@ export default function PartnerLogo({
   const [failed, setFailed] = useState(!src)
   const fallbackTone = tone ?? {
     background: '#c5ff2e',
-    border: '#b6f61e',
+    border: '#c5ff2e',
     hover: '#f4ffd8',
     text: '#070908',
   }

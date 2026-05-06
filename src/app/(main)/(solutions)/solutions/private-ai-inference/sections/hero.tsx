@@ -14,7 +14,7 @@ import personalAnimation from '@/animations/home-persona-personal-1.json'
 
 function HeroVisual() {
   return (
-    <div className="relative w-full max-w-[440px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
+    <div className="relative w-full max-w-[600px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
       {/* Browser chrome — fixed-height bar above a 4:3 lottie pane so the
           card's aspect matches the lottie itself, not chrome+lottie. */}
       <div className="flex h-9 items-center justify-between border-black/10 border-b bg-white/70 px-4">

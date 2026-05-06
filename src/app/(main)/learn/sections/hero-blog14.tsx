@@ -16,7 +16,7 @@ export default function HeroBlog14({
 }: HeroBlog14Props) {
   return (
     <section className="border-border border-b px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_440px]">
           <div className="bg-background p-6 sm:p-8 lg:p-10">
             <div className="mb-6 font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
@@ -37,7 +37,7 @@ export default function HeroBlog14({
                 [BookOpen, 'Build guides'],
               ].map(([Icon, label]) => (
                 <div key={label as string} className="bg-background p-4">
-                  <Icon className="mb-8 size-5 text-[#9bd700]" />
+                  <Icon className="mb-8 size-5 text-[#7aaa00]" />
                   <div className="font-mono text-xs font-bold uppercase tracking-[.08em]">
                     {label as string}
                   </div>

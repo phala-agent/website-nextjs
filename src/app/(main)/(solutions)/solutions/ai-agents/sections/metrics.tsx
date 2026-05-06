@@ -109,7 +109,7 @@ const FRAMEWORKS = [
     active: 7,
     since: '2025-01',
     logo: '/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png',
-    logoBg: '#dadada',
+    logoBg: '#d8d6cc',
   },
 ] as const
 
@@ -156,7 +156,7 @@ export function AgentsFleet() {
       `}</style>
 
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <h2 className="exa-section-title max-w-2xl text-foreground">
             Agents · live on Phala Cloud.
           </h2>

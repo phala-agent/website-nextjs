@@ -234,6 +234,8 @@ interface TerminalProps {
   className?: string
   sequence?: boolean
   startOnView?: boolean
+  /** Header content. Default: "Phala CLI" label. Pass `null` to hide. */
+  header?: React.ReactNode
 }
 
 export const Terminal = ({
@@ -241,6 +243,7 @@ export const Terminal = ({
   className,
   sequence = true,
   startOnView = true,
+  header,
 }: TerminalProps) => {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const isInView = useInView(containerRef as React.RefObject<Element>, {
@@ -273,6 +276,15 @@ export const Terminal = ({
     ))
   }, [children, sequence])
 
+  const headerContent =
+    header === null ? null : header !== undefined ? (
+      header
+    ) : (
+      <div className="border-b border-border px-4 py-2">
+        <span className="text-sm font-medium">Phala CLI</span>
+      </div>
+    )
+
   const content = (
     <div
       ref={containerRef}
@@ -281,9 +293,7 @@ export const Terminal = ({
         className,
       )}
     >
-      <div className="border-b border-border px-4 py-2">
-        <span className="text-sm font-medium">Phala CLI</span>
-      </div>
+      {headerContent}
       <pre className="p-4">
         <code className="grid gap-y-0.5 overflow-auto">{wrappedChildren}</code>
       </pre>

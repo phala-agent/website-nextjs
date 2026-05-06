@@ -194,9 +194,9 @@ export function CodeBlockContent({
       customStyle={{
         margin: 0,
         padding: '1rem',
-        background: '#1e1e1e',
+        background: '#101310',
         fontSize: '0.875rem',
-        color: '#abb2bf',
+        color: '#8b8b84',
       }}
       showLineNumbers={false}
     >

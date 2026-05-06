@@ -45,7 +45,7 @@ export function AgentsHero() {
               </a>
             </div>
           </div>
-          <div className="relative w-full max-w-[480px] shrink-0 aspect-square overflow-hidden border border-border bg-white shadow-none">
+          <div className="relative w-full max-w-[480px] shrink-0 aspect-square overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
             <AgentsOrbital />
           </div>
         </div>

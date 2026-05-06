@@ -19,14 +19,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "SuisseIntlMono";
-  src: url("/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
@@ -151,5 +143,56 @@
       transform: rotate(var(--angle)) translateX(-500px);
       opacity: 0;
     }
+  }
+}
+
+@media (max-width: 639px) {
+  .text-balance {
+    text-wrap: auto !important;
+    white-space: normal;
+  }
+
+  .text-pretty {
+    text-wrap: auto !important;
+    white-space: normal;
+  }
+
+  .v3-chrome h1,
+  .v3-chrome h2,
+  .v3-chrome h3,
+  .exa-surface h1,
+  .exa-surface h2,
+  .exa-surface h3,
+  .exa-surface p {
+    overflow-wrap: break-word;
+  }
+
+  .exa-surface .exa-hero-claim {
+    font-size: 31px;
+    line-height: 1.14;
+  }
+
+  .exa-surface .exa-blog-feature-title {
+    font-size: 27px;
+    line-height: 1.12;
+    overflow-wrap: break-word;
+  }
+
+  .exa-surface .exa-blog-card-title {
+    overflow-wrap: break-word;
+  }
+
+  .exa-surface,
+  .gpu-v3,
+  .exa-surface main,
+  .gpu-v3 main,
+  .exa-surface section,
+  .gpu-v3 section {
+    max-width: 100vw;
+  }
+
+  .exa-surface .mx-auto[class*='max-w-'],
+  .gpu-v3 .mx-auto[class*='max-w-'] {
+    max-width: calc(100vw - 40px);
   }
 }

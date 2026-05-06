@@ -45,7 +45,7 @@ export default function TagSearch({
         <Button
           variant="outline"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="h-9 rounded-none border-border bg-background px-3 font-mono text-xs uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]"
+          className="h-9 rounded-none border-border bg-background px-3 font-mono text-xs uppercase tracking-[.08em] hover:bg-primary hover:text-[#070908]"
         >
           {isExpanded ? 'Show Less' : `Show All (${sortedTags.length})`}
         </Button>

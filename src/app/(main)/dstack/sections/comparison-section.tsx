@@ -69,7 +69,7 @@ export function ComparisonSection() {
 
           <div className="border border-white/12 bg-[#101310] p-3 shadow-none">
             <div className="overflow-hidden border border-[#d8d6cc] bg-[#fbfcf8] text-[#101310]">
-              <div className="grid grid-cols-[1.45fr_repeat(5,minmax(110px,1fr))] border-[#d8d6cc] border-b bg-[#efeee8] font-mono text-[10px] uppercase tracking-[.04em] text-[#656964]">
+              <div className="grid grid-cols-[1.45fr_repeat(5,minmax(110px,1fr))] border-[#d8d6cc] border-b bg-[#f7f8f3] font-mono text-[10px] uppercase tracking-[.04em] text-[#686b63]">
                 <div className="px-4 py-3">Approach</div>
                 {columns.map((column) => {
                   const Icon = COLUMN_ICONS[column]
@@ -96,7 +96,7 @@ export function ComparisonSection() {
                 >
                   <div className="px-4 py-4">
                     <p className="text-[17px] leading-none">{row.approach}</p>
-                    <p className="mt-2 font-mono text-[11px] text-[#656964]">
+                    <p className="mt-2 font-mono text-[11px] text-[#686b63]">
                       {row.note}
                     </p>
                   </div>
@@ -147,14 +147,14 @@ function ComparisonCell({
 
   if (value === 'no') {
     return (
-      <span className="inline-flex size-8 items-center justify-center bg-[#efeee8] text-[#6f726d]">
+      <span className="inline-flex size-8 items-center justify-center bg-[#f7f8f3] text-[#686b63]">
         <Minus className="size-4" />
       </span>
     )
   }
 
   return (
-    <span className="border border-[#d8d6cc] bg-white px-2 py-1 font-mono text-[11px] text-[#565a55]">
+    <span className="border border-[#d8d6cc] bg-white px-2 py-1 font-mono text-[11px] text-[#5c6059]">
       {value}
     </span>
   )

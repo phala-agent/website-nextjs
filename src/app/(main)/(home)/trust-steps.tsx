@@ -26,23 +26,23 @@ const steps = [
 
 export default function TrustSteps() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-14 md:py-20">
       <div className="container">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1fr] lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1fr] lg:items-start">
           <div>
             <h2 className="max-w-2xl text-balance font-display text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
               AI systems need proof, not promises.
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
               Phala turns privacy into something deployable and verifiable:
               private execution for workloads, signed proof for users.
             </p>
 
-            <div className="mt-8 grid gap-4">
+            <div className="mt-6 grid gap-3">
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="rounded-[2px] border bg-background p-5"
+                  className="rounded-[2px] border bg-background p-4"
                 >
                   <p className="text-muted-foreground text-xs">0{index + 1}</p>
                   <h3 className="mt-3 font-display text-lg font-semibold">

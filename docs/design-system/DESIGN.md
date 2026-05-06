@@ -4,7 +4,7 @@
 
 **Theme:** light-default with parity dark mode.
 
-The v3 voice is *schematic*, not decorative. Where the old marketing voice leaned on illustration, v3 reads like a system diagram: sharp corners, hairline borders, monospaced metadata, lots of negative space, and one phala-lime accent reserved for primary state. Body type uses **ABCDiatype**; display headlines use **ABCArizonaFlare** at 400 (regular) — large sizes, modest weight; the contrast comes from scale, not heaviness. Code, eyebrows, and metadata use **SuisseIntlMono**. Icons (lucide-react) are restyled globally — square caps, miter joins, 1.25 stroke. Animation is reserved for proof / verification moments (count-ups, scan-line seals, ASCII anime).
+The v3 voice is *schematic*, not decorative. Where the old marketing voice leaned on illustration, v3 reads like a system diagram: sharp corners, hairline borders, tabular-numeral metadata, lots of negative space, and one phala-lime accent reserved for primary state. Body type uses **ABCDiatype**; display headlines use **ABCArizonaFlare** at 400 (regular) — large sizes, modest weight; the contrast comes from scale, not heaviness. **The system runs on two font families**: Arizona Flare for display, Diatype for everything else (including eyebrows, code chips, and status pills, which use Diatype with tabular numerals via `font-feature-settings: "tnum" 1`). Icons (lucide-react) are restyled globally — square caps, miter joins, 1.25 stroke. Animation is reserved for proof / verification moments (count-ups, scan-line seals, ASCII anime).
 
 ## Tokens — Colors
 
@@ -57,29 +57,7 @@ Default text accent on light surfaces for everything that isn't the lime. The "e
 | phala-blue-500 | `#6b80cc` | **`--phala-blue-500`** | **Default text accent for ASCII anime / code chips on light theme** |
 | phala-blue-900 | `#2d3250` | `--phala-blue-900` | |
 
-### Phala Purple — tertiary accent (Memory / RTMR / KMS chrome)
-| Name | Value | Token |
-|---|---|---|
-| phala-purple-50 | `#f5f0f8` | `--phala-purple-50` |
-| phala-purple-100 | `#e7e1eb` | `--phala-purple-100` |
-| phala-purple-200 | `#d4c0e8` | `--phala-purple-200` |
-| phala-purple-300 | `#b88fd0` | `--phala-purple-300` |
-| phala-purple-400 | `#9b6bbf` | `--phala-purple-400` |
-| phala-purple-500 | `#7e3daf` | `--phala-purple-500` |
-| phala-purple-900 | `#3d2055` | `--phala-purple-900` |
-
-### Phala Orange — alert / receipt / signature accent
-Used for `x-phala-receipt-sig` headers, signing flows, KMS attestation arrows.
-
-| Name | Value | Token |
-|---|---|---|
-| phala-orange-50 | `#fff5ec` | `--phala-orange-50` |
-| phala-orange-100 | `#f8e7d5` | `--phala-orange-100` |
-| phala-orange-200 | `#f0cca0` | `--phala-orange-200` |
-| phala-orange-300 | `#f5902c` | `--phala-orange-300` |
-| phala-orange-400 | `#d87a20` | `--phala-orange-400` |
-| phala-orange-500 | `#a07830` | `--phala-orange-500` |
-| phala-orange-900 | `#4a3520` | `--phala-orange-900` |
+> **Removed in 2026 unification**: `--phala-purple-*` and `--phala-orange-*`. The system is now base + primary + phala-blue. Categories that used purple (Memory / RTMR / KMS) or orange (signing / receipt / KMS attestation) reuse `--phala-blue-*` for accent or `--base-*` for muted neutrals.
 
 ### Semantic tokens
 
@@ -116,9 +94,9 @@ Used for `x-phala-receipt-sig` headers, signing flows, KMS attestation arrows.
 - **Letter spacing:** 0
 - **Role:** All `<p>`, `<a>`, `<button>`, navigation, body copy, link affordances, h3, the workhorse.
 
-### `SuisseIntlMono` — Eyebrows / code / metadata · `--v3-mono`
-- **Substitute:** "SFMono-Regular", Consolas, monospace
-- **Weights:** 400, 600
+### Mono utility (`font-mono`) · `--v3-mono`
+- **Resolves to:** ABCDiatype (same as body), with `font-feature-settings: "tnum" 1, "ss01" 1` and `letter-spacing: 0.01em`
+- **Why:** v3 unified to **two** font families (Arizona Flare + Diatype). The previous SuisseIntlMono web-trial was retired. The `font-mono` Tailwind utility still exists so existing usages keep working — it now produces tabular numerals + slightly looser tracking on Diatype, which is enough to read as "metadata" without a separate typewriter face.
 - **Sizes:** 9 / 10 / 11 / 12 / 13 px (uppercase eyebrows), 11 / 13 px (inline code)
 - **Tracking:** Uppercase metadata: `tracking-wider` / `tracking-[.08em]` for kicker labels
 - **Role:** Eyebrows above titles, status pills (`live`, `sealed`, `verified`), filename/path display, ASCII anime, terminal mockups, "Sign-RPC" log rows.
@@ -208,8 +186,30 @@ Video-style monospace ascii rendered programmatically per-frame at 24fps via `us
 | 2 | `bg-muted` (base-100 / base-800) | Muted band |
 | Inverted dark band | `bg-[#070908]` / `bg-[#0c0d09]` / `bg-[#101310]` | "Trust path" / proof path / Sign-RPC sections |
 | Section A | `bg-[#f7f8f3]` | Beige / "marketing" section bg |
-| Section B | `bg-[#f0f1ec]` | Slightly cooler section bg |
-| Section C | `bg-[#fbfcf8]` | Lightest section bg |
+| Section B | `bg-[#fbfcf8]` | Lightest section bg |
+
+The previous "Section C cooler grey" (`#f0f1ec`) was consolidated into Section A in 2026.
+
+## Container widths (3-tier system)
+
+The site uses three canonical container widths. Off-token widths (`max-w-[1220px]`, etc.) were consolidated in 2026.
+
+| Tier | Class | Value | Use |
+|---|---|---|---|
+| Narrow | `mx-auto max-w-[1180px]` | 1180px | Hero text columns, learn pages, forms, contact, about, partnerships. Leaves breathing room inside a 1440 outer section. |
+| Default | `mx-auto max-w-7xl` | 1280px | Default content container — most marketing sections, FinalCta dark band, FAQ list, comparison tables. |
+| Wide | `container max-w-[1440px]` | 1440px | Full-bleed hero outer section. Pair with a narrow inner. |
+
+Two-tier hero pattern:
+```tsx
+<section>
+  <div className="container max-w-[1440px]">
+    <div className="mx-auto max-w-[1180px]">
+      {/* hero content */}
+    </div>
+  </div>
+</section>
+```
 
 ## Components
 
@@ -229,6 +229,35 @@ Card bg, border, foreground text.
   Read docs
   <ExternalLink className="size-4" />
 </a>
+```
+
+### Terminal CTA — copy command / vibe-code prompt
+Sharp corners (`!rounded-none`), height `h-11`, terminal-black shell. The site's
+"developer action" pattern, used by both `InlineCommandButton` (copies a CLI
+one-liner) and `InlineAgentPromptButton` (copies a multi-step skill prompt for
+Claude Code / Cursor / Codex). Both share the same shell so they read as a
+family. Always paired with a lucide `Copy` icon in `text-primary` (lime).
+
+```tsx
+// CLI variant — copies a phala command
+<button className="inline-flex h-11 items-center gap-2 !rounded-none border border-[#070908] bg-[#070908] px-4 font-mono text-[14px] text-white hover:border-primary/70">
+  <Copy className="size-4 text-primary" />
+  <span className="text-primary">$</span>
+  phala deploy
+</button>
+
+// Vibe-code variant — copies a paste-into-AI-agent prompt
+<button className="inline-flex h-11 items-center gap-2 !rounded-none border border-[#070908] bg-[#070908] px-4 text-[14px] text-white hover:border-primary/70">
+  <Copy className="size-4 text-primary" />
+  Vibe coding
+</button>
+```
+
+**Dark-band override.** When placed inside an inverted-dark section
+(`bg-[#070908]` / `bg-[#0c0d09]` etc.), pass a className to invert the shell
+to white-on-dark so the button still reads as a button:
+```tsx
+className="border-white/15 bg-white/[0.04] text-white hover:border-white/40 hover:bg-white/10"
 ```
 
 ### Eyebrow + title pair
@@ -314,7 +343,7 @@ PDF reports are document content. Keep the viewer quiet.
 - Reserve `text-primary` (lime) for *proof states* — verified, sealed, live, attested. Not body copy.
 - Use `text-phala-blue-500 dark:text-primary` for the secondary accent (ASCII anime, code-comment chips, charts).
 - Use ABCArizonaFlare at 400 weight for h1/h2 — light weight, big size, modest tracking.
-- Use SuisseIntlMono uppercase tracking-wider for eyebrows, status pills, log rows, terminal output.
+- Use `font-mono` (resolves to ABCDiatype with tnum/ss01) uppercase tracking-wider for eyebrows, status pills, log rows, terminal output.
 - Use `gap-px border bg-border` to produce hairline grids; the gutter IS the border color.
 - Use `0` border radius by default. `rounded-[4px]` for buttons / chips.
 - Use `lucideRestyle` (square caps, miter joins, 1.25 stroke) for every lucide icon — already enforced globally.
@@ -364,7 +393,7 @@ Prefer: "verified", "sealed", "attested", "verifiable offline", "compose-hash bo
 | Section gutter | `gap-px bg-border` (inside grid) |
 | Display font | `font-display` (ABCArizonaFlare) |
 | Body font | `font-sans` / inherited (ABCDiatype) |
-| Mono font | `font-mono` (SuisseIntlMono) |
+| Mono utility | `font-mono` (ABCDiatype + tnum/ss01) |
 | Standard radius | `rounded-[4px]` (buttons) — `0` everywhere else |
 | Button height | `h-11` |
 | Section padding | `py-12 md:py-16` |

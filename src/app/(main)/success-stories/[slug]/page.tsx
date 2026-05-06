@@ -57,7 +57,7 @@ export default async function SuccessStoryPage({
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <main>
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
-          <div className="mx-auto max-w-[1220px]">
+          <div className="mx-auto max-w-[1180px]">
             <Link
               href="/success-stories"
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
@@ -130,7 +130,7 @@ export default async function SuccessStoryPage({
         </section>
 
         <section className="border-border border-b px-5 py-8 sm:px-8 lg:px-12">
-          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border md:grid-cols-3">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
             {[
               [
                 'Trust boundary',
@@ -157,7 +157,7 @@ export default async function SuccessStoryPage({
         </section>
 
         <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
-          <div className="mx-auto max-w-[1220px]">
+          <div className="mx-auto max-w-[1180px]">
             {/* Section header with primary actions */}
             <div className="mb-6 grid gap-4 sm:flex sm:items-end sm:justify-between">
               <div>
@@ -173,7 +173,7 @@ export default async function SuccessStoryPage({
                   href={story.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 border border-border bg-background px-4 font-mono text-[12px] text-foreground transition hover:border-foreground hover:bg-muted"
+                  className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-4 font-mono text-[12px] text-foreground transition hover:border-foreground hover:bg-muted"
                 >
                   Open in new tab
                   <ArrowUpRight className="size-3.5" />
@@ -181,7 +181,7 @@ export default async function SuccessStoryPage({
                 <a
                   href={story.pdfPath}
                   download
-                  className="inline-flex h-10 items-center gap-1.5 border border-foreground bg-foreground px-4 font-mono text-[12px] text-background transition hover:bg-foreground/90"
+                  className="inline-flex h-11 items-center gap-1.5 border border-foreground bg-foreground px-4 font-mono text-[12px] text-background transition hover:bg-foreground/90"
                 >
                   <Download className="size-3.5" />
                   Download PDF
@@ -213,7 +213,7 @@ export default async function SuccessStoryPage({
 
         {otherStories.length > 0 && (
           <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-            <div className="mx-auto max-w-[1220px]">
+            <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
                   Other reports

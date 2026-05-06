@@ -47,7 +47,7 @@ export function DataArchitecture() {
   return (
     <section className="overflow-hidden border-border border-y bg-background py-16 md:py-24">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">
               data has gravity · compute travels
@@ -56,7 +56,7 @@ export function DataArchitecture() {
               Data stays inside its silo. Only signatures travel.
             </h2>
           </div>
-          <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+          <p className="max-w-xl text-muted-foreground text-base leading-7">
             Owners co-approve a single compose-hash on-chain. KMS releases per-
             dataset keys to a single Analysis CVM. Joins, embeddings, and
             aggregates happen inside the CVM. Only the contract-allowed output

@@ -23,20 +23,20 @@ export function FeatureShowcases() {
     <section className="bg-background">
       {featureShowcases.map((feature, index) => (
         <div
-          className="border-border border-b bg-background py-20 text-foreground md:py-28"
+          className="border-border border-b bg-background py-14 text-foreground md:py-20"
           key={feature.title}
         >
-          <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.96fr] lg:items-center lg:px-12 xl:px-16">
+          <div className="mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_0.96fr] lg:items-center lg:px-12 xl:px-16">
             <FeatureVisual type={feature.visual} dark={feature.dark} />
 
             <div>
-              <p className="mb-5 text-[13px] font-medium text-muted-foreground">
+              <p className="mb-4 text-[13px] font-medium text-muted-foreground">
                 {feature.eyebrow}
               </p>
               <h2 className="demo-heading demo-section-title max-w-2xl">
                 {feature.title}
               </h2>
-              <p className="mt-5 max-w-2xl text-[17px] leading-7 text-muted-foreground">
+              <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted-foreground">
                 {feature.description}
               </p>
               <FeatureCtaPanel
@@ -64,7 +64,7 @@ function FeatureCtaPanel({
   secondaryLabel: string
 }) {
   return (
-    <div className="mt-10 flex flex-wrap items-center gap-2">
+    <div className="mt-7 flex flex-wrap items-center gap-2">
       <CopyCliButton
         className="demo-mono inline-flex min-h-11 max-w-full items-center overflow-x-auto rounded-[4px] bg-base-1000 px-4 text-left text-[13px] leading-5 text-base-50 transition hover:bg-base-900"
         command={command}
@@ -84,8 +84,8 @@ function FeatureVisual({ type, dark }: { type: string; dark?: boolean }) {
     <div
       className={
         dark
-          ? 'relative min-h-[520px] overflow-hidden bg-base-1000'
-          : 'relative min-h-[520px] overflow-hidden bg-primary/80'
+          ? 'relative min-h-[320px] overflow-hidden bg-base-1000 md:min-h-[420px]'
+          : 'relative min-h-[320px] overflow-hidden bg-primary/80 md:min-h-[420px]'
       }
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.14)_1px,transparent_1px)] bg-[size:64px_64px] opacity-35" />

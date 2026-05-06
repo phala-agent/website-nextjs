@@ -58,7 +58,7 @@ function PricingHero({
   return (
     <section className="border-border border-b bg-[#f7f8f3] pt-12 pb-16 md:pt-16 md:pb-20">
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center">
           <div>
             <p className="exa-kicker font-mono">Pricing</p>
             <h1 className="exa-hero-claim mt-6 max-w-[780px] text-balance">
@@ -205,7 +205,7 @@ function PriceFamily({
         target={href.startsWith('http') ? '_blank' : undefined}
         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
         className={cn(
-          'mt-7 inline-flex h-10 items-center gap-2 border px-3 text-[14px]',
+          'mt-7 inline-flex h-11 items-center gap-2 border px-3 text-[14px]',
           featured
             ? 'border-primary bg-primary text-primary-foreground'
             : 'border-border bg-background text-foreground hover:border-foreground',
@@ -331,7 +331,7 @@ function InstanceMatrix({
   return (
     <section className="border-border border-b py-16 md:py-20">
       <Container>
-        <div className="grid gap-6 lg:grid-cols-[.5fr_1fr] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[.5fr_1fr] lg:items-center">
           <div>
             <p className="exa-kicker font-mono">Instance inventory</p>
             <h2 className="exa-section-title mt-4">Choose the pricing lane.</h2>
@@ -415,7 +415,7 @@ function CvmInstanceCard({
   billingMode: BillingMode
 }) {
   return (
-    <div className={cn('bg-card p-5', instance.featured && 'bg-[#fbfff2]')}>
+    <div className={cn('bg-card p-5', instance.featured && 'bg-[#f7f8f3]')}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[13px] text-foreground">

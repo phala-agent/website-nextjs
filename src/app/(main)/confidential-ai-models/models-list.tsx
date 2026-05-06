@@ -9,14 +9,14 @@ interface ModelsListProps {
 
 const ModelsList = ({ models }: ModelsListProps) => {
   return (
-    <section id="models" className="bg-[#f7f8f3] py-16 md:py-20">
+    <section id="models" className="bg-[#f7f8f3] py-12 md:py-16">
       <div className="container">
-        <div className="mb-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="mb-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="mb-5 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-muted-foreground">
               Private LLM catalog
             </p>
-            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-[58px]">
+            <h2 className="font-display max-w-3xl text-[34px] leading-[1.02] text-foreground md:text-[44px] lg:text-[50px]">
               Frontier models with private runtime.
             </h2>
           </div>

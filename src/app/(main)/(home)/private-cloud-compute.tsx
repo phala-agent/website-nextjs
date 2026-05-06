@@ -38,8 +38,8 @@ const tabsData = [
     label: 'Private',
     description: 'Hardware-level security',
     icon: Shield,
-    bg: 'bg-[#AFBEFE]',
-    activeBg: 'data-[state=active]:bg-[#AFBEFE]/90',
+    bg: 'bg-[#bfc8f0]',
+    activeBg: 'data-[state=active]:bg-[#bfc8f0]/90',
   },
 ]
 
@@ -356,8 +356,8 @@ export default function PrivateCloudCompute() {
                   </span>{' '}
                   using Trusted Execution Environments.
                 </h4>
-                <div className="absolute top-[116px] right-4 bottom-4 left-5 rounded-[2px] border bg-[#AFBEFE]/50 p-2 xl:left-6">
-                  <div className="h-full w-full rounded-[2px] bg-[#9DA9F0] bg-contain bg-top-left bg-no-repeat p-5 text-white">
+                <div className="absolute top-[116px] right-4 bottom-4 left-5 rounded-[2px] border bg-[#bfc8f0]/50 p-2 xl:left-6">
+                  <div className="h-full w-full rounded-[2px] bg-[#8b9fe0] bg-contain bg-top-left bg-no-repeat p-5 text-white">
                     <p className="text-lg font-semibold">TEE Protection</p>
                     <p className="text-sm font-medium mt-4">
                       Hardware-level isolation
@@ -391,8 +391,8 @@ export default function PrivateCloudCompute() {
                     on-premise privacy guarantees.
                   </span>
                 </h4>
-                <div className="absolute top-[116px] right-5 bottom-4 left-4 rounded-[2px] bg-[#AFBEFE]/50 p-2 xl:right-6">
-                  <div className="h-full w-full rounded-[2px] bg-[#9DA9F0] bg-contain bg-top-left bg-no-repeat p-5 text-white">
+                <div className="absolute top-[116px] right-5 bottom-4 left-4 rounded-[2px] bg-[#bfc8f0]/50 p-2 xl:right-6">
+                  <div className="h-full w-full rounded-[2px] bg-[#8b9fe0] bg-contain bg-top-left bg-no-repeat p-5 text-white">
                     <p className="text-lg font-semibold">
                       Private as On-Premise
                     </p>

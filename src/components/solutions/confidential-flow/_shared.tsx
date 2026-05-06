@@ -70,10 +70,10 @@ export const ACCENT: Record<
   string,
   { ring: string; soft: string; text: string }
 > = {
-  cyan: { ring: '#06b6d4', soft: 'rgb(6 182 212 / 0.10)', text: '#0891b2' },
-  violet: { ring: '#8b5cf6', soft: 'rgb(139 92 246 / 0.10)', text: '#7c3aed' },
-  sky: { ring: '#0ea5e9', soft: 'rgb(14 165 233 / 0.10)', text: '#0284c7' },
-  orange: { ring: '#f97316', soft: 'rgb(249 115 22 / 0.10)', text: '#ea580c' },
+  cyan: { ring: '#8b9fe0', soft: 'rgb(6 182 212 / 0.10)', text: '#6b80cc' },
+  violet: { ring: '#8b9fe0', soft: 'rgb(139 92 246 / 0.10)', text: '#6b80cc' },
+  sky: { ring: '#aabbff', soft: 'rgb(14 165 233 / 0.10)', text: '#6b80cc' },
+  orange: { ring: '#5c6059', soft: 'rgb(249 115 22 / 0.10)', text: '#5c6059' },
   // Matches landing page GPU/performance section (phala-blue scale)
   phalaBlue: {
     ring: '#8b9fe0',
@@ -85,7 +85,7 @@ export const ACCENT: Record<
 // ===== Telemetry bar =====
 function TelemetryBar({ label, value }: { label: string; value: number }) {
   const pct = Math.round(value)
-  const color = pct > 85 ? '#dc2626' : pct > 60 ? '#0284c7' : '#059669'
+  const color = pct > 85 ? '#dc2626' : pct > 60 ? '#6b80cc' : '#7aaa00'
   return (
     <div className="flex items-center gap-2">
       <span className="w-7 text-[10px] font-mono text-muted-foreground">
@@ -789,7 +789,7 @@ function AnimatedEdge(props: EdgeProps) {
   })
   const isNew = !!data?.newInStep
   const particleCount = data?.active ? (isNew ? 5 : 3) : 0
-  const color = (data?.color as string) ?? '#22d3ee'
+  const color = (data?.color as string) ?? '#aabbff'
   const particles = useMemo(
     () =>
       Array.from({ length: particleCount }, (_, i) => ({
@@ -1066,7 +1066,7 @@ export function ConfidentialAICard({
         >
           <svg
             className="w-3.5 h-3.5"
-            style={{ color: isProtected ? accent.text : '#f87171' }}
+            style={{ color: isProtected ? accent.text : '#dc2626' }}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -1082,7 +1082,7 @@ export function ConfidentialAICard({
           <div className="text-left">
             <div
               className="text-[12px] font-semibold"
-              style={{ color: isProtected ? accent.text : '#fca5a5' }}
+              style={{ color: isProtected ? accent.text : '#dc2626' }}
             >
               dstack TEE
             </div>
@@ -1171,7 +1171,7 @@ export function ConfidentialAICard({
                 borderColor: isProtected
                   ? accent.ring + '30'
                   : 'rgba(239,68,68,0.25)',
-                color: isProtected ? accent.text : '#fca5a5',
+                color: isProtected ? accent.text : '#dc2626',
               }}
             >
               <span className="font-semibold">

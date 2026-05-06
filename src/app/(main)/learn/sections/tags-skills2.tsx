@@ -19,7 +19,7 @@ export default function TagsSkills2({ tags }: TagsSkills2Props) {
       id="topics"
       className="border-border border-b px-5 py-12 sm:px-8 lg:px-12"
     >
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
           <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Browse by Topic
@@ -34,7 +34,7 @@ export default function TagsSkills2({ tags }: TagsSkills2Props) {
             <Link
               key={tag.name}
               href={`/learn/tags/${tag.name}`}
-              className="group relative flex min-h-[148px] items-end justify-between gap-4 bg-background p-5 transition hover:bg-[#c5ff2e]"
+              className="group relative flex min-h-[148px] items-end justify-between gap-4 bg-background p-5 transition hover:bg-primary"
             >
               <div className="flex-1">
                 <p className="mb-7 font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground group-hover:text-[#070908]/64">

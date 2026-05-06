@@ -74,7 +74,7 @@ function LogoTile({
 function LinuxFoundationMark() {
   return (
     <div className="flex items-center gap-1">
-      <span className="grid size-5 shrink-0 grid-cols-2 grid-rows-2 gap-px bg-[#0b0d0c] p-1">
+      <span className="grid size-5 shrink-0 grid-cols-2 grid-rows-2 gap-px bg-[#070908] p-1">
         <span className="bg-white" />
         <span className="bg-white" />
         <span className="bg-white" />

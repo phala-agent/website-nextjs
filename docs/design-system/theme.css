@@ -47,28 +47,16 @@
   --color-phala-blue-500: #6b80cc;
   --color-phala-blue-900: #2d3250;
 
-  /* ─── Phala Purple ───────────────────────────────────────────────── */
-  --color-phala-purple-50: #f5f0f8;
-  --color-phala-purple-100: #e7e1eb;
-  --color-phala-purple-200: #d4c0e8;
-  --color-phala-purple-300: #b88fd0;
-  --color-phala-purple-400: #9b6bbf;
-  --color-phala-purple-500: #7e3daf;
-  --color-phala-purple-900: #3d2055;
+  /* phala-purple-* and phala-orange-* removed in 2026 unification.
+   * The system runs on base + primary + phala-blue. Categories that
+   * previously used purple or orange now reuse blue or base-scale neutrals. */
 
-  /* ─── Phala Orange ───────────────────────────────────────────────── */
-  --color-phala-orange-50: #fff5ec;
-  --color-phala-orange-100: #f8e7d5;
-  --color-phala-orange-200: #f0cca0;
-  --color-phala-orange-300: #f5902c;
-  --color-phala-orange-400: #d87a20;
-  --color-phala-orange-500: #a07830;
-  --color-phala-orange-900: #4a3520;
-
-  /* ─── Typography families ────────────────────────────────────────── */
+  /* ─── Typography families (TWO-FAMILY system) ────────────────────── */
   --font-display: "ABCArizonaFlare", Georgia, serif;
   --font-sans: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
-  --font-mono: "SuisseIntlMono", "SFMono-Regular", Consolas, monospace;
+  /* Mono resolves to ABCDiatype with `font-feature-settings: "tnum" 1, "ss01" 1`
+   * applied at the .font-mono utility level. SuisseIntlMono retired. */
+  --font-mono: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
 
   /* ─── Type-step utilities (Phala v3 sizing) ──────────────────────── */
   --text-caption: 11px;

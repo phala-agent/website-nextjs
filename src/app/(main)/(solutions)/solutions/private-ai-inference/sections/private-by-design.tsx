@@ -74,7 +74,7 @@ export function InferencePrivateByDesign() {
   return (
     <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <h2 className="exa-section-title max-w-2xl text-foreground">
             Private inference, by construction.
           </h2>

@@ -79,13 +79,13 @@ function ComplianceTab() {
                 href={report.downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex h-10 items-center justify-center gap-2 border border-primary bg-primary px-3 text-[14px] text-primary-foreground"
+                className="mt-6 inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-3 text-[14px] text-primary-foreground"
               >
                 View report
                 <ExternalLink className="size-4" />
               </a>
             ) : (
-              <div className="mt-6 inline-flex h-10 items-center justify-center gap-2 border border-border bg-muted px-3 text-[14px] text-muted-foreground">
+              <div className="mt-6 inline-flex h-11 items-center justify-center gap-2 border border-border bg-muted px-3 text-[14px] text-muted-foreground">
                 <Clock className="size-4" />
                 Report coming soon
               </div>
@@ -356,7 +356,7 @@ function SubprocessorsTab() {
             href="https://phala.com/data-processing-agreement"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex h-10 items-center gap-2 border border-primary bg-primary px-3 text-[14px] text-primary-foreground"
+            className="mt-6 inline-flex h-11 items-center gap-2 border border-primary bg-primary px-3 text-[14px] text-primary-foreground"
           >
             View DPA
             <ArrowRight className="size-4" />

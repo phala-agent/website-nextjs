@@ -38,8 +38,9 @@
   --primary-950: oklch(0.2752 0.0724 126.79);
   --primary-1000: oklch(0.1899 0.0531 127.24);
 
-  /* ─── Brand accent palettes ──────────────────────────────────────── */
-  /* Phala Blue (periwinkle) */
+  /* ─── Brand accent (sole accent palette in 2026) ─────────────────── */
+  /* Phala Blue (periwinkle). All previously phala-purple / phala-orange
+   * uses now resolve to either phala-blue or base-scale neutrals. */
   --phala-blue-50: #f0f2ff;
   --phala-blue-100: #d5dbf8;
   --phala-blue-200: #bfc8f0;
@@ -47,24 +48,6 @@
   --phala-blue-400: #8b9fe0;
   --phala-blue-500: #6b80cc;
   --phala-blue-900: #2d3250;
-
-  /* Phala Purple */
-  --phala-purple-50: #f5f0f8;
-  --phala-purple-100: #e7e1eb;
-  --phala-purple-200: #d4c0e8;
-  --phala-purple-300: #b88fd0;
-  --phala-purple-400: #9b6bbf;
-  --phala-purple-500: #7e3daf;
-  --phala-purple-900: #3d2055;
-
-  /* Phala Orange */
-  --phala-orange-50: #fff5ec;
-  --phala-orange-100: #f8e7d5;
-  --phala-orange-200: #f0cca0;
-  --phala-orange-300: #f5902c;
-  --phala-orange-400: #d87a20;
-  --phala-orange-500: #a07830;
-  --phala-orange-900: #4a3520;
 
   /* ─── Semantic tokens (light) ────────────────────────────────────── */
   --background: var(--base-50);
@@ -87,11 +70,13 @@
   --ring: var(--primary-300);
   --cream: var(--primary-50);
 
-  /* ─── Typography — families ──────────────────────────────────────── */
+  /* ─── Typography — TWO families ──────────────────────────────────── */
   --v3-heading: "ABCArizonaFlare", Georgia, serif;
   --v3-body: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
   --v3-ui: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
-  --v3-mono: "SuisseIntlMono", "SFMono-Regular", Consolas, monospace;
+  /* Mono resolves to ABCDiatype with tabular-num + ss01 features applied at
+   * the .font-mono utility level. SuisseIntlMono retired (web-trial). */
+  --v3-mono: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
   --display-weight: 600;
 
   /* ─── Surfaces (used inline across v3 sections) ──────────────────── */
@@ -112,8 +97,9 @@
   /* Default: every other element is sharp (radius 0). */
 
   /* ─── Section rhythm (used across v3 pages) ──────────────────────── */
-  --container-max: 1280px;
-  --container-max-wide: 1440px;
+  --container-max-narrow: 1180px;  /* hero text columns, learn pages, forms */
+  --container-max: 1280px;          /* default content container */
+  --container-max-wide: 1440px;     /* wide hero outer / full-bleed sections */
   --section-py-default: clamp(48px, 6vw, 64px);
   --section-py-large: clamp(64px, 8vw, 96px);
   --hero-py: clamp(40px, 5vw, 80px);

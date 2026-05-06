@@ -53,7 +53,7 @@ const solutions: Solution[] = [
 
 const SolutionsCTA = () => {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-12 md:py-16">
       <div className="container">
         <h2 className="font-display text-center text-3xl font-semibold leading-none sm:text-4xl lg:text-5xl">
           Build private AI systems
@@ -63,7 +63,7 @@ const SolutionsCTA = () => {
           agents. Each path ends in private execution and verifiable results.
         </p>
 
-        <div className="mx-auto mt-12 max-w-5xl rounded-[2px] border bg-background">
+        <div className="mx-auto mt-8 max-w-5xl rounded-[2px] border bg-background">
           {solutions.map((solution, index) => (
             <div
               key={solution.href}
@@ -71,7 +71,7 @@ const SolutionsCTA = () => {
             >
               <Link
                 href={solution.href}
-                className="flex flex-col p-6 md:flex-row md:items-center md:justify-between lg:p-8 hover:bg-muted/50 transition-colors"
+                className="flex flex-col p-4 transition-colors hover:bg-muted/50 md:flex-row md:items-center md:justify-between lg:p-5"
               >
                 <div className="flex items-center flex-1">
                   <div className="bg-primary/10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full p-2 lg:h-14 lg:w-14">

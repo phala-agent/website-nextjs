@@ -131,14 +131,14 @@ export function CohortDirectory() {
   return (
     <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">multi-party studies on dstack</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
               Cross-silo cohorts running today.
             </h2>
           </div>
-          <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+          <p className="max-w-xl text-muted-foreground text-base leading-7">
             Each consortium pins a single compose-hash; KMS only releases per-
             dataset keys when every owner has signed off through the multi-sig
             DstackApp owner.

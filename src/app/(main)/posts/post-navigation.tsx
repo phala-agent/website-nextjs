@@ -28,7 +28,7 @@ function PostNavigation({
       {beforePages.length > 0 ? (
         <Link
           href={`${basePath}/${beforePages[0].slug}`}
-          className="space-y-4 bg-background p-5 transition hover:bg-[#c5ff2e] md:p-6"
+          className="space-y-4 bg-background p-5 transition hover:bg-primary md:p-6"
         >
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <ArrowLeft size={16} />
@@ -46,7 +46,7 @@ function PostNavigation({
       {nextPages.length > 0 ? (
         <Link
           href={`${basePath}/${nextPages[0].slug}`}
-          className="space-y-4 bg-background p-5 text-right transition hover:bg-[#c5ff2e] md:p-6"
+          className="space-y-4 bg-background p-5 text-right transition hover:bg-primary md:p-6"
         >
           <div className="flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <span>Next</span>

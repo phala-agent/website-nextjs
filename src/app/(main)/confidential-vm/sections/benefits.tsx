@@ -119,11 +119,11 @@ export function BenefitsSection() {
       <div className="container max-w-7xl">
         {/* Title row uses the SAME grid columns as the cards row below so the
             heading + description align with the cards' left/right gutters. */}
-        <div className="mb-8 grid gap-8 border-border border-b pb-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
           <h2 className="cvm-section-title max-w-2xl text-foreground">
             What Phala handles for the CVM path.
           </h2>
-          <p className="max-w-xl text-muted-foreground text-lg leading-7 lg:pt-4">
+          <p className="max-w-xl text-muted-foreground text-lg leading-7">
             The point is not to make teams assemble TEE primitives by hand.
             Phala turns private runtime, proof, deployment, and operations into
             one product surface.
@@ -274,7 +274,7 @@ function SecureRackSketch({ dark }: { dark: boolean }) {
           <rect x="174" y="104" width="50" height="28" opacity=".78" />
           <rect x="232" y="92" width="50" height="28" opacity=".6" />
         </g>
-        <g fill={dark ? '#5fd7ff' : '#c5ff2e'}>
+        <g fill={dark ? '#aabbff' : '#c5ff2e'}>
           <circle cx="102" cy="146" r="8" />
           <circle cx="336" cy="126" r="8" />
         </g>

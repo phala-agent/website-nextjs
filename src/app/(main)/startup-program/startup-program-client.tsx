@@ -190,7 +190,7 @@ function HeroSection() {
           </div>
           <a
             href="#startup-application"
-            className="mt-5 inline-flex h-10 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
+            className="mt-5 inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
           >
             Apply below
             <ArrowRight className="size-4" />

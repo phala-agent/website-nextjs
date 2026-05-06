@@ -573,9 +573,9 @@ function ComputeGenomeFallback() {
 
   return (
     <div className="absolute inset-0 z-[2] overflow-hidden">
-      <div className="absolute inset-y-[-12%] right-[-8%] w-[68%]">
+      <div className="absolute inset-y-[-12%] right-[-74%] w-[92%] opacity-55 sm:right-[-8%] sm:w-[68%] sm:opacity-100">
         <div className="absolute inset-0 rounded-[50%] border-[18px] border-[#c5ff2e]/35  [clip-path:polygon(8%_0,100%_0,100%_100%,22%_100%)]" />
-        <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#151915]/85 shadow-none" />
+        <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#101310]/85 shadow-none" />
         <div className="absolute left-[18%] top-[18%] h-[62%] w-[50%] rotate-[17deg] rounded-[50%] border-[14px] border-[#c5ff2e]/80" />
 
         {fallbackChips.map((chip, index) => {
@@ -599,7 +599,7 @@ function ComputeGenomeFallback() {
           )
         })}
       </div>
-      <div className="absolute right-[18%] bottom-[18%] border border-[#c5ff2e]/35 bg-[#080b05]/90 px-4 py-3 text-white shadow-none">
+      <div className="absolute right-[18%] bottom-[18%] hidden border border-[#c5ff2e]/35 bg-[#070908]/90 px-4 py-3 text-white shadow-none sm:block">
         <div className="demo-mono text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]">
           Secured Hardware
         </div>
@@ -646,7 +646,7 @@ export function ComputeGenomeHero({
             <ambientLight intensity={0.72} />
             <directionalLight intensity={1.1} position={[6, 8, 10]} />
             <directionalLight
-              color="#bfd1ff"
+              color="#bfc8f0"
               intensity={0.45}
               position={[-8, -2, -4]}
             />
@@ -661,9 +661,9 @@ export function ComputeGenomeHero({
       )}
 
       {webglSupported !== false && activeChip ? (
-        <div className="pointer-events-none absolute right-[28%] bottom-[38%] z-[4] hidden w-[200px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-3 text-white shadow-none sm:block">
+        <div className="pointer-events-none absolute right-[28%] bottom-[38%] z-[4] hidden w-[200px] border border-[#c5ff2e]/35 bg-[#070908]/90 p-3 text-white shadow-none sm:block">
           <div className="demo-mono mb-2.5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-none" />
+            <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-none" />
             Secured Hardware
           </div>
           <div className="text-[14px] font-medium leading-tight">
@@ -679,7 +679,7 @@ export function ComputeGenomeHero({
             </span>
             <span>{activeChip.category}</span>
           </div>
-          <div className="mt-2.5 border border-[#c5ff2e]/25 bg-[#c5ff2e]/[.04] px-2.5 py-2">
+          <div className="mt-2.5 border border-[#c5ff2e]/25 bg-primary/[.04] px-2.5 py-2">
             <div className="demo-mono mb-1 text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]/85">
               TEE Type
             </div>

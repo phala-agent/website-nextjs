@@ -34,14 +34,14 @@ const faqs = [
 
 export default function Faq() {
   return (
-    <section className="w-full border-t border-black/10 py-20 md:py-24">
+    <section className="w-full border-t border-black/10 py-14 md:py-18">
       <div className="container mx-auto">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
-            <p className="mb-5 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-muted-foreground">
               Questions
             </p>
-            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] text-foreground md:text-5xl lg:text-6xl">
+            <h2 className="font-display max-w-3xl text-[34px] leading-[1.02] text-foreground md:text-[44px] lg:text-[50px]">
               What teams ask before they switch.
             </h2>
           </div>
@@ -50,7 +50,7 @@ export default function Faq() {
             choice between SaaS convenience and self-operated AI infrastructure.
           </p>
         </div>
-        <div className="mx-auto mt-12 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2">
+        <div className="mx-auto mt-8 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2">
           {faqs.map((faq, index) => (
             <div key={faq.question} className="flex gap-4 bg-[#fbfcf8] p-6">
               <span className="flex size-8 shrink-0 items-center justify-center bg-black font-mono text-sm font-semibold leading-5 text-white">

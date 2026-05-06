@@ -5,9 +5,9 @@ import { formatCompactNumber, getOpenRouterUsage, metrics } from './data'
 
 export function ScaleSection() {
   return (
-    <section className="border-border border-b bg-background py-20 md:py-28">
+    <section className="border-border border-b bg-background py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mb-12">
+        <div className="mb-8">
           <h2 className="demo-heading demo-section-title">Proven at Scale</h2>
           <p className="mt-4 text-[16px] leading-7 text-muted-foreground">
             Built for enterprise security and regulatory requirements.
@@ -23,7 +23,7 @@ export function ScaleSection() {
               <p className="text-[15px] leading-6 text-muted-foreground">
                 {metric.description}
               </p>
-              <p className="demo-heading mt-10 text-[48px] leading-none">
+              <p className="demo-heading mt-7 text-[42px] leading-none">
                 <JumpNumber value={metric.value} suffix={metric.suffix} />
               </p>
               <div className="mt-5 h-2 bg-muted">
@@ -76,7 +76,7 @@ async function NetworkChartPanel() {
             Open source
           </a>
         </div>
-        <div className="h-[420px] overflow-hidden bg-background md:h-[460px] lg:h-[500px]">
+        <div className="h-[320px] overflow-hidden bg-background md:h-[380px] lg:h-[420px]">
           <iframe
             className="h-full w-full bg-background"
             loading="lazy"
@@ -95,13 +95,13 @@ async function NetworkChartPanel() {
             {openRouterUsage.latestDate ?? 'live'}
           </span>
         </div>
-        <p className="demo-heading mt-8 text-[56px] leading-none">
+        <p className="demo-heading mt-6 text-[48px] leading-none">
           {formatCompactNumber(openRouterUsage.latestTokens)}
         </p>
         <p className="mt-4 text-[15px] leading-6 text-base-300">
           Crawled from Phala's OpenRouter provider chart during server render.
         </p>
-        <div className="mt-8 border border-base-50/12 bg-base-950 p-4">
+        <div className="mt-6 border border-base-50/12 bg-base-950 p-4">
           <div className="mb-5 flex items-center justify-between text-[12px] text-base-400">
             <span>daily tokens</span>
             <span>
@@ -137,7 +137,7 @@ async function NetworkChartPanel() {
           </div>
         </div>
         <a
-          className="mt-8 inline-flex h-10 items-center rounded-[4px] bg-primary px-3 text-[14px] font-medium text-primary-foreground"
+          className="mt-8 inline-flex h-11 items-center rounded-[4px] bg-primary px-3 text-[14px] font-medium text-primary-foreground"
           href={openRouterUsage.source}
           rel="noopener noreferrer"
           target="_blank"

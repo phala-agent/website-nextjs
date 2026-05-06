@@ -49,7 +49,7 @@ export function FinalCta({
   bullets,
 }: FinalCtaProps) {
   return (
-    <section className="overflow-hidden border-border border-y bg-[#090b0a] py-16 text-white md:py-24">
+    <section className="overflow-hidden border-border border-y bg-[#090b0a] py-12 text-white md:py-16">
       <div className="container max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.6fr)] lg:gap-20">
           <div>
@@ -134,7 +134,7 @@ export function TrustPanel({
   items,
 }: TrustPanelProps) {
   return (
-    <section className="overflow-hidden border-border border-y bg-[#090b0a] py-16 text-white md:py-24">
+    <section className="overflow-hidden border-border border-y bg-[#090b0a] py-12 text-white md:py-16">
       <div className="container max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-20">
           <div>
@@ -310,7 +310,7 @@ export function MetricCallout({
   metrics,
 }: MetricCalloutProps) {
   return (
-    <section className="overflow-hidden border-border border-y bg-[#f7f8f3] py-16 md:py-24">
+    <section className="overflow-hidden border-border border-y bg-[#f7f8f3] py-12 md:py-16">
       <div className="container max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(360px,0.55fr)] lg:gap-20">
           <div>
@@ -438,9 +438,9 @@ export function PipelineVisual({
   steps,
 }: PipelineVisualProps) {
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             {eyebrow ? <p className="exa-kicker mb-4">{eyebrow}</p> : null}
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -448,7 +448,7 @@ export function PipelineVisual({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -529,9 +529,9 @@ export function ComparisonTable({
   rows,
 }: ComparisonTableProps) {
   return (
-    <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
+    <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -539,7 +539,7 @@ export function ComparisonTable({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -645,9 +645,9 @@ export function JobCatalog({
   jobs,
 }: JobCatalogProps) {
   return (
-    <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
+    <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -655,7 +655,7 @@ export function JobCatalog({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -752,9 +752,9 @@ export function AgentGallery({
   agents,
 }: AgentGalleryProps) {
   return (
-    <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
+    <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -762,7 +762,7 @@ export function AgentGallery({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -859,9 +859,9 @@ export function ConsortiumDirectory({
   entries,
 }: ConsortiumDirectoryProps) {
   return (
-    <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
+    <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -869,7 +869,7 @@ export function ConsortiumDirectory({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -980,9 +980,9 @@ export function UseCaseGrid({
   cases,
 }: UseCaseGridProps) {
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -990,7 +990,7 @@ export function UseCaseGrid({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -1178,9 +1178,9 @@ export function CodeTabPanel({
   }
 
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -1188,7 +1188,7 @@ export function CodeTabPanel({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -1275,9 +1275,9 @@ export function CustomerProof({
   compliance = DEFAULT_COMPLIANCE,
 }: CustomerProofProps) {
   return (
-    <section className="overflow-hidden border-border border-y bg-background py-16 md:py-24">
+    <section className="overflow-hidden border-border border-y bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">{eyebrow}</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
@@ -1285,7 +1285,7 @@ export function CustomerProof({
             </h2>
           </div>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}
@@ -1392,14 +1392,14 @@ export function FaqList({
   groups,
 }: FaqListProps) {
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.6fr)] lg:items-start">
+        <div className="mb-10 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.6fr)] lg:items-center">
           <h2 className="exa-section-title max-w-xl text-foreground">
             {title}
           </h2>
           {subtitle ? (
-            <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-4">
+            <p className="max-w-xl text-muted-foreground text-base leading-7">
               {subtitle}
             </p>
           ) : null}

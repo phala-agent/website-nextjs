@@ -2,9 +2,9 @@ import { faqs } from './data'
 
 export function FAQSection() {
   return (
-    <section className="border-border border-b bg-background py-20 md:py-28">
+    <section className="border-border border-b bg-background py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mb-12 text-center">
+        <div className="mb-8 text-center">
           <p className="mx-auto mb-4 w-fit rounded-[4px] bg-primary px-2.5 py-1 text-[13px] font-medium">
             FAQ
           </p>

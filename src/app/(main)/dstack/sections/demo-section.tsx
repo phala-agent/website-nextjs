@@ -5,7 +5,7 @@ import { PageContainer, SectionHeader } from './shared'
 
 export function DemoSection() {
   return (
-    <section className="border-border border-b bg-[#eceee7] py-16 md:py-20">
+    <section className="border-border border-b bg-[#f7f8f3] py-16 md:py-20">
       <PageContainer>
         <SectionHeader
           eyebrow="Demo surfaces"
@@ -120,26 +120,26 @@ function TrustCenterMockup() {
       'Gateway',
       'tls_endpoint',
       'verified',
-      'left-[7%] top-[36%] border-[#7db9ff]',
+      'left-[7%] top-[36%] border-[#aabbff]',
     ],
     [
       'App Code',
       'compose_hash',
       'linked',
-      'left-[22%] top-[12%] border-[#7db9ff]',
+      'left-[22%] top-[12%] border-[#aabbff]',
     ],
     [
       'OS Image',
       'kernel + rootfs',
       'measured',
-      'left-[38%] top-[55%] border-[#c58cff]',
+      'left-[38%] top-[55%] border-[#aabbff]',
     ],
-    ['KMS', 'app_key', 'sealed', 'left-[58%] top-[22%] border-[#7bf0a7]'],
+    ['KMS', 'app_key', 'sealed', 'left-[58%] top-[22%] border-[#c5ff2e]'],
     [
       'RTMR Logs',
       'event_log_0..3',
       'complete',
-      'left-[72%] top-[50%] border-[#7bf0a7]',
+      'left-[72%] top-[50%] border-[#c5ff2e]',
     ],
   ]
 
@@ -181,7 +181,7 @@ function TrustCenterMockup() {
           Open Trust Center <ExternalLink className="size-4" />
         </a>
       </div>
-      <div className="relative min-h-[520px] overflow-hidden bg-[#fbfcf8]">
+      <div className="relative min-h-[360px] overflow-hidden bg-[#fbfcf8] md:min-h-[420px]">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(17,20,18,.18)_1px,transparent_1px)] bg-[size:18px_18px]" />
         <svg
           className="absolute inset-0 h-full w-full"

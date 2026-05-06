@@ -25,9 +25,9 @@ export default function FinalCTA({
   agentPromptLabel,
 }: FinalCTAProps) {
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-12 md:py-16">
       <div className="container">
-        <div className="grid items-center gap-10 border border-border bg-background p-6 md:p-10 lg:grid-cols-[0.9fr_1fr] lg:p-12">
+        <div className="grid items-center gap-6 border border-border bg-background p-5 md:p-7 lg:grid-cols-[0.9fr_1fr] lg:p-8">
           <div>
             <p className="mb-4 text-xs font-medium uppercase tracking-normal text-muted-foreground">
               Start building
@@ -35,12 +35,12 @@ export default function FinalCTA({
             <h2 className="max-w-xl text-balance font-display text-3xl font-semibold leading-tight text-foreground md:text-4xl">
               Build AI you can prove.
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
               Deploy private workloads, verify execution, and scale from models
               to GPU jobs.
             </p>
             <CTAGroup
-              className="mt-8"
+              className="mt-6"
               primary={{
                 label: 'Start building',
                 href: 'https://cloud.phala.com/register',

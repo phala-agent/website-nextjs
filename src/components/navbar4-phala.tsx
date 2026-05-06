@@ -564,7 +564,7 @@ function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
         <h3 className="mt-5 max-w-[250px] text-[24px] leading-[1.04] text-foreground">
           {item.title}
         </h3>
-        <p className="mt-4 max-w-[260px] text-[13px] leading-5 text-[#404640]">
+        <p className="mt-4 max-w-[260px] text-[13px] leading-5 text-[#5c6059]">
           {item.copy}
         </p>
       </div>
@@ -671,6 +671,185 @@ function MegaMenuPanel({ menu }: { menu: MegaMenuConfig }) {
       >
         {menu.groups.map((group) => (
           <MenuGroupBlock key={`${menu.key}-${group.title}`} group={group} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function MobileMenuLink({
+  item,
+  onNavigate,
+}: {
+  item: MenuLinkItem
+  onNavigate: () => void
+}) {
+  return (
+    <a
+      href={item.href}
+      target={isExternalLink(item.href) ? '_blank' : undefined}
+      rel={isExternalLink(item.href) ? 'noopener noreferrer' : undefined}
+      onClick={onNavigate}
+      className="group grid grid-cols-[1fr_auto] gap-3 border-border border-b px-4 py-3.5 transition last:border-b-0 active:bg-[#eef3ff]"
+    >
+      <div className="min-w-0">
+        <p className="text-[16px] leading-5 text-foreground">{item.title}</p>
+        {item.description ? (
+          <p className="mt-1 line-clamp-2 text-[13px] leading-[1.45] text-muted-foreground">
+            {item.description}
+          </p>
+        ) : null}
+      </div>
+      {isExternalLink(item.href) ? (
+        <ExternalLink className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+      ) : (
+        <ArrowRight className="mt-0.5 size-4 shrink-0 text-muted-foreground transition group-active:translate-x-0.5" />
+      )}
+    </a>
+  )
+}
+
+function MobileRootMenu({
+  onOpenSubmenu,
+  onNavigate,
+}: {
+  onOpenSubmenu: (key: MegaMenuConfig['key']) => void
+  onNavigate: () => void
+}) {
+  return (
+    <div className="grid gap-4 pb-8">
+      <div className="border border-border bg-[#f7f8f3] p-4">
+        <p className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted-foreground">
+          Menu
+        </p>
+        <h2 className="mt-2 text-[30px] leading-none text-foreground">
+          Explore Phala
+        </h2>
+      </div>
+
+      <div className="overflow-hidden border border-border bg-background">
+        {navigationMenuItems.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            className="group grid w-full grid-cols-[1fr_auto] gap-3 border-border border-b px-4 py-4 text-left last:border-b-0 active:bg-[#eef3ff]"
+            onClick={() => onOpenSubmenu(item.key)}
+          >
+            <span className="min-w-0">
+              <span className="block text-[18px] leading-5 text-foreground">
+                {item.label}
+              </span>
+              <span className="mt-1 line-clamp-1 block text-[13px] leading-5 text-muted-foreground">
+                {item.featured.title}
+              </span>
+            </span>
+            <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition group-active:translate-x-0.5" />
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-3 gap-px border border-border bg-border">
+        {[
+          { title: 'Pricing', href: '/pricing' },
+          { title: 'Contact', href: '/contact' },
+          { title: 'Sign in', href: 'https://cloud.phala.com/login' },
+        ].map((item) => (
+          <a
+            key={item.title}
+            href={item.href}
+            onClick={onNavigate}
+            className="flex min-h-12 items-center justify-center bg-background px-2 text-center text-[14px] leading-4 text-foreground active:bg-[#eef3ff]"
+          >
+            {item.title}
+          </a>
+        ))}
+      </div>
+
+      <Button className="h-12 w-full text-[16px]" asChild>
+        <a href="https://cloud.phala.com/register" onClick={onNavigate}>
+          Start building
+        </a>
+      </Button>
+    </div>
+  )
+}
+
+function MobileMenuGroup({
+  group,
+  onNavigate,
+}: {
+  group: MenuGroup
+  onNavigate: () => void
+}) {
+  return (
+    <section className="overflow-hidden border border-border bg-background">
+      <div className="border-border border-b bg-[#f7f8f3] px-4 py-3">
+        <p className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted-foreground">
+          {group.title}
+        </p>
+      </div>
+      <div>
+        {group.items.map((item, index) => (
+          <MobileMenuLink
+            key={`${group.title}-${item.title}-${index}`}
+            item={item}
+            onNavigate={onNavigate}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function MobileMenuPanel({
+  menu,
+  onBack,
+  onNavigate,
+}: {
+  menu: MegaMenuConfig
+  onBack: () => void
+  onNavigate: () => void
+}) {
+  return (
+    <div className="grid w-full min-w-0 max-w-full gap-4 overflow-x-hidden pb-8">
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex h-9 w-fit items-center gap-2 font-mono text-[12px] uppercase tracking-[.10em] text-muted-foreground"
+      >
+        <ArrowLeft className="size-4" />
+        Menu
+      </button>
+
+      <div className="border border-border bg-[#f7f8f3] p-4">
+        <p className="font-mono text-[11px] uppercase tracking-[.12em] text-muted-foreground">
+          {menu.featured.title}
+        </p>
+        <h2 className="mt-2 text-[30px] leading-none text-foreground">
+          {menu.label}
+        </h2>
+        <p className="mt-2 max-w-[34ch] text-[14px] leading-5 text-muted-foreground">
+          {menu.featured.copy}
+        </p>
+        <a
+          href={menu.featured.href}
+          target={isExternalLink(menu.featured.href) ? '_blank' : undefined}
+          rel={isExternalLink(menu.featured.href) ? 'noopener noreferrer' : undefined}
+          onClick={onNavigate}
+          className="mt-4 inline-flex h-10 items-center justify-center gap-2 border border-[#070908] bg-[#070908] px-4 text-[14px] text-white"
+        >
+          {menu.featured.cta}
+          <ArrowRight className="size-4" />
+        </a>
+      </div>
+
+      <div className="grid gap-3">
+        {menu.groups.map((group) => (
+          <MobileMenuGroup
+            key={`${menu.key}-mobile-${group.title}`}
+            group={group}
+            onNavigate={onNavigate}
+          />
         ))}
       </div>
     </div>
@@ -805,70 +984,27 @@ const PhalaNavbar4 = () => {
           </div>
 
           {open && (
-            <div className="container fixed inset-0 top-[72px] z-40 flex h-[calc(100vh-72px)] w-full flex-col overflow-auto border-border border-t bg-background lg:hidden">
-              {submenu && (
-                <div className="mt-3">
-                  <Button
-                    variant="link"
-                    onClick={() => setSubmenu(null)}
-                    className="relative -left-4"
-                  >
-                    <ArrowLeft className="size-4 text-xs" />
-                    Go back
-                  </Button>
-                </div>
-              )}
-
+            <div className="fixed inset-x-0 top-[72px] z-40 flex h-[calc(100vh-72px)] max-w-[100vw] flex-col overflow-auto overflow-x-hidden border-border border-t bg-background px-5 py-4 lg:hidden">
               {submenu === null ? (
-                <div>
-                  {navigationMenuItems.map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      className="flex w-full items-center border-border border-b py-6 text-left"
-                      onClick={() => setSubmenu(item.key)}
-                    >
-                      <span className="flex-1 text-sm font-medium">
-                        {item.label}
-                      </span>
-                      <ArrowRight className="size-4 shrink-0" />
-                    </button>
-                  ))}
-                  <a
-                    href="/pricing"
-                    className="flex w-full items-center border-border border-b py-6 text-left"
-                  >
-                    <span className="flex-1 text-sm font-medium">Pricing</span>
-                  </a>
-                  <a
-                    href="/contact"
-                    className="flex w-full items-center border-border border-b py-6 text-left"
-                  >
-                    <span className="flex-1 text-sm font-medium">Contact</span>
-                  </a>
-                  <a
-                    href="https://cloud.phala.com/login"
-                    className="flex w-full items-center border-border border-b py-6 text-left"
-                  >
-                    <span className="flex-1 text-sm font-medium">Sign in</span>
-                  </a>
-                </div>
+                <MobileRootMenu
+                  onOpenSubmenu={setSubmenu}
+                  onNavigate={() => {
+                    setOpen(false)
+                    setSubmenu(null)
+                  }}
+                />
               ) : null}
 
               {activeMobileMenu ? (
-                <div className="pb-8">
-                  <h2 className="pb-5 pt-4 text-lg font-medium">
-                    {activeMobileMenu.label}
-                  </h2>
-                  <MegaMenuPanel menu={activeMobileMenu} />
-                </div>
+                <MobileMenuPanel
+                  menu={activeMobileMenu}
+                  onBack={() => setSubmenu(null)}
+                  onNavigate={() => {
+                    setOpen(false)
+                    setSubmenu(null)
+                  }}
+                />
               ) : null}
-
-              <div className="mx-[2rem] mt-auto flex flex-col items-center gap-8 py-16">
-                <Button asChild>
-                  <a href="https://cloud.phala.com/register">Start building</a>
-                </Button>
-              </div>
             </div>
           )}
         </NavigationMenu>

@@ -25,18 +25,18 @@ const DEFAULT_AGENTS: Agent[] = [
   {
     src: '/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png',
     bg: '#ffffff',
-    border: '4px solid #E53935',
+    border: '4px solid #dc2626',
     apps: ['github', 'notion', 'slack', 'uniswap', 'outlook'],
   },
   {
     src: '/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png',
-    bg: '#b4b4b4',
+    bg: '#8b8b84',
     border: 'none',
     apps: ['google', 'telegram', 'linkedin', 'github', 'salesforce'],
   },
   {
     src: '/confidential-ai-models/solution-assets/clawdi-agent/codex-new.png',
-    bg: '#fff5e2',
+    bg: '#f7f8f3',
     border: 'none',
     apps: ['gmail', 'whatsapp', 'x_twitter', 'outlook', 'hackernews'],
   },

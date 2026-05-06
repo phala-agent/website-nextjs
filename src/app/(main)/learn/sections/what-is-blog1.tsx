@@ -14,7 +14,7 @@ export default function WhatIsBlog1({ articles }: WhatIsBlog1Props) {
 
   return (
     <section className="border-border border-b px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
           <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Start here: what is confidential computing?

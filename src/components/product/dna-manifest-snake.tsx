@@ -496,9 +496,12 @@ export function DnaManifestSnake({
       const reservedTop = Number.parseFloat(
         copyClassName.match(/!top-\[(\d+)px\]/)?.[1] ?? '0',
       )
-      const reservedBottom = Number.parseFloat(
+      const isMobileManifest = width < 640
+      const reservedBottomBase = Number.parseFloat(
         copyClassName.match(/!bottom-\[(\d+)px\]/)?.[1] ?? '0',
       )
+      const reservedBottom =
+        reservedBottomBase + (isMobileManifest && !showCards ? 82 : 0)
       const padY = Math.max(clamp(height * 0.06, 30, 58), reservedTop)
       const cardReserve = showCards ? clamp(height * 0.3, 188, 236) : 0
       const usableHeight = Math.max(
@@ -525,17 +528,30 @@ export function DnaManifestSnake({
       const sizeScale =
         clamp(width / (showCards ? 1120 : 560), 0.82, 1.18) *
         clamp(height / (showCards ? 660 : 680), 0.86, 1.14) *
-        (compact ? 0.9 : 1)
+        (compact ? 0.9 : 1) *
+        (isMobileManifest ? 0.84 : 1)
 
       entries.forEach((entry, entryIndex) => {
         const columnIndex = useColumns && entryIndex >= splitIndex ? 1 : 0
         const column = columns[columnIndex]
         const fontSize =
           entry.tone === 'hero'
-            ? clamp(48 * sizeScale, 34, showCards ? 64 : 72)
+            ? clamp(
+                48 * sizeScale,
+                isMobileManifest ? 28 : 34,
+                isMobileManifest ? 40 : showCards ? 64 : 72,
+              )
             : entry.tone === 'wide'
-              ? clamp(38 * sizeScale, 28, showCards ? 52 : 60)
-              : clamp(22 * sizeScale, 15, showCards ? 28 : 32)
+              ? clamp(
+                  38 * sizeScale,
+                  isMobileManifest ? 22 : 28,
+                  isMobileManifest ? 34 : showCards ? 52 : 60,
+                )
+              : clamp(
+                  22 * sizeScale,
+                  isMobileManifest ? 13 : 15,
+                  isMobileManifest ? 21 : showCards ? 28 : 32,
+                )
         const lineHeight = fontSize * (entry.tone === 'body' ? 1.18 : 1.08)
         const font = makeFont(entry.tone, fontSize, families)
 
@@ -590,15 +606,22 @@ export function DnaManifestSnake({
 
     const buildChain = () => {
       chain.length = 0
-      const chainCount = showCards ? 11 : 12
+      const isMobile = width < 640
+      const chainCount = isMobile ? 8 : showCards ? 11 : 12
       chipSize = clamp(
         Math.min(width, height) * (showCards ? 0.075 : 0.082),
-        42,
-        56,
+        isMobile ? 34 : 42,
+        isMobile ? 42 : 56,
       )
       chainSpacing = chipSize * 0.88
-      const homeX = (snakeHome.x / 100) * width
-      const homeY = (snakeHome.y / 100) * height
+      const homeX =
+        ((isMobile && !showCards ? Math.min(snakeHome.x, 64) : snakeHome.x) /
+          100) *
+        width
+      const homeY =
+        ((isMobile && !showCards ? Math.max(snakeHome.y, 80) : snakeHome.y) /
+          100) *
+        height
       target.x = homeX
       target.y = homeY
 
@@ -892,7 +915,7 @@ export function DnaManifestSnake({
   return (
     <div
       ref={panelRef}
-      className={`dna-manifest-snake relative isolate overflow-hidden border border-black/10 bg-[#f3f5ef] text-[#111412] ${minHeightClass ?? defaultMinHeightClass}`}
+      className={`dna-manifest-snake relative isolate overflow-hidden border border-black/10 bg-[#f7f8f3] text-[#111412] ${minHeightClass ?? defaultMinHeightClass}`}
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.18),transparent_30%),linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]" />
       <canvas ref={canvasRef} className="absolute inset-0 z-20 h-full w-full" />
@@ -915,14 +938,14 @@ export function DnaManifestSnake({
                 'Agents can attach an inspectable proof to the output.',
               ],
             ].map(([title, body], index) => (
-              <div key={title} className="bg-[#f8faf7]/92 p-4 ">
-                <p className="font-mono text-[11px] text-[#8d4e13]">
+              <div key={title} className="bg-[#f7f8f3]/92 p-4 ">
+                <p className="font-mono text-[11px] text-[#5c6059]">
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mt-4 text-[#111412] text-lg leading-6">
                   {title}
                 </h3>
-                <p className="mt-3 text-[#4b514b] text-sm leading-6">{body}</p>
+                <p className="mt-3 text-[#5c6059] text-sm leading-6">{body}</p>
               </div>
             ))}
           </div>
@@ -1180,7 +1203,7 @@ function _LegacyDnaManifestSnake({
   return (
     <div
       ref={panelRef}
-      className={`dna-manifest-snake relative isolate overflow-hidden border border-black/10 bg-[#f3f5ef] text-[#111412] ${minHeightClass ?? defaultMinHeightClass}`}
+      className={`dna-manifest-snake relative isolate overflow-hidden border border-black/10 bg-[#f7f8f3] text-[#111412] ${minHeightClass ?? defaultMinHeightClass}`}
       onPointerMove={(event) => {
         moveSnake(event.clientX, event.clientY)
       }}
@@ -1288,6 +1311,39 @@ function _LegacyDnaManifestSnake({
         .dna-manifest-snake .manifest-copy[data-compact='true'][data-cards='false'] .manifest-token[data-size='wide'] {
           font-size: clamp(26px, min(3.8cqw, 6.4cqh), 44px);
         }
+
+        @media (max-width: 639px) {
+          .dna-manifest-snake .manifest-copy {
+            inset-inline: 16px;
+            top: 88px;
+            bottom: 92px;
+            gap: 4px;
+          }
+
+          .dna-manifest-snake .manifest-line {
+            width: 100%;
+            line-height: 1.12;
+          }
+
+          .dna-manifest-snake .manifest-token {
+            font-size: clamp(14px, 4.25vw, 17px) !important;
+            white-space: normal !important;
+          }
+
+          .dna-manifest-snake .manifest-token[data-size='hero'] {
+            font-size: clamp(27px, 9.1vw, 34px) !important;
+            line-height: 1.02;
+          }
+
+          .dna-manifest-snake .manifest-token[data-size='wide'] {
+            font-size: clamp(23px, 7.6vw, 30px) !important;
+            line-height: 1.04;
+          }
+
+          .dna-manifest-snake .snake-chip {
+            transform: translate(-50%, -50%) rotate(var(--r)) scale(calc(var(--s) * .72));
+          }
+        }
       `}</style>
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_48%_42%,rgba(197,255,46,.18),transparent_30%),linear-gradient(to_right,rgba(17,20,18,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.045)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]" />
@@ -1387,14 +1443,14 @@ function _LegacyDnaManifestSnake({
                 'Agents can attach an inspectable proof to the output.',
               ],
             ].map(([title, body], index) => (
-              <div key={title} className="bg-[#f8faf7]/92 p-4 ">
-                <p className="font-mono text-[11px] text-[#8d4e13]">
+              <div key={title} className="bg-[#f7f8f3]/92 p-4 ">
+                <p className="font-mono text-[11px] text-[#5c6059]">
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mt-4 text-[#111412] text-lg leading-6">
                   {title}
                 </h3>
-                <p className="mt-3 text-[#4b514b] text-sm leading-6">{body}</p>
+                <p className="mt-3 text-[#5c6059] text-sm leading-6">{body}</p>
               </div>
             ))}
           </div>

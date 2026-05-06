@@ -4,13 +4,10 @@ import type { SVGProps } from 'react'
 import { useId } from 'react'
 import { BadgeCheck, ExternalLink, Rocket } from 'lucide-react'
 
-import {
-  AnimatedSpan,
-  Terminal,
-  TypingAnimation,
-} from '@/components/magicui/terminal'
+import { TypingAnimation } from '@/components/magicui/terminal'
 import { CvmIcon } from '@/components/icons/cvm'
 import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { TerminalMockup } from '@/components/product/terminal-mockup'
 import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 import { DEPLOYMENT_STEPS } from './data'
 
@@ -65,63 +62,37 @@ function PlusSigns({ className, ...props }: PlusSignsProps) {
 
 function BuilderTerminalMockup() {
   return (
-    <div className="overflow-hidden border border-white/10 bg-[#0d131b] text-white shadow-none">
-      <div className="border-white/10 border-b bg-[#293442] px-4 py-3 md:px-5">
-        <p className="truncate font-mono text-white/70 text-xs sm:text-sm">
-          marvin@Mac ~/ai-agent % claude
-        </p>
-        <div className="mt-3 flex items-center gap-4">
-          <img
-            src="/pixel-crab-vector.svg"
-            alt=""
-            className="h-10 w-20 shrink-0 object-contain object-left"
-          />
-          <div>
-            <p className="font-mono text-lg leading-none sm:text-xl">
-              Claude Code
-            </p>
-            <p className="mt-1.5 font-mono text-white/35 text-xs">
-              Opus 4.7 · xhigh effort · Phala CLI installed
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="grid gap-px bg-white/10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="bg-[#0d131b] p-4 font-mono text-[13px] leading-6 sm:p-5 sm:text-[14px]">
-          <Terminal
-            className="max-h-none max-w-none border-0 bg-transparent text-white"
-            startOnView
-          >
-            <TypingAnimation className="text-white/86">
-              user Deploy this agent as a confidential VM. Keep OPENAI_API_KEY private and return proof.
-            </TypingAnimation>
-            <AnimatedSpan className="text-white/78">
-              claude I found docker-compose.yml, added encrypted env handling, and will deploy with Phala CLI.
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white">
-              $ phala deploy -c docker-compose.yml -n ai-agent
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white/58">
-              ✓ sealed OPENAI_API_KEY locally
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white/58">
-              ✓ CVM scheduled on Intel TDX node ams-tdx-02
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white/58">
-              ✓ service endpoint ready: https://ai-agent.dstack.phala.network
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white">
-              $ phala cvms attestation ai-agent --json
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white/58">
-              ✓ quote verified · compose hash matches · runtime measurement ready
-            </AnimatedSpan>
-            <AnimatedSpan className="text-white/78">
-              claude The VM is live. I attached attestation.json so users can verify what ran.
-            </AnimatedSpan>
-          </Terminal>
-        </div>
-        <div className="bg-[#121a22] p-4 sm:p-5">
+    <TerminalMockup
+      variant="split"
+      agentLabel="Claude Code"
+      agentLogo="/pixel-crab-vector.svg"
+      agentMeta="Opus 4.7 · xhigh effort · Phala CLI installed"
+      animated
+      prompt="Deploy this agent as a confidential VM. Keep OPENAI_API_KEY private and return proof."
+      lines={[
+        {
+          kind: 'claude',
+          text: 'I found docker-compose.yml, added encrypted env handling, and will deploy with Phala CLI.',
+        },
+        { kind: 'cmd', text: 'phala deploy -c docker-compose.yml -n ai-agent' },
+        { kind: 'ok', text: 'sealed OPENAI_API_KEY locally' },
+        { kind: 'ok', text: 'CVM scheduled on Intel TDX node ams-tdx-02' },
+        {
+          kind: 'ok',
+          text: 'service endpoint ready: https://ai-agent.dstack.phala.network',
+        },
+        { kind: 'cmd', text: 'phala cvms attestation ai-agent --json' },
+        {
+          kind: 'ok',
+          text: 'quote verified · compose hash matches · runtime measurement ready',
+        },
+        {
+          kind: 'claude',
+          text: 'The VM is live. I attached attestation.json so users can verify what ran.',
+        },
+      ]}
+      sidePanel={
+        <>
           <div className="mb-3 flex items-center justify-between">
             <p className="font-mono text-white/48 text-xs">
               docker-compose.yml
@@ -144,9 +115,9 @@ function BuilderTerminalMockup() {
       - OPENAI_API_KEY=\${OPENAI_API_KEY}
       - DATABASE_URL=\${DATABASE_URL}`}</TypingAnimation>
           </pre>
-        </div>
-      </div>
-    </div>
+        </>
+      }
+    />
   )
 }
 
@@ -158,14 +129,14 @@ export function DeploymentSection() {
           <div className="absolute inset-0 z-0 opacity-60">
             <PlusSigns className="h-full w-full text-foreground/[0.04]" />
           </div>
-          <div className="relative z-10 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+          <div className="relative z-10 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
             <div className="max-w-2xl">
               <p className="cvm-kicker mb-5">Easy to use</p>
               <h2 className="cvm-section-title text-foreground">
                 Vibe-code a CVM
               </h2>
             </div>
-            <div className="max-w-xl lg:pt-8">
+            <div className="max-w-xl">
               <p className="text-muted-foreground text-lg leading-7">
                 A developer or coding agent can generate a compose file, deploy
                 it to a CVM, seal secrets, and fetch attestation without

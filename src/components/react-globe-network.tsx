@@ -115,7 +115,7 @@ export function ReactGlobeNetwork({
         vcpuCount,
         equivalentVCPUs: gpuCount * GPU_TO_VCPU_RATIO + vcpuCount,
         nodes: locationNodes,
-        color: hasGPU ? '#aabbff' : '#BAE730',
+        color: hasGPU ? '#aabbff' : '#c5ff2e',
       })
     })
 
@@ -164,7 +164,7 @@ export function ReactGlobeNetwork({
           endLng: targetLocation.lon,
           color: sourceLocation.hasGPU
             ? ['#aabbff', '#8b9fe0']
-            : ['#BAE730', '#9AC720'],
+            : ['#c5ff2e', '#7aaa00'],
         })
       })
     })
@@ -216,8 +216,8 @@ export function ReactGlobeNetwork({
             countryCode = 'FR'
           }
           const nodeData = countryNodeMap.get(countryCode)
-          if (!nodeData) return '#6a6a6a'
-          return nodeData.hasGPU ? '#aabbff' : '#BAE730'
+          if (!nodeData) return '#5c6059'
+          return nodeData.hasGPU ? '#aabbff' : '#c5ff2e'
         }}
         htmlElementsData={markersData}
         htmlLat={(d: any) => d.lat}

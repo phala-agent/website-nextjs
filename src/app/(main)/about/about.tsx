@@ -164,7 +164,7 @@ const milestones = [
     source: 'pre-public GitHub signal',
     stars: 0,
     milestone: 'research direction',
-    tone: '#dcecff',
+    tone: '#d5dbf8',
   },
   {
     year: '2020',
@@ -173,7 +173,7 @@ const milestones = [
     source: 'Phala-Network + dstack',
     stars: 105,
     milestone: 'first open-source traction',
-    tone: '#918df0',
+    tone: '#8b9fe0',
   },
   {
     year: '2024',
@@ -182,7 +182,7 @@ const milestones = [
     source: 'Phala-Network + dstack',
     stars: 1049,
     milestone: 'AI infra adoption',
-    tone: '#df842a',
+    tone: '#6b80cc',
   },
   {
     year: 'Now',
@@ -206,13 +206,13 @@ const principles = [
     label: 'Builder path',
     title: 'Make confidential compute usable.',
     copy: 'Docker apps, GPU jobs, model APIs, and agent workloads should deploy without bespoke security plumbing.',
-    tone: 'bg-[#c5ff2e] text-[#070908]',
+    tone: 'bg-primary text-[#070908]',
   },
   {
     label: 'Ecosystem',
     title: 'Portable across teams and clouds.',
     copy: 'Phala works with AI, data, GPU, and Web3 teams that need verifiable private execution.',
-    tone: 'bg-[#dcecff] text-[#13263a]',
+    tone: 'bg-[#d5dbf8] text-[#2d3250]',
   },
 ] as const
 
@@ -266,7 +266,7 @@ export default function About() {
     <ExaSurface className="min-h-screen overflow-x-clip bg-background text-foreground">
       <main>
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
-          <div className="relative mx-auto w-full max-w-[1220px] overflow-hidden border border-border bg-[#f3f5ef]">
+          <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden border border-border bg-[#f7f8f3]">
             <div className="pointer-events-none absolute inset-x-5 top-5 z-40 flex flex-wrap items-center justify-between gap-3 sm:inset-x-8">
               <div className="flex items-center gap-3">
                 <span className="flex size-9 items-center justify-center bg-primary">
@@ -289,9 +289,9 @@ export default function About() {
 
             <DnaManifestSnake
               compact
-              copyClassName="!top-[86px] !bottom-[118px]"
+              copyClassName="!top-[86px] !bottom-[118px] max-sm:!bottom-[92px]"
               manifestLines={ABOUT_MANIFEST}
-              minHeightClass="min-h-[620px] md:min-h-[680px]"
+              minHeightClass="min-h-[560px] sm:min-h-[620px] md:min-h-[680px]"
               snakeHome={{ x: 78, y: 56 }}
               showCards={false}
             />
@@ -320,7 +320,7 @@ export default function About() {
         <AboutTimeline milestones={milestones} starSources={starSources} />
 
         <section className="border-border border-b bg-[#070908] px-5 py-12 text-white sm:px-8 lg:px-12 lg:py-16">
-          <div className="mx-auto grid w-full max-w-[1220px] gap-px border border-white/12 bg-white/12 lg:grid-cols-[minmax(0,0.98fr)_minmax(360px,0.72fr)]">
+          <div className="mx-auto grid w-full max-w-[1180px] gap-px border border-white/12 bg-white/12 lg:grid-cols-[minmax(0,0.98fr)_minmax(360px,0.72fr)]">
             <div className="min-w-0 bg-[#070908] p-5 sm:p-8">
               <p className="exa-kicker font-mono text-primary">
                 What the company is built around
@@ -378,7 +378,7 @@ export default function About() {
           className="border-border border-b px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
         >
           <div className="mx-auto w-full max-w-[1180px]">
-            <div className="mb-8 grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-end">
+            <div className="mb-8 grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center">
               <div>
                 <p className="exa-kicker font-mono">Team</p>
                 <h2 className="mt-4 break-words text-[34px] leading-[1] md:text-[52px]">

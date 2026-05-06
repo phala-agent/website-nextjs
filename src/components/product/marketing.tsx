@@ -48,11 +48,11 @@ export function ProductHero({
   const centered = align === 'center'
 
   return (
-    <section className={cn('py-20 md:py-28', className)}>
+    <section className={cn('py-14 md:py-20', className)}>
       <div className="container">
         <div
           className={cn(
-            'grid items-center gap-12',
+            'grid items-center gap-8 lg:gap-10',
             visual ? 'lg:grid-cols-[minmax(0,0.92fr)_minmax(420px,1fr)]' : '',
             centered && 'mx-auto max-w-3xl text-center',
           )}
@@ -64,7 +64,7 @@ export function ProductHero({
             )}
           >
             {eyebrow ? (
-              <p className="mb-5 text-[13px] font-medium tracking-normal text-muted-foreground">
+              <p className="mb-4 text-[13px] font-medium tracking-normal text-muted-foreground">
                 {eyebrow}
               </p>
             ) : null}
@@ -72,15 +72,15 @@ export function ProductHero({
               {title}
             </h1>
             {subtitle ? (
-              <div className="mt-7 max-w-2xl text-balance font-display text-xl font-medium leading-7 text-foreground md:text-2xl md:leading-8">
+              <div className="mt-5 max-w-2xl text-balance font-display text-xl font-medium leading-7 text-foreground md:text-2xl md:leading-8">
                 {subtitle}
               </div>
             ) : null}
-            <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
               {description}
             </p>
             <CTAGroup
-              className={cn('mt-10', centered && 'justify-center')}
+              className={cn('mt-7', centered && 'justify-center')}
               primary={primaryCta}
               secondary={secondaryCta}
               tertiary={tertiaryCta}

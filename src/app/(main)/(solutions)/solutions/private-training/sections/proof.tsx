@@ -39,14 +39,14 @@ export function PrivateTrainingProof() {
   return (
     <section className="overflow-hidden border-border border-y bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-10 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-10 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-3">in production today</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
               Sealed training, in production.
             </h2>
           </div>
-          <p className="max-w-xl text-muted-foreground text-[15px] leading-7 lg:pt-8">
+          <p className="max-w-xl text-muted-foreground text-[15px] leading-7">
             Recipe-bound fine-tunes that ship a sealed model. Cross-silo
             training where the manifest, not the model file, is the regulator
             artifact.

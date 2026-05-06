@@ -52,7 +52,7 @@ export default function PartnershipsClient({
 
   return (
     <div className="grid gap-8">
-      <div className="grid gap-5 lg:grid-cols-[320px_1fr] lg:items-end">
+      <div className="grid gap-5 lg:grid-cols-[320px_1fr] lg:items-center">
         <div>
           <p className="exa-kicker font-mono">Partner directory</p>
           <h2 className="exa-section-title mt-4">

@@ -39,13 +39,13 @@ const categoryStats = [
   [
     'GPU',
     partnersData.filter((partner) => partner.tags.includes('GPU')).length,
-    '#dcecff',
-    '#13263a',
+    '#d5dbf8',
+    '#2d3250',
   ],
   [
     'Data',
     partnersData.filter((partner) => partner.tags.includes('Data')).length,
-    '#918df0',
+    '#8b9fe0',
     '#101310',
   ],
 ]
@@ -58,10 +58,10 @@ export default function Page() {
           <div className="mx-auto grid w-full max-w-[1180px] gap-8 lg:grid-cols-[minmax(0,0.92fr)_520px] lg:items-end">
             <div>
               <p className="exa-kicker font-mono">Partnerships</p>
-              <h1 className="mt-5 max-w-[760px] text-balance text-[46px] leading-[.96] sm:text-[68px] lg:text-[76px]">
+              <h1 className="mt-5 max-w-[760px] text-balance text-[38px] leading-[.96] sm:text-[68px] lg:text-[76px]">
                 The private AI ecosystem.
               </h1>
-              <p className="mt-6 max-w-[620px] text-[18px] leading-7 text-muted-foreground">
+              <p className="mt-6 max-w-[620px] text-[17px] leading-7 text-muted-foreground sm:text-[18px]">
                 Phala works with AI, GPU, data, security, and Web3 teams
                 building products where private execution and verifiable results
                 matter.

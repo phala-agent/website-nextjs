@@ -143,7 +143,7 @@ function SkuHero({
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <p className="gpu-label text-[#686b63]">Capacity cell</p>
-                  <span className="bg-[#c5ff2e] px-3 py-2 font-mono text-[12px] text-[#070908]">
+                  <span className="bg-primary px-3 py-2 font-mono text-[12px] text-[#070908]">
                     {sku.availability}
                   </span>
                 </div>
@@ -178,7 +178,7 @@ function SkuHero({
 
 function SkuDetailSection({ sku }: { sku: GpuSku }) {
   return (
-    <GpuSection className="bg-[#f0f1ec]">
+    <GpuSection className="bg-[#f7f8f3]">
       <GpuContainer>
         <SectionHeading
           label={`${sku.shortName} buyer details`}
@@ -252,14 +252,14 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
     <GpuSection className="bg-[#f7f8f3]">
       <GpuContainer>
         <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[.82fr_1.18fr]">
-          <div className="bg-[#dce7ff] p-6 md:p-8">
+          <div className="bg-[#d5dbf8] p-6 md:p-8">
             <p className="gpu-label text-[#686b63]">
               {sku.shortName} technical profile
             </p>
             <h2 className="gpu-section-title mt-5 max-w-xl text-[#202320]">
               {profile.headline}
             </h2>
-            <p className="mt-6 max-w-xl text-[18px] leading-7 text-[#4f554d]">
+            <p className="mt-6 max-w-xl text-[18px] leading-7 text-[#5c6059]">
               {profile.copy}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -298,7 +298,7 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
 
 function SkuInstanceSection({ sku }: { sku: GpuSku }) {
   return (
-    <GpuSection id="pricing" className="bg-[#f0f1ec]">
+    <GpuSection id="pricing" className="bg-[#f7f8f3]">
       <GpuContainer>
         <SectionHeading
           label={`${sku.shortName} buying paths`}
@@ -413,7 +413,7 @@ function RelatedSkuSection({ skus }: { skus: GpuSku[] }) {
               </p>
               <div className="mt-6 flex items-center justify-between border-[#d8d6cc] border-t pt-5">
                 <span className="text-[18px]">{sku.onDemand}/GPU/hr</span>
-                <span className="font-mono text-[12px] text-[#6fa800]">
+                <span className="font-mono text-[12px] text-[#7aaa00]">
                   view details
                 </span>
               </div>

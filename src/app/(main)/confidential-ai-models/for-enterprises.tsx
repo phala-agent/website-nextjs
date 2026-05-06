@@ -66,25 +66,29 @@ function ModelsMockup() {
   ]
 
   return (
-    <div className="grid h-full gap-px border border-black/10 bg-black/10 sm:grid-cols-3">
+    <div className="grid h-full grid-cols-2 gap-px border border-black/10 bg-black/10 sm:grid-cols-3">
       {models.map(([name, price, context, icon]) => (
         <div
           key={name}
-          className="group flex min-h-[160px] flex-col bg-[#fbfcf8] p-4 transition-colors duration-300 hover:bg-primary"
+          className="group flex min-h-[138px] flex-col bg-[#fbfcf8] p-3 transition-colors duration-300 hover:bg-primary sm:min-h-[160px] sm:p-4"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="flex size-9 items-center justify-center border border-black/10 bg-white p-2">
+            <div className="flex size-8 items-center justify-center border border-black/10 bg-white p-1.5 sm:size-9 sm:p-2">
               <img src={icon} alt="" className="h-full w-full object-contain" />
             </div>
-            <span className="bg-[#e7efd8] px-2 py-1 text-[11px] font-medium text-[#111412] group-hover:bg-white/70">
+            <span className="bg-[#edffad] px-1.5 py-0.5 text-[10px] font-medium text-[#111412] group-hover:bg-white/70 sm:px-2 sm:py-1 sm:text-[11px]">
               encrypted
             </span>
           </div>
-          <h4 className="mt-auto text-[18px] font-semibold leading-tight text-[#111412]">
+          <h4 className="mt-auto line-clamp-2 text-[14px] font-semibold leading-tight text-[#111412] sm:text-[18px]">
             {name}
           </h4>
-          <p className="mt-3 text-sm leading-5 text-[#5b5d58]">{context}</p>
-          <p className="text-sm leading-5 text-[#5b5d58]">{price} input</p>
+          <p className="mt-2 text-[12px] leading-4 text-[#5c6059] sm:mt-3 sm:text-sm sm:leading-5">
+            {context}
+          </p>
+          <p className="text-[12px] leading-4 text-[#5c6059] sm:text-sm sm:leading-5">
+            {price} input
+          </p>
         </div>
       ))}
     </div>
@@ -104,18 +108,18 @@ function AgentsMockup() {
     {
       src: '/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png',
       bg: '#ffffff',
-      border: '4px solid #E53935',
+      border: '4px solid #dc2626',
       apps: ['github', 'notion', 'slack', 'uniswap', 'outlook'],
     },
     {
       src: '/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png',
-      bg: '#b4b4b4',
+      bg: '#8b8b84',
       border: 'none',
       apps: ['google', 'telegram', 'linkedin', 'github', 'salesforce'],
     },
     {
       src: '/confidential-ai-models/solution-assets/clawdi-agent/codex-new.png',
-      bg: '#fff5e2',
+      bg: '#f7f8f3',
       border: 'none',
       apps: ['gmail', 'whatsapp', 'x_twitter', 'outlook', 'hackernews'],
     },
@@ -460,7 +464,7 @@ function TrainingMockup() {
       <div className="relative z-10 grid h-full grid-rows-[auto_1fr_auto] gap-5">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-[#6b6d67]">
+            <p className="font-mono text-xs text-[#686b63]">
               private training run
             </p>
             <h4 className="mt-2 text-3xl leading-none text-[#111412]">
@@ -484,7 +488,7 @@ function TrainingMockup() {
               key={title}
               className="relative z-10 border border-black/10 bg-white p-4 shadow-none"
             >
-              <p className="font-mono text-[11px] text-[#6b6d67]">
+              <p className="font-mono text-[11px] text-[#686b63]">
                 0{index + 1}
               </p>
               <h5 className="mt-8 text-xl leading-tight text-[#111412]">
@@ -497,12 +501,12 @@ function TrainingMockup() {
 
         <div className="grid gap-3 md:grid-cols-[1.15fr_.85fr]">
           <div className="border border-black/10 bg-white p-4">
-            <p className="font-mono text-xs text-[#6b6d67]">loss curve</p>
+            <p className="font-mono text-xs text-[#686b63]">loss curve</p>
             <div className="mt-4 flex h-24 items-end gap-2">
               {[42, 58, 72, 54, 84, 76, 92, 66, 88].map((height, index) => (
                 <span
                   key={index}
-                  className="block flex-1 origin-bottom bg-[#6f73ff]"
+                  className="block flex-1 origin-bottom bg-[#6b80cc]"
                   style={{
                     height: `${height}%`,
                     animation: `trainGrow ${1.9 + index * 0.12}s ease-in-out infinite`,
@@ -569,7 +573,7 @@ function DataMockup() {
         }}
       />
       <span
-        className="absolute size-3 rounded-full bg-[#6f73ff]"
+        className="absolute size-3 rounded-full bg-[#6b80cc]"
         style={{
           offsetPath:
             'path("M120 292 C250 322 282 238 360 220 C472 194 495 284 610 264")',
@@ -584,7 +588,7 @@ function DataMockup() {
               key={item}
               className="border border-black/10 bg-white px-4 py-3"
             >
-              <p className="font-mono text-xs text-[#6b6d67]">source</p>
+              <p className="font-mono text-xs text-[#686b63]">source</p>
               <p className="mt-1 text-lg leading-tight">{item}</p>
             </div>
           ))}
@@ -595,18 +599,18 @@ function DataMockup() {
         >
           <div className="absolute inset-5 border border-primary/60" />
           <div className="text-center">
-            <p className="font-mono text-xs text-[#4d6f00]">TEE clean room</p>
+            <p className="font-mono text-xs text-[#7aaa00]">TEE clean room</p>
             <h4 className="mt-3 text-3xl leading-none">
               query without raw access
             </h4>
           </div>
         </div>
         <div className="border border-black/10 bg-white p-4">
-          <p className="font-mono text-xs text-[#6b6d67]">approved output</p>
+          <p className="font-mono text-xs text-[#686b63]">approved output</p>
           <h5 className="mt-8 text-2xl leading-none">aggregate only</h5>
           <div className="mt-5 grid gap-2 font-mono text-xs">
-            <span className="bg-[#eef0ea] px-2 py-1">no row export</span>
-            <span className="bg-[#eef0ea] px-2 py-1">proof linked</span>
+            <span className="bg-[#f7f8f3] px-2 py-1">no row export</span>
+            <span className="bg-[#f7f8f3] px-2 py-1">proof linked</span>
           </div>
         </div>
       </div>
@@ -640,15 +644,15 @@ const ForEnterprises = ({
   return (
     <section
       className={
-        compact ? 'bg-[#f7f8f3] py-12 md:py-14' : 'bg-[#f7f8f3] py-16 md:py-20'
+        compact ? 'bg-[#f7f8f3] py-10 md:py-12' : 'bg-[#f7f8f3] py-12 md:py-16'
       }
     >
       <div className="container">
         <div
           className={
             compact
-              ? 'mb-9 grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'
-              : 'mb-12 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'
+              ? 'mb-6 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:items-center'
+              : 'mb-8 grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:items-center'
           }
         >
           <div>
@@ -658,8 +662,8 @@ const ForEnterprises = ({
             <h2
               className={
                 compact
-                  ? 'font-display max-w-3xl text-[36px] leading-[1.02] md:text-[44px] lg:text-[52px]'
-                  : 'font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-[58px]'
+                  ? 'font-display max-w-3xl text-[32px] leading-[1.04] md:text-[40px] lg:text-[46px]'
+                  : 'font-display max-w-3xl text-[34px] leading-[1.02] md:text-[44px] lg:text-[50px]'
               }
             >
               Use private models where AI touches secrets.
@@ -671,7 +675,7 @@ const ForEnterprises = ({
           </p>
         </div>
 
-        <div className="grid gap-8">
+        <div className="grid gap-5">
           {visibleRows.map((solution, index) => {
             const Icon = solution.icon
             const reverse = index % 2 === 1
@@ -679,42 +683,42 @@ const ForEnterprises = ({
             return (
               <div
                 key={solution.href}
-                className={`grid overflow-hidden border border-black/10 bg-[#eceee7] ${compact ? 'min-h-[430px]' : 'min-h-[520px]'} ${
+                className={`grid overflow-hidden border border-black/10 bg-[#f7f8f3] ${compact ? 'min-h-[360px]' : 'min-h-[420px]'} ${
                   reverse
                     ? 'lg:grid-cols-[minmax(0,0.62fr)_minmax(0,0.38fr)]'
                     : 'lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]'
                 }`}
               >
                 <div
-                  className={`flex flex-col justify-between p-8 lg:p-10 ${
+                  className={`flex flex-col justify-between p-5 md:p-6 lg:p-7 ${
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
                   <div>
-                    <div className="mb-16 flex items-start justify-between gap-4">
+                    <div className="mb-8 flex items-start justify-between gap-4">
                       <Icon className="size-10 shrink-0 text-primary-700 dark:text-primary" />
                       <span className="font-mono text-xs text-muted-foreground">
                         {solution.tag}
                       </span>
                     </div>
-                    <h3 className="font-display text-5xl leading-[0.94]">
+                    <h3 className="font-display text-[34px] leading-[0.98] md:text-[40px] lg:text-[44px]">
                       {solution.title}
                     </h3>
-                    <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">
+                    <p className="mt-4 max-w-md text-[15px] leading-6 text-muted-foreground">
                       {solution.text}
                     </p>
                   </div>
                   <Link
                     href={solution.href}
-                    className="mt-10 inline-flex w-fit items-center gap-2 border border-black bg-black px-5 py-3 text-sm font-semibold text-white"
+                    className="mt-7 inline-flex w-fit items-center gap-2 border border-black bg-black px-5 py-3 text-sm font-semibold text-white"
                   >
                     Open solution
                     <ArrowRight className="size-4" />
                   </Link>
                 </div>
 
-                <div className="bg-[#070908] p-5 lg:p-7">
-                  <div className="h-full min-h-[420px] overflow-hidden">
+                <div className="bg-[#070908] p-3 md:p-5">
+                  <div className="h-full min-h-[300px] overflow-hidden md:min-h-[340px]">
                     <SolutionMockup type={solution.mockup} />
                   </div>
                 </div>

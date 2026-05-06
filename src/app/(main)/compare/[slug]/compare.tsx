@@ -246,7 +246,7 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                       Cloud-bound control
                     </h3>
                   </div>
-                  <LockKeyhole className="mt-1 h-5 w-5 text-[#7b7f77]" />
+                  <LockKeyhole className="mt-1 h-5 w-5 text-[#5c6059]" />
                 </div>
                 <DecisionFlow
                   tone="neutral"
@@ -277,10 +277,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 </div>
               </div>
 
-              <div className="relative flex h-full flex-col border border-[#b8ee24] bg-[#c5ff2e] p-4">
+              <div className="relative flex h-full flex-col border border-[#c5ff2e] bg-primary p-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="compare-label text-[#4d5f00]">Phala</p>
+                    <p className="compare-label text-[#7aaa00]">Phala</p>
                     <h3 className="mt-2 text-[21px] leading-tight text-[#101310]">
                       Public proof path
                     </h3>
@@ -300,9 +300,9 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                   {decisionPoints.map((point) => (
                     <div
                       key={point.label}
-                      className="border border-[#101310]/12 bg-[#e4ff94] p-3"
+                      className="border border-[#101310]/12 bg-[#edffad] p-3"
                     >
-                      <p className="font-mono text-[11px] uppercase text-[#4d5f00]">
+                      <p className="font-mono text-[11px] uppercase text-[#7aaa00]">
                         {point.label}
                       </p>
                       <p className="mt-1 text-[14px] leading-tight text-[#101310]">
@@ -336,7 +336,7 @@ function DecisionFlow({
               'flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[12px]',
               tone === 'phala'
                 ? 'border-[#101310]/18 bg-[#101310] text-[#c5ff2e]'
-                : 'border-[#d8d6cc] bg-white text-[#4f534d]',
+                : 'border-[#d8d6cc] bg-white text-[#5c6059]',
             )}
           >
             {index + 1}
@@ -345,8 +345,8 @@ function DecisionFlow({
             className={cn(
               'flex min-h-8 flex-1 items-center border px-3 font-mono text-[12px]',
               tone === 'phala'
-                ? 'border-[#101310]/14 bg-[#d9ff72] text-[#101310]'
-                : 'border-[#d8d6cc] bg-[#f7f8f3] text-[#4f534d]',
+                ? 'border-[#101310]/14 bg-[#edffad] text-[#101310]'
+                : 'border-[#d8d6cc] bg-[#f7f8f3] text-[#5c6059]',
             )}
           >
             {step}
@@ -355,7 +355,7 @@ function DecisionFlow({
             <ArrowRight
               className={cn(
                 'hidden h-4 w-4 sm:block',
-                tone === 'phala' ? 'text-[#101310]' : 'text-[#9a9d94]',
+                tone === 'phala' ? 'text-[#101310]' : 'text-[#8b8b84]',
               )}
             />
           ) : null}
@@ -411,7 +411,7 @@ function ProofLane({
     <div
       className={cn(
         'bg-[#f7f8f3] p-5 md:p-7',
-        tone === 'phala' && 'bg-[#fbfff2]',
+        tone === 'phala' && 'bg-[#f7f8f3]',
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -420,7 +420,7 @@ function ProofLane({
           className={cn(
             'px-3 py-2 font-mono text-[12px]',
             tone === 'phala'
-              ? 'bg-[#c5ff2e] text-[#070908]'
+              ? 'bg-primary text-[#070908]'
               : 'border border-[#d8d6cc] bg-white text-[#686b63]',
           )}
         >
@@ -431,20 +431,20 @@ function ProofLane({
         {steps.map((step, index) => (
           <div key={step} className="relative">
             {index > 0 ? (
-              <div className="absolute left-[-50%] top-6 hidden h-px w-full bg-[#c8c8be] md:block" />
+              <div className="absolute left-[-50%] top-6 hidden h-px w-full bg-[#d8d6cc] md:block" />
             ) : null}
             <div className="relative z-10 flex items-center gap-3 md:flex-col md:items-start">
               <div
                 className={cn(
                   'grid size-12 place-items-center border font-mono text-[13px]',
                   tone === 'phala'
-                    ? 'border-[#9fc900] bg-[#c5ff2e] text-[#070908]'
+                    ? 'border-[#7aaa00] bg-primary text-[#070908]'
                     : 'border-[#d8d6cc] bg-white text-[#686b63]',
                 )}
               >
                 {String(index + 1).padStart(2, '0')}
               </div>
-              <p className="font-mono text-[13px] leading-tight text-[#4f534d]">
+              <p className="font-mono text-[13px] leading-tight text-[#5c6059]">
                 {step}
               </p>
             </div>
@@ -532,13 +532,13 @@ function SignalMeter({
         <span className="truncate text-[15px] text-[#202320]">{label}</span>
         <StatusIcon status={status} />
       </div>
-      <div className="mt-2 h-2 bg-[#ecebe3]">
+      <div className="mt-2 h-2 bg-[#f7f8f3]">
         <div
           className={cn(
             'h-full',
-            status === 'good' && 'bg-[#c5ff2e]',
-            status === 'partial' && 'bg-[#d6b84a]',
-            status === 'bad' && 'bg-[#9b2f25]',
+            status === 'good' && 'bg-primary',
+            status === 'partial' && 'bg-[#aabbff]',
+            status === 'bad' && 'bg-[#dc2626]',
           )}
           style={{ width: `${statusWidth(status)}%` }}
         />
@@ -664,7 +664,7 @@ function MobileStatusLine({
       </div>
       <div className="flex items-start gap-3">
         <StatusIcon status={status} />
-        <p className="text-[15px] leading-6 text-[#4f534d]">{value}</p>
+        <p className="text-[15px] leading-6 text-[#5c6059]">{value}</p>
       </div>
     </div>
   )
@@ -711,19 +711,19 @@ function StatusCell({
   return (
     <div className="flex items-start gap-3 border-[#d8d6cc] border-l bg-white p-5">
       <StatusIcon status={status} />
-      <p className="text-[15px] leading-6 text-[#4f534d]">{children}</p>
+      <p className="text-[15px] leading-6 text-[#5c6059]">{children}</p>
     </div>
   )
 }
 
 function StatusIcon({ status }: { status: ComparisonStatus }) {
   if (status === 'good') {
-    return <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#80a800]" />
+    return <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#7aaa00]" />
   }
   if (status === 'partial') {
-    return <AlertCircle className="mt-0.5 size-5 shrink-0 text-[#9d6b00]" />
+    return <AlertCircle className="mt-0.5 size-5 shrink-0 text-[#7aaa00]" />
   }
-  return <CircleMinus className="mt-0.5 size-5 shrink-0 text-[#9b2f25]" />
+  return <CircleMinus className="mt-0.5 size-5 shrink-0 text-[#dc2626]" />
 }
 
 function ExplainerPanel({
@@ -768,7 +768,7 @@ function DifferentiatorsSection({ data }: { data: ComparisonData }) {
         <div className="mt-10 grid gap-px border border-white/14 bg-white/14 lg:grid-cols-[1.15fr_.85fr]">
           {lead ? (
             <div className="relative overflow-hidden bg-[#101310] p-7 md:p-10">
-              <div className="absolute inset-x-0 top-0 h-1 bg-[#c5ff2e]" />
+              <div className="absolute inset-x-0 top-0 h-1 bg-primary" />
               <p className="compare-label text-[#c5ff2e]">Most important</p>
               <h3 className="mt-6 max-w-2xl text-balance text-[42px] leading-[1] text-white md:text-[58px]">
                 {lead.title}
@@ -815,10 +815,10 @@ function DecisionSection({ data }: { data: ComparisonData }) {
                   key={item}
                   className="grid gap-4 bg-white p-5 sm:grid-cols-[56px_1fr]"
                 >
-                  <span className="font-mono text-[18px] text-[#80a800]">
+                  <span className="font-mono text-[18px] text-[#7aaa00]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <p className="text-[17px] leading-7 text-[#4f534d]">{item}</p>
+                  <p className="text-[17px] leading-7 text-[#5c6059]">{item}</p>
                 </div>
               ))}
             </div>
@@ -848,8 +848,8 @@ function DecisionSection({ data }: { data: ComparisonData }) {
                 <div className="mt-4 space-y-3">
                   {data.sections.whyChoose.content.map((item) => (
                     <div key={item} className="flex gap-3">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#80a800]" />
-                      <p className="text-[15px] leading-6 text-[#4f534d]">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#7aaa00]" />
+                      <p className="text-[15px] leading-6 text-[#5c6059]">
                         {item}
                       </p>
                     </div>
@@ -877,7 +877,7 @@ function PriceBlock({
     <div
       className={cn(
         'border p-4',
-        highlight ? 'border-[#c5ff2e] bg-[#fbfff2]' : 'border-[#d8d6cc]',
+        highlight ? 'border-[#c5ff2e] bg-[#f7f8f3]' : 'border-[#d8d6cc]',
       )}
     >
       <p className="text-[20px] leading-tight text-[#202320]">{title}</p>
@@ -911,10 +911,10 @@ function SourcesSection({ data }: { data: ComparisonData }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={source.description}
-                className="group inline-flex items-center gap-2 border border-[#d8d6cc] bg-[#f7f8f3] px-3 py-2 font-mono text-[12px] text-[#4f534d] transition hover:border-[#101310]"
+                className="group inline-flex items-center gap-2 border border-[#d8d6cc] bg-[#f7f8f3] px-3 py-2 font-mono text-[12px] text-[#5c6059] transition hover:border-[#101310]"
               >
                 {source.title}
-                <ExternalLink className="size-3.5 text-[#686b63] transition group-hover:text-[#80a800]" />
+                <ExternalLink className="size-3.5 text-[#686b63] transition group-hover:text-[#7aaa00]" />
               </a>
             ))}
           </div>
@@ -1020,7 +1020,7 @@ function SectionHeading({
   invert?: boolean
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
+    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-center">
       <div>
         <p
           className={cn(
@@ -1042,7 +1042,7 @@ function SectionHeading({
       <p
         className={cn(
           'max-w-2xl text-base leading-7 lg:justify-self-end',
-          invert ? 'text-white/68' : 'text-[#585c56]',
+          invert ? 'text-white/68' : 'text-[#5c6059]',
         )}
       >
         {copy}
@@ -1070,7 +1070,7 @@ function ActionLink({
       className={cn(
         'inline-flex h-11 items-center justify-center gap-2 border px-4 text-[15px] leading-none transition',
         variant === 'primary' &&
-          'border-[#b6f61e] bg-[#c5ff2e] text-[#070908] hover:bg-[#b6f61e]',
+          'border-[#c5ff2e] bg-primary text-[#070908] hover:bg-primary',
         variant === 'outline' &&
           'border-[#d8d6cc] bg-white text-[#101310] hover:border-[#070908]',
         variant === 'ghost' &&

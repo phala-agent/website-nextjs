@@ -10,6 +10,8 @@
 import { BrainCog, Code2, type LucideIcon, MousePointer2, Wallet } from 'lucide-react'
 import Image from 'next/image'
 
+import { TerminalMockup } from '@/components/product/terminal-mockup'
+
 export function AgentsFrameworks() {
   return (
     <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
@@ -121,34 +123,29 @@ function ModeChip({
 
 function CodingChip() {
   return (
-    <div className="flex h-full flex-col gap-1 bg-[#2b3340] p-3 font-mono text-[10px] leading-relaxed text-[#e7e9ee]">
-      <div className="flex items-center gap-1.5">
-        <Image
-          src="/confidential-ai-models/solution-assets/clawdi-agent/claudecode-logo.png"
-          alt=""
-          width={18}
-          height={18}
-          className="size-4 object-contain"
-        />
-        <span className="text-white/85 text-[11px] font-bold">Claude Code</span>
-        <span className="ml-auto text-white/40 text-[9px]">sealed CVM</span>
-      </div>
-      <span className="text-white/60">[marvin@Mac] % claude</span>
-      <span className="text-emerald-400">✓ scope: github.write</span>
-      <span className="text-white/65">› refactor agents/...</span>
-      <span className="text-amber-300">⏺ sealed-token: github.pat ✓</span>
-      <span className="text-emerald-400">✓ Sign-RPC 0x9c1a…</span>
-    </div>
+    <TerminalMockup
+      variant="compact"
+      agentLabel="Claude Code"
+      agentLogo="/pixel-crab-vector.svg"
+      badge="sealed CVM"
+      lines={[
+        { kind: 'out', text: '[marvin@Mac] % claude' },
+        { kind: 'ok', text: 'scope: github.write' },
+        { kind: 'user', text: 'refactor agents/...' },
+        { kind: 'warn', text: 'sealed-token: github.pat ✓' },
+        { kind: 'ok', text: 'Sign-RPC 0x9c1a…' },
+      ]}
+    />
   )
 }
 
 function ComputerUseChip() {
   return (
-    <div className="flex h-full flex-col gap-1.5 bg-[#b8d7a8] p-3 text-[10px]">
+    <div className="flex h-full flex-col gap-1.5 bg-[#bfc8f0] p-3 text-[10px]">
       <div className="flex items-center gap-1.5 rounded bg-white px-2 py-1">
         <span
           className="flex size-4 items-center justify-center overflow-hidden rounded-full"
-          style={{ background: '#fff', border: '1.5px solid #E53935' }}
+          style={{ background: '#fff', border: '1.5px solid #dc2626' }}
         >
           <Image
             src="/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png"
@@ -159,18 +156,18 @@ function ComputerUseChip() {
           />
         </span>
         <span className="text-[#111] text-[10px] font-bold">OpenClaw</span>
-        <span className="ml-auto text-[#1688d3] text-[9px]">bot</span>
+        <span className="ml-auto text-[#8b9fe0] text-[9px]">bot</span>
       </div>
       <div className="rounded-[2px] rounded-bl-[2px] bg-white px-2 py-1 text-[#111]">
         Triage today&apos;s inbox — Stanford threads.
       </div>
-      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
-        <p className="font-mono text-[8px] uppercase tracking-wider text-[#3a6a2c]">
+      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#f4ffd8] px-2 py-1 text-[#111]">
+        <p className="font-mono text-[8px] uppercase tracking-wider text-[#7aaa00]">
           tool · gmail.search
         </p>
         <p>3 threads · 11 messages</p>
       </div>
-      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
+      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#f4ffd8] px-2 py-1 text-[#111]">
         sealed-token gmail.compose ✓
       </div>
     </div>
@@ -179,7 +176,7 @@ function ComputerUseChip() {
 
 function ToolChip() {
   return (
-    <div className="flex h-full flex-col gap-1.5 bg-[#0c0d09] p-3 font-mono text-[10px] leading-relaxed text-[#e7e9ee]">
+    <div className="flex h-full flex-col gap-1.5 bg-[#0c0d09] p-3 font-mono text-[10px] leading-relaxed text-[#d5dbf8]">
       <div className="flex items-center gap-1.5">
         <Image
           src="/agents/bluenexus.png"
@@ -205,7 +202,7 @@ function WalletChip() {
   return (
     <div className="flex h-full flex-col gap-1.5 bg-white p-3 text-[10px]">
       <div className="flex items-center gap-1.5">
-        <span className="flex size-4 items-center justify-center overflow-hidden rounded bg-[#0052ff]">
+        <span className="flex size-4 items-center justify-center overflow-hidden rounded bg-[#6b80cc]">
           <Image
             src="/agents/coinbase.png"
             alt=""
@@ -215,19 +212,19 @@ function WalletChip() {
           />
         </span>
         <span className="text-[#111] text-[11px] font-bold">Agent Wallet</span>
-        <span className="ml-auto font-mono text-[8px] uppercase text-[#0052ff]">
+        <span className="ml-auto font-mono text-[8px] uppercase text-[#6b80cc]">
           x402
         </span>
       </div>
-      <p className="font-mono text-[9px] uppercase tracking-wider text-[#0052ff]">
+      <p className="font-mono text-[9px] uppercase tracking-wider text-[#6b80cc]">
         payment request
       </p>
       <p className="text-[14px] font-bold text-[#111] -mt-0.5">$24.00 USDC</p>
-      <p className="text-[9px] text-[#6b7280] -mt-1">api.confidential-llm.ai</p>
+      <p className="text-[9px] text-[#5c6059] -mt-1">api.confidential-llm.ai</p>
       <div className="mt-1 grid grid-cols-[max-content_1fr] gap-x-2 gap-y-0.5 border-t border-black/5 pt-1.5 font-mono text-[9px]">
-        <span className="text-[#6b7280]">scope</span>
+        <span className="text-[#5c6059]">scope</span>
         <span className="text-[#111]">≤ $50/day</span>
-        <span className="text-[#6b7280]">multi-sig</span>
+        <span className="text-[#5c6059]">multi-sig</span>
         <span className="text-emerald-700">2/2 ✓</span>
       </div>
     </div>

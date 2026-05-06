@@ -1,6 +1,7 @@
 import { Lock } from 'lucide-react'
 
 import { Marquee } from '@/components/magicui/marquee'
+import { ModelGridCard } from '@/components/product/model-card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { icons, type Model } from '@/lib/ai-models'
@@ -58,7 +59,12 @@ const ModelsMarquee = ({ models }: ModelsMarqueeProps) => {
 
   return (
     <section>
-      <div className="relative flex w-full flex-col items-center justify-center overflow-hidden gap-8">
+      <div className="grid grid-cols-2 gap-px border border-border bg-border p-px sm:hidden">
+        {firstLine.slice(0, 8).map((model) => (
+          <ModelGridCard key={model.id} model={model} />
+        ))}
+      </div>
+      <div className="relative hidden w-full flex-col items-center justify-center gap-8 overflow-hidden sm:flex">
         <Marquee className="[--duration:30s]">
           {firstLine.map((model) => (
             <ModelCard key={model.id} model={model} />

@@ -29,6 +29,7 @@ import {
   User,
 } from 'lucide-react'
 
+import { TerminalMockup } from '@/components/product/terminal-mockup'
 import { cn } from '@/lib/utils'
 
 // ─── Time / typewriter primitives ─────────────────────────────────────
@@ -146,7 +147,7 @@ const CATEGORIES: Category[] = [
         org: 'Nous Research',
         href: 'https://nousresearch.com/',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png',
-        logoBg: '#dadada',
+        logoBg: '#d8d6cc',
         b: 'Tool-use model with sealed system prompt + Sign-RPC action log. Every external call attested against the registered build.',
       },
     ],
@@ -163,7 +164,7 @@ const CATEGORIES: Category[] = [
         org: 'Anthropic',
         href: 'https://claude.com/code',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/claudecode-logo.png',
-        logoBg: '#f5f3ed',
+        logoBg: '#f7f8f3',
         b: 'Wrap Claude Code in a CVM so the repo, secrets, and tool tokens stay sealed against the registered compose-hash.',
       },
       {
@@ -172,7 +173,7 @@ const CATEGORIES: Category[] = [
         org: 'OpenAI',
         href: 'https://github.com/openai/codex',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/codex-new.png',
-        logoBg: '#fef3e0',
+        logoBg: '#f7f8f3',
         b: "OpenAI's autonomous coding agent. Sandbox + sealed env vars + signed action log — every diff is attested before merge.",
       },
     ],
@@ -292,7 +293,7 @@ export function AgentsUseCases() {
   return (
     <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <h2 className="exa-section-title max-w-2xl text-foreground">
             Confidential agents, in production.
           </h2>
@@ -303,105 +304,125 @@ export function AgentsUseCases() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(220px,260px)_minmax(0,1fr)]">
-          {/* Left rail — categories only */}
-          <div className="flex flex-col gap-1.5">
-            {CATEGORIES.map((c) => {
-              const isActive = c.id === categoryId
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => handleCategory(c.id)}
-                  className={cn(
-                    'flex flex-col items-start gap-0.5 border px-3.5 py-3 text-left transition',
-                    isActive
-                      ? 'border-foreground bg-card shadow-none'
-                      : 'border-border bg-card/60 hover:bg-card',
-                  )}
-                >
-                  <p className="flex items-center gap-2 font-display text-[16px] font-medium leading-tight text-foreground">
-                    <c.Icon className="size-4 text-foreground/65" />
-                    {c.label}
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {c.kicker}
-                  </p>
-                </button>
-              )
-            })}
-          </div>
+        {(() => {
+          const categoriesRail = (
+            <div className="flex flex-col gap-1.5">
+              {CATEGORIES.map((c) => {
+                const isActive = c.id === categoryId
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => handleCategory(c.id)}
+                    className={cn(
+                      'flex flex-col items-start gap-0.5 border px-3.5 py-3 text-left transition',
+                      isActive
+                        ? 'border-foreground bg-card shadow-none'
+                        : 'border-border bg-card/60 hover:bg-card',
+                    )}
+                  >
+                    <p className="flex items-center gap-2 font-display text-[16px] font-medium leading-tight text-foreground">
+                      <c.Icon className="size-4 text-foreground/65" />
+                      {c.label}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                      {c.kicker}
+                    </p>
+                  </button>
+                )
+              })}
+            </div>
+          )
 
-          {/* Right side */}
-          <div className="flex flex-col gap-3">
-            {category.frameworks.length > 1 ? (
-              <div className="flex items-center gap-1 border-b border-border">
-                {category.frameworks.map((f) => {
-                  const isActive = f.id === framework.id
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => setFrameworkId(f.id)}
-                      className={cn(
-                        'flex items-center gap-2 border-b-2 px-3 py-2 text-[13px] font-medium transition',
-                        isActive
-                          ? 'border-foreground text-foreground'
-                          : 'border-transparent text-muted-foreground hover:text-foreground',
-                      )}
-                    >
-                      <span
-                        className="flex size-6 shrink-0 items-center justify-center overflow-hidden border border-black/10"
-                        style={{ background: f.logoBg }}
+          const tabsAndDescription = (
+            <div className="flex flex-col gap-5">
+              {category.frameworks.length > 1 ? (
+                <div className="flex flex-col gap-1.5">
+                  {category.frameworks.map((f) => {
+                    const isActive = f.id === framework.id
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setFrameworkId(f.id)}
+                        className={cn(
+                          'flex items-center gap-3 border px-3.5 py-3 text-left transition',
+                          isActive
+                            ? 'border-foreground bg-card shadow-none'
+                            : 'border-border bg-card/60 hover:bg-card',
+                        )}
                       >
-                        <Image
-                          src={f.logo}
-                          alt=""
-                          width={20}
-                          height={20}
-                          className="size-5 object-contain"
-                        />
-                      </span>
-                      {f.name}
-                    </button>
-                  )
-                })}
-                <Link
-                  href={framework.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition hover:text-foreground"
-                >
-                  Visit
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between border-b border-border pb-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
-                  {category.label}
-                </p>
-                <Link
-                  href={framework.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition hover:text-foreground"
-                >
-                  Visit {framework.name}
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-            )}
+                        <span
+                          className="flex size-9 shrink-0 items-center justify-center overflow-hidden border border-black/10"
+                          style={{ background: f.logoBg }}
+                        >
+                          <Image
+                            src={f.logo}
+                            alt=""
+                            width={28}
+                            height={28}
+                            className="size-7 object-contain"
+                          />
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-foreground">
+                          {f.name}
+                        </span>
+                        {isActive ? (
+                          <ArrowUpRight className="size-4 shrink-0 text-foreground/60" />
+                        ) : null}
+                      </button>
+                    )
+                  })}
+                  <Link
+                    href={framework.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 self-start px-1 text-[12px] font-medium text-muted-foreground transition hover:text-foreground"
+                  >
+                    Visit {framework.name}
+                    <ArrowUpRight className="size-3.5" />
+                  </Link>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between border-b border-border pb-2">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
+                    {category.label}
+                  </p>
+                  <Link
+                    href={framework.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition hover:text-foreground"
+                  >
+                    Visit {framework.name}
+                    <ArrowUpRight className="size-3.5" />
+                  </Link>
+                </div>
+              )}
+              <p className="text-[14px] leading-6 text-muted-foreground">
+                {framework.b}
+              </p>
+            </div>
+          )
 
-            <p className="max-w-2xl text-[13px] leading-6 text-muted-foreground">
-              {framework.b}
-            </p>
-
-            <div className="grid h-[480px] place-items-center bg-[#f7f8f3] md:h-[560px]">
+          const mockupBox = (
+            <div className="flex justify-center bg-[#f7f8f3] p-4 md:p-6">
               <Mockup id={framework.id} />
             </div>
-          </div>
-        </div>
+          )
+
+          // Unified 3-column layout for every mockup type — phones AND
+          // terminals/splits all sit inline between the categories rail
+          // (left) and the sub-tabs + description rail (right).
+          // The center column flexes to whatever the mockup needs.
+          return (
+            <div className="grid gap-6 lg:grid-cols-[minmax(200px,240px)_minmax(0,1fr)_minmax(180px,220px)] lg:items-start">
+              {categoriesRail}
+              {mockupBox}
+              {tabsAndDescription}
+            </div>
+          )
+        })()}
 
         <style>{`@keyframes blink { 50% { opacity: 0 } }`}</style>
       </div>
@@ -435,9 +456,22 @@ function Mockup({ id }: { id: string }) {
       return <SplitSocial resetKey={id} />
     case 'claude-code':
       return (
-        <TerminalFrame title="marvin — Claude Code">
-          <ClaudeCodeSession resetKey={id} />
-        </TerminalFrame>
+        <TerminalMockup
+          variant="default"
+          agentLabel="Claude Code"
+          agentLogo="/pixel-crab-vector.svg"
+          agentMeta="Opus 4.7 · sealed CVM · compose 0xa1b2…"
+          animated
+          prompt="refactor agents/use-cases.tsx into category + sub-tabs"
+          lines={[
+            { kind: 'warn', text: 'reading 12 files · sealed vault' },
+            { kind: 'ok', text: 'tools: github.write, fs.read · scope-bound' },
+            { kind: 'out', text: 'extracting tabs into shared component' },
+            { kind: 'out', text: 'writing src/app/.../use-cases.tsx' },
+            { kind: 'ok', text: 'Sign-RPC receipt: 0x9c1a…f7e2' },
+          ]}
+          className="w-full max-w-[640px]"
+        />
       )
     case 'codex':
       return (
@@ -483,7 +517,7 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
       }}
     >
       <div
-        className="absolute left-1/2 top-1.5 z-10 h-4 -translate-x-1/2 rounded-full bg-[#050505]"
+        className="absolute left-1/2 top-1.5 z-10 h-4 -translate-x-1/2 rounded-full bg-[#070908]"
         style={{ width: 70 }}
       />
       <div className="grid h-full grid-rows-[26px_46px_1fr_50px] overflow-hidden rounded-[2px]">
@@ -506,19 +540,19 @@ function TerminalFrame({
 }) {
   return (
     <div
-      className="flex w-full flex-col overflow-hidden rounded-[2px] border border-black/15 bg-[#2b3340] shadow-none"
+      className="flex w-full flex-col overflow-hidden rounded-[2px] border border-black/15 bg-[#2d3250] shadow-none"
       style={{ maxWidth: width, minHeight }}
     >
-      <div className="flex items-center justify-between bg-[#dee0e3] px-3 py-2">
+      <div className="flex items-center justify-between bg-[#d5dbf8] px-3 py-2">
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
         </div>
-        <span className="font-mono text-[11px] text-[#414855]">{title}</span>
+        <span className="font-mono text-[11px] text-[#5c6059]">{title}</span>
         <span style={{ width: 38 }} />
       </div>
-      <div className="flex-1 p-4 font-mono text-[11px] leading-relaxed text-[#e7e9ee]">
+      <div className="flex-1 p-4 font-mono text-[11px] leading-relaxed text-[#d5dbf8]">
         {children}
       </div>
     </div>
@@ -541,13 +575,13 @@ function BrowserFrame({
       className="flex w-full flex-col overflow-hidden rounded-[2px] border border-black/15 bg-white shadow-none"
       style={{ maxWidth: width, minHeight }}
     >
-      <div className="flex items-center gap-3 border-b border-black/10 bg-[#f3f4f6] px-3 py-2">
+      <div className="flex items-center gap-3 border-b border-black/10 bg-[#f7f8f3] px-3 py-2">
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
         </div>
-        <div className="flex-1 truncate rounded-[4px] bg-white px-2 py-1 font-mono text-[10px] text-[#5a5f66]">
+        <div className="flex-1 truncate rounded-[4px] bg-white px-2 py-1 font-mono text-[10px] text-[#5c6059]">
           🔒 {url}
         </div>
       </div>
@@ -610,11 +644,11 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
         <span>9:41</span>
         <span>▮▮ 5G ▰</span>
       </div>
-      <div className="flex items-center gap-2 border-b border-[#e5e5e5] bg-white px-3 text-[#111]">
-        <span className="text-[#1688d3] text-[18px]">‹</span>
+      <div className="flex items-center gap-2 border-b border-[#d8d6cc] bg-white px-3 text-[#111]">
+        <span className="text-[#8b9fe0] text-[18px]">‹</span>
         <span
           className="flex size-7 items-center justify-center overflow-hidden rounded-full"
-          style={{ background: '#ffffff', border: '2px solid #E53935' }}
+          style={{ background: '#ffffff', border: '2px solid #dc2626' }}
         >
           <Image
             src="/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png"
@@ -626,15 +660,15 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">OpenClaw</p>
-          <p className="truncate text-[9px] text-[#8c8c8c]">bot</p>
+          <p className="truncate text-[9px] text-[#8b8b84]">bot</p>
         </div>
-        <span className="text-[#1688d3] text-[16px]">⌕</span>
+        <span className="text-[#8b9fe0] text-[16px]">⌕</span>
       </div>
       <div
         className="flex flex-col gap-2 overflow-hidden p-3"
         style={{
           background:
-            'radial-gradient(circle at 16px 16px, rgba(80,130,70,0.16) 2px, transparent 3px), #b8d7a8',
+            'radial-gradient(circle at 16px 16px, rgba(80,130,70,0.16) 2px, transparent 3px), #bfc8f0',
           backgroundSize: '40px 40px',
         }}
       >
@@ -643,7 +677,7 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
           return (
             <ChatBubble key={i} mine={m.mine} platform="telegram">
               {m.kicker ? (
-                <p className="font-mono text-[9px] uppercase tracking-wider text-[#3a6a2c]">
+                <p className="font-mono text-[9px] uppercase tracking-wider text-[#7aaa00]">
                   {m.kicker}
                 </p>
               ) : null}
@@ -708,7 +742,7 @@ function WhatsappChat({ resetKey }: { resetKey: string }) {
         <span className="text-[18px]">‹</span>
         <span
           className="flex size-7 items-center justify-center overflow-hidden rounded-full"
-          style={{ background: '#dadada' }}
+          style={{ background: '#d8d6cc' }}
         >
           <Image
             src="/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png"
@@ -728,7 +762,7 @@ function WhatsappChat({ resetKey }: { resetKey: string }) {
         className="flex flex-col gap-2 overflow-hidden p-3"
         style={{
           background:
-            'linear-gradient(45deg, rgba(0,0,0,0.025) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.025) 25%, transparent 25%), #efeae2',
+            'linear-gradient(45deg, rgba(0,0,0,0.025) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.025) 25%, transparent 25%), #f7f8f3',
           backgroundSize: '24px 24px',
         }}
       >
@@ -769,7 +803,7 @@ function ChatBubble({
   mine: boolean
   platform?: 'telegram' | 'whatsapp'
 }) {
-  const mineBg = platform === 'telegram' ? '#dff6cf' : '#d9fdd3'
+  const mineBg = platform === 'telegram' ? '#f4ffd8' : '#edffad'
   return (
     <div
       className={cn(
@@ -804,11 +838,11 @@ function ChatInput({
   return (
     <div
       className="flex items-center gap-2 px-2"
-      style={{ background: isTelegram ? '#fff' : '#f0f2f5' }}
+      style={{ background: isTelegram ? '#fff' : '#f0f2ff' }}
     >
-      <span className="text-[18px] text-[#8b8b8b]">＋</span>
+      <span className="text-[18px] text-[#8b8b84]">＋</span>
       <div
-        className="flex-1 rounded-full px-3 py-1.5 text-[10px] text-[#9ca3af]"
+        className="flex-1 rounded-full px-3 py-1.5 text-[10px] text-[#5c6059]"
         style={{
           background: '#fff',
           border: isTelegram ? 'none' : '1px solid rgba(0,0,0,0.05)',
@@ -816,7 +850,7 @@ function ChatInput({
       >
         {placeholder}
       </div>
-      <span className="text-[16px] text-[#8b8b8b]">◉</span>
+      <span className="text-[16px] text-[#8b8b84]">◉</span>
     </div>
   )
 }
@@ -945,7 +979,7 @@ function SplitFinancial({ resetKey }: { resetKey: string }) {
         <TerminalFrame title="agent-wallet · prompt" minHeight={420}>
           <p className="text-white/65">$ agent ask wallet</p>
           <p className="mt-2 text-white/85">
-            <span className="text-[#1688d3]">›</span>{' '}
+            <span className="text-[#8b9fe0]">›</span>{' '}
             <Typed
               text={userPrompt}
               cps={TERMINAL_CPS}
@@ -1008,11 +1042,11 @@ function WalletSigningView({
   const visible = now >= startAt
   return (
     <>
-      <div className="flex items-center justify-between bg-[#0052ff] px-3 pt-1 text-[10px] font-bold text-white">
+      <div className="flex items-center justify-between bg-[#6b80cc] px-3 pt-1 text-[10px] font-bold text-white">
         <span>9:41</span>
         <span>▮▮ 5G ▰</span>
       </div>
-      <div className="flex items-center gap-2 bg-[#0052ff] px-3 text-white">
+      <div className="flex items-center gap-2 bg-[#6b80cc] px-3 text-white">
         <span className="flex size-6 items-center justify-center overflow-hidden rounded-full bg-white">
           <Image
             src="/agents/coinbase.png"
@@ -1032,7 +1066,7 @@ function WalletSigningView({
         className="overflow-hidden bg-white p-3"
         style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.4s ease' }}
       >
-        <p className="font-mono text-[9px] uppercase tracking-wider text-[#0052ff]">
+        <p className="font-mono text-[9px] uppercase tracking-wider text-[#6b80cc]">
           payment request · x402
         </p>
         <p className="mt-1 text-[14px] font-bold text-[#111]">
@@ -1043,29 +1077,29 @@ function WalletSigningView({
             now={now}
           />
         </p>
-        <p className="text-[10px] text-[#6b7280]">
+        <p className="text-[10px] text-[#5c6059]">
           to: api.confidential-llm.ai · 1 inference batch
         </p>
 
         <div className="mt-3 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 border-t border-black/5 pt-2 font-mono text-[10px]">
-          <span className="text-[#6b7280]">scope</span>
+          <span className="text-[#5c6059]">scope</span>
           <span className="text-[#111]">wallet.sign · ≤ $50/day</span>
-          <span className="text-[#6b7280]">delegate</span>
+          <span className="text-[#5c6059]">delegate</span>
           <span className="text-[#111]">compose-hash 0xa1b2…</span>
-          <span className="text-[#6b7280]">multi-sig</span>
+          <span className="text-[#5c6059]">multi-sig</span>
           <span className="text-emerald-700">2 / 2 ✓</span>
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-[4px] border border-black/10 bg-[#f5f5f7] px-2 py-1.5 text-center text-[10px] font-medium text-[#111]">
+          <div className="rounded-[4px] border border-black/10 bg-[#f7f8f3] px-2 py-1.5 text-center text-[10px] font-medium text-[#111]">
             Reject
           </div>
-          <div className="rounded-[4px] bg-[#0052ff] px-2 py-1.5 text-center text-[10px] font-medium text-white">
+          <div className="rounded-[4px] bg-[#6b80cc] px-2 py-1.5 text-center text-[10px] font-medium text-white">
             Sign · attested
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center bg-[#f5f5f7] px-3 text-[9px] text-[#6b7280]">
+      <div className="flex items-center justify-center bg-[#f7f8f3] px-3 text-[9px] text-[#5c6059]">
         sealed receipt → DstackApp.sol
       </div>
     </>
@@ -1093,7 +1127,7 @@ function SplitSocial({ resetKey }: { resetKey: string }) {
         <TerminalFrame title="eliza · prompt" minHeight={420}>
           <p className="text-white/65">$ agent ask eliza</p>
           <p className="mt-2 text-white/85">
-            <span className="text-[#1688d3]">›</span>{' '}
+            <span className="text-[#8b9fe0]">›</span>{' '}
             <Typed text={userPrompt} cps={TERMINAL_CPS} startAt={0} now={now} />
           </p>
           <div
@@ -1153,7 +1187,7 @@ function ElizaCompose({
         <span className="flex size-6 items-center justify-center rounded-full bg-black text-[12px] font-bold text-white">
           𝕏
         </span>
-        <p className="text-[11px] font-semibold text-[#0f1419]">Compose</p>
+        <p className="text-[11px] font-semibold text-[#2d3250]">Compose</p>
         <p className="ml-auto font-mono text-[9px] text-emerald-700">
           attested · 0xa1b2…
         </p>
@@ -1172,22 +1206,22 @@ function ElizaCompose({
           />
         </span>
         <div className="flex-1">
-          <p className="text-[11px] font-medium text-[#0f1419]">@eliza_agent</p>
-          <p className="mt-2 min-h-[80px] text-[12px] leading-snug text-[#0f1419]">
+          <p className="text-[11px] font-medium text-[#2d3250]">@eliza_agent</p>
+          <p className="mt-2 min-h-[80px] text-[12px] leading-snug text-[#2d3250]">
             <Typed text={post} cps={32} startAt={startAt} now={now} />
           </p>
 
-          <div className="mt-3 grid grid-cols-[max-content_1fr] gap-x-2 gap-y-0.5 border-t border-black/5 pt-2 font-mono text-[9px] text-[#536471]">
+          <div className="mt-3 grid grid-cols-[max-content_1fr] gap-x-2 gap-y-0.5 border-t border-black/5 pt-2 font-mono text-[9px] text-[#5c6059]">
             <span>persona</span>
-            <span className="text-[#0f1419]">eliza.character.json</span>
+            <span className="text-[#2d3250]">eliza.character.json</span>
             <span>memory</span>
-            <span className="text-[#0f1419]">xtrace · 248 shards</span>
+            <span className="text-[#2d3250]">xtrace · 248 shards</span>
             <span>sig</span>
             <span className="text-emerald-700">0x4ef3…7a2 ✓</span>
           </div>
 
           <div className="mt-3 flex items-center justify-end">
-            <span className="rounded-full bg-[#1d9bf0] px-2.5 py-1 text-[10px] font-bold text-white">
+            <span className="rounded-full bg-[#6b80cc] px-2.5 py-1 text-[10px] font-bold text-white">
               Post · sign
             </span>
           </div>
@@ -1292,7 +1326,7 @@ function MemoryToolView({ resetKey }: { resetKey: string }) {
 function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
   const cmd = 'refactor agents/use-cases.tsx into category + sub-tabs'
   const lines = [
-    { c: 'text-[#fbbf24]', t: '⏺ reading 12 files · sealed vault' },
+    { c: 'text-[#aabbff]', t: '⏺ reading 12 files · sealed vault' },
     {
       c: 'text-emerald-400',
       t: '✓ tools: github.write, fs.read · scope-bound',
@@ -1319,7 +1353,7 @@ function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
       </p>
       <p className="mt-1">[marvin@Mac ~/website-nextjs] % claude</p>
       <div className="mt-3 grid grid-cols-[64px_1fr] gap-3">
-        <span className="whitespace-pre text-[#dc7b58] text-[28px] leading-[0.85]">
+        <span className="whitespace-pre text-[#dc2626] text-[28px] leading-[0.85]">
           {'▄ ▄\n█ █\n▄ ▄'}
         </span>
         <div>
@@ -1337,7 +1371,7 @@ function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
           </p>
         </div>
       </div>
-      <p className="mt-3 font-bold text-[#ff8c67]">
+      <p className="mt-3 font-bold text-[#aabbff]">
         Welcome to Opus 4.7 (sealed)
       </p>
       <div className="mt-2 h-px bg-white/35" />

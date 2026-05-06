@@ -77,15 +77,15 @@ export function AboutTimeline({
         style={{ height: `${milestones.length * 100}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center overflow-hidden px-5 sm:px-8 lg:px-12">
-          <div className="mx-auto grid h-[calc(100vh-88px)] min-h-[520px] w-full max-w-[1220px] gap-5 lg:max-h-[700px] lg:grid-cols-[0.54fr_0.46fr]">
+          <div className="mx-auto grid h-[calc(100vh-88px)] min-h-[520px] w-full max-w-[1180px] gap-5 lg:max-h-[700px] lg:grid-cols-[0.54fr_0.46fr]">
             <div className="min-h-0">
-              <div className="flex h-full min-h-0 flex-col border border-[#d8d6cc] bg-[#f8faf7] p-5 md:p-7">
+              <div className="flex h-full min-h-0 flex-col border border-[#d8d6cc] bg-[#f7f8f3] p-5 md:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="exa-kicker font-mono text-[#607080]">
+                    <p className="exa-kicker font-mono text-[#5c6059]">
                       Build history
                     </p>
-                    <h2 className="mt-4 max-w-[420px] text-[36px] leading-[.96] text-[#13263a]">
+                    <h2 className="mt-4 max-w-[420px] text-[36px] leading-[.96] text-[#2d3250]">
                       GitHub stars by year.
                     </h2>
                   </div>
@@ -93,7 +93,7 @@ export function AboutTimeline({
                     <p className="font-mono text-[12px] text-muted-foreground">
                       active year
                     </p>
-                    <p className="mt-3 whitespace-nowrap font-mono text-[42px] leading-none text-[#13263a]">
+                    <p className="mt-3 whitespace-nowrap font-mono text-[42px] leading-none text-[#2d3250]">
                       {activeMilestone.year}
                     </p>
                   </div>
@@ -115,7 +115,7 @@ export function AboutTimeline({
                   ))}
                 </div>
 
-                <div className="mt-5 grid min-h-0 flex-1 gap-5 border-[#d5dce2] border-y py-5 [grid-template-columns:repeat(4,minmax(0,1fr))]">
+                <div className="mt-5 grid min-h-0 flex-1 gap-5 border-[#bfc8f0] border-y py-5 [grid-template-columns:repeat(4,minmax(0,1fr))]">
                   {milestones.map((column, columnIndex) => {
                     const distance = Math.min(
                       Math.max(scrollProgress - columnIndex + 1, 0),
@@ -137,26 +137,26 @@ export function AboutTimeline({
                         <p
                           className={
                             active
-                              ? 'whitespace-nowrap text-center font-mono text-[11px] text-[#13263a]'
-                              : 'whitespace-nowrap text-center font-mono text-[11px] text-[#607080]'
+                              ? 'whitespace-nowrap text-center font-mono text-[11px] text-[#2d3250]'
+                              : 'whitespace-nowrap text-center font-mono text-[11px] text-[#5c6059]'
                           }
                         >
                           {column.year}
                         </p>
-                        <div className="mt-4 flex min-h-0 flex-1 items-end justify-center border-[#d5dce2] border-b bg-[linear-gradient(to_top,rgba(19,38,58,.06)_1px,transparent_1px)] bg-[size:100%_48px]">
+                        <div className="mt-4 flex min-h-0 flex-1 items-end justify-center border-[#bfc8f0] border-b bg-[linear-gradient(to_top,rgba(19,38,58,.06)_1px,transparent_1px)] bg-[size:100%_48px]">
                           <div
                             className="w-full max-w-[78px] border border-[#070908]/12 transition-[background-color] duration-300"
                             style={{
                               height: `${height}%`,
-                              backgroundColor: active ? column.tone : '#e8ece5',
+                              backgroundColor: active ? column.tone : '#f7f8f3',
                             }}
                           />
                         </div>
                         <p
                           className={
                             active
-                              ? 'mt-3 whitespace-nowrap text-center font-mono text-[12px] text-[#13263a]'
-                              : 'mt-3 whitespace-nowrap text-center font-mono text-[12px] text-[#8c9288]'
+                              ? 'mt-3 whitespace-nowrap text-center font-mono text-[12px] text-[#2d3250]'
+                              : 'mt-3 whitespace-nowrap text-center font-mono text-[12px] text-[#8b8b84]'
                           }
                         >
                           {column.stars.toLocaleString()}
@@ -218,7 +218,7 @@ export function AboutTimeline({
                         <p className="font-mono text-[11px] text-muted-foreground">
                           source
                         </p>
-                        <p className="mt-4 font-mono text-[16px] leading-tight text-[#13263a]">
+                        <p className="mt-4 font-mono text-[16px] leading-tight text-[#2d3250]">
                           {milestone.source}
                         </p>
                       </div>

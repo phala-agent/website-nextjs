@@ -195,7 +195,7 @@ export default async function LearnPage() {
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <section className="px-5 pt-8 pb-5 sm:px-8 lg:px-12 lg:pt-10">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[620px]">
               <div className="exa-kicker mb-4 font-mono uppercase tracking-[.08em]">
@@ -214,13 +214,13 @@ export default async function LearnPage() {
       </section>
 
       <section className="px-5 py-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <FeaturedLearn articles={data.featuredArticles} />
         </div>
       </section>
 
       <section className="px-5 py-8 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <div className="mb-6 border-border border-b pb-5">
             <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
               Topics

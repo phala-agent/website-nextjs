@@ -108,7 +108,7 @@ export function PhalaNodeMap() {
                 value: phalaNetworkMetrics.namedRegions,
                 icon: null,
                 note: `${phalaNetworkMetrics.totalNodeRows} node rows`,
-                tone: 'bg-[#dce8ff] text-[#101310]',
+                tone: 'bg-[#d5dbf8] text-[#101310]',
               },
             ].map((item) => {
               const Icon = item.icon

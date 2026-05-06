@@ -40,7 +40,7 @@ export function DataProof() {
   return (
     <section className="overflow-hidden border-border border-y bg-background py-16 md:py-24">
       <div className="container max-w-7xl">
-        <div className="mb-12 grid gap-8 border-border border-b pb-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-12 grid gap-8 border-border border-b pb-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">
               in production today · 3 live consortia

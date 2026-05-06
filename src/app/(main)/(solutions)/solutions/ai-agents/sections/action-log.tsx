@@ -187,14 +187,14 @@ export function AgentsActionLog() {
   return (
     <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
             <p className="exa-kicker mb-4">live · Sign-RPC action log</p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
               Every tool call leaves a tamper-evident receipt.
             </h2>
           </div>
-          <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-12">
+          <p className="max-w-xl text-muted-foreground text-base leading-7">
             Each row is a real-shaped Sign-RPC entry: agent identity, tool, args
             hash, and a per-app key signature that chains to the TDX root.
             Auditors verify the log offline — Phala isn't in the trust chain.

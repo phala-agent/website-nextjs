@@ -29,7 +29,7 @@ const guarantees = [
   },
   {
     title: 'Workload Identity',
-    tone: 'bg-[#dce8ff] text-[#101310]',
+    tone: 'bg-[#d5dbf8] text-[#101310]',
     Icon: ComposeHashIcon,
   },
 ] as const
@@ -122,15 +122,15 @@ export function ArchitectureSection() {
                 style={{ '--arch-delay': `${index * 1.35}s` } as CSSProperties}
               >
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[11px] text-[#676b64]">
+                  <p className="font-mono text-[11px] text-[#686b63]">
                     {String(index + 1).padStart(2, '0')}
                   </p>
-                  <Icon className="size-4 text-[#676b64]" />
+                  <Icon className="size-4 text-[#686b63]" />
                 </div>
                 <p className="mt-3 text-[16px] leading-tight text-[#101310]">
                   {title}
                 </p>
-                <p className="mt-3 text-[13px] leading-5 text-[#656964]">
+                <p className="mt-3 text-[13px] leading-5 text-[#686b63]">
                   {copy}
                 </p>
               </div>
@@ -190,7 +190,7 @@ function DstackArchitectureDiagram() {
             refY="5"
             orient="auto"
           >
-            <path d="M0 0 L10 5 L0 10 Z" fill="#6fa800" />
+            <path d="M0 0 L10 5 L0 10 Z" fill="#7aaa00" />
           </marker>
           <marker
             id="arch-arrow-blue"
@@ -200,7 +200,7 @@ function DstackArchitectureDiagram() {
             refY="5"
             orient="auto"
           >
-            <path d="M0 0 L10 5 L0 10 Z" fill="#2732d9" />
+            <path d="M0 0 L10 5 L0 10 Z" fill="#6b80cc" />
           </marker>
         </defs>
 
@@ -210,10 +210,10 @@ function DstackArchitectureDiagram() {
           width="870"
           height="600"
           fill="rgba(255,255,255,.66)"
-          stroke="#b8b5aa"
+          stroke="#d8d6cc"
           strokeDasharray="10 9"
         />
-        <text x="320" y="114" className="fill-[#5f635d] font-mono text-[15px]">
+        <text x="320" y="114" className="fill-[#5c6059] font-mono text-[15px]">
           Bare Metal Host
         </text>
 
@@ -402,7 +402,7 @@ function DstackArchitectureDiagram() {
           color="blue"
         />
 
-        <text x="320" y="722" className="fill-[#5f635d] font-mono text-[13px]">
+        <text x="320" y="722" className="fill-[#5c6059] font-mono text-[13px]">
           Source: External Users → Gateway → VMM → App CVM / KMS CVM →
           Blockchain, from dstack_overview.mmd.
         </text>
@@ -439,13 +439,13 @@ function ArchGroup({
         width={width}
         height={height}
         fill="#ffffff"
-        stroke="#8f928b"
+        stroke="#8b8b84"
         strokeDasharray="7 7"
       />
       <text
         x={x + 18}
         y={y + 28}
-        className="fill-[#5f635d] font-mono text-[13px]"
+        className="fill-[#5c6059] font-mono text-[13px]"
       >
         {label}
       </text>
@@ -477,9 +477,9 @@ function ArchNode({
 }) {
   const fill =
     tone === 'dark' ? '#090b0a' : tone === 'green' ? '#c5ff2e' : '#ffffff'
-  const stroke = tone === 'dark' ? '#090b0a' : '#c9c7bd'
+  const stroke = tone === 'dark' ? '#090b0a' : '#d8d6cc'
   const titleFill = tone === 'dark' ? '#ffffff' : '#101310'
-  const lineFill = tone === 'dark' ? 'rgba(255,255,255,.66)' : '#5f635d'
+  const lineFill = tone === 'dark' ? 'rgba(255,255,255,.66)' : '#5c6059'
   const content = (
     <>
       <rect
@@ -541,7 +541,7 @@ function ArchEdge({
   step: number
   dashed?: boolean
 }) {
-  const stroke = color === 'green' ? '#6fa800' : '#2732d9'
+  const stroke = color === 'green' ? '#7aaa00' : '#6b80cc'
   return (
     <g
       className="dstack-arch-edge"

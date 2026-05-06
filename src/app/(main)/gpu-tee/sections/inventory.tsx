@@ -32,7 +32,7 @@ const SPEC_ICONS: Record<string, LucideIcon> = {
 
 export function GpuInventorySection() {
   return (
-    <GpuSection id="pricing" className="bg-[#f0f1ec] py-12 md:py-14">
+    <GpuSection id="pricing" className="bg-[#f7f8f3] py-12 md:py-14">
       <GpuContainer>
         <SectionHeading
           label="Marketplace inventory"
@@ -95,8 +95,8 @@ export function GpuInventorySection() {
 
         <div className="mt-6 flex flex-col gap-3 border border-[#d8d6cc] bg-white p-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="size-5 text-[#6fa800]" />
-            <p className="text-[15px] text-[#454943]">
+            <CheckCircle2 className="size-5 text-[#7aaa00]" />
+            <p className="text-[15px] text-[#5c6059]">
               Prices include Intel TDX + NVIDIA confidential computing
               readiness. Volume and enterprise pricing are quoted by workload.
             </p>

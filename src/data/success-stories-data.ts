@@ -24,7 +24,7 @@ export const successStories: SuccessStory[] = [
     category: 'Financial\nServices',
     title: 'Major Investment Bank',
     stats: ['• Risk Management AI', '• $2B+ Assets Under Management'],
-    bgColor: 'bg-[#f3f3f3]',
+    bgColor: 'bg-[#f7f8f3]',
     bgImage: story1,
     description:
       "Phala enabled us to process sensitive trading data with AI while maintaining complete regulatory compliance. We've reduced compliance costs by 40% while improving model accuracy.",
@@ -37,7 +37,7 @@ export const successStories: SuccessStory[] = [
     category: 'Healthcare\nResearch',
     title: 'Research Consortium',
     stats: ['• 5 Hospital Network', '• 100K+ Patient Records'],
-    bgColor: 'bg-[#a7518d]',
+    bgColor: 'bg-[#6b80cc]',
     bgImage: story2,
     isDark: true,
     description:
@@ -50,7 +50,7 @@ export const successStories: SuccessStory[] = [
     category: 'AI SaaS\nPlatform',
     title: 'Enterprise Software Company',
     stats: ['• B2B AI Platform', '• 50+ Enterprise Clients'],
-    bgColor: 'bg-[#5159a1]',
+    bgColor: 'bg-[#6b80cc]',
     bgImage: story3,
     isDark: true,
     description:
@@ -64,7 +64,7 @@ export const successStories: SuccessStory[] = [
     category: 'Decentralized\nAI',
     title: 'DeFi Protocol',
     stats: ['• Autonomous Agents', '• $50M+ TVL'],
-    bgColor: 'bg-[#3e3e3e]',
+    bgColor: 'bg-[#5c6059]',
     bgImage: story4,
     description:
       'Built autonomous trading agents with verifiable execution. Users trust our AI because they can verify every decision on-chain.',
@@ -76,7 +76,7 @@ export const successStories: SuccessStory[] = [
     category: 'Legal\nAI',
     title: 'Law Firm & Legal Tech',
     stats: ['• 12 LLM Models Evaluated', '• Safety-Utility Trade-offs Analysis'],
-    bgColor: 'bg-[#2c5f7c]',
+    bgColor: 'bg-[#2d3250]',
     bgImage: story5,
     isDark: true,
     description:

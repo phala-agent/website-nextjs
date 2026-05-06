@@ -63,7 +63,7 @@ export default function SuccessStoriesPage() {
 
       <main>
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_420px]">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_420px]">
             <div className="bg-background p-6 sm:p-8 lg:p-10">
               <div className="exa-kicker mb-6 font-mono uppercase tracking-[.08em]">
                 Success stories
@@ -100,7 +100,7 @@ export default function SuccessStoriesPage() {
         </section>
 
         <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
-          <div className="mx-auto grid max-w-[1220px] gap-px border border-border bg-border md:grid-cols-2">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-2">
             <div className="flex items-start gap-4 bg-background p-5">
               <ShieldCheck className="mt-1 size-5 shrink-0 text-primary" />
               <div>
@@ -134,7 +134,7 @@ export default function SuccessStoriesPage() {
         </section>
 
         <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-          <div className="mx-auto max-w-[1220px]">
+          <div className="mx-auto max-w-[1180px]">
             <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">

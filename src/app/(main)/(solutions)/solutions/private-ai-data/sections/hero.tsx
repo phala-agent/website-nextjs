@@ -46,7 +46,7 @@ const RECEIPT = { x: 86, y: 70 }
 
 function TopologyCanvas() {
   return (
-    <div className="relative isolate overflow-hidden border border-border bg-[#f7f8f3] shadow-none">
+    <div className="relative isolate w-full max-w-[600px] shrink-0 overflow-hidden border border-border bg-[#f7f8f3] shadow-none">
       {/* Header strip */}
       <div className="relative z-30 flex items-center justify-between border-b border-border/60 bg-white/60 px-4 py-2.5">
         <p className="font-mono text-[10px] uppercase tracking-wider text-cyan-700">
@@ -282,21 +282,19 @@ function TopologyCanvas() {
 
 export function DataHero() {
   return (
-    <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-10 pb-16 md:pt-14 md:pb-24">
+    <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-8 pb-10 md:pt-10 md:pb-14">
       <div className="container max-w-[1440px]">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+        <div className="mx-auto flex max-w-[1180px] flex-col items-stretch gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="min-w-0">
-            <p className="exa-kicker mb-5">Private AI Data · Compute-to-Data</p>
-            <h1 className="exa-hero-claim max-w-4xl text-balance text-foreground">
-              Compute travels.
-              <br />
-              Data stays.
+            <p className="exa-kicker mb-4">Private AI Data · Compute-to-Data</p>
+            <h1 className="font-display max-w-2xl text-balance leading-[1.05] tracking-tight text-foreground text-[34px] sm:text-[44px] lg:text-[52px]">
+              Compute travels. Data stays.
             </h1>
-            <p className="mt-6 max-w-xl text-balance text-[20px] leading-[1.2] text-muted-foreground sm:text-[22px]">
+            <p className="mt-4 max-w-lg text-balance text-[16px] leading-[1.4] text-muted-foreground sm:text-[18px]">
               Sealed at source. Multi-sig on-chain. Only the agreed aggregate
               leaves the CVM, signed.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <InlineAgentPromptButton prompt={DATA_COANALYSIS_PROMPT} />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"

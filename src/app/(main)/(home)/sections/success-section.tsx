@@ -4,9 +4,9 @@ import { successStories } from '@/data/success-stories-data'
 
 export function SuccessSection() {
   return (
-    <section className="border-border border-b bg-card py-20 md:py-28">
+    <section className="border-border border-b bg-card py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mb-12 max-w-4xl">
+        <div className="mb-8 max-w-4xl">
           <h2 className="demo-heading demo-section-title">
             Real-World Success Stories
           </h2>
@@ -24,7 +24,7 @@ export function SuccessSection() {
               href={`/success-stories/${story.slug}`}
               className="group block overflow-hidden border border-border bg-background transition-colors hover:border-foreground/30"
             >
-              <div className="relative h-48 overflow-hidden border-border border-b bg-muted">
+              <div className="relative h-40 overflow-hidden border-border border-b bg-muted md:h-44">
                 <img
                   alt=""
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -32,10 +32,10 @@ export function SuccessSection() {
                 />
               </div>
               <div className="p-4">
-                <p className="mb-8 whitespace-pre-line text-[13px] text-muted-foreground">
+                <p className="mb-5 whitespace-pre-line text-[13px] text-muted-foreground">
                   {story.category}
                 </p>
-                <h3 className="text-[24px] font-medium leading-tight transition-colors group-hover:text-primary-700 dark:group-hover:text-primary">
+                <h3 className="text-[21px] font-medium leading-tight transition-colors group-hover:text-primary-700 dark:group-hover:text-primary">
                   {story.title}
                 </h3>
                 <p className="mt-4 line-clamp-3 text-[15px] leading-6 text-muted-foreground">

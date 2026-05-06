@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
-import { TypingAnimation } from '@/components/magicui/terminal'
 import { InlineCommandButton } from '@/components/product/marketing'
+import { TerminalMockup } from '@/components/product/terminal-mockup'
 
 const tabs = [
   {
@@ -106,7 +106,7 @@ export function SolutionTabsClient() {
             {tab.artifact}
           </div>
           <a
-            className="mt-4 inline-flex h-10 items-center rounded-[4px] bg-primary px-3 text-[14px] font-medium text-primary-foreground"
+            className="mt-4 inline-flex h-11 items-center rounded-[4px] bg-primary px-3 text-[14px] font-medium text-primary-foreground"
             href={tab.href}
           >
             {tab.cta}
@@ -187,7 +187,7 @@ export function PlatformFeatureSwitch({
         </div>
       </div>
 
-      <div className="relative min-h-[460px] bg-[#f5f4f1] p-5 md:p-7">
+      <div className="relative min-h-[460px] bg-[#f7f8f3] p-5 md:p-7">
         <div className="absolute inset-y-10 left-12 right-8 grid grid-cols-5">
           {Array.from({ length: 5 }).map((_, index) => (
             <span className="border-l border-base-1000/10" key={index} />
@@ -204,101 +204,28 @@ export function PlatformFeatureSwitch({
 }
 
 function EasyMockup() {
-  const typeDuration = 14
-  const lineGap = 160
-  const prompt = 'deploy this agent privately on Phala and prove what ran'
-  const terminalLines = [
-    ['cmd', 'phala deploy -c docker-compose.yml -n ai-agent'],
-    ['ok', 'CVM created · encrypted env loaded · app booting'],
-    ['cmd', 'phala cvms get ai-agent --json'],
-    [
-      'out',
-      'public_urls[0].app → https://ai-agent-7bd8.dstack-prod.phala.network',
-    ],
-    ['cmd', 'phala cvms attestation <cvm-id>'],
-    ['ok', 'Attestation valid. Image digest matches. Safe to use.'],
-  ]
-  const terminalTextLines = terminalLines.map(([, line]) => line)
-  const terminalStart = prompt.length * typeDuration + 320
-  const terminalDelay = (index: number) =>
-    terminalStart +
-    terminalTextLines
-      .slice(0, index)
-      .reduce(
-        (delay, line) => delay + line.length * typeDuration + lineGap,
-        0,
-      )
-
   return (
     <div className="flex h-[360px] w-full max-w-[820px] items-stretch">
-      <div className="overflow-hidden border border-base-1000 bg-[#2b3340] text-base-50 shadow-none">
-        <div className="flex h-10 items-center justify-between border-b border-base-50/10 bg-base-1000 px-4">
-          <div className="flex gap-2">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
-          </div>
-          <p className="text-[13px] text-base-400">
-            marvin - Claude Code - bun ‹ claude
-          </p>
-        </div>
-        <div className="demo-mono h-[316px] overflow-hidden p-5 text-[13px] leading-5">
-          <p className="text-base-200/90">
-            [marvin@Mac ~/phala-ai-agent] % claude
-          </p>
-
-          <div className="mt-4 flex items-center gap-3 border-y border-base-50/35 py-3">
-            <span className="text-[20px]">›</span>
-            <TypingAnimation
-              as="span"
-              className="demo-mono text-[13px] leading-5 text-base-50"
-              duration={typeDuration}
-            >
-              {prompt}
-            </TypingAnimation>
-            <span className="h-5 w-2 bg-base-50 vibe-cursor" />
-          </div>
-
-          <div className="mt-4 grid gap-2">
-            {terminalLines.map(([kind, line], index) => (
-              <p
-                className="grid grid-cols-[28px_1fr] gap-3"
-                key={line}
-              >
-                <span
-                  className={
-                    kind === 'cmd'
-                      ? 'text-primary'
-                      : kind === 'ok'
-                        ? 'text-[#7ddf9a]'
-                        : kind === 'user'
-                          ? 'text-[#91b7ff]'
-                          : 'text-base-400'
-                  }
-                >
-                  {kind === 'cmd' ? '$' : kind}
-                </span>
-                <span
-                  className={kind === 'cmd' ? 'text-base-50' : 'text-base-300'}
-                >
-                  <TypingAnimation
-                    as="span"
-                    className={
-                      kind === 'cmd'
-                        ? 'demo-mono text-[13px] leading-5 text-base-50'
-                        : 'demo-mono text-[13px] leading-5 text-base-300'
-                    }
-                    delay={terminalDelay(index)}
-                    duration={typeDuration}
-                  >
-                    {line}
-                  </TypingAnimation>
-                </span>
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
+      <TerminalMockup
+        variant="default"
+        agentLabel="Claude Code"
+        agentLogo="/pixel-crab-vector.svg"
+        agentMeta="bun ‹ claude"
+        animated
+        prompt="deploy this agent privately on Phala and prove what ran"
+        lines={[
+          { kind: 'cmd', text: 'phala deploy -c docker-compose.yml -n ai-agent' },
+          { kind: 'ok', text: 'CVM created · encrypted env loaded · app booting' },
+          { kind: 'cmd', text: 'phala cvms get ai-agent --json' },
+          {
+            kind: 'out',
+            text: 'public_urls[0].app → https://ai-agent-7bd8.dstack-prod.phala.network',
+          },
+          { kind: 'cmd', text: 'phala cvms attestation <cvm-id>' },
+          { kind: 'ok', text: 'Attestation valid. Image digest matches. Safe to use.' },
+        ]}
+        className="w-full"
+      />
     </div>
   )
 }
@@ -315,7 +242,7 @@ function OpenMockup() {
   return (
     <div className="h-[360px] w-full max-w-[900px] border border-base-1000/12 bg-white p-4 shadow-none">
       <div className="grid h-full gap-4 lg:grid-cols-[260px_1fr]">
-        <div className="flex min-h-0 flex-col bg-[#f4f7f0] p-4">
+        <div className="flex min-h-0 flex-col bg-[#f4ffd8] p-4">
           <p className="text-[13px] text-base-500">App</p>
           <p className="mt-1 text-[22px] font-medium leading-tight text-base-1000">
             Sovereign AI Life
@@ -358,7 +285,7 @@ function OpenMockup() {
           </div>
         </div>
 
-        <div className="relative flex min-h-0 flex-col overflow-hidden bg-[#eefdf9] p-4">
+        <div className="relative flex min-h-0 flex-col overflow-hidden bg-[#f0f2ff] p-4">
           <div className="flex items-center justify-between gap-4">
             <p className="text-[13px] font-medium text-base-700">
               Verification dimensions
@@ -404,7 +331,7 @@ function OpenMockup() {
                 <span
                   className={
                     value >= 80
-                      ? 'demo-mono text-right text-[#088660]'
+                      ? 'demo-mono text-right text-[#7aaa00]'
                       : 'demo-mono text-right text-base-500'
                   }
                 >
@@ -423,14 +350,14 @@ function PrivateMockup() {
   return (
     <div className="flex h-[360px] w-full max-w-[820px] flex-col justify-center">
       <div className="mb-6 flex justify-end gap-6 text-[14px] font-medium">
-        <span className="text-[#083fd1]">Phala TEE</span>
+        <span className="text-[#6b80cc]">Phala TEE</span>
         <span>Native GPU</span>
         <span className="text-base-500">Plain cloud</span>
       </div>
       <div className="grid gap-6">
         {[
           ['Native GPU', 100, 'bg-base-300', '%'],
-          ['GPU TEE', 95, 'bg-[#083fd1]', '%'],
+          ['GPU TEE', 95, 'bg-[#6b80cc]', '%'],
           ['Proof coverage', 100, 'bg-primary', '%'],
         ].map(([label, value, color, note], index) => (
           <div

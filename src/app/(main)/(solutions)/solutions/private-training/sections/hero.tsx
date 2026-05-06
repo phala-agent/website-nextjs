@@ -73,10 +73,10 @@ const BRAIN_OFFSET_Y = (CANVAS_H - BRAIN_H) / 2
 // Six theme colours
 const COLORS = [
   '#c5ff2e', // primary lime
-  '#a3d124', // dark lime
+  '#7aaa00', // dark lime
   '#aabbff', // phala-blue-300
   '#8b9fe0', // phala-blue-400
-  '#fbbf24', // amber accent
+  '#aabbff', // amber accent
   '#090b0a', // trust black
 ] as const
 

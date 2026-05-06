@@ -67,7 +67,7 @@ function HardwareLockup() {
             x="70"
             y="180"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="9"
             fill="rgba(255,255,255,0.55)"
           >
@@ -77,7 +77,7 @@ function HardwareLockup() {
             x="70"
             y="194"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="8"
             fill="rgba(255,255,255,0.4)"
           >
@@ -148,7 +148,7 @@ function HardwareLockup() {
             x="250"
             y="124"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="11"
             fill="rgb(197,255,46)"
             fontWeight="600"
@@ -159,7 +159,7 @@ function HardwareLockup() {
             x="250"
             y="140"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="9"
             fill="rgba(255,255,255,0.7)"
           >
@@ -169,7 +169,7 @@ function HardwareLockup() {
             x="250"
             y="200"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="8"
             fill="rgba(255,255,255,0.45)"
           >
@@ -228,7 +228,7 @@ function HardwareLockup() {
             x="450"
             y="186"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="11"
             fill="rgb(197,255,46)"
             fontWeight="600"
@@ -239,7 +239,7 @@ function HardwareLockup() {
             x="450"
             y="220"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="9"
             fill="rgba(255,255,255,0.7)"
           >
@@ -249,7 +249,7 @@ function HardwareLockup() {
             x="450"
             y="234"
             textAnchor="middle"
-            fontFamily="monospace"
+            fontFamily="var(--v3-mono)"
             fontSize="8"
             fill="rgba(255,255,255,0.45)"
           >
@@ -269,7 +269,7 @@ function HardwareLockup() {
           x="265"
           y="22"
           textAnchor="middle"
-          fontFamily="monospace"
+          fontFamily="var(--v3-mono)"
           fontSize="9"
           fill="rgba(245,158,11,0.85)"
         >

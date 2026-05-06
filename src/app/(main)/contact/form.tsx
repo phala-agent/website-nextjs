@@ -40,7 +40,7 @@ export default function Form() {
     <form onSubmit={handleSubmit} className="grid gap-px bg-border">
       <div className="bg-card p-5 sm:p-6">
         <p className="exa-kicker font-mono">Start here</p>
-        <h2 className="mt-3 text-[32px] leading-[1.04] sm:text-[40px]">
+        <h2 className="mt-3 text-[28px] leading-[1.04] [overflow-wrap:anywhere] sm:text-[40px]">
           Tell us what you are building.
         </h2>
       </div>

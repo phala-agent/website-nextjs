@@ -214,7 +214,7 @@ ${page.markdown}`
                 onClick={copyForAI}
                 disabled={isCopyingForAI}
                 title="Copy article content in markdown format for AI"
-                className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-[#c5ff2e] disabled:opacity-60"
+                className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-primary disabled:opacity-60"
               >
                 {isCopyingForAI ? (
                   <>

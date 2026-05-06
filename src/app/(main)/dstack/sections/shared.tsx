@@ -96,7 +96,7 @@ export function SectionHeader({
   copy: string
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
+    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-center">
       <div>
         <p className="mb-4 text-[13px] text-muted-foreground">{eyebrow}</p>
         <h2 className="dstack-section-title max-w-3xl text-foreground">

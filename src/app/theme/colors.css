@@ -26,8 +26,7 @@
   --primary-950: oklch(0.2752 0.0724 126.79);
   --primary-1000: oklch(0.1899 0.0531 127.24);
 
-  /* Brand accent palettes from Figma color exploration */
-  /* Blue (periwinkle) palette */
+  /* Sole accent palette — periwinkle blue. Use sparingly, primary remains lime. */
   --phala-blue-50: #f0f2ff;
   --phala-blue-100: #d5dbf8;
   --phala-blue-200: #bfc8f0;
@@ -35,24 +34,6 @@
   --phala-blue-400: #8b9fe0;
   --phala-blue-500: #6b80cc;
   --phala-blue-900: #2d3250;
-
-  /* Purple palette */
-  --phala-purple-50: #f5f0f8;
-  --phala-purple-100: #e7e1eb;
-  --phala-purple-200: #d4c0e8;
-  --phala-purple-300: #b88fd0;
-  --phala-purple-400: #9b6bbf;
-  --phala-purple-500: #7e3daf;
-  --phala-purple-900: #3d2055;
-
-  /* Orange palette */
-  --phala-orange-50: #fff5ec;
-  --phala-orange-100: #f8e7d5;
-  --phala-orange-200: #f0cca0;
-  --phala-orange-300: #f5902c;
-  --phala-orange-400: #d87a20;
-  --phala-orange-500: #a07830;
-  --phala-orange-900: #4a3520;
 
   --background: var(--base-50);
   --foreground: var(--base-800);

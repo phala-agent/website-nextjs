@@ -145,6 +145,11 @@ export function ExaFontStyles() {
       }
 
       @media (max-width: 639px) {
+        .exa-surface .exa-hero-claim {
+          font-size: 31px;
+          line-height: 1.2;
+        }
+
         .exa-surface .exa-section-title {
           font-size: 30px;
           line-height: 1.08;

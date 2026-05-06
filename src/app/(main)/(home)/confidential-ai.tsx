@@ -19,6 +19,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel'
+import { ModelGridCard } from '@/components/product/model-card'
 import {
   type Icon,
   iconMap,
@@ -175,29 +176,42 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
                   <div className="text-white text-lg">No models available</div>
                 </div>
               ) : (
-                <Carousel
-                  setApi={setCarouselApi}
-                  opts={{
-                    align: 'start',
-                    dragFree: true,
-                  }}
-                >
-                  <CarouselContent className="ml-0">
-                    {models.map((model) => (
-                      <CarouselItem
+                <>
+                  <div className="grid grid-cols-2 gap-px border border-border bg-border p-px sm:hidden">
+                    {models.slice(0, 8).map((model) => (
+                      <ModelGridCard
                         key={model.id}
-                        className="basis-auto pl-4 last:pr-4"
-                      >
-                        <ModelCard model={model} />
-                      </CarouselItem>
+                        model={model}
+                        className="min-h-[176px]"
+                      />
                     ))}
-                  </CarouselContent>
-                </Carousel>
+                  </div>
+                  <div className="hidden sm:block">
+                    <Carousel
+                      setApi={setCarouselApi}
+                      opts={{
+                        align: 'start',
+                        dragFree: true,
+                      }}
+                    >
+                      <CarouselContent className="ml-0">
+                        {models.map((model) => (
+                          <CarouselItem
+                            key={model.id}
+                            className="basis-auto pl-4 last:pr-4"
+                          >
+                            <ModelCard model={model} />
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                    </Carousel>
+                  </div>
+                </>
               )}
             </div>
             {/* Scroll buttons */}
             {models.length > 0 && (
-              <div className="absolute bottom-8 right-4 flex gap-2">
+              <div className="absolute right-4 bottom-8 hidden gap-2 sm:flex">
                 <Button
                   size="icon"
                   variant="secondary"

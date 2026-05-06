@@ -18,9 +18,9 @@ export default function MermaidDiagram({ chart }: MermaidDiagramProps) {
       startOnLoad: false,
       theme: 'default',
       securityLevel: 'loose',
-      fontFamily: 'ABCDiatype, Arial, sans-serif',
+      fontFamily: 'ABCDiatype, Trebuchet MS, Arial, sans-serif',
       themeVariables: {
-        fontFamily: 'ABCDiatype, Arial, sans-serif',
+        fontFamily: 'ABCDiatype, Trebuchet MS, Arial, sans-serif',
         fontSize: '16px',
       },
       flowchart: {

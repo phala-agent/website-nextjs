@@ -52,8 +52,8 @@ export default async function LandingPageContent({
         }
 
         .demo-section-title {
-          font-size: clamp(32px, 3.6vw, 48px);
-          line-height: 1.125;
+          font-size: clamp(28px, 3vw, 42px);
+          line-height: 1.1;
         }
 
         .demo-copy {

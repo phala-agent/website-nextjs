@@ -18,7 +18,7 @@ export default function ComparisonsBlog24({
 
   return (
     <section className="border-border border-b bg-[#070908] px-5 py-12 text-white sm:px-8 lg:px-12 lg:py-14">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
           <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Compare Technologies

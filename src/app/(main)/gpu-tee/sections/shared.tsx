@@ -83,7 +83,7 @@ export function SectionHeading({
   invert?: boolean
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
+    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-center">
       <div>
         <p
           className={cn(
@@ -105,7 +105,7 @@ export function SectionHeading({
       <p
         className={cn(
           'max-w-2xl text-base leading-7 lg:justify-self-end',
-          invert ? 'text-white/68' : 'text-[#585c56]',
+          invert ? 'text-white/68' : 'text-[#5c6059]',
         )}
       >
         {copy}
@@ -131,9 +131,9 @@ export function ActionLink({
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       className={cn(
-        'inline-flex h-11 items-center justify-center gap-2 border px-4 text-[15px] leading-none transition',
+        'inline-flex h-11 w-full items-center justify-center gap-2 border px-4 text-[15px] leading-none transition sm:w-auto',
         variant === 'primary' &&
-          'border-[#b6f61e] bg-[#c5ff2e] text-[#070908] hover:bg-[#b6f61e]',
+          'border-[#c5ff2e] bg-primary text-[#070908] hover:bg-primary',
         variant === 'dark' &&
           'border-[#070908] bg-[#070908] text-white hover:border-[#c5ff2e]',
         variant === 'outline' &&
@@ -189,7 +189,7 @@ export function GpuChipProofRail({
         className,
       )}
     >
-      <div className="relative h-[118px] overflow-hidden border border-white/10 bg-[#0b0e0b]">
+      <div className="relative h-[118px] overflow-hidden border border-white/10 bg-[#070908]">
         <svg
           aria-hidden="true"
           className="absolute inset-0 h-full w-full"
@@ -331,6 +331,18 @@ function GpuStyles() {
       @media (prefers-reduced-motion: reduce) {
         .gpu-v3 .gpu-proof-rail .gpu-chip-chain-node {
           animation: none;
+        }
+      }
+      @media (max-width: 639px) {
+        .gpu-v3 .gpu-proof-rail {
+          padding: 12px;
+        }
+        .gpu-v3 .gpu-proof-rail .gpu-chip-chain-node {
+          width: 56px;
+        }
+        .gpu-v3 .gpu-proof-rail h3 {
+          font-size: 18px;
+          line-height: 1.1;
         }
       }
     `}</style>

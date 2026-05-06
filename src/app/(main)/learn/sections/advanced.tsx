@@ -16,7 +16,7 @@ export default function AdvancedSection({ articles }: AdvancedSectionProps) {
 
   return (
     <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
           <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Advanced Topics

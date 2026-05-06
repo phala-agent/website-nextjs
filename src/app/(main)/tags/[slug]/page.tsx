@@ -84,7 +84,7 @@ export default async function TagPage({ params }: Props) {
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <section className="bg-[#f7f8f3] px-5 pt-10 pb-8 sm:px-8 lg:px-12 lg:pt-12">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <a
             href="/blog"
             className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
@@ -107,7 +107,7 @@ export default async function TagPage({ params }: Props) {
       </section>
 
       <section className="px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[1180px]">
           <TagPageClient
             tag={tag}
             initialPages={initialPages}

@@ -19,7 +19,7 @@ const evidenceNodes = [
       'The OpenAI-compatible endpoint terminates inside the verified gateway boundary.',
     receipt: 'gateway_app_id',
     fields: ['app_id', 'endpoint', 'policy', 'app_cert'],
-    color: '#77bfff',
+    color: '#aabbff',
     x: 12,
     y: 38,
   },
@@ -31,7 +31,7 @@ const evidenceNodes = [
       'The gateway service is linked to a source repo, compose file, version, and commit.',
     receipt: 'git_commit',
     fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
-    color: '#77bfff',
+    color: '#aabbff',
     x: 12,
     y: 88,
   },
@@ -43,7 +43,7 @@ const evidenceNodes = [
       'The gateway attestation binds TCB, measurements, runtime config, and RTMR logs.',
     receipt: 'quote_valid',
     fields: ['tee_tcb_svn', 'mrtd', 'rtmr0', 'rtmr1', 'rtmr2', 'rtmr3'],
-    color: '#77bfff',
+    color: '#aabbff',
     x: 42,
     y: 57,
   },
@@ -61,7 +61,7 @@ const evidenceNodes = [
       'event_log_3',
       'rtmr0',
     ],
-    color: '#8f79ff',
+    color: '#8b9fe0',
     x: 42,
     y: 12,
   },
@@ -73,7 +73,7 @@ const evidenceNodes = [
       'KMS controls encryption keys inside a TEE and only releases them to verified workloads.',
     receipt: 'key_policy_ok',
     fields: ['blockchain', 'cert_pubkey', 'gateway_app_id', 'wallet_pubkey'],
-    color: '#57dc8a',
+    color: '#c5ff2e',
     x: 78,
     y: 27,
   },
@@ -85,7 +85,7 @@ const evidenceNodes = [
       'The KMS runtime is linked to source, compose hash, version, and build artifacts.',
     receipt: 'version_lock',
     fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
-    color: '#57dc8a',
+    color: '#c5ff2e',
     x: 80,
     y: 88,
   },
@@ -97,7 +97,7 @@ const evidenceNodes = [
       'The model worker runs on confidential CPU and GPU resources with verifiable hardware state.',
     receipt: 'H100_CC_ON',
     fields: ['model_slug', 'gpu_quote', 'image_hash', 'policy_id'],
-    color: '#d7a2ff',
+    color: '#aabbff',
     x: 58,
     y: 82,
   },
@@ -368,14 +368,14 @@ function TrustEvidenceGraph() {
 
 const Integrate = () => {
   return (
-    <section className="bg-[#eceee7] py-12 md:py-14">
+    <section className="bg-[#f7f8f3] py-12 md:py-14">
       <div className="container">
-        <div className="mb-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div className="mb-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="mb-5 text-sm font-medium text-muted-foreground">
+            <p className="mb-4 text-sm font-medium text-muted-foreground">
               Integrate in minutes
             </p>
-            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-6xl">
+            <h2 className="font-display max-w-3xl text-[34px] leading-[1.02] md:text-[44px] lg:text-[50px]">
               Same SDK, Change Endpoint, Verify E2EE.
             </h2>
           </div>
@@ -396,7 +396,7 @@ const Integrate = () => {
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.54fr)_minmax(0,1.46fr)]">
           <div className="ai-flat-panel aspect-square overflow-hidden bg-[#fbfcf8] p-0">
-            <div className="relative size-full overflow-hidden bg-[#f1f2eb]">
+            <div className="relative size-full overflow-hidden bg-[#f7f8f3]">
               <div className="absolute inset-0 flex items-center justify-center opacity-95">
                 <Lottie
                   animationData={traditionalAiAnimation}

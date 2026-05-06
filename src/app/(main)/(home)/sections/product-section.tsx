@@ -17,10 +17,10 @@ export function ProductSection({
   return (
     <section
       id="products"
-      className="border-border border-b bg-background py-20 md:py-28"
+      className="border-border border-b bg-background py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mb-12 max-w-3xl">
+        <div className="mb-8 max-w-3xl">
           <p className="mb-4 text-[13px] font-medium text-muted-foreground">
             Products
           </p>
@@ -36,16 +36,16 @@ export function ProductSection({
               key={product.title}
             >
               <ProductArt label={product.label} />
-              <div className="mb-12 text-[13px]">
+              <div className="mb-6 text-[13px]">
                 <span className="text-muted-foreground">{product.label}</span>
               </div>
               <h3 className="text-[26px] font-medium leading-[1.08]">
                 {product.title}
               </h3>
-              <p className="mt-4 min-h-24 text-[15px] leading-6 text-muted-foreground">
+              <p className="mt-3 min-h-16 text-[15px] leading-6 text-muted-foreground">
                 {product.description}
               </p>
-              <div className="mt-8 grid gap-2 md:grid-cols-[1fr_auto]">
+              <div className="mt-6 grid gap-2 md:grid-cols-[1fr_auto]">
                 <CopyCliButton
                   className="demo-mono flex min-h-11 items-center overflow-x-auto border border-border bg-foreground p-3 text-left text-[12px] leading-5 text-background"
                   command={product.command}
@@ -82,7 +82,7 @@ function ProductArt({ label }: { label: string }) {
         : '/chips_final_webp/intel_xeon.webp'
 
   return (
-    <div className="relative mb-5 h-56 overflow-hidden border border-border bg-[#f5f6f0]">
+    <div className="relative mb-5 h-44 overflow-hidden border border-border bg-[#f7f8f3] md:h-52">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,12,8,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,12,8,.08)_1px,transparent_1px)] bg-[size:28px_28px] opacity-55" />
       <div className="absolute left-[-10%] right-[-10%] top-[46%] h-[3px] overflow-hidden bg-base-1000/10">
         <span className="product-proof-pulse absolute inset-y-[-3px] left-0 w-28 bg-primary shadow-none" />
@@ -116,7 +116,7 @@ function ProductArt({ label }: { label: string }) {
               <div
                 className={
                   index === 0
-                    ? 'bg-[#083fd1] p-3 text-base-50'
+                    ? 'bg-[#6b80cc] p-3 text-base-50'
                     : 'bg-base-1000 p-3 text-base-50'
                 }
               >
@@ -187,7 +187,7 @@ function ModelListPanel({ models }: { models: Model[] }) {
           runtime state.
         </p>
         <Link
-          className="mt-6 inline-flex h-10 items-center rounded-[4px] bg-foreground px-3 text-[14px] font-medium text-background"
+          className="mt-6 inline-flex h-11 items-center rounded-[4px] bg-foreground px-3 text-[14px] font-medium text-background"
           href="/confidential-ai-models"
         >
           Explore LLM models

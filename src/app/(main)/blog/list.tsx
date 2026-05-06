@@ -53,7 +53,7 @@ export default function List({ initialPages, initialCursor }: Props) {
             <Button
               variant="outline"
               className={cn(
-                'rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]',
+                'rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-primary hover:text-[#070908]',
                 isPending ? 'opacity-75' : null,
               )}
               onClick={loadMore}

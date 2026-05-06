@@ -53,31 +53,31 @@ export function ModelGridCard({
   return (
     <div
       className={cn(
-        'group min-h-[218px] bg-background p-4 transition-colors hover:bg-[#e8eeff]',
+        'group min-h-[188px] bg-background p-3 transition-colors hover:bg-[#d5dbf8] sm:min-h-[218px] sm:p-4',
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex size-11 shrink-0 items-center justify-center border border-border bg-card transition-colors group-hover:border-primary-foreground/30 group-hover:bg-primary-foreground">
-          <img alt="" className="size-6 object-contain" src={iconSrc} />
+      <div className="flex items-start justify-between gap-2 sm:gap-4">
+        <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-card transition-colors group-hover:border-primary-foreground/30 group-hover:bg-primary-foreground sm:size-11">
+          <img alt="" className="size-5 object-contain sm:size-6" src={iconSrc} />
         </div>
 
-        <span className="bg-primary px-2 py-1 text-[12px] font-medium text-primary-foreground transition-colors group-hover:bg-[#083fd1] group-hover:text-base-50">
+        <span className="bg-primary px-1.5 py-0.5 text-[10px] font-medium text-primary-foreground transition-colors group-hover:bg-[#6b80cc] group-hover:text-base-50 sm:px-2 sm:py-1 sm:text-[12px]">
           encrypted
         </span>
       </div>
 
-      <p className="mt-8 text-[17px] font-medium leading-6 transition-colors group-hover:text-base-1000">
+      <p className="mt-5 line-clamp-2 text-[14px] font-medium leading-[1.25] transition-colors group-hover:text-base-1000 sm:mt-8 sm:text-[17px] sm:leading-6">
         {model.name}
       </p>
-      <div className="mt-4 grid gap-1 text-[13px] text-muted-foreground transition-colors group-hover:text-base-700">
+      <div className="mt-3 grid gap-1 text-[11px] text-muted-foreground transition-colors group-hover:text-base-700 sm:mt-4 sm:text-[13px]">
         <p>{formatContextLength(model.contextLength)} context</p>
         <p>{formatModelPrice(model.promptPrice)}</p>
       </div>
 
-      <div className="mt-5 grid gap-2 min-[420px]:grid-cols-[148px_minmax(0,1fr)]">
+      <div className="mt-4 grid gap-1.5 sm:mt-5 sm:gap-2 min-[460px]:grid-cols-[148px_minmax(0,1fr)]">
         <Link
-          className="inline-flex h-9 items-center justify-center border border-border bg-card px-3 text-[13px] font-medium text-foreground transition group-hover:border-[#083fd1]/30 group-hover:bg-white group-hover:text-base-1000"
+          className="inline-flex h-8 items-center justify-center border border-border bg-card px-2 text-[11px] font-medium text-foreground transition group-hover:border-[#6b80cc]/30 group-hover:bg-white group-hover:text-base-1000 sm:h-9 sm:px-3 sm:text-[13px]"
           href={redpillModelDetailUrl(model.slug)}
           target="_blank"
           rel="noopener noreferrer"
@@ -85,7 +85,7 @@ export function ModelGridCard({
           Check detail
         </Link>
         <InlineCommandButton
-          className="h-9 px-3 text-[12px] group-hover:bg-[#083fd1] group-hover:text-base-50 [&>span:last-child]:truncate"
+          className="h-8 px-2 text-[11px] group-hover:bg-[#6b80cc] group-hover:text-base-50 sm:h-9 sm:px-3 sm:text-[12px] [&>span:last-child]:truncate"
           command={modelCurlCommand(model)}
           label="Copy API"
         />
@@ -104,7 +104,7 @@ export function ModelCatalogGrid({
   return (
     <div
       className={cn(
-        'grid gap-px border-border border-t bg-border p-px md:grid-cols-2 xl:grid-cols-4',
+        'grid grid-cols-2 gap-px border-border border-t bg-border p-px md:grid-cols-2 xl:grid-cols-4',
         className,
       )}
     >
