@@ -78,7 +78,12 @@ function FeatureBlurb({
   align: 'left' | 'right'
 }) {
   return (
-    <div className={cn('max-w-md', align === 'right' && 'lg:ml-auto lg:text-right')}>
+    <div
+      className={cn(
+        'max-w-md',
+        align === 'right' && 'lg:ml-auto lg:text-right',
+      )}
+    >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
         {title}
       </p>
@@ -89,7 +94,7 @@ function FeatureBlurb({
 
 function ModeChip({ tag, mockup }: { tag: string; mockup: React.ReactNode }) {
   return (
-    <div className="border border-border bg-card p-4 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)]">
+    <div className="border border-border bg-card p-4 shadow-none">
       <div className="mb-3 flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           {tag}
@@ -111,8 +116,13 @@ function SftMockup() {
         <span className="text-foreground">trl import</span>{' '}
         <span className="text-foreground">SFTTrainer</span>
       </span>
-      <span className="text-muted-foreground">ds = unwrap_dataset(<span className="text-emerald-700">&quot;sealed/sft.tar&quot;</span>)</span>
-      <span className="text-muted-foreground">tr = SFTTrainer(model, tokenizer,</span>
+      <span className="text-muted-foreground">
+        ds = unwrap_dataset(
+        <span className="text-emerald-700">&quot;sealed/sft.tar&quot;</span>)
+      </span>
+      <span className="text-muted-foreground">
+        tr = SFTTrainer(model, tokenizer,
+      </span>
       <span className="pl-3 text-muted-foreground">train_dataset=ds, ...)</span>
       <span className="text-muted-foreground">tr.train()</span>
       <span className="text-foreground/80">phala.sign_manifest(tr.state)</span>
@@ -128,9 +138,16 @@ function DpoMockup() {
         <span className="text-foreground">trl import</span>{' '}
         <span className="text-foreground">DPOTrainer</span>
       </span>
-      <span className="text-muted-foreground">prefs = unwrap_dataset(<span className="text-emerald-700">&quot;sealed/prefs&quot;</span>)</span>
-      <span className="text-muted-foreground">tr = DPOTrainer(policy, ref,</span>
-      <span className="pl-3 text-muted-foreground">beta=<span className="text-amber-700">0.1</span>, train=prefs)</span>
+      <span className="text-muted-foreground">
+        prefs = unwrap_dataset(
+        <span className="text-emerald-700">&quot;sealed/prefs&quot;</span>)
+      </span>
+      <span className="text-muted-foreground">
+        tr = DPOTrainer(policy, ref,
+      </span>
+      <span className="pl-3 text-muted-foreground">
+        beta=<span className="text-amber-700">0.1</span>, train=prefs)
+      </span>
       <span className="text-muted-foreground">tr.train()</span>
       <span className="text-foreground/80"># → aligned policy + manifest</span>
     </div>
@@ -145,11 +162,20 @@ function LoraMockup() {
         <span className="text-foreground">peft import</span>{' '}
         <span className="text-foreground">LoraConfig</span>
       </span>
-      <span className="text-muted-foreground">cfg = LoraConfig(r=<span className="text-amber-700">32</span>,</span>
-      <span className="pl-3 text-muted-foreground">target_modules=<span className="text-emerald-700">&quot;q,k,v,o&quot;</span>)</span>
-      <span className="text-muted-foreground">model = get_peft_model(base, cfg)</span>
+      <span className="text-muted-foreground">
+        cfg = LoraConfig(r=<span className="text-amber-700">32</span>,
+      </span>
+      <span className="pl-3 text-muted-foreground">
+        target_modules=
+        <span className="text-emerald-700">&quot;q,k,v,o&quot;</span>)
+      </span>
+      <span className="text-muted-foreground">
+        model = get_peft_model(base, cfg)
+      </span>
       <span className="text-muted-foreground">trainer.train()</span>
-      <span className="text-foreground/80"># sealed adapters · 0.4% params</span>
+      <span className="text-foreground/80">
+        # sealed adapters · 0.4% params
+      </span>
     </div>
   )
 }
@@ -178,7 +204,7 @@ function MajorFeature({
 }) {
   return (
     <div>
-      <div className="border border-border bg-card p-5 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.14)]">
+      <div className="border border-border bg-card p-5 shadow-none">
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[24px] font-medium leading-tight text-foreground md:text-[28px]">
@@ -198,9 +224,7 @@ function SealedDatasetMockup() {
         <p className="font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
           sealed dataset · cohort-A.tar
         </p>
-        <p className="font-mono text-[10px] text-muted-foreground">
-          1.6M rows
-        </p>
+        <p className="font-mono text-[10px] text-muted-foreground">1.6M rows</p>
       </div>
       <div className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 font-mono text-[11px]">
         <span className="text-muted-foreground">owner</span>
@@ -215,14 +239,16 @@ function SealedDatasetMockup() {
         <span className="text-foreground">AES-256-GCM</span>
       </div>
       <div className="flex flex-wrap gap-1 border-t border-border pt-2">
-        {['Sealed', 'HIPAA', 'GDPR', 'never-exits-silo', 'recipe-bound'].map((t) => (
-          <span
-            key={t}
-            className="border border-phala-blue-300/40 bg-phala-blue-300/15 px-1.5 py-0.5 font-mono text-[10px] text-phala-blue-500"
-          >
-            {t}
-          </span>
-        ))}
+        {['Sealed', 'HIPAA', 'GDPR', 'never-exits-silo', 'recipe-bound'].map(
+          (t) => (
+            <span
+              key={t}
+              className="border border-phala-blue-300/40 bg-phala-blue-300/15 px-1.5 py-0.5 font-mono text-[10px] text-phala-blue-500"
+            >
+              {t}
+            </span>
+          ),
+        )}
       </div>
     </div>
   )

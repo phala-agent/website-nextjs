@@ -79,7 +79,12 @@ function FeatureBlurb({
   align: 'left' | 'right'
 }) {
   return (
-    <div className={cn('max-w-md', align === 'right' && 'lg:ml-auto lg:text-right')}>
+    <div
+      className={cn(
+        'max-w-md',
+        align === 'right' && 'lg:ml-auto lg:text-right',
+      )}
+    >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
         {title}
       </p>
@@ -90,7 +95,7 @@ function FeatureBlurb({
 
 function ModeChip({ tag, mockup }: { tag: string; mockup: React.ReactNode }) {
   return (
-    <div className="border border-border bg-card p-4 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)]">
+    <div className="border border-border bg-card p-4 shadow-none">
       <div className="mb-3 flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           {tag}
@@ -160,10 +165,20 @@ function SdkMockup() {
         <span className="text-violet-700">from</span>{' '}
         <span className="text-foreground">phala.dstack</span>
       </div>
-      <span className="text-muted-foreground">a = unwrap(<span className="text-emerald-700">&quot;A/cohort.tar&quot;</span>)</span>
-      <span className="text-muted-foreground">b = unwrap(<span className="text-emerald-700">&quot;B/cohort.tar&quot;</span>)</span>
-      <span className="text-muted-foreground">m = train(pd.concat([a, b]))</span>
-      <span className="text-muted-foreground">phala.emit_signed(m.summary())</span>
+      <span className="text-muted-foreground">
+        a = unwrap(
+        <span className="text-emerald-700">&quot;A/cohort.tar&quot;</span>)
+      </span>
+      <span className="text-muted-foreground">
+        b = unwrap(
+        <span className="text-emerald-700">&quot;B/cohort.tar&quot;</span>)
+      </span>
+      <span className="text-muted-foreground">
+        m = train(pd.concat([a, b]))
+      </span>
+      <span className="text-muted-foreground">
+        phala.emit_signed(m.summary())
+      </span>
       <span className="text-foreground/70"># DP · ε = 1.5</span>
     </div>
   )
@@ -214,7 +229,7 @@ function MajorFeature({
 }) {
   return (
     <div>
-      <div className="border border-border bg-card p-5 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.14)]">
+      <div className="border border-border bg-card p-5 shadow-none">
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[26px] font-medium leading-tight text-foreground md:text-[30px]">
@@ -249,14 +264,16 @@ function SealedDatasetMockup() {
         <span className="text-foreground">AES-256-GCM</span>
       </div>
       <div className="flex flex-wrap gap-1 border-t border-border pt-2">
-        {['Sealed', 'HIPAA', 'GDPR', 'never-exits-silo', 'recipe-bound'].map((t) => (
-          <span
-            key={t}
-            className="border border-cyan-500/40 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-700"
-          >
-            {t}
-          </span>
-        ))}
+        {['Sealed', 'HIPAA', 'GDPR', 'never-exits-silo', 'recipe-bound'].map(
+          (t) => (
+            <span
+              key={t}
+              className="border border-cyan-500/40 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-700"
+            >
+              {t}
+            </span>
+          ),
+        )}
       </div>
     </div>
   )

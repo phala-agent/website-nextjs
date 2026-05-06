@@ -24,7 +24,7 @@ export function LogoBand() {
               >
                 <img
                   alt={`${partner.name} logo`}
-                  className="max-h-9 max-w-[132px] object-contain opacity-55 grayscale transition hover:opacity-90"
+                  className="max-h-9 max-w-[132px] object-contain opacity-75 transition hover:opacity-100"
                   src={partner.icon}
                 />
               </a>

@@ -41,7 +41,9 @@ export function InferenceProof() {
       <div className="container max-w-7xl">
         <div className="mb-12 grid gap-8 border-border border-b pb-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
           <div>
-            <p className="exa-kicker mb-4">in production today · 3 live partners</p>
+            <p className="exa-kicker mb-4">
+              in production today · 3 live partners
+            </p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
               Confidential inference, in production.
             </h2>
@@ -57,7 +59,7 @@ export function InferenceProof() {
           {CASES.map((c) => (
             <article
               key={c.n}
-              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.12)] transition hover:bg-card"
+              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-none transition hover:bg-card"
             >
               <div className="flex items-center justify-between border-b border-border/70 pb-3">
                 <span className="font-display text-[28px] leading-none text-foreground">
@@ -97,11 +99,14 @@ export function InferenceProof() {
         <div className="mt-10 grid gap-3 border border-border bg-card p-5 text-[13px] sm:grid-cols-2 md:grid-cols-4">
           {[
             { k: 'OpenAI-compatible', v: 'drop-in /v1 surface' },
-            { k: 'TDX + H100/H200/B200', v: 'CPU + GPU TEE' },
+            { k: 'TDX + H100/H200/B300', v: 'CPU + GPU TEE' },
             { k: '5–15% overhead', v: 'vs bare-metal' },
             { k: 'No host root', v: 'compose-hash IS the policy' },
           ].map((row) => (
-            <div key={row.k} className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0">
+            <div
+              key={row.k}
+              className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0"
+            >
               <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">
                 {row.k}
               </p>

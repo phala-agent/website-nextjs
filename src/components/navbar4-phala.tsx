@@ -1,37 +1,50 @@
 'use client'
 
 import {
+  Activity,
   ArrowLeft,
   ArrowRight,
+  Atom,
   Award,
-  Book,
+  BadgeCheck,
   BookOpen,
   Bot,
-  Brain,
+  Boxes,
   Briefcase,
-  ChartBar,
+  Building2,
+  Cloud,
+  Compass,
+  Cpu,
+  Cuboid,
   Database,
+  Dna,
   ExternalLink,
-  FileCode,
-  GitBranch,
-  Globe,
+  GitCompare,
   Gpu,
-  Layers,
-  Lock,
+  Handshake,
+  HeartPulse,
+  Hexagon,
+  History,
+  LayoutTemplate,
+  Map,
   Menu,
+  MessageSquareCode,
+  Network,
   Newspaper,
-  Package,
+  Palette,
   Rocket,
+  Scale,
   Server,
+  Shield,
   ShieldCheck,
-  Sparkles,
-  Users,
+  TrendingUp,
   Wallet,
   X,
-  Zap,
 } from 'lucide-react'
 import { useState } from 'react'
 
+import { CvmIcon } from '@/components/icons/cvm'
+import { GpuTeeIcon } from '@/components/icons/gpu-tee'
 import { Button } from '@/components/ui/button'
 import {
   NavigationMenu,
@@ -49,21 +62,21 @@ const coreProducts = [
     title: 'Confidential VM',
     description: 'Secure virtual machines with hardware-level encryption.',
     href: '/confidential-vm',
-    icon: Server,
+    icon: CvmIcon,
   },
   {
     id: 'product-2',
     title: 'Confidential AI Models',
     description: 'Run AI models with complete privacy and security.',
     href: '/confidential-ai-models',
-    icon: Brain,
+    icon: Atom,
   },
   {
     id: 'product-3',
     title: 'GPU TEE',
     description: 'Hardware-enforced confidential computing on GPUs.',
     href: '/gpu-tee',
-    icon: Gpu,
+    icon: GpuTeeIcon,
   },
 ]
 
@@ -73,7 +86,7 @@ const zeroTrustSDK = [
     title: 'dStack',
     description: 'Decentralized infrastructure for secure computing.',
     href: '/dstack',
-    icon: Layers,
+    icon: Boxes,
   },
 ]
 
@@ -89,23 +102,20 @@ const nvidiaProducts = [
   {
     id: 'gpu-1',
     title: 'H100',
-    description: 'NVIDIA H100 with confidential computing.',
     href: '/gpu-tee/h100',
     icon: Gpu,
   },
   {
     id: 'gpu-2',
     title: 'H200',
-    description: 'NVIDIA H200 with confidential computing.',
     href: '/gpu-tee/h200',
-    icon: Gpu,
+    icon: Cpu,
   },
   {
     id: 'gpu-3',
-    title: 'B200',
-    description: 'NVIDIA B200 with confidential computing.',
-    href: '/gpu-tee/b200',
-    icon: Gpu,
+    title: 'B300',
+    href: '/gpu-tee/b300',
+    icon: Cuboid,
   },
 ]
 
@@ -113,23 +123,20 @@ const comparisons = [
   {
     id: 'compare-1',
     title: 'vs AWS Nitro',
-    description: 'Compare Phala with AWS Nitro Enclaves.',
     href: '/compare/phala-vs-aws-nitro',
-    icon: ChartBar,
+    icon: Server,
   },
   {
     id: 'compare-2',
     title: 'vs GCP',
-    description: 'Compare Phala with Google Cloud Platform.',
     href: '/compare/phala-vs-gcp',
-    icon: ChartBar,
+    icon: Cloud,
   },
   {
     id: 'compare-3',
     title: 'vs Tinfoil',
-    description: 'Compare Phala with Tinfoil.',
     href: '/compare/phala-vs-tinfoil',
-    icon: ChartBar,
+    icon: Shield,
   },
 ]
 
@@ -143,21 +150,21 @@ const solutionCategories = [
         title: 'Private AI Data',
         description: 'Keep your AI data private and secure.',
         href: '/solutions/private-ai-data',
-        icon: Lock,
+        icon: Database,
       },
       {
         id: 'solution-2',
         title: 'Private AI Inference',
         description: 'Run AI inference with complete privacy.',
         href: '/solutions/private-ai-inference',
-        icon: Brain,
+        icon: MessageSquareCode,
       },
       {
         id: 'solution-3',
         title: 'Private Training',
         description: 'Fine-tune or co-train on sealed datasets.',
         href: '/solutions/private-training',
-        icon: Sparkles,
+        icon: Dna,
       },
       {
         id: 'solution-4',
@@ -176,35 +183,35 @@ const solutionCategories = [
         title: 'Financial AI',
         description: 'Confidential AI for financial services.',
         href: '/success-stories/financial-services',
-        icon: ChartBar,
+        icon: TrendingUp,
       },
       {
         id: 'usecase-2',
         title: 'Legal AI',
         description: 'Privacy-preserving AI for legal workflows.',
         href: '/success-stories/legal',
-        icon: Briefcase,
+        icon: Scale,
       },
       {
         id: 'usecase-3',
         title: 'Healthcare AI',
         description: 'Secure AI for healthcare applications.',
         href: '/success-stories/healthcare-research',
-        icon: ShieldCheck,
+        icon: HeartPulse,
       },
       {
         id: 'usecase-4',
         title: 'AI SaaS',
         description: 'Build privacy-first AI SaaS products.',
         href: '/success-stories/ai-saas-platform',
-        icon: Zap,
+        icon: Cloud,
       },
       {
         id: 'usecase-5',
         title: 'Decentralized AI',
         description: 'Decentralized AI infrastructure.',
         href: '/success-stories/decentralized-ai',
-        icon: Globe,
+        icon: Network,
       },
     ],
   },
@@ -217,35 +224,35 @@ const developers = [
     title: 'Documentation',
     description: 'Complete guides and API references.',
     href: 'https://docs.phala.com/',
-    icon: Book,
+    icon: BookOpen,
   },
   {
     id: 'dev-2',
     title: 'Learn',
     description: 'Educational resources and tutorials.',
     href: '/learn',
-    icon: BookOpen,
+    icon: Compass,
   },
   {
     id: 'dev-3',
     title: 'Guides',
     description: 'Step-by-step tutorials for developers.',
     href: '/tags/Developers',
-    icon: FileCode,
+    icon: Map,
   },
   {
     id: 'dev-4',
     title: 'Templates',
     description: 'Start quickly with ready-made templates.',
     href: 'https://cloud.phala.com/templates',
-    icon: FileCode,
+    icon: LayoutTemplate,
   },
   {
     id: 'dev-5',
     title: 'Service Status',
     description: 'Check real-time service availability.',
     href: 'https://status.phala.network/',
-    icon: ChartBar,
+    icon: Activity,
   },
   {
     id: 'dev-6',
@@ -270,14 +277,14 @@ const resourcesCommunity = [
     title: 'Compliance',
     description: 'SOC 2, HIPAA compliance & security controls.',
     href: '/trust',
-    icon: ShieldCheck,
+    icon: BadgeCheck,
   },
   {
     id: 'resource-3',
     title: 'Ecosystem/Partnerships',
     description: 'Explore our partner network.',
     href: '/partnerships',
-    icon: Users,
+    icon: Handshake,
   },
   {
     id: 'resource-4',
@@ -291,14 +298,14 @@ const resourcesCommunity = [
     title: 'Changelog',
     description: 'Track product updates and releases.',
     href: '/changelog',
-    icon: GitBranch,
+    icon: History,
   },
   {
     id: 'resource-6',
     title: 'Media Kit',
     description: 'Brand assets and press resources.',
     href: 'https://drive.google.com/drive/folders/1u60uDV8CnZBBhySZMJfiMQ0XgdJXkVhq',
-    icon: Package,
+    icon: Palette,
   },
   {
     id: 'resource-7',
@@ -315,7 +322,7 @@ const resourcesNetwork = [
     title: 'About Phala Network',
     description: 'Learn about our mission and vision.',
     href: 'https://docs.phala.com/network',
-    icon: Globe,
+    icon: Building2,
   },
   {
     id: 'network-2',
@@ -329,31 +336,44 @@ const resourcesNetwork = [
     title: 'Provide Secure GPU',
     description: 'Become a compute provider.',
     href: 'https://docs.phala.com/network/compute-providers/run-GPU-on-phala/gpu-deployment-guide',
-    icon: Gpu,
+    icon: GpuTeeIcon,
   },
   {
     id: 'network-4',
     title: 'Secured by Blockchain',
     description: 'Explore the network explorer.',
     href: 'https://explorer.phala.network/',
-    icon: Globe,
+    icon: Hexagon,
   },
 ]
 
 // Helper function to check if link is external
 const isExternalLink = (href: string) => href.startsWith('http')
 
+const menuSectionClass = 'grid gap-3'
+const menuSectionTitleClass =
+  'border-border border-b pb-2 text-left font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground'
+const menuCardClass =
+  'group flex min-h-14 flex-row items-start gap-3 border border-border bg-background px-3 py-3 text-left transition-colors hover:border-primary-700 hover:bg-muted/40 dark:hover:border-primary'
+const menuCardCompactClass =
+  'group flex min-h-11 flex-row items-center gap-3 border border-border bg-background px-3 py-2.5 text-left transition-colors hover:border-primary-700 hover:bg-muted/40 dark:hover:border-primary'
+const menuIconClass =
+  'mt-0.5 size-5 shrink-0 text-foreground transition-colors group-hover:text-primary-700 dark:group-hover:text-primary'
+const menuIconCompactClass =
+  'size-4 shrink-0 text-foreground transition-colors group-hover:text-primary-700 dark:group-hover:text-primary'
+const menuTitleClass =
+  'flex items-center gap-1.5 text-[15px] font-medium leading-5 text-foreground'
+const menuDescriptionClass = 'mt-1 text-[13px] leading-5 text-muted-foreground'
+
 // Products Menu Component
 const ProductsMenu = () => (
-  <div className="grid gap-y-12 lg:gap-y-6">
+  <div className="grid gap-5">
     {/* Row 1: Core Products */}
-    <div className="grid gap-y-2 lg:gap-y-6">
-      <div className="border-border text-left lg:border-b lg:pb-3">
-        <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-          Core Products
-        </strong>
+    <div className={menuSectionClass}>
+      <div className={menuSectionTitleClass}>
+        <strong>Core Products</strong>
       </div>
-      <menu className="grid md:grid-cols-3 md:gap-x-5 lg:gap-y-7">
+      <menu className="grid gap-2 md:grid-cols-3">
         {coreProducts.map((product) => (
           <div key={product.id}>
             <NavigationMenuLink
@@ -362,20 +382,14 @@ const ProductsMenu = () => (
                 target: '_blank',
                 rel: 'noopener noreferrer',
               })}
-              className="border-border group flex flex-row items-center space-x-6 border-b py-5 text-left sm:py-7 lg:space-x-4 lg:border-0 lg:py-2"
+              className={menuCardClass}
             >
-              <div className="relative flex aspect-square w-6 shrink-0 items-center justify-center overflow-clip rounded md:size-9">
-                <product.icon className="size-5" />
+              <product.icon className={menuIconClass} strokeWidth={1.25} />
+              <div className="min-w-0 flex-1">
+                <div className={menuTitleClass}>{product.title}</div>
+                <p className={menuDescriptionClass}>{product.description}</p>
               </div>
-              <div className="flex-1">
-                <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium">
-                  {product.title}
-                </div>
-                <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                  {product.description}
-                </p>
-              </div>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+              <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
             </NavigationMenuLink>
           </div>
         ))}
@@ -383,13 +397,11 @@ const ProductsMenu = () => (
     </div>
 
     {/* Row 2: Zero Trust SDK + Trust Center */}
-    <div className="grid gap-y-2 lg:gap-y-6">
-      <div className="border-border text-left lg:border-b lg:pb-3">
-        <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-          Zero Trust SDK
-        </strong>
+    <div className={menuSectionClass}>
+      <div className={menuSectionTitleClass}>
+        <strong>Zero Trust SDK</strong>
       </div>
-      <menu className="grid md:grid-cols-2 md:gap-x-5 lg:gap-y-7">
+      <menu className="grid gap-2 md:grid-cols-2">
         {zeroTrustSDK.map((product) => (
           <div key={product.id}>
             <NavigationMenuLink
@@ -398,20 +410,14 @@ const ProductsMenu = () => (
                 target: '_blank',
                 rel: 'noopener noreferrer',
               })}
-              className="border-border group flex flex-row items-center space-x-6 border-b py-5 text-left sm:py-7 lg:space-x-4 lg:border-0 lg:py-2"
+              className={menuCardClass}
             >
-              <div className="relative flex aspect-square w-6 shrink-0 items-center justify-center overflow-clip rounded md:size-9">
-                <product.icon className="size-5" />
+              <product.icon className={menuIconClass} strokeWidth={1.25} />
+              <div className="min-w-0 flex-1">
+                <div className={menuTitleClass}>{product.title}</div>
+                <p className={menuDescriptionClass}>{product.description}</p>
               </div>
-              <div className="flex-1">
-                <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium">
-                  {product.title}
-                </div>
-                <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                  {product.description}
-                </p>
-              </div>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+              <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
             </NavigationMenuLink>
           </div>
         ))}
@@ -422,38 +428,32 @@ const ProductsMenu = () => (
               target: '_blank',
               rel: 'noopener noreferrer',
             })}
-            className="border-border group flex flex-row items-center space-x-6 border-b py-5 text-left sm:py-7 lg:space-x-4 lg:border-0 lg:py-2"
+            className={menuCardClass}
           >
-            <div className="relative flex aspect-square w-6 shrink-0 items-center justify-center overflow-clip rounded md:size-9">
-              <trustCenter.icon className="size-5" />
-            </div>
-            <div className="flex-1">
-              <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
+            <trustCenter.icon className={menuIconClass} strokeWidth={1.25} />
+            <div className="min-w-0 flex-1">
+              <div className={menuTitleClass}>
                 {trustCenter.title}
                 {isExternalLink(trustCenter.href) && (
                   <ExternalLink className="size-3 opacity-50" />
                 )}
               </div>
-              <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                {trustCenter.description}
-              </p>
+              <p className={menuDescriptionClass}>{trustCenter.description}</p>
             </div>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
           </NavigationMenuLink>
         </div>
       </menu>
     </div>
 
     {/* Row 3: Nvidia Confidential Compute (Left) + Comparisons (Right) */}
-    <div className="grid gap-y-6 md:grid-cols-2 md:gap-x-8">
+    <div className="grid gap-5 md:grid-cols-2">
       {/* Left: Nvidia Confidential Compute */}
-      <div className="grid gap-y-2 lg:gap-y-6">
-        <div className="border-border text-left lg:border-b lg:pb-3">
-          <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-            Nvidia Confidential Compute
-          </strong>
+      <div className={menuSectionClass}>
+        <div className={menuSectionTitleClass}>
+          <strong>Nvidia Confidential Compute</strong>
         </div>
-        <menu className="grid gap-y-4 lg:gap-y-7">
+        <menu className="grid gap-2">
           {nvidiaProducts.map((product) => (
             <div key={product.id}>
               <NavigationMenuLink
@@ -462,20 +462,13 @@ const ProductsMenu = () => (
                   target: '_blank',
                   rel: 'noopener noreferrer',
                 })}
-                className="border-border group flex flex-row items-center space-x-6 border-b py-5 text-left sm:py-7 lg:space-x-4 lg:border-0 lg:py-2"
+                className={menuCardCompactClass}
               >
-                <div className="relative flex aspect-square w-6 shrink-0 items-center justify-center overflow-clip rounded md:size-9">
-                  <product.icon className="size-5" />
+                <product.icon className={menuIconCompactClass} strokeWidth={1.25} />
+                <div className="min-w-0 flex-1">
+                  <div className={menuTitleClass}>{product.title}</div>
                 </div>
-                <div className="flex-1">
-                  <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium">
-                    {product.title}
-                  </div>
-                  <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                    {product.description}
-                  </p>
-                </div>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
               </NavigationMenuLink>
             </div>
           ))}
@@ -483,13 +476,11 @@ const ProductsMenu = () => (
       </div>
 
       {/* Right: Comparisons */}
-      <div className="grid gap-y-2 lg:gap-y-6">
-        <div className="border-border text-left lg:border-b lg:pb-3">
-          <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-            Comparisons
-          </strong>
+      <div className={menuSectionClass}>
+        <div className={menuSectionTitleClass}>
+          <strong>Comparisons</strong>
         </div>
-        <menu className="grid gap-y-4 lg:gap-y-7">
+        <menu className="grid gap-2">
           {comparisons.map((comparison) => (
             <div key={comparison.id}>
               <NavigationMenuLink
@@ -498,20 +489,13 @@ const ProductsMenu = () => (
                   target: '_blank',
                   rel: 'noopener noreferrer',
                 })}
-                className="border-border group flex flex-row items-center space-x-6 border-b py-5 text-left sm:py-7 lg:space-x-4 lg:border-0 lg:py-2"
+                className={menuCardCompactClass}
               >
-                <div className="relative flex aspect-square w-6 shrink-0 items-center justify-center overflow-clip rounded md:size-9">
-                  <comparison.icon className="size-5" />
+                <comparison.icon className={menuIconCompactClass} strokeWidth={1.25} />
+                <div className="min-w-0 flex-1">
+                  <div className={menuTitleClass}>{comparison.title}</div>
                 </div>
-                <div className="flex-1">
-                  <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium">
-                    {comparison.title}
-                  </div>
-                  <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                    {comparison.description}
-                  </p>
-                </div>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
               </NavigationMenuLink>
             </div>
           ))}
@@ -523,15 +507,13 @@ const ProductsMenu = () => (
 
 // Solutions Menu Component
 const SolutionsMenu = () => (
-  <div className="grid gap-y-12 lg:gap-y-6">
+  <div className="grid gap-5">
     {solutionCategories.map((category) => (
-      <div key={category.title} className="grid gap-y-2 lg:gap-y-6">
-        <div className="border-border text-left lg:border-b lg:pb-3">
-          <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-            {category.title}
-          </strong>
+      <div key={category.title} className={menuSectionClass}>
+        <div className={menuSectionTitleClass}>
+          <strong>{category.title}</strong>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
           {category.solutions.map((solution) => (
             <NavigationMenuLink
               key={solution.id}
@@ -540,21 +522,19 @@ const SolutionsMenu = () => (
                 target: '_blank',
                 rel: 'noopener noreferrer',
               })}
-              className="border-border bg-accent lg:bg-background group flex flex-row items-center space-x-4 rounded-md px-6 py-5 text-left lg:border lg:p-5"
+              className={menuCardClass}
             >
-              <solution.icon className="size-6" />
-              <div className="flex-1">
-                <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
+              <solution.icon className={menuIconClass} strokeWidth={1.25} />
+              <div className="min-w-0 flex-1">
+                <div className={menuTitleClass}>
                   {solution.title}
                   {isExternalLink(solution.href) && (
                     <ExternalLink className="size-3 opacity-50" />
                   )}
                 </div>
-                <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                  {solution.description}
-                </p>
+                <p className={menuDescriptionClass}>{solution.description}</p>
               </div>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+              <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
             </NavigationMenuLink>
           ))}
         </div>
@@ -565,7 +545,7 @@ const SolutionsMenu = () => (
 
 // Developers Menu Component
 const DevelopersMenu = () => (
-  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
     {developers.map((item) => (
       <NavigationMenuLink
         key={item.id}
@@ -574,21 +554,19 @@ const DevelopersMenu = () => (
           target: '_blank',
           rel: 'noopener noreferrer',
         })}
-        className="border-border bg-accent lg:bg-background group flex flex-row items-center space-x-4 rounded-md px-6 py-5 text-left md:space-x-5 lg:border lg:p-5"
+        className={menuCardClass}
       >
-        <item.icon className="size-6 sm:size-7" />
-        <div className="ml-4 flex-1">
-          <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
+        <item.icon className={menuIconClass} strokeWidth={1.25} />
+        <div className="min-w-0 flex-1">
+          <div className={menuTitleClass}>
             {item.title}
             {isExternalLink(item.href) && (
               <ExternalLink className="size-3 opacity-50" />
             )}
           </div>
-          <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-            {item.description}
-          </p>
+          <p className={menuDescriptionClass}>{item.description}</p>
         </div>
-        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+        <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
       </NavigationMenuLink>
     ))}
   </div>
@@ -596,14 +574,12 @@ const DevelopersMenu = () => (
 
 // Resources Menu Component
 const ResourcesMenu = () => (
-  <div>
-    <div className="mb-8">
-      <div className="border-border mb-6 pb-3 text-left lg:border-b">
-        <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-          Community
-        </strong>
+  <div className="grid gap-5">
+    <div className={menuSectionClass}>
+      <div className={menuSectionTitleClass}>
+        <strong>Community</strong>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
         {resourcesCommunity.map((resource) => (
           <NavigationMenuLink
             key={resource.id}
@@ -612,32 +588,28 @@ const ResourcesMenu = () => (
               target: '_blank',
               rel: 'noopener noreferrer',
             })}
-            className="border-border bg-accent lg:bg-background group flex flex-row items-center space-x-4 rounded-md px-6 py-5 text-left lg:border lg:p-5"
+            className={menuCardClass}
           >
-            <resource.icon className="size-6" />
-            <div className="flex-1">
-              <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
+            <resource.icon className={menuIconClass} strokeWidth={1.25} />
+            <div className="min-w-0 flex-1">
+              <div className={menuTitleClass}>
                 {resource.title}
                 {isExternalLink(resource.href) && (
                   <ExternalLink className="size-3 opacity-50" />
                 )}
               </div>
-              <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                {resource.description}
-              </p>
+              <p className={menuDescriptionClass}>{resource.description}</p>
             </div>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
           </NavigationMenuLink>
         ))}
       </div>
     </div>
-    <div>
-      <div className="border-border mb-6 pb-3 text-left lg:border-b">
-        <strong className="text-muted-foreground text-left text-xs font-medium uppercase tracking-wider">
-          Network
-        </strong>
+    <div className={menuSectionClass}>
+      <div className={menuSectionTitleClass}>
+        <strong>Network</strong>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
         {resourcesNetwork.map((resource) => (
           <NavigationMenuLink
             key={resource.id}
@@ -646,21 +618,19 @@ const ResourcesMenu = () => (
               target: '_blank',
               rel: 'noopener noreferrer',
             })}
-            className="border-border bg-accent lg:bg-background group flex flex-row items-center space-x-4 rounded-md px-6 py-5 text-left lg:border lg:p-5"
+            className={menuCardClass}
           >
-            <resource.icon className="size-6" />
-            <div className="flex-1">
-              <div className="text-foreground/85 group-hover:text-foreground text-sm font-medium flex items-center gap-1.5">
+            <resource.icon className={menuIconClass} strokeWidth={1.25} />
+            <div className="min-w-0 flex-1">
+              <div className={menuTitleClass}>
                 {resource.title}
                 {isExternalLink(resource.href) && (
                   <ExternalLink className="size-3 opacity-50" />
                 )}
               </div>
-              <p className="text-muted-foreground group-hover:text-foreground mt-1 text-xs">
-                {resource.description}
-              </p>
+              <p className={menuDescriptionClass}>{resource.description}</p>
             </div>
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 lg:hidden" />
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 lg:hidden" />
           </NavigationMenuLink>
         ))}
       </div>
@@ -698,7 +668,7 @@ const PhalaNavbar4 = () => {
   >(null)
 
   return (
-    <section className="bg-background fixed inset-x-0 top-0 z-50">
+    <section className="v3-chrome bg-background fixed inset-x-0 top-0 z-50">
       {/* SEO-friendly hidden static navigation */}
       <nav className="sr-only" aria-label="Main navigation">
         <ul>
@@ -785,24 +755,22 @@ const PhalaNavbar4 = () => {
         </ul>
       </nav>
 
-      <div className="container">
+      <div className="mx-auto max-w-[1920px] px-5 sm:px-8">
         <NavigationMenu className="min-w-full [&>div:last-child]:left-auto">
-          <div className="flex w-full justify-between gap-2 py-4">
+          <div className="flex min-h-[72px] w-full items-center justify-between gap-3 py-2">
             <a href="/" className="flex items-center gap-2">
               <img
                 src="/home/logo.svg"
-                className="max-h-8"
+                className="h-9 w-auto"
                 alt="Phala Network"
               />
             </a>
-            <div className="flex items-center gap-2 xl:gap-8">
-              <NavigationMenuList className="hidden gap-0 lg:flex">
+            <div className="flex items-center gap-2 xl:gap-6">
+              <NavigationMenuList className="hidden gap-1 lg:flex">
                 {navigationMenuItems.map((item) => (
                   <NavigationMenuItem key={item.key}>
-                    <NavigationMenuTrigger className="text-xs xl:text-sm">
-                      {item.label}
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent className="min-w-[calc(100vw-4rem)] p-12 2xl:min-w-[calc(1400px-4rem)]">
+                    <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+                    <NavigationMenuContent className="min-w-[860px] max-w-[calc(100vw-40px)] border border-border bg-background p-4">
                       <item.component />
                     </NavigationMenuContent>
                   </NavigationMenuItem>
@@ -810,7 +778,7 @@ const PhalaNavbar4 = () => {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="/pricing"
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 xl:text-sm"
+                    className="group inline-flex h-9 w-max items-center justify-center rounded-[4px] bg-transparent px-3 py-2 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus:bg-muted focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-muted data-[state=open]:bg-muted"
                   >
                     Pricing
                   </NavigationMenuLink>
@@ -818,7 +786,7 @@ const PhalaNavbar4 = () => {
                 <NavigationMenuItem>
                   <NavigationMenuLink
                     href="/about"
-                    className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-xs font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 xl:text-sm"
+                    className="group inline-flex h-9 w-max items-center justify-center rounded-[4px] bg-transparent px-3 py-2 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus:bg-muted focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-muted data-[state=open]:bg-muted"
                   >
                     About Us
                   </NavigationMenuLink>
@@ -826,13 +794,24 @@ const PhalaNavbar4 = () => {
               </NavigationMenuList>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="ghost" className="hidden md:block" asChild>
+              <Button
+                variant="ghost"
+                className="hidden h-9 px-4 text-[15px] md:inline-flex"
+                asChild
+              >
                 <a href="/contact">Contact</a>
               </Button>
-              <Button variant="ghost" className="hidden md:block" asChild>
+              <Button
+                variant="ghost"
+                className="hidden h-9 bg-[#101310] px-4 text-[15px] text-white hover:bg-[#101310]/90 hover:text-white md:inline-flex"
+                asChild
+              >
                 <a href="https://cloud.phala.com/login">Sign in</a>
               </Button>
-              <Button className="hidden md:block" asChild>
+              <Button
+                className="hidden h-9 px-5 text-[15px] md:inline-flex"
+                asChild
+              >
                 <a href="https://cloud.phala.com/register">Start building</a>
               </Button>
               <Button

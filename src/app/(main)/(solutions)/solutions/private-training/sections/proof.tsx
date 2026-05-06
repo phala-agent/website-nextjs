@@ -31,7 +31,7 @@ const CASES = [
     metric: '78M tx records',
     sub: 'k-of-n quorum · sign-rpc manifest',
     quote:
-      'Joint AML model trained without any bank seeing another bank\'s ledger. Hand the regulator the manifest, not the model file.',
+      "Joint AML model trained without any bank seeing another bank's ledger. Hand the regulator the manifest, not the model file.",
   },
 ]
 
@@ -57,7 +57,7 @@ export function PrivateTrainingProof() {
           {CASES.map((c) => (
             <article
               key={c.n}
-              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.12)] transition hover:bg-card"
+              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-none transition hover:bg-card"
             >
               <div className="flex items-center justify-between border-b border-border/70 pb-3">
                 <span className="font-display text-[28px] leading-none text-foreground">
@@ -101,7 +101,10 @@ export function PrivateTrainingProof() {
             { k: 'PCI / FFIEC', v: 'cross-bank joins gated' },
             { k: 'SOC 2 Type II', v: 'attested run history' },
           ].map((row) => (
-            <div key={row.k} className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0">
+            <div
+              key={row.k}
+              className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0"
+            >
               <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">
                 {row.k}
               </p>

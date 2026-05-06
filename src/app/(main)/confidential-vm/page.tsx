@@ -15,7 +15,10 @@ import {
 
 export default function ConfidentialVmPage() {
   return (
-    <main className="cvm-exa w-full overflow-hidden bg-background" style={cvmTypeVars}>
+    <main
+      className="cvm-exa w-full overflow-hidden bg-background"
+      style={cvmTypeVars}
+    >
       <CvmFontStyles />
       <HeroSection />
       <AiStageSection />

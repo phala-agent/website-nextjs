@@ -6,27 +6,37 @@ import { Button } from '@/components/ui/button'
 
 interface Props {
   tags: string[]
-  priorityTags: string[]
+  tagCounts?: Record<string, number>
+  basePath?: string
 }
 
-export default function TagSearch({ tags, priorityTags }: Props) {
+export default function TagSearch({
+  tags,
+  tagCounts = {},
+  basePath = '/tags',
+}: Props) {
   const [isExpanded, setIsExpanded] = useState(false)
 
-  // Filter priority tags to only include ones that exist in the tags array
-  const availablePriorityTags = priorityTags.filter((tag) => tags.includes(tag))
+  const sortedTags = [...tags].sort((a, b) => {
+    const countDiff = (tagCounts[b] || 0) - (tagCounts[a] || 0)
+    return countDiff || a.localeCompare(b)
+  })
 
-  // Show priority tags by default, all tags when expanded
-  const displayTags = isExpanded ? tags : availablePriorityTags
+  const displayTags = isExpanded ? sortedTags : sortedTags.slice(0, 14)
 
-  // Only show expand button if there are more tags than priority tags
-  const hasMoreTags = tags.length > availablePriorityTags.length
+  const hasMoreTags = sortedTags.length > displayTags.length
 
   return (
-    <div className="mt-8 flex w-full flex-col items-center">
-      <div className="flex max-w-4xl flex-wrap justify-center gap-3">
+    <div className="flex w-full flex-col items-start gap-4">
+      <div className="flex max-w-[1040px] flex-wrap gap-2.5">
         {displayTags.map((tag) => (
           <div key={tag}>
-            <TagLink href={`/tags/${tag}`}>{tag}</TagLink>
+            <TagLink href={`${basePath}/${encodeURIComponent(tag)}`}>
+              {tag}
+              <span className="ml-2 font-mono text-[11px] text-muted-foreground">
+                {tagCounts[tag] || 0}
+              </span>
+            </TagLink>
           </div>
         ))}
       </div>
@@ -35,9 +45,9 @@ export default function TagSearch({ tags, priorityTags }: Props) {
         <Button
           variant="outline"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-6 rounded-none border-border bg-background font-mono uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]"
+          className="h-9 rounded-none border-border bg-background px-3 font-mono text-xs uppercase tracking-[.08em] hover:bg-[#c5ff2e] hover:text-[#070908]"
         >
-          {isExpanded ? 'Show Less' : `Show All (${tags.length})`}
+          {isExpanded ? 'Show Less' : `Show All (${sortedTags.length})`}
         </Button>
       )}
     </div>

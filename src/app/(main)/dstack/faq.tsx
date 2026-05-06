@@ -47,7 +47,8 @@ const faqs = [
     category: 'Developer Experience',
   },
   {
-    question: 'How does dstack manage data privacy during training or inference?',
+    question:
+      'How does dstack manage data privacy during training or inference?',
     answer:
       'All data volumes and environment secrets are encrypted. Decryption keys are only unsealed inside the TEE after successful remote attestation. This ensures that neither operators nor other workloads can access your raw data.',
     category: 'Developer Experience',
@@ -105,7 +106,7 @@ export default function DstackFAQ() {
           <div className="mx-auto mt-14 grid gap-8 md:grid-cols-2 md:gap-12">
             {faqs.map((faq, index) => (
               <div key={faq.question} className="flex gap-4">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-muted font-mono text-sm leading-5 text-muted-foreground font-semibold">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-[2px] bg-muted font-mono text-sm leading-5 text-muted-foreground font-semibold">
                   {index + 1}
                 </span>
                 <div>

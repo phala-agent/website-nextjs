@@ -2,9 +2,8 @@ import {
   ArrowRight,
   Bot,
   Database,
-  Dumbbell,
-  FileCode2,
-  ShieldCheck,
+  Dna,
+  MessageSquareCode,
 } from 'lucide-react'
 import Link from 'next/link'
 import type React from 'react'
@@ -32,7 +31,7 @@ const solutions: Solution[] = [
       'Serve private prompts, outputs, and model IP through verifiable endpoints.',
     href: '/solutions/private-ai-inference',
     proof: 'prompts and outputs protected',
-    icon: ShieldCheck,
+    icon: MessageSquareCode,
   },
   {
     title: 'Private Training',
@@ -40,7 +39,7 @@ const solutions: Solution[] = [
       'Fine-tune for one customer or co-train across silos with multi-sig key release.',
     href: '/solutions/private-training',
     proof: 'datasets and weights protected',
-    icon: FileCode2,
+    icon: Dna,
   },
   {
     title: 'AI Agents',
@@ -64,7 +63,7 @@ const SolutionsCTA = () => {
           agents. Each path ends in private execution and verifiable results.
         </p>
 
-        <div className="mx-auto mt-12 max-w-5xl rounded-lg border bg-background">
+        <div className="mx-auto mt-12 max-w-5xl rounded-[2px] border bg-background">
           {solutions.map((solution, index) => (
             <div
               key={solution.href}
@@ -88,7 +87,7 @@ const SolutionsCTA = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 flex shrink-0 items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm md:mt-0 md:ml-6">
+                <div className="mt-4 flex shrink-0 items-center gap-2 rounded-[4px] border bg-muted/40 px-3 py-2 text-sm md:mt-0 md:ml-6">
                   <span className="text-muted-foreground">
                     {solution.proof}
                   </span>

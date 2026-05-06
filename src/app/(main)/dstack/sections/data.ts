@@ -16,11 +16,10 @@ export const TRUST_CENTER = 'https://trust.phala.com'
 
 export const dstackPageStyle = {
   fontFamily: 'var(--dstack-body)',
-  '--dstack-heading': '"ABCArizonaFlare", Georgia, "Times New Roman", Times, serif',
-  '--dstack-body': '"ABCDiatype", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif',
-  '--dstack-ui': '"ABCDiatype", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif',
-  '--dstack-mono':
-    '"SuisseIntlMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
+  '--dstack-heading': 'var(--v3-heading)',
+  '--dstack-body': 'var(--v3-body)',
+  '--dstack-ui': 'var(--v3-ui)',
+  '--dstack-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 export const architectureNodes = [

@@ -4,9 +4,14 @@
 //     proof across providers, no premium for privacy (live OpenRouter token
 //     metric pulled server-side).
 
-import { Check } from 'lucide-react'
+import { Check, Code2, Layers, Network, Terminal } from 'lucide-react'
 
-import { formatCompactNumber, getOpenRouterUsage } from '@/app/(main)/(home)/sections/data'
+import {
+  formatCompactNumber,
+  getOpenRouterUsage,
+} from '@/app/(main)/(home)/sections/data'
+import { ComposeHashIcon } from '@/components/icons/compose-hash'
+import { RaTlsIcon } from '@/components/icons/ra-tls'
 import { cn } from '@/lib/utils'
 
 export async function InferenceDeployModes() {
@@ -27,8 +32,16 @@ export async function InferenceDeployModes() {
               body="Hit api.redpill.ai/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl."
               align="right"
             />
-            <ModeChip tag="cURL" mockup={<CurlMockup />} />
-            <ModeChip tag="PYTHON" mockup={<PythonMockup />} />
+            <ModeChip
+              tag="cURL"
+              icon={<Terminal className="size-3.5" />}
+              mockup={<CurlMockup />}
+            />
+            <ModeChip
+              tag="PYTHON"
+              icon={<Code2 className="size-3.5" />}
+              mockup={<PythonMockup />}
+            />
             <FeatureBlurb
               title="OpenAI Python SDK"
               body="`base_url=&quot;https://api.redpill.ai/v1&quot;` and you’re done. Existing code keeps working; receipts attach to the response object."
@@ -38,11 +51,19 @@ export async function InferenceDeployModes() {
             {/* Row 2 — core operating guarantees */}
             <FeatureBlurb
               title="One unified verifier"
-              body="Whether the model runs on Intel TDX + H100 or AMD SEV + B200, the receipt format is identical. One verification path covers your whole TEE-LLM fleet — even when you mix providers."
+              body="Whether the model runs on Intel TDX + H100 or AMD SEV + B300, the receipt format is identical. One verification path covers your whole TEE-LLM fleet — even when you mix providers."
               align="right"
             />
-            <ModeChip tag="UNIFIED PROOF" mockup={<UnifiedProofChip />} />
-            <ModeChip tag="OPENROUTER" mockup={<PriceChip usage={usage} />} />
+            <ModeChip
+              tag="UNIFIED PROOF"
+              icon={<Layers className="size-3.5" />}
+              mockup={<UnifiedProofChip />}
+            />
+            <ModeChip
+              tag="OPENROUTER"
+              icon={<Network className="size-3.5" />}
+              mockup={<PriceChip usage={usage} />}
+            />
             <FeatureBlurb
               title="No premium for privacy"
               body="Confidential routes through Phala on OpenRouter price the same as the open route. Privacy is no longer a procurement line item — just a header you opted into."
@@ -78,7 +99,12 @@ function FeatureBlurb({
   align: 'left' | 'right'
 }) {
   return (
-    <div className={cn('max-w-md', align === 'right' && 'lg:ml-auto lg:text-right')}>
+    <div
+      className={cn(
+        'max-w-md',
+        align === 'right' && 'lg:ml-auto lg:text-right',
+      )}
+    >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
         {title}
       </p>
@@ -87,11 +113,20 @@ function FeatureBlurb({
   )
 }
 
-function ModeChip({ tag, mockup }: { tag: string; mockup: React.ReactNode }) {
+function ModeChip({
+  tag,
+  icon,
+  mockup,
+}: {
+  tag: string
+  icon?: React.ReactNode
+  mockup: React.ReactNode
+}) {
   return (
-    <div className="border border-border bg-card p-4 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)]">
+    <div className="border border-border bg-card p-4 shadow-none">
       <div className="mb-3 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+        <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          {icon}
           {tag}
         </span>
         <span className="size-1.5 rounded-full bg-emerald-500 animate-[exa-status-blink_1.4s_ease-in-out_infinite]" />
@@ -108,8 +143,12 @@ function CurlMockup() {
     <div className="flex h-full flex-col gap-1 bg-[#0c0d09] p-3 font-mono text-[11px] leading-relaxed">
       <span className="text-emerald-300">$ curl https://api.redpill.ai \</span>
       <span className="pl-2 text-white/85">/v1/chat/completions \</span>
-      <span className="pl-2 text-white/85">-H &quot;Authorization: …&quot; \</span>
-      <span className="pl-2 text-white/85">-d &apos;{'{'}&quot;model&quot;:…{'}'}&apos;</span>
+      <span className="pl-2 text-white/85">
+        -H &quot;Authorization: …&quot; \
+      </span>
+      <span className="pl-2 text-white/85">
+        -d &apos;{'{'}&quot;model&quot;:…{'}'}&apos;
+      </span>
       <span className="text-amber-300">x-phala-receipt-sig: 0x9c..</span>
       <span className="text-cyan-300">x-phala-compose-hash: 0xa1..</span>
     </div>
@@ -124,9 +163,16 @@ function PythonMockup() {
       <span className="text-violet-700">import</span>{' '}
       <span className="text-foreground">OpenAI</span>
       <span className="mt-1 text-muted-foreground">c = OpenAI(</span>
-      <span className="pl-2 text-muted-foreground">base_url=<span className="text-emerald-700">&quot;…redpill.ai/v1&quot;</span>,</span>
-      <span className="pl-2 text-muted-foreground">api_key=<span className="text-emerald-700">RP_KEY</span>)</span>
-      <span className="text-muted-foreground">r = c.chat.completions.create(…)</span>
+      <span className="pl-2 text-muted-foreground">
+        base_url=
+        <span className="text-emerald-700">&quot;…redpill.ai/v1&quot;</span>,
+      </span>
+      <span className="pl-2 text-muted-foreground">
+        api_key=<span className="text-emerald-700">RP_KEY</span>)
+      </span>
+      <span className="text-muted-foreground">
+        r = c.chat.completions.create(…)
+      </span>
     </div>
   )
 }
@@ -173,7 +219,11 @@ function UnifiedProofChip() {
 function PriceChip({
   usage,
 }: {
-  usage: { latestDate: string | null; latestTokens: number | null; modelCount: number }
+  usage: {
+    latestDate: string | null
+    latestTokens: number | null
+    modelCount: number
+  }
 }) {
   const tokens = formatCompactNumber(usage.latestTokens)
   return (
@@ -221,7 +271,7 @@ function MajorFeature({
 }) {
   return (
     <div>
-      <div className="border border-border bg-card p-5 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.14)]">
+      <div className="border border-border bg-card p-5 shadow-none">
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[26px] font-medium leading-tight text-foreground md:text-[30px]">
@@ -238,10 +288,13 @@ function TwoHopMockup() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between border-b border-border pb-2">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
+        <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
+          <RaTlsIcon size={14} />
           two-hop RA-TLS · X.509 with TDX-quote extension
         </p>
-        <p className="font-mono text-[10px] text-muted-foreground">tunneled · no plaintext intermediary</p>
+        <p className="font-mono text-[10px] text-muted-foreground">
+          tunneled · no plaintext intermediary
+        </p>
       </div>
       <div className="space-y-2 font-mono text-[11px]">
         <HopRow
@@ -269,7 +322,15 @@ function TwoHopMockup() {
   )
 }
 
-function HopRow({ label, cert, ext }: { label: string; cert: string; ext: string }) {
+function HopRow({
+  label,
+  cert,
+  ext,
+}: {
+  label: string
+  cert: string
+  ext: string
+}) {
   return (
     <div className="border-b border-border/60 pb-1.5 last:border-b-0">
       <p className="text-foreground">{label}</p>
@@ -285,7 +346,8 @@ function ReceiptMockup() {
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between border-b border-border pb-2">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-amber-700">
+        <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-amber-700">
+          <ComposeHashIcon size={14} />
           response · /v1/chat/completions
         </p>
         <span className="border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700">

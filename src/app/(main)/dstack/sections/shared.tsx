@@ -99,7 +99,9 @@ export function SectionHeader({
     <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
       <div>
         <p className="mb-4 text-[13px] text-muted-foreground">{eyebrow}</p>
-        <h2 className="dstack-section-title max-w-3xl text-foreground">{title}</h2>
+        <h2 className="dstack-section-title max-w-3xl text-foreground">
+          {title}
+        </h2>
       </div>
       <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
         {copy}

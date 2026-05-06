@@ -13,7 +13,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
   return (
     <section className="py-24 max-w-6xl mx-auto">
       <div className="container">
-        <div className="grid grid-cols-1 flex-col gap-10 rounded-lg border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
+        <div className="grid grid-cols-1 flex-col gap-10 rounded-[2px] border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
           <div>
             <h1 className="font-display mb-2 text-2xl font-semibold leading-none lg:text-3xl">
               Build apps that can prove where they ran.
@@ -47,7 +47,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
 
           <div className="flex flex-col gap-4">
             <a href={docsUrl} target="_blank" rel="noopener noreferrer">
-              <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-accent">
+              <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-muted">
                 <div className="flex items-start gap-2">
                   <File className="size-4" />
                   <div>
@@ -68,7 +68,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-accent">
+                <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-muted">
                   <div className="flex items-start gap-2">
                     <Book className="size-4" />
                     <div>

@@ -29,12 +29,9 @@ export const metadata: Metadata = {
 }
 
 const aiModelPageStyle = {
-  '--ai-model-heading':
-    '"ABCArizonaFlare", Georgia, "Times New Roman", Times, serif',
-  '--ai-model-body':
-    '"ABCDiatype", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif',
-  '--ai-model-mono':
-    '"SuisseIntlMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace',
+  '--ai-model-heading': 'var(--v3-heading)',
+  '--ai-model-body': 'var(--v3-body)',
+  '--ai-model-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 const PRIVATE_LLM_CURL =
@@ -43,30 +40,6 @@ const PRIVATE_LLM_CURL =
 function AiModelFontStyles() {
   return (
     <style>{`
-      @font-face {
-        font-family: 'ABCArizonaFlare';
-        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'ABCDiatype';
-        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'SuisseIntlMono';
-        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
       .ai-models-v3 {
         background: #f7f8f3;
         color: #111412;

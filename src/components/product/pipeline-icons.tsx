@@ -7,7 +7,10 @@ const S = { stroke: 'currentColor', strokeWidth: 1.5, fill: 'none' } as const
 export function VerifyShield() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" {...S}>
-      <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z" strokeLinejoin="round" />
+      <path
+        d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"
+        strokeLinejoin="round"
+      />
       <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -60,7 +63,11 @@ export function MultiOwner() {
       <rect x="3" y="3" width="8" height="8" />
       <rect x="13" y="3" width="8" height="8" />
       <rect x="3" y="13" width="8" height="8" />
-      <path d="M16 17l1.5 1.5L21 15" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M16 17l1.5 1.5L21 15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -153,7 +160,11 @@ export function BoundedOutbound() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" {...S}>
       <path d="M3 3h12v12H3z" strokeDasharray="2 2" />
-      <path d="M11 8h10M17 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M11 8h10M17 4l4 4-4 4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -184,7 +195,11 @@ export function ComputeArrow() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" {...S}>
       <rect x="14" y="8" width="7" height="8" />
-      <path d="M3 12h11M11 9l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M3 12h11M11 9l3 3-3 3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -192,7 +207,11 @@ export function ComputeArrow() {
 export function SignedAggregate() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" {...S}>
-      <path d="M4 19V13M9 19V9M14 19v-3" strokeLinecap="round" strokeWidth="2" />
+      <path
+        d="M4 19V13M9 19V9M14 19v-3"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
       <circle cx="19" cy="17" r="3" />
       <path d="M17.5 17l1 1 2-2" strokeLinecap="round" />
     </svg>

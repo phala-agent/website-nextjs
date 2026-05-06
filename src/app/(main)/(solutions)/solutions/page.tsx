@@ -1,4 +1,10 @@
-import { ArrowUpRight, Bot, Database, LockKeyhole, Network } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Bot,
+  Database,
+  Dna,
+  MessageSquareCode,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -11,7 +17,7 @@ const solutions = [
     label: 'Private AI inference',
     title: 'Serve prompts without exposing context.',
     body: 'OpenAI-compatible model calls, GPU TEE runtime, and signed receipts per response.',
-    icon: LockKeyhole,
+    icon: MessageSquareCode,
     proof: 'prompt privacy',
   },
   {
@@ -35,7 +41,7 @@ const solutions = [
     label: 'Private training',
     title: 'Train on sealed data with a regulator-readable manifest.',
     body: 'Fine-tune or co-train across silos with signed manifests and revocation.',
-    icon: Network,
+    icon: Dna,
     proof: 'sealed training',
   },
 ]
@@ -57,7 +63,7 @@ export default function SolutionsPage() {
               <div className="mb-6 font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
                 Solutions
               </div>
-              <h1 className="max-w-4xl text-balance font-serif text-5xl leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-4xl text-balance font-display text-5xl leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
                 Private AI patterns for real workloads.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -79,7 +85,7 @@ export default function SolutionsPage() {
                   <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-[#c5ff2e]">
                     {label}
                   </div>
-                  <div className="mt-4 font-serif text-5xl leading-none">
+                  <div className="mt-4 font-display text-5xl leading-none">
                     {value}
                   </div>
                 </div>

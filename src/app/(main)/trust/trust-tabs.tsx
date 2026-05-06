@@ -41,10 +41,17 @@ function ComplianceTab() {
 
       <div className="grid gap-px border border-border bg-border md:grid-cols-2">
         {complianceReports.map((report) => (
-          <div key={report.id} className="flex min-h-[420px] flex-col bg-card p-5">
+          <div
+            key={report.id}
+            className="flex min-h-[420px] flex-col bg-card p-5"
+          >
             <div className="flex min-h-40 items-center justify-center border border-border bg-[#f7f8f3] p-6">
               <Image
-                src={report.icon === 'hipaa' ? '/trust/hipaa.svg' : '/trust/soc2.png'}
+                src={
+                  report.icon === 'hipaa'
+                    ? '/trust/hipaa.svg'
+                    : '/trust/soc2.png'
+                }
                 alt={report.name}
                 width={140}
                 height={140}
@@ -54,9 +61,13 @@ function ComplianceTab() {
             <div className="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-[12px] text-muted-foreground">
-                  {report.complianceStatus === 'compliant' ? 'Compliant' : 'In progress'}
+                  {report.complianceStatus === 'compliant'
+                    ? 'Compliant'
+                    : 'In progress'}
                 </p>
-                <h3 className="mt-2 text-[26px] leading-tight">{report.name}</h3>
+                <h3 className="mt-2 text-[26px] leading-tight">
+                  {report.name}
+                </h3>
               </div>
               <CheckCircle2 className="mt-1 size-5 text-primary" />
             </div>
@@ -159,7 +170,11 @@ function ControlsTab() {
           <div className="grid grid-cols-2 gap-px border border-border bg-border">
             <button
               type="button"
-              onClick={() => setExpandedCategories(new Set(Object.keys(filteredControlsByCategory)))}
+              onClick={() =>
+                setExpandedCategories(
+                  new Set(Object.keys(filteredControlsByCategory)),
+                )
+              }
               className="h-11 bg-card px-3 text-[13px] hover:bg-muted"
             >
               Expand
@@ -236,10 +251,15 @@ function CategoryAccordion({
       {isExpanded ? (
         <div className="grid gap-px border-border border-t bg-border">
           {controls.map((control) => (
-            <div key={control.id} className="grid gap-3 bg-card p-4 sm:grid-cols-[116px_1fr]">
+            <div
+              key={control.id}
+              className="grid gap-3 bg-card p-4 sm:grid-cols-[116px_1fr]"
+            >
               <div className="flex items-center gap-2">
                 <ControlStatusMark status={control.status} />
-                <p className="font-mono text-[12px] text-foreground">{control.id}</p>
+                <p className="font-mono text-[12px] text-foreground">
+                  {control.id}
+                </p>
               </div>
               <div>
                 <p className="text-[15px] leading-tight">{control.name}</p>
@@ -268,7 +288,11 @@ function ControlStatusMark({ status }: { status: Control['status'] }) {
       )}
       title={status.replace('_', ' ')}
     >
-      {isImplemented ? <CheckCircle2 className="size-4" /> : <Clock className="size-4" />}
+      {isImplemented ? (
+        <CheckCircle2 className="size-4" />
+      ) : (
+        <Clock className="size-4" />
+      )}
     </span>
   )
 }
@@ -289,7 +313,10 @@ function SubprocessorsTab() {
             className="grid gap-4 bg-card p-5 md:grid-cols-[minmax(210px,.34fr)_minmax(260px,1fr)_120px_auto] md:items-center"
           >
             <div className="grid min-w-0 grid-cols-[44px_minmax(0,1fr)] items-center gap-3">
-              <SubprocessorLogo name={subprocessor.name} website={subprocessor.website} />
+              <SubprocessorLogo
+                name={subprocessor.name}
+                website={subprocessor.website}
+              />
               <p className="min-w-0 whitespace-nowrap text-[17px] leading-tight">
                 {subprocessor.name}
               </p>
@@ -317,11 +344,13 @@ function SubprocessorsTab() {
 
         <div className="bg-[#101310] p-6 text-white md:p-8">
           <FileText className="size-6 text-primary" />
-          <h3 className="mt-4 text-[28px] leading-tight">Data Processing Agreement</h3>
+          <h3 className="mt-4 text-[28px] leading-tight">
+            Data Processing Agreement
+          </h3>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/66">
-            Subprocessor agreements impose data protection obligations similar to
-            the main DPA. Customers are notified of additions or replacements and
-            Phala remains liable under the DPA terms.
+            Subprocessor agreements impose data protection obligations similar
+            to the main DPA. Customers are notified of additions or replacements
+            and Phala remains liable under the DPA terms.
           </p>
           <a
             href="https://phala.com/data-processing-agreement"
@@ -338,7 +367,13 @@ function SubprocessorsTab() {
   )
 }
 
-function SubprocessorLogo({ name, website }: { name: string; website?: string }) {
+function SubprocessorLogo({
+  name,
+  website,
+}: {
+  name: string
+  website?: string
+}) {
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -390,7 +425,9 @@ function SectionIntro({
   return (
     <div>
       <p className="exa-kicker font-mono">{label}</p>
-      <h2 className="exa-section-title mt-4 max-w-[340px] sm:max-w-[520px]">{title}</h2>
+      <h2 className="exa-section-title mt-4 max-w-[340px] sm:max-w-[520px]">
+        {title}
+      </h2>
       <p className="mt-5 max-w-[340px] text-[16px] leading-7 text-muted-foreground sm:max-w-[520px]">
         {copy}
       </p>

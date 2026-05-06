@@ -13,10 +13,31 @@ const DATA_COMMAND =
 
 // % positions (centers), used by both HTML cards and SVG line endpoints.
 const SILOS = [
-  { id: 'A', label: 'Hospital A', loc: 'EU-West', records: '820k EHR', x: 12, y: 18 },
-  { id: 'B', label: 'Hospital B', loc: 'EU-North', records: '410k imaging', x: 12, y: 38 },
+  {
+    id: 'A',
+    label: 'Hospital A',
+    loc: 'EU-West',
+    records: '820k EHR',
+    x: 12,
+    y: 18,
+  },
+  {
+    id: 'B',
+    label: 'Hospital B',
+    loc: 'EU-North',
+    records: '410k imaging',
+    x: 12,
+    y: 38,
+  },
   { id: 'C', label: 'Bank C', loc: 'US-East', records: '12M tx', x: 12, y: 58 },
-  { id: 'D', label: 'Research D', loc: 'APAC', records: '56k samples', x: 12, y: 78 },
+  {
+    id: 'D',
+    label: 'Research D',
+    loc: 'APAC',
+    records: '56k samples',
+    x: 12,
+    y: 78,
+  },
   { id: 'E', label: 'Lab E', loc: 'CH', records: '230k assays', x: 32, y: 90 },
 ] as const
 
@@ -27,7 +48,7 @@ const RECEIPT = { x: 86, y: 70 }
 
 function TopologyCanvas() {
   return (
-    <div className="relative isolate overflow-hidden border border-border bg-[#f7f8f3] shadow-[0_10px_28px_-12px_rgba(0,0,0,0.14)]">
+    <div className="relative isolate overflow-hidden border border-border bg-[#f7f8f3] shadow-none">
       {/* Header strip */}
       <div className="relative z-30 flex items-center justify-between border-b border-border/60 bg-white/60 px-4 py-2.5">
         <p className="font-mono text-[10px] uppercase tracking-wider text-cyan-700">
@@ -86,7 +107,11 @@ function TopologyCanvas() {
               fill="rgb(197,255,46)"
               vectorEffect="non-scaling-stroke"
             >
-              <animateMotion dur="3.5s" repeatCount="indefinite" begin={`${i * 0.6}s`}>
+              <animateMotion
+                dur="3.5s"
+                repeatCount="indefinite"
+                begin={`${i * 0.6}s`}
+              >
                 <mpath href={`#travel-${s.id}`} />
               </animateMotion>
             </circle>
@@ -114,7 +139,11 @@ function TopologyCanvas() {
             strokeWidth="1.6"
             vectorEffect="non-scaling-stroke"
           />
-          <circle r="1.3" fill="rgb(245,158,11)" vectorEffect="non-scaling-stroke">
+          <circle
+            r="1.3"
+            fill="rgb(245,158,11)"
+            vectorEffect="non-scaling-stroke"
+          >
             <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.4s">
               <mpath href="#agg-out" />
             </animateMotion>
@@ -137,7 +166,7 @@ function TopologyCanvas() {
         {SILOS.map((s) => (
           <div
             key={`silo-${s.id}`}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-cyan-500/60 bg-card px-2.5 py-1.5 shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]"
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-cyan-500/60 bg-card px-2.5 py-1.5 shadow-none"
             style={{ left: `${s.x}%`, top: `${s.y}%`, minWidth: '128px' }}
           >
             <p className="font-mono text-[9px] uppercase tracking-wider text-cyan-700">
@@ -154,7 +183,7 @@ function TopologyCanvas() {
 
         {/* Center: Analysis CVM card with telemetry */}
         <div
-          className="absolute z-20 -translate-x-1/2 -translate-y-1/2 border border-primary/60 bg-[#090b0a] text-white px-3 py-3 shadow-[0_22px_40px_-18px_rgba(0,0,0,0.55)]"
+          className="absolute z-20 -translate-x-1/2 -translate-y-1/2 border border-primary/60 bg-[#090b0a] text-white px-3 py-3 shadow-none"
           style={{ left: `${CVM.x}%`, top: `${CVM.y}%`, minWidth: '170px' }}
         >
           <div className="flex items-center justify-between gap-3">
@@ -180,7 +209,10 @@ function TopologyCanvas() {
                   {m.k}
                 </p>
                 <div className="mt-1 h-[3px] bg-white/10">
-                  <div className="h-full bg-primary" style={{ width: `${m.v}%` }} />
+                  <div
+                    className="h-full bg-primary"
+                    style={{ width: `${m.v}%` }}
+                  />
                 </div>
               </div>
             ))}
@@ -189,7 +221,7 @@ function TopologyCanvas() {
 
         {/* Multi-sig owner card — connected to CVM via vertical line */}
         <div
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-amber-500/40 bg-card px-2.5 py-1.5 shadow-[0_6px_16px_-12px_rgba(0,0,0,0.2)]"
+          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-amber-500/40 bg-card px-2.5 py-1.5 shadow-none"
           style={{ left: `${MULTI.x}%`, top: `${MULTI.y}%`, minWidth: '180px' }}
         >
           <p className="font-mono text-[9px] uppercase tracking-wider text-amber-700">
@@ -202,7 +234,7 @@ function TopologyCanvas() {
 
         {/* Output: signed aggregate */}
         <div
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-amber-500/60 bg-card px-2.5 py-1.5 shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]"
+          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-amber-500/60 bg-card px-2.5 py-1.5 shadow-none"
           style={{ left: `${OUT.x}%`, top: `${OUT.y}%`, minWidth: '160px' }}
         >
           <p className="font-mono text-[9px] uppercase tracking-wider text-amber-700">
@@ -219,7 +251,11 @@ function TopologyCanvas() {
         {/* Receipt — connected to output via vertical line */}
         <div
           className="absolute z-10 -translate-x-1/2 -translate-y-1/2 border border-border bg-card px-2.5 py-1.5"
-          style={{ left: `${RECEIPT.x}%`, top: `${RECEIPT.y}%`, minWidth: '170px' }}
+          style={{
+            left: `${RECEIPT.x}%`,
+            top: `${RECEIPT.y}%`,
+            minWidth: '170px',
+          }}
         >
           <p className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
             receipt
@@ -263,7 +299,10 @@ export function DataHero() {
               leaves the CVM, signed.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton command={DATA_COMMAND} label="phala data run" />
+              <InlineCommandButton
+                command={DATA_COMMAND}
+                label="phala data run"
+              />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"

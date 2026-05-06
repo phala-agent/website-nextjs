@@ -77,7 +77,7 @@ export default function PrivateAIDataPage() {
       <DataProof />
 
       {/* 6. Other AI solutions cross-link */}
-      <ForEnterprises compact />
+      <ForEnterprises compact excludeHref="/solutions/private-ai-data" />
 
       {/* 7. Developer CTA */}
       <FinalCta

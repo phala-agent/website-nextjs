@@ -28,14 +28,14 @@ function PostNavigation({
       {beforePages.length > 0 ? (
         <Link
           href={`${basePath}/${beforePages[0].slug}`}
-          className="space-y-4 bg-background p-5 transition hover:bg-[#c5ff2e]"
+          className="space-y-4 bg-background p-5 transition hover:bg-[#c5ff2e] md:p-6"
         >
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <ArrowLeft size={16} />
             <span>Previous</span>
           </div>
 
-          <div className="line-clamp-2 text-xl leading-tight">
+          <div className="line-clamp-2 font-[var(--exa-ui)] text-[18px] leading-[1.35]">
             {beforePages[0].title}
           </div>
         </Link>
@@ -46,14 +46,14 @@ function PostNavigation({
       {nextPages.length > 0 ? (
         <Link
           href={`${basePath}/${nextPages[0].slug}`}
-          className="space-y-4 bg-background p-5 text-right transition hover:bg-[#c5ff2e]"
+          className="space-y-4 bg-background p-5 text-right transition hover:bg-[#c5ff2e] md:p-6"
         >
           <div className="flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <span>Next</span>
             <ArrowRight size={16} />
           </div>
 
-          <div className="line-clamp-2 text-xl leading-tight">
+          <div className="line-clamp-2 font-[var(--exa-ui)] text-[18px] leading-[1.35]">
             {nextPages[0].title}
           </div>
         </Link>

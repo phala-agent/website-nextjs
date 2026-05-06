@@ -19,7 +19,7 @@ const INFER_LABEL = 'curl …/v1/chat/completions'
 
 function HeroVisual() {
   return (
-    <div className="relative w-full max-w-[440px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-[0_22px_40px_-18px_rgba(0,0,0,0.18)]">
+    <div className="relative w-full max-w-[440px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
       {/* Browser chrome — fixed-height bar above a 4:3 lottie pane so the
           card's aspect matches the lottie itself, not chrome+lottie. */}
       <div className="flex h-9 items-center justify-between border-black/10 border-b bg-white/70 px-4">
@@ -56,7 +56,10 @@ export function InferenceHero() {
               OpenAI-compatible. Signed receipts. By construction, no logs.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton command={INFER_COMMAND} label={INFER_LABEL} />
+              <InlineCommandButton
+                command={INFER_COMMAND}
+                label={INFER_LABEL}
+              />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"

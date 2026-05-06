@@ -37,7 +37,7 @@ function ChipTrustChain({ className = '' }: { className?: string }) {
           key={src}
           src={src}
           alt=""
-          className="chip-chain-node absolute left-0 top-0 w-28 drop-shadow-[0_18px_22px_rgba(0,0,0,.24)]"
+          className="chip-chain-node absolute left-0 top-0 w-28 drop-shadow-none"
           style={
             {
               '--i': index,
@@ -54,7 +54,7 @@ function ArchitectureTrustVisual() {
   return (
     <div className="relative overflow-hidden border border-border bg-[#f7f8f3] p-3 md:p-4">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,12,8,.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,12,8,.05)_1px,transparent_1px)] bg-[size:42px_42px]" />
-      <div className="absolute inset-x-6 top-12 h-px bg-primary/70 shadow-[0_0_24px_rgba(197,255,46,.8)]" />
+      <div className="absolute inset-x-6 top-12 h-px bg-primary/70 shadow-none" />
       <div className="relative z-10 aspect-[1.8/1] min-h-[320px] overflow-hidden bg-[#e9f4c8] md:min-h-0">
         <FastLottie
           animationData={cvmArchitectureAnimation}
@@ -94,12 +94,19 @@ function HardwareProofRailBlock() {
               logo: '/home/logo.svg',
             },
           ].map((item) => (
-            <div key={item.name} className="grid grid-cols-[44px_1fr] gap-3 bg-[#090b0a] p-4">
+            <div
+              key={item.name}
+              className="grid grid-cols-[44px_1fr] gap-3 bg-[#090b0a] p-4"
+            >
               <span className="flex size-11 items-center justify-center overflow-hidden bg-white">
                 <img
                   src={item.logo}
                   alt=""
-                  className={item.logo === '/home/logo.svg' ? 'h-7 w-[78px] max-w-none object-left' : 'max-h-6 max-w-8 object-contain'}
+                  className={
+                    item.logo === '/home/logo.svg'
+                      ? 'h-7 w-[78px] max-w-none object-left'
+                      : 'max-h-6 max-w-8 object-contain'
+                  }
                 />
               </span>
               <span>
@@ -125,18 +132,18 @@ export function MultiTEESection() {
 
           <div className="flex min-h-full flex-col justify-between border border-border bg-[#f7f8f3] p-5 md:p-8">
             <div>
-            <p className="cvm-kicker mb-5 flex items-center gap-2">
-              <Cpu className="size-4" />
-              Secure hardware paths
-            </p>
-            <h2 className="cvm-section-title max-w-xl text-foreground">
-              One runtime for CPU and GPU TEEs.
-            </h2>
-            <p className="mt-6 max-w-xl text-muted-foreground text-base leading-7">
-              Use the same Docker deployment path for agent services, private
-              APIs, inference workers, and GPU jobs. Phala handles the secure
-              hardware layer and exposes proof for verification.
-            </p>
+              <p className="cvm-kicker mb-5 flex items-center gap-2">
+                <Cpu className="size-4" />
+                Secure hardware paths
+              </p>
+              <h2 className="cvm-section-title max-w-xl text-foreground">
+                One runtime for CPU and GPU TEEs.
+              </h2>
+              <p className="mt-6 max-w-xl text-muted-foreground text-base leading-7">
+                Use the same Docker deployment path for agent services, private
+                APIs, inference workers, and GPU jobs. Phala handles the secure
+                hardware layer and exposes proof for verification.
+              </p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CopyCommandButton

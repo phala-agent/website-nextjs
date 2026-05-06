@@ -44,15 +44,17 @@ export default function TrustPage() {
                   Trust artifacts
                 </p>
                 <div className="mt-4 grid gap-px border border-border bg-border">
-                  {['SOC 2 Type I report', 'HIPAA controls', 'Subprocessor register'].map(
-                    (item) => (
-                      <div key={item} className="bg-[#f7f8f3] px-4 py-3">
-                        <p className="font-mono text-[13px] text-foreground">
-                          {item}
-                        </p>
-                      </div>
-                    ),
-                  )}
+                  {[
+                    'SOC 2 Type I report',
+                    'HIPAA controls',
+                    'Subprocessor register',
+                  ].map((item) => (
+                    <div key={item} className="bg-[#f7f8f3] px-4 py-3">
+                      <p className="font-mono text-[13px] text-foreground">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

@@ -8,9 +8,7 @@ export function FAQSection() {
       <div className="container mx-auto">
         <div className="max-w-3xl">
           <p className="cvm-kicker mb-5">FAQ</p>
-          <h2 className="cvm-section-title mt-4">
-            Common questions
-          </h2>
+          <h2 className="cvm-section-title mt-4">Common questions</h2>
           <p className="mt-4 text-lg leading-7 text-muted-foreground">
             Everything you need to know about Confidential VM
           </p>
@@ -25,9 +23,7 @@ export function FAQSection() {
                 {index + 1}
               </span>
               <div>
-                <h3 className="text-lg leading-7">
-                  {faq.question}
-                </h3>
+                <h3 className="text-lg leading-7">{faq.question}</h3>
                 <p className="text-muted-foreground text-base leading-6">
                   {faq.answer}
                 </p>

@@ -80,10 +80,7 @@ export default function SuccessStoriesSection() {
       <div className="hidden xl:block w-full">
         <div className="grid grid-cols-4 gap-5 container">
           {successStories.map((story) => (
-            <SuccessStoryCard
-              key={story.id}
-              story={story}
-            />
+            <SuccessStoryCard key={story.id} story={story} />
           ))}
         </div>
       </div>
@@ -103,9 +100,7 @@ export default function SuccessStoriesSection() {
           <CarouselContent className="ml-0 mr-4">
             {successStories.map((story) => (
               <CarouselItem key={story.id} className="max-w-[309px]">
-                <SuccessStoryCard
-                  story={story}
-                />
+                <SuccessStoryCard story={story} />
               </CarouselItem>
             ))}
           </CarouselContent>

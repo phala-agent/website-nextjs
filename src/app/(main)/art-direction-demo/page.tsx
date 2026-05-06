@@ -1,4 +1,7 @@
-import LandingPageContent, { dynamic, metadata } from '../(home)/sections/content'
+import LandingPageContent, {
+  dynamic,
+  metadata,
+} from '../(home)/sections/content'
 
 export { dynamic, metadata }
 

@@ -15,13 +15,17 @@ export function HeroSection(_: DstackClientProps) {
               Own your confidential cloud.
             </h1>
             <p className="mt-6 max-w-lg text-[20px] leading-[1.18] text-foreground sm:text-[23px]">
-              Open-source TEE infrastructure for apps, agents, and private AI without cryptography overhead.
+              Open-source TEE infrastructure for apps, agents, and private AI
+              without cryptography overhead.
             </p>
             <div className="mt-7 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-5">
               <LogoTile label="Linux Foundation" />
               <LogoTile label="dstack" src="/dstack/logo.svg" wide />
               <LogoTile label="Phala" src="/home/logo.svg" wide />
-              <LogoTile label="Google" src="/confidential-ai-models/google.svg" />
+              <LogoTile
+                label="Google"
+                src="/confidential-ai-models/google.svg"
+              />
               <LogoTile label="AWS" src="/aws-emblem.png" />
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

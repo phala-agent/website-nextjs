@@ -1,9 +1,23 @@
 'use client'
 
+import { ShieldCheck } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
+import { CvmIcon } from '@/components/icons/cvm'
+import { GpuTeeIcon } from '@/components/icons/gpu-tee'
 import { gpuSkus } from './data'
 import { ChipImage, GpuContainer, GpuSection } from './shared'
+
+// Icons for the marketplace mockup's verified-pills block — matches the
+// proof-path concepts (CVM runtime / GPU CC / Dual attestation).
+const VERIFIED_PILL_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
+  'CVM runtime': CvmIcon,
+  'GPU CC mode': GpuTeeIcon,
+  'Dual attestation': ShieldCheck,
+}
 
 type GpuSku = (typeof gpuSkus)[number]
 type GpuSkuId = GpuSku['id']
@@ -66,20 +80,30 @@ export function GpuComparisonSection() {
   return (
     <GpuSection className="bg-white py-12 md:py-14">
       <GpuContainer>
-        <ComparisonLayout skuIds={['h100', 'h200', 'b300']} copyKey="marketplace" />
+        <ComparisonLayout
+          skuIds={['h100', 'h200', 'b300']}
+          copyKey="marketplace"
+        />
         <MarketplaceGpuMockup />
       </GpuContainer>
     </GpuSection>
   )
 }
 
-export function SkuPerformanceComparisonSection({ skuId }: { skuId: GpuSkuId }) {
+export function SkuPerformanceComparisonSection({
+  skuId,
+}: {
+  skuId: GpuSkuId
+}) {
   const isB300 = skuId === 'b300'
 
   return (
     <GpuSection className="bg-white py-12 md:py-14">
       <GpuContainer>
-        <ComparisonLayout skuIds={isB300 ? ['h200', 'b300'] : ['h100', 'h200']} copyKey={isB300 ? 'h200b300' : 'h100h200'} />
+        <ComparisonLayout
+          skuIds={isB300 ? ['h200', 'b300'] : ['h100', 'h200']}
+          copyKey={isB300 ? 'h200b300' : 'h100h200'}
+        />
       </GpuContainer>
     </GpuSection>
   )
@@ -102,15 +126,21 @@ function ComparisonLayout({
         <h2 className="gpu-display mt-4 max-w-[720px] text-balance text-[36px] leading-[.98] text-[#13263a] sm:text-[48px]">
           {copy.title}
         </h2>
-        <p className="mt-6 max-w-[680px] text-[20px] leading-[1.25] text-[#1c2f43]">{copy.intro}</p>
-        <p className="mt-5 max-w-[680px] text-[18px] leading-[1.32] text-[#1c2f43]">{copy.second}</p>
+        <p className="mt-6 max-w-[680px] text-[20px] leading-[1.25] text-[#1c2f43]">
+          {copy.intro}
+        </p>
+        <p className="mt-5 max-w-[680px] text-[18px] leading-[1.32] text-[#1c2f43]">
+          {copy.second}
+        </p>
       </div>
     </div>
   )
 }
 
 function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
-  const skus = skuIds.map((id) => gpuSkus.find((sku) => sku.id === id)).filter(Boolean) as GpuSku[]
+  const skus = skuIds
+    .map((id) => gpuSkus.find((sku) => sku.id === id))
+    .filter(Boolean) as GpuSku[]
   const cardRef = useRef<HTMLDivElement>(null)
   const [animationRun, setAnimationRun] = useState(0)
 
@@ -132,7 +162,10 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
   }, [])
 
   return (
-    <div ref={cardRef} className="border border-[#dde3e8] bg-white p-6 shadow-[0_18px_50px_rgba(15,33,55,.08)] md:p-7">
+    <div
+      ref={cardRef}
+      className="border border-[#dde3e8] bg-white p-6 shadow-none md:p-7"
+    >
       <style>{`
         @keyframes gpuMetricGrow {
           from { transform: scaleY(0); }
@@ -146,39 +179,74 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
         }
       `}</style>
       <div className="flex items-start justify-between gap-6">
-        <h3 className="gpu-display max-w-md text-[22px] leading-tight text-[#13263a]">Performance metrics for private AI GPU planning</h3>
+        <h3 className="gpu-display max-w-md text-[22px] leading-tight text-[#13263a]">
+          Performance metrics for private AI GPU planning
+        </h3>
         <div className="hidden gap-3 sm:flex">
           {skus.map((sku) => (
-            <div key={sku.id} className="flex items-center gap-2 font-mono text-[12px] text-[#607080]">
-              <span className="size-3" style={{ backgroundColor: skuColor[sku.id] }} />
+            <div
+              key={sku.id}
+              className="flex items-center gap-2 font-mono text-[12px] text-[#607080]"
+            >
+              <span
+                className="size-3"
+                style={{ backgroundColor: skuColor[sku.id] }}
+              />
               {sku.shortName}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-6 grid min-h-[330px] gap-6 border-[#d5dce2] border-y py-6" style={{ gridTemplateColumns: `repeat(${metricRows.length}, minmax(0, 1fr))` }}>
+      <div
+        className="mt-6 grid min-h-[330px] gap-6 border-[#d5dce2] border-y py-6"
+        style={{
+          gridTemplateColumns: `repeat(${metricRows.length}, minmax(0, 1fr))`,
+        }}
+      >
         {metricRows.map((metric) => {
           const max = Math.max(...skus.map((sku) => metric.values[sku.id]))
 
           return (
-            <div key={metric.label} className="flex min-h-[305px] flex-col justify-between">
+            <div
+              key={metric.label}
+              className="flex min-h-[305px] flex-col justify-between"
+            >
               <div>
-                <p className="text-center font-mono text-[12px] text-[#607080]">{metric.caption}</p>
-                <div className="mt-4 grid h-[224px] items-end gap-2 border-[#d5dce2] border-b" style={{ gridTemplateColumns: `repeat(${skus.length}, minmax(0, 1fr))` }}>
+                <p className="text-center font-mono text-[12px] text-[#607080]">
+                  {metric.caption}
+                </p>
+                <div
+                  className="mt-4 grid h-[224px] items-end gap-2 border-[#d5dce2] border-b"
+                  style={{
+                    gridTemplateColumns: `repeat(${skus.length}, minmax(0, 1fr))`,
+                  }}
+                >
                   {skus.map((sku, index) => {
                     const value = metric.values[sku.id]
                     const height = Math.max(48, (value / max) * 198)
                     const isB300 = sku.id === 'b300'
 
                     return (
-                      <div key={`${metric.label}-${sku.id}`} className="flex h-full flex-col items-center justify-end">
+                      <div
+                        key={`${metric.label}-${sku.id}`}
+                        className="flex h-full flex-col items-center justify-end"
+                      >
                         <p className="mb-2 whitespace-nowrap font-mono text-[18px] text-[#13263a]">
-                          <AnimatedMetricValue animationRun={animationRun} value={value} format={metric.format} delay={index * 120} />
+                          <AnimatedMetricValue
+                            animationRun={animationRun}
+                            value={value}
+                            format={metric.format}
+                            delay={index * 120}
+                          />
                         </p>
                         <div
                           key={`${metric.label}-${sku.id}-${animationRun}`}
-                          className={isB300 ? 'gpu-metric-bar flex items-end justify-center border border-[#c5ff2e] pb-3' : 'gpu-metric-bar flex items-end justify-center pb-3'}
+                          className={
+                            isB300
+                              ? 'gpu-metric-bar flex items-end justify-center border border-[#c5ff2e] pb-3'
+                              : 'gpu-metric-bar flex items-end justify-center pb-3'
+                          }
                           data-active={animationRun > 0}
                           style={
                             {
@@ -191,14 +259,24 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
                             } as CSSProperties
                           }
                         >
-                          <span className={sku.id === 'h100' ? 'font-mono text-[12px] text-[#13263a]' : 'font-mono text-[12px] text-white'}>{sku.shortName}</span>
+                          <span
+                            className={
+                              sku.id === 'h100'
+                                ? 'font-mono text-[12px] text-[#13263a]'
+                                : 'font-mono text-[12px] text-white'
+                            }
+                          >
+                            {sku.shortName}
+                          </span>
                         </div>
                       </div>
                     )
                   })}
                 </div>
               </div>
-              <p className="mt-3 text-center text-[15px] leading-tight text-[#607080]">{metric.label}</p>
+              <p className="mt-3 text-center text-[15px] leading-tight text-[#607080]">
+                {metric.label}
+              </p>
             </div>
           )
         })}
@@ -206,11 +284,22 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {skus.map((sku) => (
-          <div key={sku.id} className="flex items-center gap-3 border border-[#e2e5e7] bg-[#f8faf7] p-3">
-            <ChipImage src={sku.chip} alt={`${sku.name} chip`} className="w-12" />
+          <div
+            key={sku.id}
+            className="flex items-center gap-3 border border-[#e2e5e7] bg-[#f8faf7] p-3"
+          >
+            <ChipImage
+              src={sku.chip}
+              alt={`${sku.name} chip`}
+              className="w-12"
+            />
             <div>
-              <p className="text-[16px] leading-tight text-[#13263a]">{sku.name}</p>
-              <p className="mt-1 font-mono text-[12px] text-[#607080]">{sku.memory}</p>
+              <p className="text-[16px] leading-tight text-[#13263a]">
+                {sku.name}
+              </p>
+              <p className="mt-1 font-mono text-[12px] text-[#607080]">
+                {sku.memory}
+              </p>
             </div>
           </div>
         ))}
@@ -224,44 +313,75 @@ function MarketplaceGpuMockup() {
     <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[.62fr_1.38fr]">
       <div className="bg-[#f0f1ec] p-6 md:p-8">
         <p className="gpu-label text-[#686b63]">GPU cloud mockup</p>
-        <h3 className="gpu-section-title mt-4 max-w-lg text-[#202320]">Capacity lanes with proof state.</h3>
+        <h3 className="gpu-section-title mt-4 max-w-lg text-[#202320]">
+          Capacity lanes with proof state.
+        </h3>
         <p className="mt-5 max-w-lg text-[17px] leading-7 text-[#5c6059]">
-          The marketplace view should make the buying motion obvious: trial, reserve, then scale into a dedicated cluster with TEE readiness attached.
+          The marketplace view should make the buying motion obvious: trial,
+          reserve, then scale into a dedicated cluster with TEE readiness
+          attached.
         </p>
       </div>
 
       <div className="gpu-grid bg-[#eef5ff] p-5 md:p-6">
         <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc]">
           {gpuSkus.map((sku, index) => (
-            <div key={sku.id} className="grid grid-cols-[72px_1fr_auto] items-center gap-4 bg-white p-4">
-              <ChipImage src={sku.chip} alt={`${sku.name} chip`} className="w-14" />
+            <div
+              key={sku.id}
+              className="grid grid-cols-[72px_1fr_auto] items-center gap-4 bg-white p-4"
+            >
+              <ChipImage
+                src={sku.chip}
+                alt={`${sku.name} chip`}
+                className="w-14"
+              />
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-[22px] leading-tight text-[#202320]">{sku.shortName}</p>
-                  <span className="font-mono text-[12px] text-[#686b63]">{sku.memory}</span>
+                  <p className="text-[22px] leading-tight text-[#202320]">
+                    {sku.shortName}
+                  </p>
+                  <span className="font-mono text-[12px] text-[#686b63]">
+                    {sku.memory}
+                  </span>
                 </div>
                 <div className="mt-3 h-2 bg-[#e5e4dc]">
                   <div
-                    className={sku.id === 'b300' ? 'h-full bg-[#070908]' : 'h-full bg-[#c5ff2e]'}
-                    style={{ width: `${index === 0 ? 42 : index === 1 ? 66 : 92}%` }}
+                    className={
+                      sku.id === 'b300'
+                        ? 'h-full bg-[#070908]'
+                        : 'h-full bg-[#c5ff2e]'
+                    }
+                    style={{
+                      width: `${index === 0 ? 42 : index === 1 ? 66 : 92}%`,
+                    }}
                   />
                 </div>
               </div>
               <div className="hidden min-w-28 border border-[#d8d6cc] bg-[#fbfcf8] p-3 text-right sm:block">
                 <p className="font-mono text-[11px] text-[#686b63]">from</p>
-                <p className="text-[18px] leading-tight text-[#202320]">{sku.onDemand}/hr</p>
+                <p className="text-[18px] leading-tight text-[#202320]">
+                  {sku.onDemand}/hr
+                </p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-5 grid gap-px bg-[#d8d6cc] sm:grid-cols-3">
-          {['CVM runtime', 'GPU CC mode', 'Dual attestation'].map((item) => (
-            <div key={item} className="bg-[#101310] p-4 text-white">
-              <p className="font-mono text-[12px] text-[#c5ff2e]">verified</p>
-              <p className="mt-2 text-[17px] leading-tight">{item}</p>
-            </div>
-          ))}
+          {['CVM runtime', 'GPU CC mode', 'Dual attestation'].map((item) => {
+            const Icon = VERIFIED_PILL_ICONS[item]
+            return (
+              <div key={item} className="bg-[#101310] p-4 text-white">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[12px] text-[#c5ff2e]">
+                    verified
+                  </p>
+                  {Icon && <Icon className="size-5 text-white/55" />}
+                </div>
+                <p className="mt-2 text-[17px] leading-tight">{item}</p>
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>
@@ -287,7 +407,10 @@ function AnimatedMetricValue({
       return
     }
 
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       setDisplayValue(value)
       return
     }
@@ -318,7 +441,8 @@ function AnimatedMetricValue({
     }
   }, [animationRun, delay, value])
 
-  const rounded = value % 1 === 0 ? Math.round(displayValue) : Number(displayValue.toFixed(2))
+  const rounded =
+    value % 1 === 0 ? Math.round(displayValue) : Number(displayValue.toFixed(2))
 
   return <>{format(rounded)}</>
 }

@@ -98,7 +98,7 @@ export default async function LearnArticlePage({ params }: Props) {
       />
 
       <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-        <div className="mx-auto max-w-[1220px]">
+        <div className="mx-auto max-w-[960px]">
           <Suspense fallback={<PostNavigationSkeleton />}>
             <PostNavigation navigation={navigation} basePath="/learn" />
           </Suspense>
@@ -106,7 +106,7 @@ export default async function LearnArticlePage({ params }: Props) {
       </section>
 
       <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-        <div className="mx-auto grid max-w-[1220px] grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
+        <div className="mx-auto grid max-w-[960px] grid-cols-1 gap-6 md:grid-cols-2">
           <Suspense fallback={<PostsSectionSkeleton title="Recent Articles" />}>
             <PostSuggestions
               pages={recentPages}

@@ -148,7 +148,7 @@ const BOXES: BoxSpec[] = (() => {
 
 function BrainAssembly() {
   return (
-    <div className="relative w-full max-w-[600px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-[0_22px_40px_-18px_rgba(0,0,0,0.18)]">
+    <div className="relative w-full max-w-[600px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
       {/* Header bar */}
       <div className="flex h-9 items-center justify-between border-black/10 border-b bg-white/70 px-4">
         <div className="flex items-center gap-2">
@@ -171,10 +171,12 @@ function BrainAssembly() {
         {/* Coordinate stage that matches CANVAS_W × CANVAS_H */}
         <div
           className="absolute inset-0"
-          style={{
-            // Use viewport-relative scaling so px coords map cleanly
-            // (the canvas already enforces aspect ratio).
-          }}
+          style={
+            {
+              // Use viewport-relative scaling so px coords map cleanly
+              // (the canvas already enforces aspect ratio).
+            }
+          }
         >
           {BOXES.map((b, i) => {
             // Stagger each box's start so the matrix dissolves in a wave
@@ -207,7 +209,10 @@ function BrainAssembly() {
         <PartyChip i={1} className="absolute left-1/2 top-2 -translate-x-1/2" />
         <PartyChip i={2} className="absolute right-2 top-2" />
         <PartyChip i={3} className="absolute left-2 bottom-2" />
-        <PartyChip i={4} className="absolute left-1/2 bottom-2 -translate-x-1/2" />
+        <PartyChip
+          i={4}
+          className="absolute left-1/2 bottom-2 -translate-x-1/2"
+        />
         <PartyChip i={5} className="absolute right-2 bottom-2" />
       </div>
 
@@ -219,7 +224,9 @@ function BrainAssembly() {
         <div className="border-r border-border/60 px-3 py-2 text-center text-cyan-700">
           attested merge
         </div>
-        <div className="px-3 py-2 text-right text-amber-700">1 signed model</div>
+        <div className="px-3 py-2 text-right text-amber-700">
+          1 signed model
+        </div>
       </div>
 
       <style jsx>{`
@@ -255,22 +262,13 @@ function BrainAssembly() {
   )
 }
 
-function PartyChip({
-  i,
-  className = '',
-}: {
-  i: number
-  className?: string
-}) {
+function PartyChip({ i, className = '' }: { i: number; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 border bg-white/85 backdrop-blur-[2px] px-1.5 py-0.5 font-mono text-[9px] ${className}`}
+      className={`inline-flex items-center gap-1.5 border bg-white/85  px-1.5 py-0.5 font-mono text-[9px] ${className}`}
       style={{ borderColor: `${COLORS[i]}80` }}
     >
-      <span
-        className="inline-block size-2"
-        style={{ background: COLORS[i] }}
-      />
+      <span className="inline-block size-2" style={{ background: COLORS[i] }} />
       <span className="text-foreground">{PARTY_LABELS[i]}</span>
     </span>
   )
@@ -291,7 +289,10 @@ export function PrivateTrainingHero() {
               sealed end-to-end. Signed manifest out, no logs by construction.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton command={TRAIN_COMMAND} label={TRAIN_LABEL} />
+              <InlineCommandButton
+                command={TRAIN_COMMAND}
+                label={TRAIN_LABEL}
+              />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"

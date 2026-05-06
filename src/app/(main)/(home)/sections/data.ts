@@ -1,29 +1,23 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import { Geist_Mono } from 'next/font/google'
 
 import { partnersData } from '@/app/(main)/partnerships/partners-data'
 import type { Model } from '@/lib/ai-models'
 
 export const metadata: Metadata = {
   title: 'Phala Landing Demo',
-  description: 'Phala landing page prototype using Phala color and Exa-inspired structure.',
+  description:
+    'Phala landing page prototype using Phala color and Exa-inspired structure.',
 }
 
 export const dynamic = 'force-dynamic'
 
-export const demoMono = Geist_Mono({
-  display: 'swap',
-  subsets: ['latin'],
-  variable: '--demo-mono-next',
-})
-
 export const typeVars = {
   fontFamily: 'var(--demo-body)',
-  '--demo-heading': '"ABCArizonaFlare", Georgia, serif',
-  '--demo-body': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--demo-ui': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--demo-mono': '"SuisseIntlMono", var(--demo-mono-next), "SFMono-Regular", Consolas, monospace',
+  '--demo-heading': 'var(--v3-heading)',
+  '--demo-body': 'var(--v3-body)',
+  '--demo-ui': 'var(--v3-ui)',
+  '--demo-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 export const products = [
@@ -40,7 +34,7 @@ export const products = [
     label: 'Confidential GPU',
     title: 'GPU marketplace',
     description:
-      'Reserve H200 and B200 confidential GPU capacity for private AI training and inference.',
+      'Reserve H200 and B300 confidential GPU capacity for private AI training and inference.',
     command: 'nvidia-smi -q',
     cta: 'Open GPU marketplace',
     href: '/gpu-tee',
@@ -280,7 +274,8 @@ export const modelIcons: Record<string, string> = {
   anthropic: '/confidential-ai-models/anthropic.svg',
   google: '/confidential-ai-models/google.svg',
   mistral: '/confidential-ai-models/mistral.svg',
-  moonshot: 'https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.moonshot.cn/&size=32',
+  moonshot:
+    'https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.moonshot.cn/&size=32',
 }
 
 export type OpenRouterUsageMetric = {
@@ -302,7 +297,9 @@ export function formatCompactNumber(value: number | null) {
   }).format(value)
 }
 
-export function extractOpenRouterUsage(html: string): OpenRouterUsageMetric | null {
+export function extractOpenRouterUsage(
+  html: string,
+): OpenRouterUsageMetric | null {
   const markerIndex = html.indexOf('Tokens processed on OpenRouter')
   if (markerIndex < 0) return null
 
@@ -329,14 +326,19 @@ export function extractOpenRouterUsage(html: string): OpenRouterUsageMetric | nu
   if (end < 0) return null
 
   try {
-    const rawRows = JSON.parse(html.slice(start, end + 1).replace(/\\"/g, '"')) as Array<{
+    const rawRows = JSON.parse(
+      html.slice(start, end + 1).replace(/\\"/g, '"'),
+    ) as Array<{
       x?: string
       ys?: Record<string, number>
     }>
     const series = rawRows
       .map((row) => ({
         date: row.x?.slice(0, 10) ?? '',
-        total: Object.values(row.ys ?? {}).reduce((sum, value) => sum + Number(value ?? 0), 0),
+        total: Object.values(row.ys ?? {}).reduce(
+          (sum, value) => sum + Number(value ?? 0),
+          0,
+        ),
       }))
       .filter((row) => row.date && row.total > 0)
     const latest = series.at(-1)
@@ -344,7 +346,9 @@ export function extractOpenRouterUsage(html: string): OpenRouterUsageMetric | nu
     return {
       latestDate: latest?.date ?? null,
       latestTokens: latest?.total ?? null,
-      modelCount: rawRows.at(-1)?.ys ? Object.keys(rawRows.at(-1)?.ys ?? {}).length : 0,
+      modelCount: rawRows.at(-1)?.ys
+        ? Object.keys(rawRows.at(-1)?.ys ?? {}).length
+        : 0,
       series: series.slice(-18),
       source: openRouterProviderUrl,
     }
@@ -382,13 +386,14 @@ export async function getOpenRouterUsage(): Promise<OpenRouterUsageMetric> {
 export const partnerNames = [
   'Nvidia',
   'OpenRouter',
-  'OODA',
-  'PublicAI',
+  'Z.AI',
+  'OPPO',
+  'Venice AI',
+  'Intel',
   'Near',
-  'Vana',
-  'Nethermind',
-  'ElizaOS',
-  '0G',
+  'Uniswap',
+  'Flashbots',
+  'Crossmint',
 ]
 
 export const partnerLogos = partnerNames
@@ -404,7 +409,8 @@ export const featureShowcases = [
     cta: 'phala deploy -c docker-compose.yml -n myapp',
     secondaryCta: 'Check detail page',
     ctaTitle: 'Deploy a confidential VM',
-    ctaCopy: 'Use your existing Compose file, then inspect the running CVM from Phala Cloud.',
+    ctaCopy:
+      'Use your existing Compose file, then inspect the running CVM from Phala Cloud.',
     ctaHref: '/confidential-vm',
     secondaryHref: '/confidential-vm',
     visual: 'cvm',
@@ -418,17 +424,34 @@ export const featureShowcases = [
     cta: 'npx phala cvms verify <cvm-id>',
     secondaryCta: 'Read attestation docs',
     ctaTitle: 'Verify the runtime',
-    ctaCopy: 'Fetch and verify the CVM attestation before trusting workload output.',
+    ctaCopy:
+      'Fetch and verify the CVM attestation before trusting workload output.',
     ctaHref: 'https://docs.phala.com/phala-cloud/getting-started/attestation',
-    secondaryHref: 'https://docs.phala.com/phala-cloud/getting-started/attestation',
+    secondaryHref:
+      'https://docs.phala.com/phala-cloud/getting-started/attestation',
     visual: 'attestation',
   },
 ]
 
 export const metrics = [
-  { value: 5000, suffix: '+', label: 'Users', description: 'Building with confidential AI' },
-  { value: 10000, suffix: '+', label: 'Daily Attestations', description: 'Runtime proofs generated and checked' },
-  { value: 95, suffix: '%', label: 'TEE Performance', description: 'Near-native confidential GPU execution' },
+  {
+    value: 5000,
+    suffix: '+',
+    label: 'Users',
+    description: 'Building with confidential AI',
+  },
+  {
+    value: 10000,
+    suffix: '+',
+    label: 'Daily Attestations',
+    description: 'Runtime proofs generated and checked',
+  },
+  {
+    value: 95,
+    suffix: '%',
+    label: 'TEE Performance',
+    description: 'Near-native confidential GPU execution',
+  },
 ]
 
 export const compliance = [

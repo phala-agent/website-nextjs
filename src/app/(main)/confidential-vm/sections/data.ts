@@ -1,6 +1,7 @@
 import { Cloud, Cpu, KeyRound, Lock, Package, Shield } from 'lucide-react'
 
-export const HERO_DEPLOY_COMMAND = 'phala deploy -c docker-compose.yml -n ai-agent'
+export const HERO_DEPLOY_COMMAND =
+  'phala deploy -c docker-compose.yml -n ai-agent'
 export const HERO_VERIFY_COMMAND = 'phala cvms attestation ai-agent --json'
 export const DSTACK_CLOUD_URL = 'https://github.com/Phala-Network/dstack-cloud'
 
@@ -142,4 +143,3 @@ export const FAQ_QUESTIONS = [
       'Standard debugging tools work through encrypted channels. Remote debugging, logging, and profiling maintain security.',
   },
 ]
-

@@ -7,6 +7,7 @@
 //   • Tool & memory agents (MCP / Xtrace tool panels)
 //   • Wallet & on-chain agents (Agent Wallet / Ironclaw)
 
+import { BrainCog, Code2, type LucideIcon, MousePointer2, Wallet } from 'lucide-react'
 import Image from 'next/image'
 
 export function AgentsFrameworks() {
@@ -21,13 +22,19 @@ export function AgentsFrameworks() {
           {/* Row 1 — Coding + Computer-use */}
           <FeatureBlurb
             title="Coding agents"
+            Icon={Code2}
             body="Claude Code, Codex, and verifiable CI agents like Vijil run in a CVM where the repo, secrets, and tool tokens stay sealed against the registered compose-hash. Every diff signed before merge."
             align="right"
           />
-          <ModeChip tag="CODING" mockup={<CodingChip />} />
-          <ModeChip tag="COMPUTER-USE" mockup={<ComputerUseChip />} />
+          <ModeChip tag="CODING" Icon={Code2} mockup={<CodingChip />} />
+          <ModeChip
+            tag="COMPUTER-USE"
+            Icon={MousePointer2}
+            mockup={<ComputerUseChip />}
+          />
           <FeatureBlurb
             title="Computer-use agents"
+            Icon={MousePointer2}
             body="OpenClaw, Hermes, and Pi take over the browser, GUI, and OS — bounded by an attested compose-hash and KMS-gated credentials. Sessions, calendars, inbox stay sealed in the CVM."
             align="left"
           />
@@ -35,13 +42,19 @@ export function AgentsFrameworks() {
           {/* Row 2 — Tool/Memory + Wallet/On-chain */}
           <FeatureBlurb
             title="Tool & memory agents"
+            Icon={BrainCog}
             body="MCP servers (BlueNexus) attest to clients before they accept a connection — mutual RA-TLS. Long-term memory backends (Xtrace) seal shards per app-id; revoking the build evicts memory cleanly."
             align="right"
           />
-          <ModeChip tag="MCP · MEMORY" mockup={<ToolChip />} />
-          <ModeChip tag="WALLET · SECURITY" mockup={<WalletChip />} />
+          <ModeChip tag="MCP · MEMORY" Icon={BrainCog} mockup={<ToolChip />} />
+          <ModeChip
+            tag="WALLET · SECURITY"
+            Icon={Wallet}
+            mockup={<WalletChip />}
+          />
           <FeatureBlurb
             title="Wallet & on-chain agents"
+            Icon={Wallet}
             body="Agent Wallet (ERC-8004 + Coinbase x402) and Ironclaw (NEAR security) bind spending scope to the compose-hash. Multi-sig DstackApp gates every signing key; revoke compose-hash → kill access."
             align="left"
           />
@@ -53,15 +66,24 @@ export function AgentsFrameworks() {
 
 function FeatureBlurb({
   title,
+  Icon,
   body,
   align,
 }: {
   title: string
+  Icon: LucideIcon
   body: string
   align: 'left' | 'right'
 }) {
   return (
-    <div className={align === 'right' ? 'lg:ml-auto lg:text-right max-w-md' : 'max-w-md'}>
+    <div
+      className={
+        align === 'right' ? 'lg:ml-auto lg:text-right max-w-md' : 'max-w-md'
+      }
+    >
+      <Icon
+        className={`mb-3 size-6 text-foreground/65 ${align === 'right' ? 'lg:ml-auto' : ''}`}
+      />
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
         {title}
       </p>
@@ -70,11 +92,20 @@ function FeatureBlurb({
   )
 }
 
-function ModeChip({ tag, mockup }: { tag: string; mockup: React.ReactNode }) {
+function ModeChip({
+  tag,
+  Icon,
+  mockup,
+}: {
+  tag: string
+  Icon: LucideIcon
+  mockup: React.ReactNode
+}) {
   return (
-    <div className="border border-border bg-card p-4 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.14)]">
+    <div className="border border-border bg-card p-4 shadow-none">
       <div className="mb-3 flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+        <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          <Icon className="size-3.5" />
           {tag}
         </span>
         <span className="size-1.5 rounded-full bg-emerald-500 animate-[exa-status-blink_1.4s_ease-in-out_infinite]" />
@@ -130,16 +161,16 @@ function ComputerUseChip() {
         <span className="text-[#111] text-[10px] font-bold">OpenClaw</span>
         <span className="ml-auto text-[#1688d3] text-[9px]">bot</span>
       </div>
-      <div className="rounded-[8px] rounded-bl-[2px] bg-white px-2 py-1 text-[#111]">
+      <div className="rounded-[2px] rounded-bl-[2px] bg-white px-2 py-1 text-[#111]">
         Triage today&apos;s inbox — Stanford threads.
       </div>
-      <div className="self-end rounded-[8px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
+      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
         <p className="font-mono text-[8px] uppercase tracking-wider text-[#3a6a2c]">
           tool · gmail.search
         </p>
         <p>3 threads · 11 messages</p>
       </div>
-      <div className="self-end rounded-[8px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
+      <div className="self-end rounded-[2px] rounded-br-[2px] bg-[#dff6cf] px-2 py-1 text-[#111]">
         sealed-token gmail.compose ✓
       </div>
     </div>
@@ -157,7 +188,9 @@ function ToolChip() {
           height={14}
           className="size-3.5 object-contain"
         />
-        <span className="text-white/85 text-[11px] font-bold">BlueNexus MCP</span>
+        <span className="text-white/85 text-[11px] font-bold">
+          BlueNexus MCP
+        </span>
       </div>
       <span className="text-white/60">$ mcp connect mcp.bluenexus.ai</span>
       <span className="text-cyan-300">▸ verifying TDX quote</span>
@@ -182,7 +215,9 @@ function WalletChip() {
           />
         </span>
         <span className="text-[#111] text-[11px] font-bold">Agent Wallet</span>
-        <span className="ml-auto font-mono text-[8px] uppercase text-[#0052ff]">x402</span>
+        <span className="ml-auto font-mono text-[8px] uppercase text-[#0052ff]">
+          x402
+        </span>
       </div>
       <p className="font-mono text-[9px] uppercase tracking-wider text-[#0052ff]">
         payment request

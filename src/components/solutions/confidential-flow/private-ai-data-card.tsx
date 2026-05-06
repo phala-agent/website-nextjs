@@ -50,12 +50,7 @@ const demo: DemoData = {
         'Any single owner can withhold or revoke their multi-sig signature to halt the run — no coordination needed.',
       withoutConfidentialAI:
         'Cross-silo joins live or die by the central operator’s posture.',
-      activeEdges: [
-        'e-dsA-cvm',
-        'e-dsB-cvm',
-        'e-cvm-kms',
-        'e-kms-policy',
-      ],
+      activeEdges: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-kms', 'e-kms-policy'],
       activeEdgesUnprotected: ['e-dsA-cvm', 'e-dsB-cvm', 'e-cvm-client'],
     },
     {

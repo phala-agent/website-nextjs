@@ -2,7 +2,7 @@
 
 import type { BlockObjectResponse } from '@notionhq/client/build/src/api-endpoints'
 import { format } from 'date-fns'
-import { Calendar, Check, Clock, Copy } from 'lucide-react'
+import { ArrowLeft, Calendar, Check, Clock, Copy } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { renderBlocks } from '@/components/notion-render/Block'
@@ -170,45 +170,55 @@ ${page.markdown}`
 
   return (
     <section>
-      <header className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
-        <div className="mx-auto max-w-[1220px]">
+      <header className="border-border border-b bg-[#f7f8f3] px-5 pt-8 pb-10 sm:px-8 lg:px-12 lg:pt-10">
+        <div className="mx-auto max-w-[880px]">
           <a
             href={basePath}
-            className="mb-6 inline-flex font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
           >
+            <ArrowLeft className="size-3.5" />
             {breadcrumbLabel}
           </a>
-          <h1 className="exa-hero-claim max-w-5xl text-balance">
+          <div className="flex flex-wrap gap-2">
+            {page.tags
+              .filter((tag) => tag !== 'Changelog')
+              .slice(0, 4)
+              .map((tag) => (
+                <TagLink
+                  key={`hero-tag-${tag}`}
+                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
+                >
+                  {tag}
+                </TagLink>
+              ))}
+          </div>
+          <h1 className="exa-blog-detail-title mt-5 max-w-[800px] text-balance">
             {page.title}
           </h1>
-
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border border-border bg-background p-4">
-            <div className="flex flex-wrap items-center gap-4 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-              {page.publishedTime && (
-                <div className="flex items-center gap-1">
-                  <Calendar className="size-4" />
-                  <span suppressHydrationWarning>
-                    {format(new Date(page.publishedTime), 'MMMM dd, yyyy')}
-                  </span>
-                </div>
-              )}
-              <div className="flex items-center gap-1">
-                <Clock className="size-4" />
-                <span>5 min read</span>
-              </div>
-            </div>
-
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[14px] text-muted-foreground">
+            {page.publishedTime && (
+              <span
+                className="inline-flex items-center gap-2"
+                suppressHydrationWarning
+              >
+                <Calendar className="size-4" />
+                {format(new Date(page.publishedTime), 'MMM dd, yyyy')}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-2">
+              <Clock className="size-4" />5 min read
+            </span>
             <button
               type="button"
               onClick={copyForAI}
               disabled={isCopyingForAI}
               title="Copy article content in markdown format for AI"
-              className="inline-flex h-10 items-center justify-center gap-2 border border-border bg-background px-4 font-mono text-xs uppercase tracking-[.08em] transition hover:bg-primary disabled:opacity-60"
+              className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-[#c5ff2e] disabled:opacity-60"
             >
               {isCopyingForAI ? (
                 <>
                   <Check className="size-3.5" />
-                  Copied!
+                  Copied
                 </>
               ) : (
                 <>
@@ -218,40 +228,40 @@ ${page.markdown}`
               )}
             </button>
           </div>
-        </div>
-      </header>
 
-      <div className="mx-auto grid max-w-[1220px] gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,820px)_minmax(220px,1fr)] lg:px-12 lg:py-12">
-        <article className="w-full">
           {page.cover && (
             <CdnImage
               src={coverImageUrl}
               alt={page.title}
               width={1744}
               height={974}
-              className="mb-8 aspect-video w-full border border-border object-cover"
+              className="mt-8 aspect-[21/9] w-full rounded-[4px] border border-border object-cover max-md:aspect-[16/9]"
             />
           )}
+        </div>
+      </header>
 
-          <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mx-auto grid max-w-[1080px] gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,760px)_220px] lg:gap-16 lg:px-12 lg:py-12">
+        <article className="w-full">
+          <div className="mb-8 flex flex-wrap gap-2 lg:hidden">
             {page.tags
               .filter((tag) => tag !== 'Changelog')
               .map((tag) => (
                 <TagLink
                   key={`tag-${tag}`}
-                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${tag}`}
+                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
                 >
                   {tag}
                 </TagLink>
               ))}
           </div>
 
-          <div className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-normal prose-a:text-foreground prose-a:underline prose-img:rounded-none prose-img:border prose-img:border-border">
+          <div className="exa-blog-prose prose max-w-none prose-headings:font-display prose-headings:font-normal prose-headings:tracking-normal prose-h2:mt-12 prose-a:text-foreground prose-a:underline prose-img:rounded-[4px] prose-img:border prose-img:border-border">
             {renderBlocks(page.blocks)}
           </div>
         </article>
 
-        <aside className="space-y-4 lg:sticky lg:top-24 max-lg:hidden">
+        <aside className="space-y-4 lg:fixed lg:top-1/2 lg:right-[max(2rem,calc((100vw-1080px)/2))] lg:z-20 lg:w-[220px] lg:-translate-y-1/2 max-lg:hidden">
           {renderTableOfContents()}
         </aside>
       </div>

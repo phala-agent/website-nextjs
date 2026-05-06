@@ -6,9 +6,15 @@ import { FinalCtaSection } from './final-cta-section'
 import { HeroSection } from './hero-section'
 import { DstackFontStyles } from './styles'
 
-export function DstackPageContent({ starCount, isStandalone = false }: DstackClientProps) {
+export function DstackPageContent({
+  starCount,
+  isStandalone = false,
+}: DstackClientProps) {
   return (
-    <main className="dstack-v3 bg-background text-foreground" style={dstackPageStyle}>
+    <main
+      className="dstack-v3 bg-background text-foreground"
+      style={dstackPageStyle}
+    >
       <DstackFontStyles />
       <HeroSection starCount={starCount} isStandalone={isStandalone} />
       <ArchitectureSection />

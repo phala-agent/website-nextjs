@@ -6,7 +6,7 @@ const demo: DemoData = {
   title: 'Sealing Model Weights on dstack',
   subtitle:
     'Encrypt weights to a future build’s compose-hash; on-chain revocation kills access globally, in real time',
-  accentColor: 'violet',
+  accentColor: 'phalaBlue',
   steps: [
     {
       id: 'register-build',

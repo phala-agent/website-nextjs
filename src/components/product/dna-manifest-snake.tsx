@@ -915,7 +915,7 @@ export function DnaManifestSnake({
                 'Agents can attach an inspectable proof to the output.',
               ],
             ].map(([title, body], index) => (
-              <div key={title} className="bg-[#f8faf7]/92 p-4 backdrop-blur">
+              <div key={title} className="bg-[#f8faf7]/92 p-4 ">
                 <p className="font-mono text-[11px] text-[#8d4e13]">
                   {String(index + 1).padStart(2, '0')}
                 </p>
@@ -1354,7 +1354,7 @@ function _LegacyDnaManifestSnake({
             alt=""
             width={96}
             height={96}
-            className="snake-chip pointer-events-none absolute drop-shadow-[0_18px_20px_rgba(17,20,18,.16)]"
+            className="snake-chip pointer-events-none absolute drop-shadow-none"
             style={
               {
                 left: `${Math.max(8, 18 - index * 0.55)}%`,
@@ -1387,7 +1387,7 @@ function _LegacyDnaManifestSnake({
                 'Agents can attach an inspectable proof to the output.',
               ],
             ].map(([title, body], index) => (
-              <div key={title} className="bg-[#f8faf7]/92 p-4 backdrop-blur">
+              <div key={title} className="bg-[#f8faf7]/92 p-4 ">
                 <p className="font-mono text-[11px] text-[#8d4e13]">
                   {String(index + 1).padStart(2, '0')}
                 </p>

@@ -1,8 +1,22 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
+import { TypingAnimation } from '@/components/magicui/terminal'
 import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { featureShowcases } from './data'
+
+const TERMINAL_TYPE_DURATION = 14
+const TERMINAL_LINE_GAP = 140
+
+function typedLineDelay(lines: string[], index: number) {
+  return lines
+    .slice(0, index)
+    .reduce(
+      (delay, line) =>
+        delay + line.length * TERMINAL_TYPE_DURATION + TERMINAL_LINE_GAP,
+      0,
+    )
+}
 
 export function FeatureShowcases() {
   return (
@@ -65,13 +79,7 @@ function FeatureCtaPanel({
   )
 }
 
-function FeatureVisual({
-  type,
-  dark,
-}: {
-  type: string
-  dark?: boolean
-}) {
+function FeatureVisual({ type, dark }: { type: string; dark?: boolean }) {
   return (
     <div
       className={
@@ -115,7 +123,11 @@ function CvmVisual() {
               <img alt="Phala" className="h-4 w-auto" src="/home/logo.svg" />
             </span>
             <span className="flex h-7 items-center bg-base-50 px-2">
-              <img alt="Google" className="h-4 w-auto" src="/confidential-ai-models/google.svg" />
+              <img
+                alt="Google"
+                className="h-4 w-auto"
+                src="/confidential-ai-models/google.svg"
+              />
             </span>
             <span className="flex h-7 items-center bg-base-50 px-2 text-[12px] font-medium text-base-1000">
               AWS
@@ -124,9 +136,15 @@ function CvmVisual() {
         </div>
         <div className="demo-mono grid gap-3 text-[13px] leading-5 text-base-50">
           {lines.map((line, index) => (
-            <p className="terminal-print" key={line} style={{ '--i': index } as CSSProperties}>
+            <TypingAnimation
+              as="p"
+              className="demo-mono text-[13px] leading-5 text-base-50"
+              delay={typedLineDelay(lines, index)}
+              duration={TERMINAL_TYPE_DURATION}
+              key={line}
+            >
               {line}
-            </p>
+            </TypingAnimation>
           ))}
         </div>
       </div>
@@ -136,7 +154,11 @@ function CvmVisual() {
           <div className="grid grid-cols-6 gap-1.5">
             {Array.from({ length: 24 }).map((_, node) => (
               <span
-                className={node % 7 === 0 ? 'square-in h-3 bg-primary' : 'square-in h-3 bg-base-50/12'}
+                className={
+                  node % 7 === 0
+                    ? 'square-in h-3 bg-primary'
+                    : 'square-in h-3 bg-base-50/12'
+                }
                 key={node}
                 style={{ '--i': node } as CSSProperties}
               />
@@ -148,7 +170,11 @@ function CvmVisual() {
           <div className="grid grid-cols-3 gap-2">
             {Array.from({ length: 9 }).map((_, node) => (
               <span
-                className={node % 4 === 0 ? 'square-in h-8 bg-primary' : 'square-in h-8 bg-base-50/12'}
+                className={
+                  node % 4 === 0
+                    ? 'square-in h-8 bg-primary'
+                    : 'square-in h-8 bg-base-50/12'
+                }
                 key={node}
                 style={{ '--i': node } as CSSProperties}
               />
@@ -168,34 +194,70 @@ function AttestationTerminalVisual() {
     ['tcb_level', 'UpToDate'],
     ['signature', 'Intel/NVIDIA signed'],
   ]
+  const command = '$ curl https://api.phala.network/attest/<cvm-id>'
+  const fieldLines = fields.map(([key, value]) => `"${key}": "${value}",`)
+  const fieldsStart =
+    command.length * TERMINAL_TYPE_DURATION + TERMINAL_LINE_GAP
+  const finalDelay =
+    fieldsStart +
+    fieldLines.reduce(
+      (delay, line) =>
+        delay + line.length * TERMINAL_TYPE_DURATION + TERMINAL_LINE_GAP,
+      0,
+    )
 
   return (
     <>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_28%,rgba(190,246,49,.28),transparent_26%)]" />
       <div className="absolute left-8 right-8 top-8 grid grid-cols-3 gap-3">
-        {['hardware quote', 'runtime measurement', 'verifier report'].map((label, index) => (
-          <div className="relative overflow-hidden border border-border bg-card px-3 py-2 text-[12px] font-medium text-muted-foreground" key={label}>
-            <span>{label}</span>
-            <span className="proof-rail-pulse absolute bottom-0 left-0 h-[3px] w-16 bg-primary shadow-[0_0_18px_rgba(197,255,46,.72)]" style={{ '--i': index } as CSSProperties} />
-          </div>
-        ))}
+        {['hardware quote', 'runtime measurement', 'verifier report'].map(
+          (label, index) => (
+            <div
+              className="relative overflow-hidden border border-border bg-card px-3 py-2 text-[12px] font-medium text-muted-foreground"
+              key={label}
+            >
+              <span>{label}</span>
+              <span
+                className="proof-rail-pulse absolute bottom-0 left-0 h-[3px] w-16 bg-primary shadow-none"
+                style={{ '--i': index } as CSSProperties}
+              />
+            </div>
+          ),
+        )}
       </div>
       <div className="absolute bottom-10 left-10 right-10 top-28 border border-border bg-base-1000 text-base-50">
         <div className="border-base-50/10 border-b px-4 py-3 text-[13px] text-base-300">
           terminal · attestation.json
         </div>
         <div className="demo-mono p-5 text-[13px] leading-6">
-          <p className="text-primary">$ curl https://api.phala.network/attest/&lt;cvm-id&gt;</p>
+          <TypingAnimation
+            as="p"
+            className="demo-mono text-[13px] leading-6 text-primary"
+            duration={TERMINAL_TYPE_DURATION}
+          >
+            {command}
+          </TypingAnimation>
           <p className="mt-4">{'{'}</p>
           {fields.map(([key, value], index) => (
-            <p className="terminal-print pl-4" key={key} style={{ '--i': index } as CSSProperties}>
-              "{key}": "{value}",
-            </p>
+            <TypingAnimation
+              as="p"
+              className="demo-mono pl-4 text-[13px] leading-6 text-base-50"
+              delay={fieldsStart + typedLineDelay(fieldLines, index)}
+              duration={TERMINAL_TYPE_DURATION}
+              key={key}
+            >
+              {`"${key}": "${value}",`}
+            </TypingAnimation>
           ))}
           <p>{'}'}</p>
-          <p className="terminal-print mt-5 text-primary" style={{ '--i': 5 } as CSSProperties}>
+          <TypingAnimation
+            as="p"
+            className="demo-mono mt-5 text-[13px] leading-6 text-primary"
+            delay={finalDelay}
+            duration={TERMINAL_TYPE_DURATION}
+          >
             ✓ TEE signature valid · code integrity verified
-          </p>
+          </TypingAnimation>
         </div>
       </div>
     </>
@@ -243,12 +305,17 @@ function ProofVisual() {
     <>
       <div className="pane-shift absolute left-12 top-20 h-72 w-60 bg-white/22" />
       <div className="pane-shift absolute bottom-16 left-40 h-72 w-60 bg-white/28 [animation-delay:600ms]" />
-      <div className="absolute top-24 right-12 left-16 border border-border bg-card p-5 shadow-[0_20px_70px_rgba(0,0,0,.16)]">
+      <div className="absolute top-24 right-12 left-16 border border-border bg-card p-5 shadow-none">
         <p className="mb-7 flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
           <span className="size-3 bg-primary" />
           Attestation report
         </p>
-        {['measurement: 0x8f2a...', 'runtime: expected', 'secrets: sealed', 'result: signed'].map((line, index) => (
+        {[
+          'measurement: 0x8f2a...',
+          'runtime: expected',
+          'secrets: sealed',
+          'result: signed',
+        ].map((line, index) => (
           <div className="mb-4" key={line}>
             <p className="demo-mono mb-2 text-[13px] text-foreground">{line}</p>
             <div

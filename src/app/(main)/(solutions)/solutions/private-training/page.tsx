@@ -50,7 +50,7 @@ export default function PrivateTrainingPage() {
       <PrivateTrainingProof />
 
       {/* 6. Other AI solutions cross-link */}
-      <ForEnterprises compact />
+      <ForEnterprises compact excludeHref="/solutions/private-training" />
 
       {/* 7. Developer CTA */}
       <FinalCta

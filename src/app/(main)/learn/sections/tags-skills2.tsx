@@ -21,7 +21,7 @@ export default function TagsSkills2({ tags }: TagsSkills2Props) {
     >
       <div className="mx-auto max-w-[1220px]">
         <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
-          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
+          <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Browse by Topic
           </h2>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">

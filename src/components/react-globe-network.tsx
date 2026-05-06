@@ -80,15 +80,11 @@ export function ReactGlobeNetwork({
     if (didNotifyReadyRef.current) return
 
     didNotifyReadyRef.current = true
+    globeRef.current.pointOfView({ lat: 22, lng: 10, altitude: 1.95 }, 0)
     onGlobeReady(globeRef.current)
   }, [onGlobeReady, countriesData])
 
-  const {
-    arcData,
-    countryNodeMap,
-    markersData,
-    ringsData,
-  } = useMemo(() => {
+  const { arcData, countryNodeMap, markersData, ringsData } = useMemo(() => {
     const GPU_TO_VCPU_RATIO = 200
 
     const nodesByLocation = new Map<string, PhalaNode[]>()

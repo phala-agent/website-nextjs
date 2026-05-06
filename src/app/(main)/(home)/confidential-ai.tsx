@@ -19,7 +19,12 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel'
-import { type Icon, iconMap, getModelProviderIcon, type Model } from '@/lib/ai-models'
+import {
+  type Icon,
+  iconMap,
+  getModelProviderIcon,
+  type Model,
+} from '@/lib/ai-models'
 
 const thumbnails: Icon[] = ['openai', 'google', 'deepseek', 'meta', 'qwen']
 
@@ -30,12 +35,14 @@ const ModelCard = ({ model }: { model: Model }) => (
     rel="noopener noreferrer"
     className="block"
   >
-    <div className="bg-background w-[260px] h-[380px] flex-shrink-0 overflow-hidden rounded-sm flex flex-col p-6 relative">
+    <div className="bg-background w-[260px] h-[380px] flex-shrink-0 overflow-hidden rounded-[2px] flex flex-col p-6 relative">
       {/* Logo/Icon with Lock Badge */}
       <div className="bg-background rounded-full size-16 flex items-center justify-center border mb-6 sm:mb-12 xl:mb-20 shrink-0 relative">
         <Avatar className="size-10">
           <AvatarImage
-            src={getModelProviderIcon(model.slug.split('/')[0] || model.provider)}
+            src={getModelProviderIcon(
+              model.slug.split('/')[0] || model.provider,
+            )}
             alt={model.name}
           />
           <AvatarFallback>
@@ -122,12 +129,12 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
           Confidential AI
         </h2>
         <p className="text-center text-muted-foreground font-display text-lg leading-7 md:text-xl font-medium text-balance">
-          Pre-configured AI models ready to deploy on hardware-secured
-          GPU servers for instant, private computing.
+          Pre-configured AI models ready to deploy on hardware-secured GPU
+          servers for instant, private computing.
         </p>
       </div>
       <div className="mx-auto mt-12 flex grid-cols-1 flex-col gap-5 lg:grid lg:grid-cols-7">
-        <div className="col-span-7 grid overflow-hidden rounded-lg bg-card sm:grid-cols-2 lg:grid-cols-[30rem_1fr]">
+        <div className="col-span-7 grid overflow-hidden rounded-[2px] bg-card sm:grid-cols-2 lg:grid-cols-[30rem_1fr]">
           <div className="flex flex-col justify-between p-8 lg:p-12">
             <div>
               <div className="mb-4 text-xs leading-4 text-muted-foreground lg:text-base lg:leading-6">
@@ -200,7 +207,7 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
                     carouselApi?.scrollPrev()
                   }}
                   disabled={!canScrollPrev}
-                  className="h-8 w-8 bg-white/90 hover:bg-white disabled:opacity-30 shadow-sm"
+                  className="h-8 w-8 bg-white/90 hover:bg-white disabled:opacity-30 shadow-none"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
@@ -213,7 +220,7 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
                     carouselApi?.scrollNext()
                   }}
                   disabled={!canScrollNext}
-                  className="h-8 w-8 bg-white/90 hover:bg-white disabled:opacity-30 shadow-sm"
+                  className="h-8 w-8 bg-white/90 hover:bg-white disabled:opacity-30 shadow-none"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -223,7 +230,7 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
         </div>
         <Link
           href="/gpu-tee"
-          className="group relative overflow-hidden rounded-lg bg-card lg:col-span-3"
+          className="group relative overflow-hidden rounded-[2px] bg-card lg:col-span-3"
         >
           <Button
             variant="outline"
@@ -251,7 +258,7 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
             </h3>
           </div>
         </Link>
-        <div className="min-h-96 flex flex-col justify-between overflow-hidden rounded-lg bg-card p-8 lg:col-span-4 lg:p-12">
+        <div className="min-h-96 flex flex-col justify-between overflow-hidden rounded-[2px] bg-card p-8 lg:col-span-4 lg:p-12">
           <div className="mb-4 text-xs leading-4 text-muted-foreground lg:text-base lg:leading-6">
             PERFORMANCE VS PRIVACY
           </div>
@@ -280,7 +287,9 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
                 </thead>
                 <tbody>
                   <tr className="border-b border-border">
-                    <td className="font-medium text-sm leading-5">Native GPU</td>
+                    <td className="font-medium text-sm leading-5">
+                      Native GPU
+                    </td>
                     <td>
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-xs leading-4">

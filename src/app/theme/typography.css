@@ -1,17 +1,33 @@
-/* https://www.styleglide.ai/themes */
-/* Figma Design System: Only Montserrat is specified as the brand font */
 :root {
   --display-weight: 600;
+  --v3-heading: "ABCArizonaFlare", Georgia, serif;
+  --v3-body: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --v3-ui: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --v3-mono: "SuisseIntlMono", "SFMono-Regular", Consolas, monospace;
 }
 
 @theme inline {
-  --font-display: var(--font-sans);
+  --font-sans: var(--v3-body);
+  --font-display: var(--v3-heading);
+  --font-mono: var(--v3-mono);
 }
 
 @layer base {
-  /* All text uses Montserrat per Figma design tokens */
+  html,
+  body {
+    font-family: var(--v3-body);
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
   }
 }

@@ -75,7 +75,11 @@ export const ACCENT: Record<
   sky: { ring: '#0ea5e9', soft: 'rgb(14 165 233 / 0.10)', text: '#0284c7' },
   orange: { ring: '#f97316', soft: 'rgb(249 115 22 / 0.10)', text: '#ea580c' },
   // Matches landing page GPU/performance section (phala-blue scale)
-  phalaBlue: { ring: '#8b9fe0', soft: 'rgb(139 159 224 / 0.18)', text: '#6b80cc' },
+  phalaBlue: {
+    ring: '#8b9fe0',
+    soft: 'rgb(139 159 224 / 0.18)',
+    text: '#6b80cc',
+  },
 }
 
 // ===== Telemetry bar =====
@@ -84,7 +88,9 @@ function TelemetryBar({ label, value }: { label: string; value: number }) {
   const color = pct > 85 ? '#dc2626' : pct > 60 ? '#0284c7' : '#059669'
   return (
     <div className="flex items-center gap-2">
-      <span className="w-7 text-[10px] font-mono text-muted-foreground">{label}</span>
+      <span className="w-7 text-[10px] font-mono text-muted-foreground">
+        {label}
+      </span>
       <div className="flex-1 h-1 rounded-full bg-muted overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-500"
@@ -147,21 +153,21 @@ function ClientNode({ data }: FlowNodeProps) {
         id="receipt-in"
         type="target"
         position={Position.Right}
-        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0 !top-[70%]"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[70%]"
       />
       {data.showKmsHandle && (
         <Handle
           id="kms"
           type="source"
           position={Position.Top}
-          className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
       )}
       <Handle
         id="verify-out"
         type="source"
         position={Position.Bottom}
-        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
       />
       <div className="flex items-center gap-2 mb-1.5">
         <svg
@@ -206,13 +212,13 @@ function KMSNode({ data }: FlowNodeProps) {
         <Handle
           type="target"
           position={Position.Bottom}
-          className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           id="keys-out"
           type="source"
           position={Position.Bottom}
-          className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0 !left-[75%]"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
         />
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-1.5">
@@ -273,18 +279,18 @@ function GatewayNode({ data }: FlowNodeProps) {
         <Handle
           type="target"
           position={Position.Left}
-          className="!bg-sky-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           type="source"
           position={Position.Right}
-          className="!bg-sky-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           id="telemetry"
           type="source"
           position={Position.Top}
-          className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <div className="flex items-center gap-1.5 mb-2">
           <svg
@@ -357,27 +363,27 @@ function CVMNode({ data }: FlowNodeProps) {
         <Handle
           type="target"
           position={Position.Left}
-          className="!bg-sky-500 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           id="telemetry"
           type="source"
           position={Position.Right}
-          className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         {protectedNode && (
           <Handle
             id="kms"
             type="source"
             position={Position.Top}
-            className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
           />
         )}
         <Handle
           id="receipt-out"
           type="source"
           position={Position.Bottom}
-          className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-1.5">
@@ -402,7 +408,11 @@ function CVMNode({ data }: FlowNodeProps) {
         </div>
         <div className="flex justify-between text-[10px] text-muted-foreground">
           <span className="font-mono">{data.computeBadge ?? 'TDX + H100'}</span>
-          <span className={protectedNode ? '' : 'text-red-700 dark:text-red-400 font-medium'}>
+          <span
+            className={
+              protectedNode ? '' : 'text-red-700 dark:text-red-400 font-medium'
+            }
+          >
             {protectedNode ? 'Attested' : 'Unattested'}
           </span>
         </div>
@@ -419,7 +429,7 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
       <Handle
         type="source"
         position={Position.Right}
-        className="!bg-violet-400 !w-1.5 !h-1.5 !border-0"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
       />
       <div className="flex items-center gap-1.5 mb-2">
         <svg
@@ -467,7 +477,9 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
           ))}
         </div>
       ) : (
-        <div className="text-[10px] text-red-700 dark:text-red-400 mt-2">Stored unencrypted</div>
+        <div className="text-[10px] text-red-700 dark:text-red-400 mt-2">
+          Stored unencrypted
+        </div>
       )}
     </div>
   )
@@ -534,18 +546,18 @@ function AgentNode({ data }: FlowNodeProps) {
         <Handle
           type="target"
           position={Position.Left}
-          className="!bg-orange-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           type="source"
           position={Position.Right}
-          className="!bg-orange-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <Handle
           id="telemetry"
           type="source"
           position={Position.Top}
-          className="!bg-emerald-400 !w-1.5 !h-1.5 !border-0"
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
         <div className="flex items-center gap-1.5 mb-2">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -603,13 +615,13 @@ function PolicyContractNode({ data }: FlowNodeProps) {
       <Handle
         type="target"
         position={Position.Top}
-        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
       />
       <Handle
         id="auth-out"
         type="source"
         position={Position.Top}
-        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0 !left-[75%]"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
       />
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
@@ -664,7 +676,9 @@ function PolicyContractNode({ data }: FlowNodeProps) {
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">DstackApp.sol</span>
-            <span className="text-amber-600 dark:text-amber-400 font-mono">{data.apps ?? 1}</span>
+            <span className="text-amber-600 dark:text-amber-400 font-mono">
+              {data.apps ?? 1}
+            </span>
           </div>
         </div>
       )}
@@ -691,7 +705,7 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
       <Handle
         type="target"
         position={Position.Left}
-        className="!bg-amber-400 !w-1.5 !h-1.5 !border-0"
+        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
       />
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
@@ -795,7 +809,8 @@ function AnimatedEdge(props: EdgeProps) {
           opacity: data?.active ? (isNew ? 1 : 0.9) : 0.4,
           strokeDasharray: data?.dashed ? '4 4' : undefined,
           filter: isNew ? `drop-shadow(0 0 6px ${color})` : undefined,
-          transition: 'stroke-width 0.4s ease, opacity 0.4s ease, filter 0.4s ease',
+          transition:
+            'stroke-width 0.4s ease, opacity 0.4s ease, filter 0.4s ease',
         }}
       />
       {particles.length > 0 && (
@@ -871,10 +886,7 @@ function FlowInner({
           instance.fitView({ padding: 0.16, duration: 0 }),
         )
         // Retry once more — covers cases where node DOM measurement lags.
-        setTimeout(
-          () => instance.fitView({ padding: 0.16, duration: 0 }),
-          400,
-        )
+        setTimeout(() => instance.fitView({ padding: 0.16, duration: 0 }), 400)
       }}
       panOnDrag
       zoomOnScroll
@@ -991,11 +1003,16 @@ export function ConfidentialAICard({
       id: e.id,
       source: e.source,
       target: e.target,
-      sourceHandle: e.sourceHandle,
-      targetHandle: e.targetHandle,
+      // Skip explicit source/target handles — let React Flow auto-pick the
+      // shortest path. Bespoke "receipt-out"/"receipt-in" handles forced
+      // looping geometry (e.g., the receipt edge snaking around DstackApp.sol).
       type: 'animated',
       data: {
-        color: e.color,
+        // Unified to the card's accent color — drop per-edge multi-hue
+        // semantics (blue/green/orange/red) which were over-encoding info
+        // already conveyed by the active/inactive state + step description.
+        // Revocation edges keep their dashed style for distinction.
+        color: accent.ring,
         active: activeEdgeIds.has(e.id),
         newInStep: newEdgeIds.has(e.id),
         dashed: e.dashed,
@@ -1008,10 +1025,7 @@ export function ConfidentialAICard({
     () => setCurrentStep((s) => Math.min(s + 1, demo.steps.length - 1)),
     [demo.steps.length],
   )
-  const prev = useCallback(
-    () => setCurrentStep((s) => Math.max(s - 1, 0)),
-    [],
-  )
+  const prev = useCallback(() => setCurrentStep((s) => Math.max(s - 1, 0)), [])
   const reset = useCallback(() => setCurrentStep(0), [])
 
   return (
@@ -1019,7 +1033,7 @@ export function ConfidentialAICard({
       className="bg-card border border-border rounded-[2px] overflow-hidden flex flex-col"
       style={{ height }}
     >
-      <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-muted/30">
+      <div className="px-5 py-4 border-b border-border flex flex-col gap-3 bg-muted/30 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
             <span
@@ -1030,11 +1044,19 @@ export function ConfidentialAICard({
               {demo.title}
             </h2>
           </div>
-          <p className="text-[12px] text-muted-foreground truncate">{demo.subtitle}</p>
+          <p className="text-[12px] text-muted-foreground truncate">
+            {demo.subtitle}
+          </p>
         </div>
         <button
           onClick={() => setIsProtected((p) => !p)}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] border transition-colors"
+          aria-pressed={isProtected}
+          aria-label={
+            isProtected
+              ? 'dstack TEE protection is active. Click to see what happens without it.'
+              : 'dstack TEE protection is disabled. Click to re-enable it.'
+          }
+          className="flex shrink-0 items-center gap-2.5 px-3 py-1.5 rounded-[4px] border transition-colors"
           style={{
             borderColor: isProtected
               ? accent.ring + '40'
@@ -1049,6 +1071,7 @@ export function ConfidentialAICard({
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth="2"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -1064,7 +1087,7 @@ export function ConfidentialAICard({
               dstack TEE
             </div>
             <div className="text-[10px] text-muted-foreground">
-              {isProtected ? 'Protection active' : 'Disabled'}
+              {isProtected ? 'Protection active · click to compare' : 'Disabled · click to re-enable'}
             </div>
           </div>
           <div
@@ -1079,6 +1102,34 @@ export function ConfidentialAICard({
             />
           </div>
         </button>
+      </div>
+
+      {/* Legend strip — explains the visual conventions so first-time
+          viewers don't have to play through to figure out the encoding. */}
+      <div className="hidden lg:flex items-center justify-between gap-4 border-b border-border bg-card/40 px-5 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5">
+            <span
+              className="size-1.5 rounded-full"
+              style={{ background: accent.ring }}
+            />
+            active edge
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+            inactive
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span
+              className="inline-block h-px w-3 border-t border-dashed"
+              style={{ borderColor: accent.ring }}
+            />
+            new in step
+          </span>
+        </div>
+        <span>
+          step {currentStep + 1} of {demo.steps.length} · scroll-aware
+        </span>
       </div>
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(320px,400px)_1fr] grid-rows-[1fr] overflow-hidden">
@@ -1116,9 +1167,7 @@ export function ConfidentialAICard({
             <div
               className="mt-4 px-3.5 py-2.5 rounded-[4px] border text-[13px] leading-6"
               style={{
-                background: isProtected
-                  ? accent.soft
-                  : 'rgba(239,68,68,0.08)',
+                background: isProtected ? accent.soft : 'rgba(239,68,68,0.08)',
                 borderColor: isProtected
                   ? accent.ring + '30'
                   : 'rgba(239,68,68,0.25)',
@@ -1193,7 +1242,12 @@ export function ConfidentialAICard({
           </div>
         </div>
 
-        <div ref={flowContainerRef} className="relative bg-background min-h-[420px] h-full w-full">
+        <div
+          ref={flowContainerRef}
+          className="relative bg-background min-h-[420px] h-full w-full hidden lg:block"
+          role="img"
+          aria-label={`Architecture diagram: ${demo.title}. Step ${currentStep + 1} of ${demo.steps.length}: ${step.title}.`}
+        >
           <ReactFlowProvider>
             <FlowInner
               nodes={nodes}

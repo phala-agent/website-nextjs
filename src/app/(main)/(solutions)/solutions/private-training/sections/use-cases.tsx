@@ -7,6 +7,8 @@
 //       method actually being run.
 // Both rendered in the same Notion-mockup idiom on a phala-green wrapper.
 
+import { Dna } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 const PIPELINES = [
@@ -129,7 +131,8 @@ export function PrivateTrainingUseCases() {
             {/* Pipelines panel */}
             <div className="border border-border bg-card">
               <div className="flex items-center justify-between border-b border-border bg-muted/30 px-4 py-2.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
+                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-foreground">
+                  <Dna className="size-3.5" />
                   training pipelines · single-tenant
                 </p>
                 <p className="font-mono text-[10px] text-muted-foreground">
@@ -138,7 +141,13 @@ export function PrivateTrainingUseCases() {
               </div>
               <div className="overflow-x-auto">
                 <div className="grid min-w-[560px] grid-cols-[110px_minmax(170px,1.4fr)_minmax(170px,1.3fr)_minmax(90px,0.8fr)_90px] items-stretch border-b border-border bg-muted/20">
-                  {['phase', 'pipeline', 'base · method', 'hardware', 'status'].map((h) => (
+                  {[
+                    'phase',
+                    'pipeline',
+                    'base · method',
+                    'hardware',
+                    'status',
+                  ].map((h) => (
                     <div
                       key={h}
                       className="border-l border-border first:border-l-0 px-3 py-2"
@@ -191,16 +200,18 @@ export function PrivateTrainingUseCases() {
               </div>
               <div className="overflow-x-auto">
                 <div className="grid min-w-[560px] grid-cols-[minmax(180px,1.4fr)_minmax(110px,1fr)_minmax(160px,1.4fr)_90px] items-stretch border-b border-border bg-muted/20">
-                  {['consortium', 'records', 'training method', 'status'].map((h) => (
-                    <div
-                      key={h}
-                      className="border-l border-border first:border-l-0 px-3 py-2"
-                    >
-                      <p className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                        {h}
-                      </p>
-                    </div>
-                  ))}
+                  {['consortium', 'records', 'training method', 'status'].map(
+                    (h) => (
+                      <div
+                        key={h}
+                        className="border-l border-border first:border-l-0 px-3 py-2"
+                      >
+                        <p className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                          {h}
+                        </p>
+                      </div>
+                    ),
+                  )}
                 </div>
                 {CONSORTIA.map((c, i) => (
                   <div
@@ -287,8 +298,10 @@ function StatusPill({ status }: { status: string }) {
       <span
         className={cn(
           'size-1.5 rounded-full',
-          live && 'bg-emerald-500 animate-[exa-status-blink_1.4s_ease-in-out_infinite]',
-          busy && 'bg-cyan-500 animate-[exa-status-blink_1s_ease-in-out_infinite]',
+          live &&
+            'bg-emerald-500 animate-[exa-status-blink_1.4s_ease-in-out_infinite]',
+          busy &&
+            'bg-cyan-500 animate-[exa-status-blink_1s_ease-in-out_infinite]',
           !live && !busy && 'bg-amber-500',
         )}
       />

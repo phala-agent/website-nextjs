@@ -1,10 +1,20 @@
 'use client'
 
-import type { CSSProperties, SVGProps } from 'react'
+import type { SVGProps } from 'react'
 import { useId } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { BadgeCheck, ExternalLink, Rocket } from 'lucide-react'
 
+import {
+  AnimatedSpan,
+  Terminal,
+  TypingAnimation,
+} from '@/components/magicui/terminal'
+import { CvmIcon } from '@/components/icons/cvm'
 import { DEPLOYMENT_STEPS } from './data'
+
+// Per-step icon by index — matches DEPLOYMENT_STEPS order in data.ts.
+// 01 Bring compose → Rocket  ·  02 Seal secrets → CvmIcon  ·  03 Return proof → BadgeCheck
+const STEP_ICONS = [Rocket, CvmIcon, BadgeCheck] as const
 
 interface PlusSignsProps extends SVGProps<SVGSVGElement> {
   className?: string
@@ -52,81 +62,85 @@ function PlusSigns({ className, ...props }: PlusSignsProps) {
 }
 
 function BuilderTerminalMockup() {
-  const transcript = [
-    ['user', 'Deploy this agent as a confidential VM. Keep OPENAI_API_KEY private and return proof.'],
-    ['claude', 'I found docker-compose.yml, added encrypted env handling, and will deploy with Phala CLI.'],
-    ['tool', '$ phala deploy -c docker-compose.yml -n ai-agent'],
-    ['out', '✓ sealed OPENAI_API_KEY locally'],
-    ['out', '✓ CVM scheduled on Intel TDX node ams-tdx-02'],
-    ['out', '✓ service endpoint ready: https://ai-agent.dstack.phala.network'],
-    ['tool', '$ phala cvms attestation ai-agent --json'],
-    ['out', '✓ quote verified · compose hash matches · runtime measurement ready'],
-    ['claude', 'The VM is live. I attached attestation.json so users can verify what ran.'],
-  ]
-
   return (
-    <div className="overflow-hidden border border-white/10 bg-[#0d131b] text-white shadow-[0_30px_90px_rgba(0,0,0,.18)]">
-      <div className="border-white/10 border-b bg-[#293442] px-4 py-4 md:px-5">
+    <div className="overflow-hidden border border-white/10 bg-[#0d131b] text-white shadow-none">
+      <div className="border-white/10 border-b bg-[#293442] px-4 py-3 md:px-5">
         <p className="truncate font-mono text-white/70 text-xs sm:text-sm">
           marvin@Mac ~/ai-agent % claude
         </p>
-        <div className="mt-4 flex items-center gap-4">
+        <div className="mt-3 flex items-center gap-4">
           <img
             src="/pixel-crab-vector.svg"
             alt=""
-            className="h-12 w-24 shrink-0 object-contain object-left"
+            className="h-10 w-20 shrink-0 object-contain object-left"
           />
           <div>
-            <p className="font-mono text-xl leading-none sm:text-2xl">
+            <p className="font-mono text-lg leading-none sm:text-xl">
               Claude Code
             </p>
-            <p className="mt-2 font-mono text-white/35 text-xs sm:text-sm">
+            <p className="mt-1.5 font-mono text-white/35 text-xs">
               Opus 4.7 · xhigh effort · Phala CLI installed
             </p>
           </div>
         </div>
       </div>
       <div className="grid gap-px bg-white/10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="space-y-3 bg-[#0d131b] p-4 font-mono text-[15px] leading-7 sm:p-6 sm:text-[16px]">
-          {transcript.map(([role, text], index) => (
-            <p
-              key={`${role}-${index}`}
-              className={`terminal-line ${
-                role === 'out'
-                  ? 'text-white/58'
-                  : role === 'tool'
-                    ? 'text-white'
-                    : role === 'claude'
-                      ? 'text-white/78'
-                  : 'text-white/86'
-              }`}
-              style={{ '--line': index } as CSSProperties}
-            >
-              <span className="text-primary">
-                {role === 'tool' ? '$' : role}
-              </span>{' '}
-              <span className="terminal-text">
-                {role === 'tool' ? text.replace('$ ', '') : text}
-              </span>
-            </p>
-          ))}
+        <div className="bg-[#0d131b] p-4 font-mono text-[13px] leading-6 sm:p-5 sm:text-[14px]">
+          <Terminal
+            className="max-h-none max-w-none border-0 bg-transparent text-white"
+            startOnView
+          >
+            <TypingAnimation className="text-white/86">
+              user Deploy this agent as a confidential VM. Keep OPENAI_API_KEY private and return proof.
+            </TypingAnimation>
+            <AnimatedSpan className="text-white/78">
+              claude I found docker-compose.yml, added encrypted env handling, and will deploy with Phala CLI.
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white">
+              $ phala deploy -c docker-compose.yml -n ai-agent
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white/58">
+              ✓ sealed OPENAI_API_KEY locally
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white/58">
+              ✓ CVM scheduled on Intel TDX node ams-tdx-02
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white/58">
+              ✓ service endpoint ready: https://ai-agent.dstack.phala.network
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white">
+              $ phala cvms attestation ai-agent --json
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white/58">
+              ✓ quote verified · compose hash matches · runtime measurement ready
+            </AnimatedSpan>
+            <AnimatedSpan className="text-white/78">
+              claude The VM is live. I attached attestation.json so users can verify what ran.
+            </AnimatedSpan>
+          </Terminal>
         </div>
-        <div className="bg-[#121a22] p-4 sm:p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <p className="font-mono text-white/48 text-xs">docker-compose.yml</p>
+        <div className="bg-[#121a22] p-4 sm:p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <p className="font-mono text-white/48 text-xs">
+              docker-compose.yml
+            </p>
             <span className="bg-primary px-2 py-1 font-mono text-[#090b0a] text-[11px]">
               generated
             </span>
           </div>
-          <pre className="overflow-x-auto font-mono text-[15px] leading-7 text-white/78">
-            <code>{`services:
+          <pre className="overflow-x-auto font-mono text-[13px] leading-6 text-white/78 sm:text-[14px]">
+            <TypingAnimation
+              as="code"
+              className="font-mono text-[13px] leading-6 text-white/78 sm:text-[14px]"
+              duration={8}
+            >{`services:
   agent:
     image: ghcr.io/team/agent:latest
     ports:
       - "8080:8080"
     environment:
       - OPENAI_API_KEY=\${OPENAI_API_KEY}
-      - DATABASE_URL=\${DATABASE_URL}`}</code>
+      - DATABASE_URL=\${DATABASE_URL}`}</TypingAnimation>
           </pre>
         </div>
       </div>
@@ -136,17 +150,15 @@ function BuilderTerminalMockup() {
 
 export function DeploymentSection() {
   return (
-    <section className="overflow-hidden border-border border-y bg-card py-16 md:py-24">
+    <section className="overflow-hidden border-border border-y bg-card py-10 md:py-14">
       <div className="container max-w-7xl">
-        <div className="relative overflow-hidden border border-border bg-background p-5 md:p-8">
+        <div className="relative overflow-hidden border border-border bg-background p-5 md:p-6">
           <div className="absolute inset-0 z-0 opacity-60">
             <PlusSigns className="h-full w-full text-foreground/[0.04]" />
           </div>
-          <div className="relative z-10 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+          <div className="relative z-10 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
             <div className="max-w-2xl">
-              <p className="cvm-kicker mb-5">
-                Easy to use
-              </p>
+              <p className="cvm-kicker mb-5">Easy to use</p>
               <h2 className="cvm-section-title text-foreground">
                 Vibe-code a CVM
               </h2>
@@ -157,29 +169,39 @@ export function DeploymentSection() {
               provisioning.
             </p>
           </div>
-          <div className="relative z-10 mt-10">
+          <div className="relative z-10 mt-6">
             <BuilderTerminalMockup />
           </div>
-          <div className="relative z-10 mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
-            {DEPLOYMENT_STEPS.map((step, index) => (
-              <a
-                key={step.id}
-                href={step.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-background p-5 transition hover:bg-[#f7f8f3]"
-              >
-                <p className="font-mono text-primary text-xs">0{index + 1}</p>
-                <h3 className="mt-8 text-2xl leading-[1.12]">{step.title}</h3>
-                <p className="mt-4 text-muted-foreground text-sm leading-6">
-                  {step.description}
-                </p>
-                <p className="mt-6 inline-flex items-center gap-2 text-sm">
-                  Read docs
-                  <ExternalLink className="size-3 transition group-hover:translate-x-0.5" />
-                </p>
-              </a>
-            ))}
+          <div className="relative z-10 mt-6 grid gap-px border border-border bg-border md:grid-cols-3">
+            {DEPLOYMENT_STEPS.map((step, index) => {
+              const Icon = STEP_ICONS[index]
+              return (
+                <a
+                  key={step.id}
+                  href={step.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group bg-background p-4 transition hover:bg-[#f7f8f3] md:p-5"
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="font-mono text-primary text-xs">
+                      0{index + 1}
+                    </p>
+                    {Icon && <Icon className="size-5 text-foreground/55" />}
+                  </div>
+                  <h3 className="mt-6 text-xl leading-[1.12] md:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-muted-foreground text-sm leading-6">
+                    {step.description}
+                  </p>
+                  <p className="mt-4 inline-flex items-center gap-2 text-sm">
+                    Read docs
+                    <ExternalLink className="size-3 transition group-hover:translate-x-0.5" />
+                  </p>
+                </a>
+              )
+            })}
           </div>
         </div>
       </div>

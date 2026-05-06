@@ -1,16 +1,24 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
+import { TypingAnimation } from '@/components/magicui/terminal'
 import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { ModelCatalogGrid } from '@/components/product/model-card'
 import { getModelProviderIcon, type Model } from '@/lib/ai-models'
 import { fallbackModelRows, products } from './data'
 
-export function ProductSection({ models = fallbackModelRows }: { models?: Model[] }) {
+export function ProductSection({
+  models = fallbackModelRows,
+}: {
+  models?: Model[]
+}) {
   const modelRows = models.length > 0 ? models.slice(0, 12) : fallbackModelRows
 
   return (
-    <section id="products" className="border-border border-b bg-background py-20 md:py-28">
+    <section
+      id="products"
+      className="border-border border-b bg-background py-20 md:py-28"
+    >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-12 max-w-3xl">
           <p className="mb-4 text-[13px] font-medium text-muted-foreground">
@@ -77,11 +85,11 @@ function ProductArt({ label }: { label: string }) {
     <div className="relative mb-5 h-56 overflow-hidden border border-border bg-[#f5f6f0]">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,12,8,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,12,8,.08)_1px,transparent_1px)] bg-[size:28px_28px] opacity-55" />
       <div className="absolute left-[-10%] right-[-10%] top-[46%] h-[3px] overflow-hidden bg-base-1000/10">
-        <span className="product-proof-pulse absolute inset-y-[-3px] left-0 w-28 bg-primary shadow-[0_0_22px_rgba(197,255,46,.78)]" />
+        <span className="product-proof-pulse absolute inset-y-[-3px] left-0 w-28 bg-primary shadow-none" />
       </div>
       <img
         alt=""
-        className="absolute right-4 top-4 h-24 w-24 rotate-6 object-contain opacity-95 drop-shadow-[0_16px_28px_rgba(0,0,0,.18)] transition duration-500 group-hover:scale-105"
+        className="absolute right-4 top-4 h-24 w-24 rotate-6 object-contain opacity-95 drop-shadow-none transition duration-500 group-hover:scale-105"
         src={chipSrc}
       />
       {mode === 'models' && (
@@ -99,13 +107,19 @@ function ProductArt({ label }: { label: string }) {
         <div className="absolute bottom-4 left-4 right-4 grid gap-3">
           {[
             ['H200', '141GB VRAM', '$2.56/GPU/hr', 'US · 24 vCPU'],
-            ['B200', '180GB VRAM', '$3.80/GPU/hr', 'US · 12 vCPU'],
+            ['B300', '288GB VRAM', '$5.63/GPU/hr', 'US · 12 vCPU'],
           ].map(([name, memory, price, status], index) => (
             <div
               className="grid grid-cols-[92px_1fr] gap-0 overflow-hidden border border-border bg-card"
               key={name}
             >
-              <div className={index === 0 ? 'bg-[#083fd1] p-3 text-base-50' : 'bg-base-1000 p-3 text-base-50'}>
+              <div
+                className={
+                  index === 0
+                    ? 'bg-[#083fd1] p-3 text-base-50'
+                    : 'bg-base-1000 p-3 text-base-50'
+                }
+              >
                 <p className="text-[24px] font-medium leading-none">{name}</p>
                 <p className="mt-2 text-[11px] text-base-200">{status}</p>
               </div>
@@ -113,7 +127,7 @@ function ProductArt({ label }: { label: string }) {
                 <div>
                   <p className="text-[14px] font-medium">{memory}</p>
                   <p className="mt-1 text-[12px] text-muted-foreground">
-                  Intel TDX + NVIDIA CC
+                    Intel TDX + NVIDIA CC
                   </p>
                 </div>
                 <p className="bg-muted px-2 py-1 text-[13px] font-medium">
@@ -137,10 +151,14 @@ function ProductArt({ label }: { label: string }) {
               style={{ '--i': index } as CSSProperties}
             />
           ))}
-          <div className="absolute bottom-4 left-4 right-4 border border-border bg-background/90 p-3 backdrop-blur">
-            <p className="demo-mono text-[12px]">
+          <div className="absolute bottom-4 left-4 right-4 border border-border bg-background/90 p-3 ">
+            <TypingAnimation
+              as="p"
+              className="demo-mono text-[12px]"
+              duration={14}
+            >
               phala deploy -c docker-compose.yml -n myapp
-            </p>
+            </TypingAnimation>
           </div>
         </div>
       )}
@@ -165,8 +183,8 @@ function ModelListPanel({ models }: { models: Model[] }) {
           Private LLM models with real model choice.
         </h3>
         <p className="mt-4 text-[15px] leading-6 text-muted-foreground">
-          OpenAI-compatible LLM endpoints, private prompts, and verifiable runtime
-          state.
+          OpenAI-compatible LLM endpoints, private prompts, and verifiable
+          runtime state.
         </p>
         <Link
           className="mt-6 inline-flex h-10 items-center rounded-[4px] bg-foreground px-3 text-[14px] font-medium text-background"
@@ -184,7 +202,9 @@ function ModelListPanel({ models }: { models: Model[] }) {
                 <img
                   alt=""
                   className="size-4 object-contain"
-                  src={getModelProviderIcon(model.slug.split('/')[0] || model.provider)}
+                  src={getModelProviderIcon(
+                    model.slug.split('/')[0] || model.provider,
+                  )}
                 />
                 <span className="truncate text-[12px]">{model.provider}</span>
               </div>

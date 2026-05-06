@@ -99,7 +99,7 @@ export function InferencePrivateByDesign() {
                   className={cn(
                     'group flex flex-col items-start gap-2 border p-4 text-left transition',
                     isActive
-                      ? 'border-foreground bg-card shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]'
+                      ? 'border-foreground bg-card shadow-none'
                       : 'border-border bg-card/60 hover:bg-card',
                   )}
                 >

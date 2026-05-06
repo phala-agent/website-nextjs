@@ -8,9 +8,7 @@ export function ScaleSection() {
     <section className="border-border border-b bg-background py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-12">
-          <h2 className="demo-heading demo-section-title">
-            Proven at Scale
-          </h2>
+          <h2 className="demo-heading demo-section-title">Proven at Scale</h2>
           <p className="mt-4 text-[16px] leading-7 text-muted-foreground">
             Built for enterprise security and regulatory requirements.
           </p>
@@ -53,16 +51,21 @@ export function ScaleSection() {
 
 async function NetworkChartPanel() {
   const openRouterUsage = await getOpenRouterUsage()
-  const maxTokens = Math.max(...openRouterUsage.series.map((point) => point.total), 1)
+  const maxTokens = Math.max(
+    ...openRouterUsage.series.map((point) => point.total),
+    1,
+  )
   const chartPoints = openRouterUsage.series
 
   return (
-    <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+    <div className="mt-4 grid gap-4 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch">
       <div className="overflow-hidden border border-border bg-card">
         <div className="flex items-center justify-between border-border border-b px-4 py-3">
           <div>
             <p className="text-[13px] font-medium">Total VMs</p>
-            <p className="mt-1 text-[12px] text-muted-foreground">Live network source from Dune</p>
+            <p className="mt-1 text-[12px] text-muted-foreground">
+              Live network source from Dune
+            </p>
           </div>
           <a
             className="text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
@@ -73,17 +76,21 @@ async function NetworkChartPanel() {
             Open source
           </a>
         </div>
-        <iframe
-          className="h-[320px] w-full bg-background"
-          loading="lazy"
-          src="https://dune.com/embeds/4614059/7689150"
-          title="Phala total VM chart"
-        />
+        <div className="h-[420px] overflow-hidden bg-background md:h-[460px] lg:h-[500px]">
+          <iframe
+            className="h-full w-full bg-background"
+            loading="lazy"
+            src="https://dune.com/embeds/4614059/7689150"
+            title="Phala total VM chart"
+          />
+        </div>
       </div>
 
       <div className="border border-border bg-base-1000 p-5 text-base-50">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-[13px] font-medium text-base-400">Confidential model tokens/day</p>
+          <p className="text-[13px] font-medium text-base-400">
+            Confidential model tokens/day
+          </p>
           <span className="rounded-[4px] border border-base-50/12 px-2 py-1 text-[12px] text-base-300">
             {openRouterUsage.latestDate ?? 'live'}
           </span>
@@ -97,17 +104,26 @@ async function NetworkChartPanel() {
         <div className="mt-8 border border-base-50/12 bg-base-950 p-4">
           <div className="mb-5 flex items-center justify-between text-[12px] text-base-400">
             <span>daily tokens</span>
-            <span>{openRouterUsage.modelCount ? `${openRouterUsage.modelCount} active models` : 'source unavailable'}</span>
+            <span>
+              {openRouterUsage.modelCount
+                ? `${openRouterUsage.modelCount} active models`
+                : 'source unavailable'}
+            </span>
           </div>
           <div className="flex h-32 items-end gap-1.5">
             {chartPoints.length ? (
               chartPoints.map((point, index) => (
-                <div className="flex min-w-0 flex-1 flex-col items-center gap-2" key={point.date}>
+                <div
+                  className="flex min-w-0 flex-1 flex-col items-center gap-2"
+                  key={point.date}
+                >
                   <div
                     className="w-full bg-primary transition"
                     style={{
                       height: `${Math.max(8, (point.total / maxTokens) * 112)}px`,
-                      opacity: 0.34 + (index / Math.max(chartPoints.length - 1, 1)) * 0.66,
+                      opacity:
+                        0.34 +
+                        (index / Math.max(chartPoints.length - 1, 1)) * 0.66,
                     }}
                     title={`${point.date}: ${formatCompactNumber(point.total)} tokens`}
                   />

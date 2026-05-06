@@ -16,10 +16,14 @@ export const metadata: Metadata = {
 const featuredPartnerNames = [
   'Nvidia',
   'OpenRouter',
-  'Venice AI',
   'Z.AI',
+  'OPPO',
+  'Venice AI',
+  'Intel',
   'Near',
-  'Nous Research',
+  'Uniswap',
+  'Flashbots',
+  'Crossmint',
 ]
 
 const featuredPartners = featuredPartnerNames

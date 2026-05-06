@@ -1,0 +1,110 @@
+/*
+ * Phala v3 — Tailwind v4 @theme block.
+ *
+ * Drop into src/app/globals.css after Tailwind import to expose tokens as
+ * utilities (text-primary, bg-phala-blue-500, font-display, etc.).
+ *
+ * This is a flat reference; the production site sources values from
+ * src/app/theme/colors.css via `@theme inline` so the CSS vars are the
+ * single source of truth.
+ */
+
+@theme {
+  /* ─── Base scale ─────────────────────────────────────────────────── */
+  --color-base-50: oklch(0.983 0.0034 145.55);
+  --color-base-100: oklch(0.9691 0.0037 146.57);
+  --color-base-200: oklch(0.9258 0.0048 147.01);
+  --color-base-300: oklch(0.869 0.0054 148);
+  --color-base-400: oklch(0.7067 0.0061 149.29);
+  --color-base-500: oklch(0.5535 0.0066 150.55);
+  --color-base-600: oklch(0.4449 0.0065 151.33);
+  --color-base-700: oklch(0.3731 0.0059 150.75);
+  --color-base-800: oklch(0.2731 0.0051 150.35);
+  --color-base-900: oklch(0.2123 0.0048 151.01);
+  --color-base-950: oklch(0.1386 0.0044 150.49);
+  --color-base-1000: oklch(0.0909 0.0041 150.95);
+
+  /* ─── Primary scale ──────────────────────────────────────────────── */
+  --color-primary-50: oklch(0.9861 0.0309 118.52);
+  --color-primary-100: oklch(0.9676 0.0683 119.72);
+  --color-primary-200: oklch(0.9387 0.1289 121.44);
+  --color-primary-300: oklch(0.8962 0.1971 123.29);
+  --color-primary-400: oklch(0.8421 0.2371 125.02);
+  --color-primary-500: oklch(0.7708 0.2308 126.52);
+  --color-primary-600: oklch(0.6514 0.1967 127.14);
+  --color-primary-700: oklch(0.5343 0.1568 126.91);
+  --color-primary-800: oklch(0.4554 0.1246 126.16);
+  --color-primary-900: oklch(0.4067 0.1017 125.95);
+  --color-primary-950: oklch(0.2752 0.0724 126.79);
+  --color-primary-1000: oklch(0.1899 0.0531 127.24);
+
+  /* ─── Phala Blue ─────────────────────────────────────────────────── */
+  --color-phala-blue-50: #f0f2ff;
+  --color-phala-blue-100: #d5dbf8;
+  --color-phala-blue-200: #bfc8f0;
+  --color-phala-blue-300: #aabbff;
+  --color-phala-blue-400: #8b9fe0;
+  --color-phala-blue-500: #6b80cc;
+  --color-phala-blue-900: #2d3250;
+
+  /* ─── Phala Purple ───────────────────────────────────────────────── */
+  --color-phala-purple-50: #f5f0f8;
+  --color-phala-purple-100: #e7e1eb;
+  --color-phala-purple-200: #d4c0e8;
+  --color-phala-purple-300: #b88fd0;
+  --color-phala-purple-400: #9b6bbf;
+  --color-phala-purple-500: #7e3daf;
+  --color-phala-purple-900: #3d2055;
+
+  /* ─── Phala Orange ───────────────────────────────────────────────── */
+  --color-phala-orange-50: #fff5ec;
+  --color-phala-orange-100: #f8e7d5;
+  --color-phala-orange-200: #f0cca0;
+  --color-phala-orange-300: #f5902c;
+  --color-phala-orange-400: #d87a20;
+  --color-phala-orange-500: #a07830;
+  --color-phala-orange-900: #4a3520;
+
+  /* ─── Typography families ────────────────────────────────────────── */
+  --font-display: "ABCArizonaFlare", Georgia, serif;
+  --font-sans: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --font-mono: "SuisseIntlMono", "SFMono-Regular", Consolas, monospace;
+
+  /* ─── Type-step utilities (Phala v3 sizing) ──────────────────────── */
+  --text-caption: 11px;
+  --leading-caption: 1.2;
+  --text-eyebrow: 11px;
+  --leading-eyebrow: 1.2;
+  --tracking-eyebrow: 0.08em;
+  --text-body-sm: 13px;
+  --leading-body-sm: 1.5;
+  --text-body: 15px;
+  --leading-body: 1.65;
+  --text-body-lg: 18px;
+  --leading-body-lg: 1.4;
+  --text-ui: 15px;
+  --leading-ui: 1.2;
+  --text-card-title: 24px;
+  --leading-card-title: 1.1;
+  --text-section-title-min: 30px;
+  --text-section-title-pref: 2.8vw;
+  --text-section-title-max: 46px;
+  --leading-section-title: 1.08;
+  --text-hero-claim-mobile: 38px;
+  --text-hero-claim-tablet: 58px;
+  --text-hero-claim-desktop: 68px;
+  --leading-hero-claim: 0.96;
+
+  /* ─── Spacing rhythm ─────────────────────────────────────────────── */
+  --spacing-section-y: 48px;
+  --spacing-section-y-md: 64px;
+  --spacing-section-y-lg: 96px;
+
+  /* ─── Border radii (mostly sharp) ────────────────────────────────── */
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+  /* No --radius-full: pill buttons are not part of v3. */
+}

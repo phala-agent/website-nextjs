@@ -28,7 +28,10 @@ export function AgentsHero() {
               compose-hash is the scope and every action is signed.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton command={AGENT_COMMAND} label="phala agent deploy" />
+              <InlineCommandButton
+                command={AGENT_COMMAND}
+                label="phala agent deploy"
+              />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"
@@ -46,7 +49,7 @@ export function AgentsHero() {
               </a>
             </div>
           </div>
-          <div className="relative w-full max-w-[480px] shrink-0 aspect-square overflow-hidden border border-border bg-white shadow-[0_22px_40px_-18px_rgba(0,0,0,0.18)]">
+          <div className="relative w-full max-w-[480px] shrink-0 aspect-square overflow-hidden border border-border bg-white shadow-none">
             <AgentsOrbital />
           </div>
         </div>

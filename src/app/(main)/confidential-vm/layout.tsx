@@ -7,7 +7,13 @@ export const metadata: Metadata = {
   description: makeDescription(
     'Deploy confidential virtual machines with Intel TDX and AMD SEV. Hardware-secured cloud computing with memory encryption and remote attestation.',
   ),
-  keywords: ['CVM', 'confidential VM', 'private cloud compute', 'Intel TDX', 'AMD SEV'],
+  keywords: [
+    'CVM',
+    'confidential VM',
+    'private cloud compute',
+    'Intel TDX',
+    'AMD SEV',
+  ],
 }
 
 export default function ConfidentialVMLayout({

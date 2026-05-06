@@ -1,4 +1,4 @@
-import { demoMono, typeVars } from './data'
+import { typeVars } from './data'
 import type { Model } from '@/lib/ai-models'
 import { fetchAiModels } from '@/lib/ai-models'
 import { ComplianceSection } from './compliance-section'
@@ -23,34 +23,10 @@ export default async function LandingPageContent({
 
   return (
     <main
-      className={`${demoMono.variable} min-h-screen bg-background text-foreground`}
+      className="min-h-screen bg-background text-foreground"
       style={typeVars}
     >
       <style>{`
-        @font-face {
-          font-family: 'ABCArizonaFlare';
-          src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-        }
-
-        @font-face {
-          font-family: 'ABCDiatype';
-          src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-        }
-
-        @font-face {
-          font-family: 'SuisseIntlMono';
-          src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-        }
-
         main {
           font-family: var(--demo-body);
           font-weight: 400;
@@ -111,9 +87,9 @@ export default async function LandingPageContent({
         }
 
         @keyframes mask-data {
-          0%, 32% { opacity: 1; filter: blur(0); }
-          46%, 82% { opacity: .35; filter: blur(4px); }
-          100% { opacity: 1; filter: blur(0); }
+          0%, 32% { opacity: 1; filter: (0); }
+          46%, 82% { opacity: .35; filter: (4px); }
+          100% { opacity: 1; filter: (0); }
         }
 
         @keyframes stamp-proof {
@@ -396,8 +372,8 @@ export default async function LandingPageContent({
           animation-delay: calc(var(--i) * 4s);
         }
         .terminal-print {
-          animation: terminal-print 6s ease-out infinite both;
-          animation-delay: calc(var(--i) * 520ms);
+          animation: terminal-print 4.2s ease-out infinite both;
+          animation-delay: calc(var(--i) * 320ms);
         }
         .trust-highlight-0 { animation: trust-step-1 5.4s ease-in-out infinite; }
         .trust-highlight-1 { animation: trust-step-2 5.4s ease-in-out infinite; }
@@ -420,8 +396,8 @@ export default async function LandingPageContent({
         .vibe-step-2 { animation: vibe-step-2 9.2s ease-in-out infinite; }
         .vibe-step-3 { animation: vibe-step-3 9.2s ease-in-out infinite; }
         .vibe-terminal-line {
-          animation: vibe-terminal-line 9.2s ease-in-out infinite both;
-          animation-delay: calc(var(--i) * 520ms);
+          animation: vibe-terminal-line 6.8s ease-in-out infinite both;
+          animation-delay: calc(var(--i) * 320ms);
         }
         .radar-fill {
           animation: radar-fill 4.8s ease-in-out infinite;

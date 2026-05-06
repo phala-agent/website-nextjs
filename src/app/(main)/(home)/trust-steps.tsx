@@ -42,7 +42,7 @@ export default function TrustSteps() {
               {steps.map((step, index) => (
                 <div
                   key={step.title}
-                  className="rounded-lg border bg-background p-5"
+                  className="rounded-[2px] border bg-background p-5"
                 >
                   <p className="text-muted-foreground text-xs">0{index + 1}</p>
                   <h3 className="mt-3 font-display text-lg font-semibold">

@@ -7,8 +7,12 @@
 // when the card scrolls into view (same animation primitive as the GPU
 // comparison page).
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { BadgeCheck, Clock } from 'lucide-react'
 import Image from 'next/image'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+
+import { ComposeHashIcon } from '@/components/icons/compose-hash'
+import { CvmIcon } from '@/components/icons/cvm'
 
 const HEADLINE = [
   {
@@ -17,6 +21,7 @@ const HEADLINE = [
     suffix: '',
     caption: 'cumulative · all frameworks',
     format: (v: number) => Math.round(v).toLocaleString(),
+    Icon: CvmIcon,
   },
   {
     label: 'Compute hours',
@@ -24,6 +29,7 @@ const HEADLINE = [
     suffix: 'M',
     caption: 'fleet-wide · since Feb 2025',
     format: (v: number) => `${v.toFixed(1)}M`,
+    Icon: Clock,
   },
   {
     label: 'TDX quotes verified',
@@ -31,6 +37,7 @@ const HEADLINE = [
     suffix: 'M',
     caption: 'KMS attestation',
     format: (v: number) => `${v.toFixed(2)}M`,
+    Icon: BadgeCheck,
   },
   {
     label: 'Compose-hashes observed',
@@ -38,6 +45,7 @@ const HEADLINE = [
     suffix: '',
     caption: 'distinct agent builds',
     format: (v: number) => Math.round(v).toLocaleString(),
+    Icon: ComposeHashIcon,
   },
 ] as const
 
@@ -154,31 +162,37 @@ export function AgentsFleet() {
           </h2>
           <p className="max-w-xl text-muted-foreground text-[15px] leading-7 lg:pt-1">
             Verified counts from Phala Cloud + ClickHouse. Compose-hashes are
-            observed in the Cloud DB; trust-by-construction primitives sit in
-            an attested CVM.
+            observed in the Cloud DB; trust-by-construction primitives sit in an
+            attested CVM.
           </p>
         </div>
 
         {/* Headline KPI row — 4 columns, count-up on scroll-in */}
         <div className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4">
-          {HEADLINE.map((m, i) => (
-            <div key={m.label} className="bg-card p-5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                {m.label}
-              </p>
-              <p className="mt-2 font-display text-[36px] leading-none text-foreground md:text-[44px]">
-                <AnimatedNumber
-                  value={m.value}
-                  format={m.format}
-                  animationRun={animationRun}
-                  delay={i * 90}
-                />
-              </p>
-              <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                {m.caption}
-              </p>
-            </div>
-          ))}
+          {HEADLINE.map((m, i) => {
+            const { Icon } = m
+            return (
+              <div key={m.label} className="bg-card p-5">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {m.label}
+                  </p>
+                  <Icon className="size-5 text-foreground/55" />
+                </div>
+                <p className="mt-2 font-display text-[36px] leading-none text-foreground md:text-[44px]">
+                  <AnimatedNumber
+                    value={m.value}
+                    format={m.format}
+                    animationRun={animationRun}
+                    delay={i * 90}
+                  />
+                </p>
+                <p className="mt-2 font-mono text-[11px] text-muted-foreground">
+                  {m.caption}
+                </p>
+              </div>
+            )
+          })}
         </div>
 
         {/* Per-framework bar columns — bars grow + numbers count up */}
@@ -194,7 +208,9 @@ export function AgentsFleet() {
 
           <div
             className="grid min-h-[280px] items-end gap-3 md:gap-4"
-            style={{ gridTemplateColumns: `repeat(${FRAMEWORKS.length}, minmax(0, 1fr))` }}
+            style={{
+              gridTemplateColumns: `repeat(${FRAMEWORKS.length}, minmax(0, 1fr))`,
+            }}
           >
             {FRAMEWORKS.map((f, i) => {
               const height = Math.max(28, (f.total / maxTotal) * 220)
@@ -216,7 +232,9 @@ export function AgentsFleet() {
                     style={
                       {
                         height,
-                        background: isLeader ? 'var(--primary, #c5ff2e)' : '#aabbff',
+                        background: isLeader
+                          ? 'var(--primary, #c5ff2e)'
+                          : '#aabbff',
                         animationDelay: `${i * 90}ms`,
                       } as CSSProperties
                     }
@@ -229,10 +247,15 @@ export function AgentsFleet() {
           {/* Logos + framework labels under the bars */}
           <div
             className="mt-3 grid gap-3 border-t border-border pt-4 md:gap-4"
-            style={{ gridTemplateColumns: `repeat(${FRAMEWORKS.length}, minmax(0, 1fr))` }}
+            style={{
+              gridTemplateColumns: `repeat(${FRAMEWORKS.length}, minmax(0, 1fr))`,
+            }}
           >
             {FRAMEWORKS.map((f) => (
-              <div key={f.id} className="flex flex-col items-center text-center">
+              <div
+                key={f.id}
+                className="flex flex-col items-center text-center"
+              >
                 <span
                   className="flex size-9 items-center justify-center overflow-hidden border border-black/10"
                   style={{ background: f.logoBg }}
@@ -245,7 +268,9 @@ export function AgentsFleet() {
                     className="size-7 object-contain"
                   />
                 </span>
-                <p className="mt-2 text-[13px] font-medium text-foreground">{f.name}</p>
+                <p className="mt-2 text-[13px] font-medium text-foreground">
+                  {f.name}
+                </p>
                 <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">
                   {f.org}
                 </p>
@@ -267,7 +292,9 @@ export function AgentsFleet() {
               <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">
                 {k}
               </p>
-              <p className="mt-1 font-mono text-[12px] text-muted-foreground">{v}</p>
+              <p className="mt-1 font-mono text-[12px] text-muted-foreground">
+                {v}
+              </p>
             </div>
           ))}
         </div>

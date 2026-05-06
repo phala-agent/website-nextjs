@@ -25,7 +25,7 @@ const demo: DemoData = {
       description:
         'Every data owner derives a wrap key locally: HKDF(kms_root_pubkey, training_app_id, training_compose_hash, owner_id), encrypts their shard, and publishes ciphertext. The training compose-hash pins the framework, training script, and hyperparameter file (TRL · Unsloth · HF Trainer). Approval is co-registered on-chain via a multi-sig that owns DstackApp.sol.',
       descriptionUnprotected:
-        'Owners hand plaintext shards to a centralized GPU cluster. The operator (or any compromised node) can read every contributor\'s rows.',
+        "Owners hand plaintext shards to a centralized GPU cluster. The operator (or any compromised node) can read every contributor's rows.",
       withConfidentialAI:
         'Owners only ever release ciphertext sealed against a future attested build they reviewed.',
       withoutConfidentialAI:
@@ -67,7 +67,7 @@ const demo: DemoData = {
       withConfidentialAI:
         'Co-approval is on-chain and machine-checkable. Revoking is one transaction.',
       withoutConfidentialAI:
-        'Cross-silo joins live or die by the operator\'s posture.',
+        "Cross-silo joins live or die by the operator's posture.",
       activeEdges: [
         'e-dsA-gpu0',
         'e-dsB-gpu0',

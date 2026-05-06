@@ -57,7 +57,7 @@ export function CodeBlock({
     <CodeBlockContext.Provider
       value={{ data, value: selectedValue, setValue: setSelectedValue }}
     >
-      <div className={cn('rounded-lg border bg-muted/50', className)}>
+      <div className={cn('rounded-[2px] border bg-muted/50', className)}>
         {children}
       </div>
     </CodeBlockContext.Provider>

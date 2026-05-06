@@ -55,7 +55,7 @@ export default function AIAgentsPage() {
       <AgentsActionLog />
 
       {/* 7. Other AI solutions cross-link */}
-      <ForEnterprises compact />
+      <ForEnterprises compact excludeHref="/solutions/ai-agents" />
 
       {/* 8. Developer CTA */}
       <FinalCta

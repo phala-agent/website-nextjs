@@ -19,12 +19,17 @@ export function FAQSection() {
 
         <div className="grid gap-3 md:grid-cols-2">
           {faqs.map(([question, answer], index) => (
-            <div className="flex gap-4 border border-border bg-card p-4" key={question}>
+            <div
+              className="flex gap-4 border border-border bg-card p-4"
+              key={question}
+            >
               <span className="demo-mono flex size-7 shrink-0 items-center justify-center bg-muted text-[13px] text-muted-foreground">
                 {index + 1}
               </span>
               <div>
-                <h3 className="text-[18px] font-medium leading-7">{question}</h3>
+                <h3 className="text-[18px] font-medium leading-7">
+                  {question}
+                </h3>
                 <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
                   {answer}
                 </p>

@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { successStories } from '@/data/success-stories-data'
 
 export function SuccessSection() {
@@ -17,14 +19,15 @@ export function SuccessSection() {
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {successStories.slice(0, 4).map((story) => (
-            <article
-              className="overflow-hidden border border-border bg-background"
+            <Link
               key={story.id}
+              href={`/success-stories/${story.slug}`}
+              className="group block overflow-hidden border border-border bg-background transition-colors hover:border-foreground/30"
             >
               <div className="relative h-48 overflow-hidden border-border border-b bg-muted">
                 <img
                   alt=""
-                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   src={story.bgImage}
                 />
               </div>
@@ -32,14 +35,14 @@ export function SuccessSection() {
                 <p className="mb-8 whitespace-pre-line text-[13px] text-muted-foreground">
                   {story.category}
                 </p>
-                <h3 className="text-[24px] font-medium leading-tight">
+                <h3 className="text-[24px] font-medium leading-tight transition-colors group-hover:text-primary-700 dark:group-hover:text-primary">
                   {story.title}
                 </h3>
                 <p className="mt-4 line-clamp-3 text-[15px] leading-6 text-muted-foreground">
                   {story.description}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

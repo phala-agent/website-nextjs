@@ -22,7 +22,7 @@ export default function HeroBlog14({
             <div className="mb-6 font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
               Learn
             </div>
-            <h1 className="max-w-4xl text-balance font-serif text-5xl leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl text-balance font-display text-5xl leading-[.98] tracking-normal sm:text-6xl lg:text-7xl">
               Private compute, explained for builders.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">

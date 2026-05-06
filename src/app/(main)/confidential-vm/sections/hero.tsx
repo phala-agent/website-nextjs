@@ -4,18 +4,23 @@ import Lottie from 'lottie-react'
 import { Check, ExternalLink } from 'lucide-react'
 
 import cvmHeroAnimation from '../cvm-hero-animation.json'
-import { DSTACK_CLOUD_URL, HERO_DEPLOY_COMMAND, HERO_VERIFY_COMMAND } from './data'
+import {
+  DSTACK_CLOUD_URL,
+  HERO_DEPLOY_COMMAND,
+  HERO_VERIFY_COMMAND,
+} from './data'
 import { CopyCommandButton } from './shared'
 
 function PlatformStrip() {
   return (
-    <div className="mt-10 grid max-w-2xl grid-cols-1 border border-border bg-background sm:grid-cols-[0.8fr_1.2fr]">
+    <div className="grid w-full grid-cols-1 border border-border bg-background sm:grid-cols-[0.8fr_1.2fr]">
       {[
         {
           name: 'Phala Cloud',
           src: '/home/logo.svg',
           note: 'managed network',
           iconOnly: true,
+          href: 'https://cloud.phala.com',
         },
         {
           name: 'dstack-cloud',
@@ -76,7 +81,9 @@ function PlatformStrip() {
                         className="max-h-4 max-w-8 object-contain"
                       />
                     ) : (
-                      <span className="font-mono text-[10px]">{provider.text}</span>
+                      <span className="font-mono text-[10px]">
+                        {provider.text}
+                      </span>
                     )}
                     <span className="text-[11px] text-muted-foreground">
                       {provider.name === 'Google Cloud' ? 'GCP' : provider.name}
@@ -94,42 +101,46 @@ function PlatformStrip() {
 
 function HeroVisual() {
   return (
-    <div className="relative isolate min-h-[360px] overflow-hidden border border-border bg-[#f7f8f3] md:min-h-[560px]">
+    <div className="relative isolate min-h-[220px] overflow-hidden bg-[#f7f8f3] md:min-h-[280px]">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,12,8,.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,12,8,.06)_1px,transparent_1px)] bg-[size:34px_34px] opacity-35 md:bg-[size:40px_40px]" />
-      <div className="absolute inset-[8%] bg-[radial-gradient(circle_at_50%_50%,rgba(197,255,46,.22),rgba(247,248,243,.52)_46%,rgba(247,248,243,0)_72%)]" />
-      <div className="relative flex min-h-[360px] items-center justify-center p-4 md:min-h-[560px] md:p-8">
-        <Lottie
-          animationData={cvmHeroAnimation}
-          loop={true}
-          className="h-full max-h-[340px] w-full scale-110 md:max-h-[520px] md:scale-105"
-        />
-      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(197,255,46,.22),rgba(247,248,243,.52)_46%,rgba(247,248,243,0)_72%)]" />
+      <Lottie
+        animationData={cvmHeroAnimation}
+        loop={true}
+        className="relative block h-full w-full"
+      />
     </div>
   )
 }
 
 export function HeroSection() {
   return (
-    <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-10 pb-16 md:pt-14 md:pb-24">
-      <div className="container max-w-[1440px]">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
-          <div className="min-w-0">
-            <p className="cvm-kicker mb-5">
-              Confidential VM
-            </p>
-            <h1 className="max-w-4xl text-balance text-[38px] leading-[.98] text-foreground sm:text-[68px] lg:text-[76px]">
+    <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-6 pb-10 md:pt-8 md:pb-12">
+      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-12">
+          {/* LEFT — copy on top, PlatformStrip pushed to bottom on lg */}
+          <div className="flex min-w-0 flex-col">
+            <p className="cvm-kicker mb-5">Confidential VM</p>
+            <h1 className="max-w-4xl text-balance text-[38px] leading-[.98] text-foreground sm:text-[58px] lg:text-[64px]">
               Better Security.
               <br />
               Less complexity.
             </h1>
-            <p className="mt-7 max-w-2xl text-balance text-[23px] leading-[1.16] text-foreground sm:text-[28px]">
+            <p className="mt-5 max-w-2xl text-balance text-[20px] leading-[1.18] text-foreground sm:text-[24px]">
               Run Docker in a confidential VM.
             </p>
-            <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
               Deploy existing containers into hardware-backed TEEs. Keep AI
               secrets private, and prove what ran.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 lg:mt-auto lg:pt-8">
+              <PlatformStrip />
+            </div>
+          </div>
+          {/* RIGHT — Lottie on top, CTAs pushed to bottom-right on lg */}
+          <div className="flex min-w-0 flex-col">
+            <HeroVisual />
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center lg:mt-auto lg:pt-6">
               <CopyCommandButton
                 command={HERO_DEPLOY_COMMAND}
                 label="$ phala deploy"
@@ -150,9 +161,7 @@ export function HeroSection() {
                 Contact sales
               </a>
             </div>
-            <PlatformStrip />
           </div>
-          <HeroVisual />
         </div>
       </div>
     </section>

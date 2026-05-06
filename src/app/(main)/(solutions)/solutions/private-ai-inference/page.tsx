@@ -58,7 +58,7 @@ export default async function PrivateAIInferencePage() {
       <InferenceProof />
 
       {/* 7. Other AI solutions cross-link */}
-      <ForEnterprises compact />
+      <ForEnterprises compact excludeHref="/solutions/private-ai-inference" />
 
       {/* 8. Developer CTA */}
       <FinalCta

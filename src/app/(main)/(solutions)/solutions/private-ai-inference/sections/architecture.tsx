@@ -3,6 +3,18 @@
 // phrases, a stylized envelope→TDX→H100→receipt lockup on the right, and
 // three forensics columns below showing the actual X.509 cert per RA-TLS hop.
 
+import { CvmIcon } from '@/components/icons/cvm'
+import { GpuTeeIcon } from '@/components/icons/gpu-tee'
+import { RaTlsIcon } from '@/components/icons/ra-tls'
+import { SignRpcIcon } from '@/components/icons/sign-rpc'
+
+const HERO_CHIPS = [
+  { label: 'gateway: TDX CVM', Icon: CvmIcon },
+  { label: 'model: TDX + H100', Icon: GpuTeeIcon },
+  { label: 'cert: RA-TLS (X.509 + quote ext)', Icon: RaTlsIcon },
+  { label: 'receipt: Sign-RPC', Icon: SignRpcIcon },
+] as const
+
 const HOPS = [
   {
     label: 'hop 01 · client → gateway',
@@ -19,7 +31,8 @@ const HOPS = [
   {
     label: 'hop 03 · response + receipt',
     cert: 'application/json · x-phala-receipt-sig: 0x9c1a…f7e2',
-    payload: '{ model_id, prompt_hash, response_hash, app_id, compose_hash, ts }',
+    payload:
+      '{ model_id, prompt_hash, response_hash, app_id, compose_hash, ts }',
     note: 'Sign-RPC per-app key chains to TDX root + DstackApp.sol. Verify offline.',
   },
 ]
@@ -35,50 +48,171 @@ function HardwareLockup() {
       >
         {/* envelope (encrypted prompt) */}
         <g>
-          <rect x="20" y="100" width="100" height="60" stroke="rgb(197,255,46)" strokeWidth="1.4" fill="rgba(255,255,255,0.04)" />
-          <path d="M 20 100 L 70 138 L 120 100" stroke="rgb(197,255,46)" strokeWidth="1.4" fill="none" />
-          <text x="70" y="180" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="rgba(255,255,255,0.55)">
+          <rect
+            x="20"
+            y="100"
+            width="100"
+            height="60"
+            stroke="rgb(197,255,46)"
+            strokeWidth="1.4"
+            fill="rgba(255,255,255,0.04)"
+          />
+          <path
+            d="M 20 100 L 70 138 L 120 100"
+            stroke="rgb(197,255,46)"
+            strokeWidth="1.4"
+            fill="none"
+          />
+          <text
+            x="70"
+            y="180"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="9"
+            fill="rgba(255,255,255,0.55)"
+          >
             encrypted prompt
           </text>
-          <text x="70" y="194" textAnchor="middle" fontFamily="monospace" fontSize="8" fill="rgba(255,255,255,0.4)">
+          <text
+            x="70"
+            y="194"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="8"
+            fill="rgba(255,255,255,0.4)"
+          >
             client RA-TLS
           </text>
         </g>
 
         {/* arrow 1 */}
-        <line x1="124" y1="130" x2="186" y2="130" stroke="rgba(197,255,46,0.7)" strokeWidth="1.2" />
-        <polyline points="180,124 186,130 180,136" fill="none" stroke="rgba(197,255,46,0.7)" strokeWidth="1.2" />
+        <line
+          x1="124"
+          y1="130"
+          x2="186"
+          y2="130"
+          stroke="rgba(197,255,46,0.7)"
+          strokeWidth="1.2"
+        />
+        <polyline
+          points="180,124 186,130 180,136"
+          fill="none"
+          stroke="rgba(197,255,46,0.7)"
+          strokeWidth="1.2"
+        />
 
         {/* TDX die (gateway) */}
         <g>
-          <rect x="190" y="80" width="120" height="100" stroke="rgb(197,255,46)" strokeWidth="1.4" fill="rgba(197,255,46,0.04)" />
-          <rect x="200" y="90" width="100" height="80" stroke="rgba(197,255,46,0.4)" strokeWidth="0.8" fill="none" />
+          <rect
+            x="190"
+            y="80"
+            width="120"
+            height="100"
+            stroke="rgb(197,255,46)"
+            strokeWidth="1.4"
+            fill="rgba(197,255,46,0.04)"
+          />
+          <rect
+            x="200"
+            y="90"
+            width="100"
+            height="80"
+            stroke="rgba(197,255,46,0.4)"
+            strokeWidth="0.8"
+            fill="none"
+          />
           {/* die pins */}
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <line key={`tt-${i}`} x1={210 + i * 16} y1="80" x2={210 + i * 16} y2="74" stroke="rgba(197,255,46,0.5)" strokeWidth="1" />
+            <line
+              key={`tt-${i}`}
+              x1={210 + i * 16}
+              y1="80"
+              x2={210 + i * 16}
+              y2="74"
+              stroke="rgba(197,255,46,0.5)"
+              strokeWidth="1"
+            />
           ))}
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <line key={`tb-${i}`} x1={210 + i * 16} y1="180" x2={210 + i * 16} y2="186" stroke="rgba(197,255,46,0.5)" strokeWidth="1" />
+            <line
+              key={`tb-${i}`}
+              x1={210 + i * 16}
+              y1="180"
+              x2={210 + i * 16}
+              y2="186"
+              stroke="rgba(197,255,46,0.5)"
+              strokeWidth="1"
+            />
           ))}
-          <text x="250" y="124" textAnchor="middle" fontFamily="monospace" fontSize="11" fill="rgb(197,255,46)" fontWeight="600">
+          <text
+            x="250"
+            y="124"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="11"
+            fill="rgb(197,255,46)"
+            fontWeight="600"
+          >
             TDX
           </text>
-          <text x="250" y="140" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="rgba(255,255,255,0.7)">
+          <text
+            x="250"
+            y="140"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="9"
+            fill="rgba(255,255,255,0.7)"
+          >
             gateway CVM
           </text>
-          <text x="250" y="200" textAnchor="middle" fontFamily="monospace" fontSize="8" fill="rgba(255,255,255,0.45)">
+          <text
+            x="250"
+            y="200"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="8"
+            fill="rgba(255,255,255,0.45)"
+          >
             no-log compose
           </text>
         </g>
 
         {/* arrow 2 */}
-        <line x1="314" y1="130" x2="376" y2="130" stroke="rgba(197,255,46,0.7)" strokeWidth="1.2" />
-        <polyline points="370,124 376,130 370,136" fill="none" stroke="rgba(197,255,46,0.7)" strokeWidth="1.2" />
+        <line
+          x1="314"
+          y1="130"
+          x2="376"
+          y2="130"
+          stroke="rgba(197,255,46,0.7)"
+          strokeWidth="1.2"
+        />
+        <polyline
+          points="370,124 376,130 370,136"
+          fill="none"
+          stroke="rgba(197,255,46,0.7)"
+          strokeWidth="1.2"
+        />
 
         {/* H100 die (model CVM) */}
         <g>
-          <rect x="380" y="60" width="140" height="140" stroke="rgb(197,255,46)" strokeWidth="1.4" fill="rgba(197,255,46,0.04)" />
-          <rect x="392" y="72" width="116" height="116" stroke="rgba(197,255,46,0.4)" strokeWidth="0.8" fill="none" />
+          <rect
+            x="380"
+            y="60"
+            width="140"
+            height="140"
+            stroke="rgb(197,255,46)"
+            strokeWidth="1.4"
+            fill="rgba(197,255,46,0.04)"
+          />
+          <rect
+            x="392"
+            y="72"
+            width="116"
+            height="116"
+            stroke="rgba(197,255,46,0.4)"
+            strokeWidth="0.8"
+            fill="none"
+          />
           {/* GPU memory strips */}
           {[80, 92, 104, 116, 128, 140, 152, 164].map((y, i) => (
             <rect
@@ -90,13 +224,35 @@ function HardwareLockup() {
               fill="rgba(197,255,46,0.35)"
             />
           ))}
-          <text x="450" y="186" textAnchor="middle" fontFamily="monospace" fontSize="11" fill="rgb(197,255,46)" fontWeight="600">
+          <text
+            x="450"
+            y="186"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="11"
+            fill="rgb(197,255,46)"
+            fontWeight="600"
+          >
             H100
           </text>
-          <text x="450" y="220" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="rgba(255,255,255,0.7)">
+          <text
+            x="450"
+            y="220"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="9"
+            fill="rgba(255,255,255,0.7)"
+          >
             model CVM
           </text>
-          <text x="450" y="234" textAnchor="middle" fontFamily="monospace" fontSize="8" fill="rgba(255,255,255,0.45)">
+          <text
+            x="450"
+            y="234"
+            textAnchor="middle"
+            fontFamily="monospace"
+            fontSize="8"
+            fill="rgba(255,255,255,0.45)"
+          >
             confidential mode
           </text>
         </g>
@@ -109,7 +265,14 @@ function HardwareLockup() {
           strokeDasharray="4 3"
           fill="none"
         />
-        <text x="265" y="22" textAnchor="middle" fontFamily="monospace" fontSize="9" fill="rgba(245,158,11,0.85)">
+        <text
+          x="265"
+          y="22"
+          textAnchor="middle"
+          fontFamily="monospace"
+          fontSize="9"
+          fill="rgba(245,158,11,0.85)"
+        >
           x-phala-receipt-sig 0x9c1a…
         </text>
       </svg>
@@ -129,11 +292,10 @@ export function InferenceArchitecture() {
             </p>
             <h2 className="font-display text-[40px] leading-[1.05] text-white md:text-[56px] lg:text-[64px] tracking-tight">
               Every prompt makes{' '}
-              <span className="text-primary">two TLS handshakes</span>{' '}
-              inside{' '}
-              <span className="text-primary">two TDX quotes</span>
-              {' '}— and returns one signed{' '}
-              <span className="text-amber-400">x-phala-receipt</span>.
+              <span className="text-primary">two TLS handshakes</span> inside{' '}
+              <span className="text-primary">two TDX quotes</span> — and returns
+              one signed <span className="text-amber-400">x-phala-receipt</span>
+              .
             </h2>
             <p className="mt-7 max-w-xl text-base text-white/65 leading-7 md:text-lg">
               No proxy can sit in front of the gateway. No operator can read the
@@ -141,17 +303,13 @@ export function InferenceArchitecture() {
               DstackApp entry — anyone can verify it offline.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 font-mono text-[11px]">
-              {[
-                'gateway: TDX CVM',
-                'model: TDX + H100',
-                'cert: RA-TLS (X.509 + quote ext)',
-                'receipt: Sign-RPC',
-              ].map((b) => (
+              {HERO_CHIPS.map(({ label, Icon }) => (
                 <span
-                  key={b}
-                  className="inline-flex h-7 items-center border border-white/15 bg-white/[0.04] px-2.5"
+                  key={label}
+                  className="inline-flex h-7 items-center gap-1.5 border border-white/15 bg-white/[0.04] px-2.5"
                 >
-                  {b}
+                  <Icon size={12} />
+                  {label}
                 </span>
               ))}
             </div>

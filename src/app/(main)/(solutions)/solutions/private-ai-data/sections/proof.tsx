@@ -42,14 +42,16 @@ export function DataProof() {
       <div className="container max-w-7xl">
         <div className="mb-12 grid gap-8 border-border border-b pb-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
           <div>
-            <p className="exa-kicker mb-4">in production today · 3 live consortia</p>
+            <p className="exa-kicker mb-4">
+              in production today · 3 live consortia
+            </p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
               Compute-to-data, in production.
             </h2>
           </div>
           <p className="max-w-xl text-muted-foreground text-base leading-7 lg:pt-10">
-            Cohorts where one breach used to mean everyone’s breach.
-            Now: sealed at source, approved on-chain, signed aggregate out.
+            Cohorts where one breach used to mean everyone’s breach. Now: sealed
+            at source, approved on-chain, signed aggregate out.
           </p>
         </div>
 
@@ -58,7 +60,7 @@ export function DataProof() {
           {CASES.map((c) => (
             <article
               key={c.n}
-              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.12)] transition hover:bg-card"
+              className="flex flex-col border border-border bg-[#fbfcf8] p-6 shadow-none transition hover:bg-card"
             >
               <div className="flex items-center justify-between border-b border-border/70 pb-3">
                 <span className="font-display text-[28px] leading-none text-foreground">
@@ -102,7 +104,10 @@ export function DataProof() {
             { k: 'PCI / FFIEC', v: 'cross-bank joins on-chain gated' },
             { k: 'SOC 2 Type II', v: 'attested run history' },
           ].map((row) => (
-            <div key={row.k} className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0">
+            <div
+              key={row.k}
+              className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0"
+            >
               <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">
                 {row.k}
               </p>

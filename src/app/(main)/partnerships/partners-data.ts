@@ -11,7 +11,7 @@ export const partnersData: PartnerItem[] = [
   {
     name: 'Nvidia',
     url: 'https://www.nvidia.com/',
-    icon: '/partnerships/nvidia-inception.svg',
+    icon: '/partnerships/nvidia.svg',
     description:
       'NVIDIA Inception Program is designed to help startups accelerate innovation and growth.',
     tags: ['AI'],
@@ -23,6 +23,14 @@ export const partnersData: PartnerItem[] = [
     description:
       'OpenRouter provides a unified API that gives you access to hundreds of AI models through a single endpoint, while automatically handling fallbacks and selecting the most cost-effective options.',
     tags: ['AI'],
+  },
+  {
+    name: 'OPPO',
+    url: 'https://www.oppo.com/en/',
+    icon: '/partnerships/oppo.svg',
+    description:
+      'OPPO is a global smart device company exploring private AI and device-side computing workflows where trusted execution can protect sensitive user context.',
+    tags: ['AI', 'Device'],
   },
   {
     name: 'Venice AI',
@@ -119,7 +127,7 @@ export const partnersData: PartnerItem[] = [
   {
     name: 'Flashbots',
     url: 'https://www.flashbots.net/',
-    icon: '/partnerships/flashbots.png',
+    icon: '/partnerships/flashbots.svg',
     description:
       'Flashbots is a research and development organization formed to mitigate the negative externalities posed by Maximal Extractable Value (MEV) to stateful blockchains, starting with Ethereum.',
     tags: ['Blockchain', 'Financial'],
@@ -420,15 +428,23 @@ export const partnersData: PartnerItem[] = [
   {
     name: 'Crossmint',
     url: 'https://www.crossmint.com/',
-    icon: 'https://mintlify.s3.us-west-1.amazonaws.com/crossmint/logo/crossmint-light.png',
+    icon: '/partnerships/crossmint.png',
     description:
       'Crossmint is an all-in-one platform that simplifies building onchain applications for businesses.',
     tags: ['Financial'],
   },
   {
+    name: 'Uniswap',
+    url: 'https://uniswap.org/',
+    icon: '/partnerships/uniswap.png',
+    description:
+      'Uniswap is a decentralized exchange protocol and app ecosystem for token swaps, liquidity, and onchain financial infrastructure.',
+    tags: ['Blockchain', 'Financial'],
+  },
+  {
     name: 'Intel',
     url: 'https://www.intel.com/',
-    icon: 'https://upload.wikimedia.org/wikipedia/commons/7/7d/Intel_logo_%282006-2020%29.svg',
+    icon: '/partnerships/intel.svg',
     description:
       'Intel® Trust Domain Extension (Intel® TDX) allows you to deploy hardware-isolated confidential virtual machines (CVMs) called trust domains (TDs).',
     tags: ['CPU'],

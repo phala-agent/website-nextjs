@@ -1,7 +1,4 @@
-import {
-  CommandPanel,
-  CTAGroup,
-} from '@/components/product/marketing'
+import { CommandPanel, CTAGroup } from '@/components/product/marketing'
 
 type FinalCTAProps = {
   commandTitle?: string

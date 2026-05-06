@@ -4,45 +4,19 @@ import type { CSSProperties, ReactNode } from 'react'
 
 // Shared Exa typography scope for V3 product pages.
 // Wrap a route's content in <ExaSurface> to opt into the editorial type system
-// (ABCArizonaFlare display, ABCDiatype body, SuisseIntlMono mono) — the same
-// system the home/confidential-vm/dstack pages use. This avoids duplicating
-// font-face declarations and class definitions in every route.
+// through the global V3 font tokens. This keeps page typography consistent.
 
 const exaTypeVars = {
   fontFamily: 'var(--exa-body)',
-  '--exa-heading': '"ABCArizonaFlare", Georgia, serif',
-  '--exa-body': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--exa-ui': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--exa-mono': '"SuisseIntlMono", "SFMono-Regular", Consolas, monospace',
+  '--exa-heading': 'var(--v3-heading)',
+  '--exa-body': 'var(--v3-body)',
+  '--exa-ui': 'var(--v3-ui)',
+  '--exa-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 export function ExaFontStyles() {
   return (
     <style>{`
-      @font-face {
-        font-family: 'ABCArizonaFlare';
-        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'ABCDiatype';
-        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'SuisseIntlMono';
-        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
       .exa-surface {
         font-family: var(--exa-body);
         font-weight: 400;
@@ -112,6 +86,55 @@ export function ExaFontStyles() {
         .exa-surface .exa-hero-claim {
           font-size: 76px;
         }
+      }
+
+      .exa-surface .exa-blog-index-title {
+        font-family: var(--exa-heading);
+        font-weight: 400;
+        letter-spacing: 0;
+        font-size: clamp(40px, 5vw, 58px);
+        line-height: 1.05;
+      }
+
+      .exa-surface .exa-blog-feature-title {
+        font-family: var(--exa-heading);
+        font-weight: 400;
+        letter-spacing: 0;
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.08;
+      }
+
+      .exa-surface .exa-blog-card-title {
+        font-family: var(--exa-ui);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: 0;
+      }
+
+      .exa-surface .exa-blog-detail-title {
+        font-family: var(--exa-heading);
+        font-weight: 400;
+        letter-spacing: 0;
+        font-size: clamp(31px, 4.2vw, 46px);
+        line-height: 1.1;
+      }
+
+      .exa-surface .exa-blog-prose {
+        font-family: var(--exa-ui);
+      }
+
+      .exa-surface .exa-blog-prose p,
+      .exa-surface .exa-blog-prose li {
+        font-size: 18px;
+        line-height: 1.55;
+      }
+
+      .exa-surface .exa-blog-prose h2 {
+        font-family: var(--exa-heading);
+        font-size: clamp(28px, 3vw, 36px);
+        line-height: 1.12;
+        font-weight: 400;
       }
 
       .exa-surface .font-mono,

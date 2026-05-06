@@ -56,7 +56,9 @@ function DstackCloudMockup() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-sm text-muted-foreground">Workspace</p>
-              <h3 className="mt-1 text-[34px] leading-none">Own cloud / AI agents</h3>
+              <h3 className="mt-1 text-[34px] leading-none">
+                Own cloud / AI agents
+              </h3>
             </div>
             <span className="bg-primary px-3 py-2 font-mono text-xs text-primary-foreground">
               3 verified apps
@@ -66,7 +68,7 @@ function DstackCloudMockup() {
             {[
               ['provider', 'BYOH + Nitro'],
               ['cpu tee', 'TDX / SEV'],
-              ['gpu tee', 'H200 / B200'],
+              ['gpu tee', 'H200 / B300'],
               ['gateway', 'RA-HTTPS'],
             ].map(([label, value]) => (
               <div key={label} className="bg-background p-3">
@@ -83,9 +85,13 @@ function DstackCloudMockup() {
               >
                 <div className="min-w-0">
                   <p className="truncate font-mono">{name}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{hardware}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {hardware}
+                  </p>
                 </div>
-                <span className="bg-primary/18 px-2 py-1 font-mono text-[11px]">{status}</span>
+                <span className="bg-primary/18 px-2 py-1 font-mono text-[11px]">
+                  {status}
+                </span>
                 <span className="text-xs text-muted-foreground">{proof}</span>
               </div>
             ))}
@@ -110,21 +116,45 @@ function DstackCloudMockup() {
 
 function TrustCenterMockup() {
   const nodes = [
-    ['Gateway', 'tls_endpoint', 'verified', 'left-[7%] top-[36%] border-[#7db9ff]'],
-    ['App Code', 'compose_hash', 'linked', 'left-[22%] top-[12%] border-[#7db9ff]'],
-    ['OS Image', 'kernel + rootfs', 'measured', 'left-[38%] top-[55%] border-[#c58cff]'],
+    [
+      'Gateway',
+      'tls_endpoint',
+      'verified',
+      'left-[7%] top-[36%] border-[#7db9ff]',
+    ],
+    [
+      'App Code',
+      'compose_hash',
+      'linked',
+      'left-[22%] top-[12%] border-[#7db9ff]',
+    ],
+    [
+      'OS Image',
+      'kernel + rootfs',
+      'measured',
+      'left-[38%] top-[55%] border-[#c58cff]',
+    ],
     ['KMS', 'app_key', 'sealed', 'left-[58%] top-[22%] border-[#7bf0a7]'],
-    ['RTMR Logs', 'event_log_0..3', 'complete', 'left-[72%] top-[50%] border-[#7bf0a7]'],
+    [
+      'RTMR Logs',
+      'event_log_0..3',
+      'complete',
+      'left-[72%] top-[50%] border-[#7bf0a7]',
+    ],
   ]
 
   return (
     <div className="grid overflow-hidden border border-border bg-background lg:grid-cols-[0.72fr_1.28fr]">
       <div className="border-border border-b p-5 lg:border-r lg:border-b-0">
-        <p className="font-mono text-[13px] text-muted-foreground">Trust Center</p>
-        <h3 className="mt-4 text-[34px] leading-none">Inspectable proof graph.</h3>
+        <p className="font-mono text-[13px] text-muted-foreground">
+          Trust Center
+        </p>
+        <h3 className="mt-4 text-[34px] leading-none">
+          Inspectable proof graph.
+        </h3>
         <p className="mt-5 text-[15px] leading-6 text-muted-foreground">
-          Each evidence object is connected to the runtime story: source, image, event logs,
-          hardware quote, KMS, gateway, and endpoint.
+          Each evidence object is connected to the runtime story: source, image,
+          event logs, hardware quote, KMS, gateway, and endpoint.
         </p>
         <div className="mt-8 border border-border bg-[#f7f8f3] p-4 font-mono text-sm">
           <p>selected proof</p>
@@ -134,7 +164,8 @@ function TrustCenterMockup() {
               <span className="text-foreground">status</span> verified
             </p>
             <p>
-              <span className="text-foreground">report</span> intel_attestation_report
+              <span className="text-foreground">report</span>{' '}
+              intel_attestation_report
             </p>
             <p>
               <span className="text-foreground">receipt</span> gateway_app_id
@@ -152,7 +183,11 @@ function TrustCenterMockup() {
       </div>
       <div className="relative min-h-[520px] overflow-hidden bg-[#fbfcf8]">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(17,20,18,.18)_1px,transparent_1px)] bg-[size:18px_18px]" />
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 520" aria-hidden="true">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 900 520"
+          aria-hidden="true"
+        >
           <path
             d="M155 215 C260 160 360 160 510 238 S690 315 760 250"
             fill="none"
@@ -175,9 +210,14 @@ function TrustCenterMockup() {
           />
         </svg>
         {nodes.map(([title, detail, status, position]) => (
-          <div key={title} className={`absolute w-40 border-2 bg-white p-3 shadow-sm ${position}`}>
+          <div
+            key={title}
+            className={`absolute w-40 border-2 bg-white p-3 shadow-none ${position}`}
+          >
             <p className="text-[16px] leading-tight">{title}</p>
-            <p className="mt-3 font-mono text-[11px] text-muted-foreground">{detail}</p>
+            <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+              {detail}
+            </p>
             <p className="mt-3 border-border border-t pt-2 font-mono text-[11px] text-emerald-700">
               {status}
             </p>

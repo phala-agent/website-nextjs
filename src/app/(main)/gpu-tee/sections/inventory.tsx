@@ -1,8 +1,34 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Globe,
+  type LucideIcon,
+  Maximize2,
+  MemoryStick,
+  Waves,
+  Zap,
+} from 'lucide-react'
 import Link from 'next/link'
 
 import { gpuSkus } from './data'
-import { ActionLink, ChipImage, cloudHref, GpuContainer, GpuSection, SectionHeading } from './shared'
+import {
+  ActionLink,
+  ChipImage,
+  cloudHref,
+  GpuContainer,
+  GpuSection,
+  SectionHeading,
+} from './shared'
+
+const SPEC_ICONS: Record<string, LucideIcon> = {
+  Memory: MemoryStick,
+  Bandwidth: Waves,
+  Region: Globe,
+  Scale: Maximize2,
+  'On-demand': Zap,
+  Slot: Calendar,
+}
 
 export function GpuInventorySection() {
   return (
@@ -20,12 +46,20 @@ export function GpuInventorySection() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="gpu-label text-[#686b63]">{sku.availability}</p>
-                  <h3 className="gpu-display mt-3 text-[24px] leading-[1.08] text-[#202320]">{sku.name}</h3>
+                  <h3 className="gpu-display mt-3 text-[24px] leading-[1.08] text-[#202320]">
+                    {sku.name}
+                  </h3>
                 </div>
-                <ChipImage src={sku.chip} alt={`${sku.name} chip`} className="w-20" />
+                <ChipImage
+                  src={sku.chip}
+                  alt={`${sku.name} chip`}
+                  className="w-20"
+                />
               </div>
 
-              <p className="mt-4 min-h-10 text-[15px] leading-6 text-[#5c6059]">{sku.note}</p>
+              <p className="mt-4 min-h-10 text-[15px] leading-6 text-[#5c6059]">
+                {sku.note}
+              </p>
 
               <div className="mt-5 grid grid-cols-2 gap-px bg-[#d8d6cc] text-[14px]">
                 <Spec label="Memory" value={sku.memory} />
@@ -35,7 +69,11 @@ export function GpuInventorySection() {
               </div>
 
               <div className="mt-5 grid grid-cols-2 gap-px bg-[#d8d6cc]">
-                <Price label="On-demand" value={sku.onDemand} sub="24h minimum" />
+                <Price
+                  label="On-demand"
+                  value={sku.onDemand}
+                  sub="24h minimum"
+                />
                 <Price label="Slot" value={sku.reserved} sub="reserved" />
               </div>
 
@@ -59,7 +97,8 @@ export function GpuInventorySection() {
           <div className="flex items-center gap-3">
             <CheckCircle2 className="size-5 text-[#6fa800]" />
             <p className="text-[15px] text-[#454943]">
-              Prices include Intel TDX + NVIDIA confidential computing readiness. Volume and enterprise pricing are quoted by workload.
+              Prices include Intel TDX + NVIDIA confidential computing
+              readiness. Volume and enterprise pricing are quoted by workload.
             </p>
           </div>
           <ActionLink href="/contact" variant="dark">
@@ -72,19 +111,38 @@ export function GpuInventorySection() {
 }
 
 function Spec({ label, value }: { label: string; value: string }) {
+  const Icon = SPEC_ICONS[label]
   return (
     <div className="bg-white p-3">
-      <p className="font-mono text-[11px] text-[#686b63]">{label}</p>
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[11px] text-[#686b63]">{label}</p>
+        {Icon && <Icon className="size-4 text-[#686b63]" />}
+      </div>
       <p className="mt-1.5 text-[16px] leading-tight text-[#101310]">{value}</p>
     </div>
   )
 }
 
-function Price({ label, value, sub }: { label: string; value: string; sub: string }) {
+function Price({
+  label,
+  value,
+  sub,
+}: {
+  label: string
+  value: string
+  sub: string
+}) {
+  const Icon = SPEC_ICONS[label]
   return (
     <div className="bg-[#070908] p-3.5 text-white">
-      <p className="font-mono text-[11px] text-white/45">{label}</p>
-      <p className="mt-2.5 text-[28px] leading-none">{value}<span className="text-[12px] text-white/55">/GPU/hr</span></p>
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[11px] text-white/45">{label}</p>
+        {Icon && <Icon className="size-4 text-white/45" />}
+      </div>
+      <p className="mt-2.5 text-[28px] leading-none">
+        {value}
+        <span className="text-[12px] text-white/55">/GPU/hr</span>
+      </p>
       <p className="mt-2 text-[13px] text-[#c5ff2e]">{sub}</p>
     </div>
   )

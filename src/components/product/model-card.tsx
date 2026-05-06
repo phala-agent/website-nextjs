@@ -59,11 +59,7 @@ export function ModelGridCard({
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex size-11 shrink-0 items-center justify-center border border-border bg-card transition-colors group-hover:border-primary-foreground/30 group-hover:bg-primary-foreground">
-          <img
-            alt=""
-            className="size-6 object-contain"
-            src={iconSrc}
-          />
+          <img alt="" className="size-6 object-contain" src={iconSrc} />
         </div>
 
         <span className="bg-primary px-2 py-1 text-[12px] font-medium text-primary-foreground transition-colors group-hover:bg-[#083fd1] group-hover:text-base-50">

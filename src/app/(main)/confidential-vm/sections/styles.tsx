@@ -4,10 +4,10 @@ import type { CSSProperties } from 'react'
 
 export const cvmTypeVars = {
   fontFamily: 'var(--cvm-body)',
-  '--cvm-heading': '"ABCArizonaFlare", Georgia, serif',
-  '--cvm-body': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--cvm-ui': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--cvm-mono': '"SuisseIntlMono", "SFMono-Regular", Consolas, monospace',
+  '--cvm-heading': 'var(--v3-heading)',
+  '--cvm-body': 'var(--v3-body)',
+  '--cvm-ui': 'var(--v3-ui)',
+  '--cvm-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 export function CvmFontStyles() {
@@ -17,30 +17,6 @@ export function CvmFontStyles() {
         syntax: '<integer>';
         initial-value: 0;
         inherits: false;
-      }
-
-      @font-face {
-        font-family: 'ABCArizonaFlare';
-        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'ABCDiatype';
-        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'SuisseIntlMono';
-        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
       }
 
       .cvm-exa {
@@ -125,8 +101,8 @@ export function CvmFontStyles() {
       .cvm-exa .terminal-line {
         opacity: 0;
         transform: translateY(4px);
-        animation: terminal-line-reveal 12s linear infinite;
-        animation-delay: calc(var(--line) * 720ms);
+        animation: terminal-line-reveal 7.2s linear infinite;
+        animation-delay: calc(var(--line) * 320ms);
       }
 
       .cvm-exa .terminal-line .terminal-text {
@@ -135,8 +111,8 @@ export function CvmFontStyles() {
         overflow: hidden;
         vertical-align: top;
         white-space: nowrap;
-        animation: terminal-type 12s steps(76, end) infinite;
-        animation-delay: calc(var(--line) * 720ms);
+        animation: terminal-type 7.2s steps(76, end) infinite;
+        animation-delay: calc(var(--line) * 320ms);
       }
 
       @keyframes terminal-line-reveal {

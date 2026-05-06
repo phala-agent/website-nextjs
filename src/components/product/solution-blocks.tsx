@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink, X } from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 
+import { TypingAnimation } from '@/components/magicui/terminal'
 import { InlineCommandButton } from '@/components/product/marketing'
 import { cn } from '@/lib/utils'
 
@@ -147,7 +148,9 @@ export function TrustPanel({
                     {item.label}
                   </p>
                   {item.hint ? (
-                    <p className="mt-1 text-[13px] text-white/55">{item.hint}</p>
+                    <p className="mt-1 text-[13px] text-white/55">
+                      {item.hint}
+                    </p>
                   ) : null}
                 </div>
                 <p className="text-right text-[15px] text-white">
@@ -451,7 +454,7 @@ export function PipelineVisual({
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="exa-cell-rise relative z-10 flex size-14 items-center justify-center border border-border bg-card text-foreground shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)] transition group-hover:border-primary/60 group-hover:text-primary"
+                    className="exa-cell-rise relative z-10 flex size-14 items-center justify-center border border-border bg-card text-foreground shadow-none transition group-hover:border-primary/60 group-hover:text-primary"
                     style={{ ['--i' as string]: i }}
                   >
                     {step.icon ?? null}
@@ -645,15 +648,23 @@ export function JobCatalog({
         <div className="border border-border">
           {/* Header row */}
           <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,0.7fr)] items-stretch border-b border-border bg-muted/30">
-            {['Recipe', 'Base model', 'Method', 'Hardware', 'Duration', 'Est. cost'].map(
-              (h) => (
-                <div key={h} className="border-l border-border first:border-l-0 px-5 py-3">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {h}
-                  </p>
-                </div>
-              ),
-            )}
+            {[
+              'Recipe',
+              'Base model',
+              'Method',
+              'Hardware',
+              'Duration',
+              'Est. cost',
+            ].map((h) => (
+              <div
+                key={h}
+                className="border-l border-border first:border-l-0 px-5 py-3"
+              >
+                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {h}
+                </p>
+              </div>
+            ))}
           </div>
           {jobs.map((job, i) => (
             <div
@@ -779,7 +790,9 @@ export function AgentGallery({
               <div className="space-y-2 border-t border-border pt-3 text-[12px]">
                 <div className="flex justify-between gap-3">
                   <span className="font-mono text-muted-foreground">model</span>
-                  <span className="font-mono text-foreground/85">{a.model}</span>
+                  <span className="font-mono text-foreground/85">
+                    {a.model}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-3">
                   <span className="font-mono text-muted-foreground">scope</span>
@@ -848,18 +861,23 @@ export function ConsortiumDirectory({
 
         <div className="border border-border">
           <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)] items-stretch border-b border-border bg-muted/30">
-            {['Consortium', 'Domain', 'Owners', 'Records', 'Jurisdictions', 'Status'].map(
-              (h) => (
-                <div
-                  key={h}
-                  className="border-l border-border first:border-l-0 px-5 py-3"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {h}
-                  </p>
-                </div>
-              ),
-            )}
+            {[
+              'Consortium',
+              'Domain',
+              'Owners',
+              'Records',
+              'Jurisdictions',
+              'Status',
+            ].map((h) => (
+              <div
+                key={h}
+                className="border-l border-border first:border-l-0 px-5 py-3"
+              >
+                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {h}
+                </p>
+              </div>
+            ))}
           </div>
           {entries.map((e, i) => (
             <div
@@ -870,7 +888,9 @@ export function ConsortiumDirectory({
               )}
             >
               <div className="px-5 py-4">
-                <p className="text-[14px] font-medium text-foreground">{e.name}</p>
+                <p className="text-[14px] font-medium text-foreground">
+                  {e.name}
+                </p>
               </div>
               <div className="border-l border-border px-5 py-4 text-[13px] text-foreground/85">
                 {e.domain}
@@ -974,7 +994,9 @@ export function UseCaseGrid({
               <h3 className="font-display text-lg font-semibold text-foreground">
                 {c.title}
               </h3>
-              <p className="text-muted-foreground text-sm leading-6">{c.body}</p>
+              <p className="text-muted-foreground text-sm leading-6">
+                {c.body}
+              </p>
               {c.example ? (
                 <p className="font-mono text-[11px] text-foreground/70 border-t border-border pt-3 mt-auto">
                   e.g. {c.example}
@@ -999,20 +1021,108 @@ function DefaultUseCaseDiagram({ i }: { i: number }) {
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full"
       >
-        <rect x="14" y="22" width="40" height="22" fill="white" stroke={`${c}.7)`} strokeWidth="1.2" />
-        <rect x="14" y="50" width="40" height="22" fill="white" stroke={`${c}.7)`} strokeWidth="1.2" />
-        <rect x="80" y="32" width="44" height="32" fill="#090b0a" stroke="rgb(197,255,46)" strokeWidth="1.2" />
-        <rect x="86" y="38" width="32" height="2" fill="rgb(197,255,46)" opacity="0.5" />
-        <rect x="86" y="44" width="22" height="2" fill="rgb(197,255,46)" opacity="0.4" />
-        <rect x="86" y="50" width="28" height="2" fill="rgb(197,255,46)" opacity="0.6" />
-        <rect x="146" y="38" width="40" height="20" fill="white" stroke="rgba(245,158,11,0.7)" strokeWidth="1.2" />
-        <line x1="150" y1="44" x2="178" y2="44" stroke="rgba(245,158,11,0.7)" strokeWidth="1" />
-        <line x1="150" y1="49" x2="172" y2="49" stroke="rgba(245,158,11,0.7)" strokeWidth="1" />
-        <path d={`M 54 33 C 68 33, 68 48, 80 48`} stroke={`${c}.85)`} strokeWidth="1.2" fill="none" />
-        <path d={`M 54 61 C 68 61, 68 48, 80 48`} stroke={`${c}.85)`} strokeWidth="1.2" fill="none" />
-        <path d={`M 124 48 C 134 48, 136 48, 146 48`} stroke="rgba(245,158,11,0.85)" strokeWidth="1.5" fill="none" strokeDasharray="2.5 2.5" />
+        <rect
+          x="14"
+          y="22"
+          width="40"
+          height="22"
+          fill="white"
+          stroke={`${c}.7)`}
+          strokeWidth="1.2"
+        />
+        <rect
+          x="14"
+          y="50"
+          width="40"
+          height="22"
+          fill="white"
+          stroke={`${c}.7)`}
+          strokeWidth="1.2"
+        />
+        <rect
+          x="80"
+          y="32"
+          width="44"
+          height="32"
+          fill="#090b0a"
+          stroke="rgb(197,255,46)"
+          strokeWidth="1.2"
+        />
+        <rect
+          x="86"
+          y="38"
+          width="32"
+          height="2"
+          fill="rgb(197,255,46)"
+          opacity="0.5"
+        />
+        <rect
+          x="86"
+          y="44"
+          width="22"
+          height="2"
+          fill="rgb(197,255,46)"
+          opacity="0.4"
+        />
+        <rect
+          x="86"
+          y="50"
+          width="28"
+          height="2"
+          fill="rgb(197,255,46)"
+          opacity="0.6"
+        />
+        <rect
+          x="146"
+          y="38"
+          width="40"
+          height="20"
+          fill="white"
+          stroke="rgba(245,158,11,0.7)"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="150"
+          y1="44"
+          x2="178"
+          y2="44"
+          stroke="rgba(245,158,11,0.7)"
+          strokeWidth="1"
+        />
+        <line
+          x1="150"
+          y1="49"
+          x2="172"
+          y2="49"
+          stroke="rgba(245,158,11,0.7)"
+          strokeWidth="1"
+        />
+        <path
+          d={`M 54 33 C 68 33, 68 48, 80 48`}
+          stroke={`${c}.85)`}
+          strokeWidth="1.2"
+          fill="none"
+        />
+        <path
+          d={`M 54 61 C 68 61, 68 48, 80 48`}
+          stroke={`${c}.85)`}
+          strokeWidth="1.2"
+          fill="none"
+        />
+        <path
+          d={`M 124 48 C 134 48, 136 48, 146 48`}
+          stroke="rgba(245,158,11,0.85)"
+          strokeWidth="1.5"
+          fill="none"
+          strokeDasharray="2.5 2.5"
+        />
         <circle cx="102" cy="48" r="2" fill="rgb(197,255,46)">
-          <animate attributeName="opacity" values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite" />
+          <animate
+            attributeName="opacity"
+            values="0.4;1;0.4"
+            dur="1.6s"
+            repeatCount="indefinite"
+          />
         </circle>
       </svg>
     </div>
@@ -1103,7 +1213,14 @@ export function CodeTabPanel({
             </div>
           ) : null}
           <pre className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-6 text-white/90">
-            <code>{tab?.code}</code>
+            <TypingAnimation
+              key={active}
+              as="code"
+              className="font-mono text-[13px] leading-6 text-white/90"
+              duration={8}
+            >
+              {tab?.code ?? ''}
+            </TypingAnimation>
           </pre>
         </div>
 

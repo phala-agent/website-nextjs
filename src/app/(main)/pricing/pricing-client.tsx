@@ -31,7 +31,10 @@ export default function PricingClient() {
   return (
     <ExaSurface className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-foreground">
       <main className="w-full max-w-[100vw] overflow-x-hidden">
-        <PricingHero billingMode={billingMode} setBillingMode={setBillingMode} />
+        <PricingHero
+          billingMode={billingMode}
+          setBillingMode={setBillingMode}
+        />
         <BillingModel billingMode={billingMode} />
         <InstanceMatrix
           billingMode={billingMode}
@@ -118,7 +121,8 @@ function BillingToggle({
           onClick={() => onChange(mode)}
           className={cn(
             'h-11 bg-card px-2 text-[13px] transition hover:bg-muted sm:px-4 sm:text-[14px]',
-            value === mode && 'bg-primary text-primary-foreground hover:bg-primary'
+            value === mode &&
+              'bg-primary text-primary-foreground hover:bg-primary',
           )}
         >
           {mode === 'hourly' ? 'Hourly' : 'Monthly'}
@@ -148,22 +152,52 @@ function PriceFamily({
   featured?: boolean
 }) {
   return (
-    <div className={cn('bg-card p-6 md:p-7', featured && 'bg-[#101310] text-white')}>
-      <p className={cn('font-mono text-[12px]', featured ? 'text-white/52' : 'text-muted-foreground')}>
+    <div
+      className={cn(
+        'bg-card p-6 md:p-7',
+        featured && 'bg-[#101310] text-white',
+      )}
+    >
+      <p
+        className={cn(
+          'font-mono text-[12px]',
+          featured ? 'text-white/52' : 'text-muted-foreground',
+        )}
+      >
         {eyebrow}
       </p>
-      <h2 className={cn('mt-5 text-[24px] leading-tight', featured ? 'text-white' : 'text-foreground')}>
+      <h2
+        className={cn(
+          'mt-5 text-[24px] leading-tight',
+          featured ? 'text-white' : 'text-foreground',
+        )}
+      >
         {title}
       </h2>
       <div className="mt-4 flex items-end gap-2">
-        <span className={cn('font-display text-[54px] leading-none', featured ? 'text-primary' : 'text-foreground')}>
+        <span
+          className={cn(
+            'font-display text-[54px] leading-none',
+            featured ? 'text-primary' : 'text-foreground',
+          )}
+        >
           ${price}
         </span>
-        <span className={cn('pb-2 text-[14px]', featured ? 'text-white/58' : 'text-muted-foreground')}>
+        <span
+          className={cn(
+            'pb-2 text-[14px]',
+            featured ? 'text-white/58' : 'text-muted-foreground',
+          )}
+        >
           {cadence}
         </span>
       </div>
-      <p className={cn('mt-5 min-h-[72px] text-[15px] leading-6', featured ? 'text-white/66' : 'text-muted-foreground')}>
+      <p
+        className={cn(
+          'mt-5 min-h-[72px] text-[15px] leading-6',
+          featured ? 'text-white/66' : 'text-muted-foreground',
+        )}
+      >
         {description}
       </p>
       <Link
@@ -174,7 +208,7 @@ function PriceFamily({
           'mt-7 inline-flex h-10 items-center gap-2 border px-3 text-[14px]',
           featured
             ? 'border-primary bg-primary text-primary-foreground'
-            : 'border-border bg-background text-foreground hover:border-foreground'
+            : 'border-border bg-background text-foreground hover:border-foreground',
         )}
       >
         {cta}
@@ -185,9 +219,11 @@ function PriceFamily({
 }
 
 function BillingModel({ billingMode }: { billingMode: BillingMode }) {
-  const runningCompute = billingMode === 'monthly' ? formatPrice(0.139, billingMode) : '0.139'
+  const runningCompute =
+    billingMode === 'monthly' ? formatPrice(0.139, billingMode) : '0.139'
   const runningStorage = billingMode === 'monthly' ? '10.00' : '0.014'
-  const runningTotal = billingMode === 'monthly' ? formatPrice(0.153, billingMode) : '0.153'
+  const runningTotal =
+    billingMode === 'monthly' ? formatPrice(0.153, billingMode) : '0.153'
 
   return (
     <section className="border-border border-b bg-[#101310] py-16 text-white md:py-20">
@@ -199,19 +235,29 @@ function BillingModel({ billingMode }: { billingMode: BillingMode }) {
               Compute stops. Storage stays until you delete it.
             </h2>
             <p className="mt-6 max-w-[560px] text-[16px] leading-7 text-white/66">
-              Pricing separates runtime from persistence. That makes short tests,
-              demos, and one-off AI jobs cheaper without hiding disk costs.
+              Pricing separates runtime from persistence. That makes short
+              tests, demos, and one-off AI jobs cheaper without hiding disk
+              costs.
             </p>
           </div>
 
-            <div className="grid max-w-full gap-px border border-white/12 bg-white/12 md:grid-cols-2">
+          <div className="grid max-w-full gap-px border border-white/12 bg-white/12 md:grid-cols-2">
             <UsageState
               icon={<Cpu className="size-5 text-primary" />}
               title="Running"
               rows={[
-                ['Compute', `$${runningCompute}/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
-                ['Storage 100 GB', `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
-                ['Total', `~$${runningTotal}/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
+                [
+                  'Compute',
+                  `$${runningCompute}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Storage 100 GB',
+                  `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Total',
+                  `~$${runningTotal}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
               ]}
             />
             <UsageState
@@ -219,8 +265,14 @@ function BillingModel({ billingMode }: { billingMode: BillingMode }) {
               title="Stopped"
               rows={[
                 ['Compute', `$0.00/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
-                ['Storage 100 GB', `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
-                ['Total', `~$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
+                [
+                  'Storage 100 GB',
+                  `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Total',
+                  `~$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
               ]}
             />
           </div>
@@ -247,9 +299,17 @@ function UsageState({
       </div>
       <div className="mt-7 grid max-w-full gap-px bg-white/12">
         {rows.map(([label, value], index) => (
-          <div key={label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-[#101310] py-3">
+          <div
+            key={label}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-[#101310] py-3"
+          >
             <span className="font-mono text-[12px] text-white/48">{label}</span>
-            <span className={cn('text-[15px] text-white', index === rows.length - 1 && 'text-primary')}>
+            <span
+              className={cn(
+                'text-[15px] text-white',
+                index === rows.length - 1 && 'text-primary',
+              )}
+            >
               {value}
             </span>
           </div>
@@ -277,10 +337,16 @@ function InstanceMatrix({
             <h2 className="exa-section-title mt-4">Choose the pricing lane.</h2>
           </div>
           <div className="grid max-w-full grid-cols-2 gap-px border border-border bg-border lg:min-w-[420px] lg:justify-self-end">
-            <TabButton active={productTab === 'cvm'} onClick={() => setProductTab('cvm')}>
+            <TabButton
+              active={productTab === 'cvm'}
+              onClick={() => setProductTab('cvm')}
+            >
               Confidential VM
             </TabButton>
-            <TabButton active={productTab === 'gpu'} onClick={() => setProductTab('gpu')}>
+            <TabButton
+              active={productTab === 'gpu'}
+              onClick={() => setProductTab('gpu')}
+            >
               GPU TEE
             </TabButton>
           </div>
@@ -289,21 +355,29 @@ function InstanceMatrix({
         {productTab === 'cvm' ? (
           <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
             {cvmInstances.map((instance) => (
-              <CvmInstanceCard key={instance.name} instance={instance} billingMode={billingMode} />
+              <CvmInstanceCard
+                key={instance.name}
+                instance={instance}
+                billingMode={billingMode}
+              />
             ))}
           </div>
         ) : (
           <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
             {gpuInstances.map((instance) => (
-              <GpuInstanceCard key={instance.name} instance={instance} billingMode={billingMode} />
+              <GpuInstanceCard
+                key={instance.name}
+                instance={instance}
+                billingMode={billingMode}
+              />
             ))}
           </div>
         )}
 
         <div className="mt-5 border border-border bg-card p-4 text-[14px] leading-6 text-muted-foreground">
-          Enterprise clusters, reserved GPU slots, and custom network requirements
-          are quoted through sales. All listed prices are usage estimates and can
-          change with capacity availability.
+          Enterprise clusters, reserved GPU slots, and custom network
+          requirements are quoted through sales. All listed prices are usage
+          estimates and can change with capacity availability.
         </div>
       </Container>
     </section>
@@ -325,7 +399,7 @@ function TabButton({
       onClick={onClick}
       className={cn(
         'h-11 bg-card px-2 text-[13px] transition hover:bg-muted sm:px-4 sm:text-[14px]',
-        active && 'bg-[#101310] text-white hover:bg-[#101310]'
+        active && 'bg-[#101310] text-white hover:bg-[#101310]',
       )}
     >
       {children}
@@ -344,8 +418,12 @@ function CvmInstanceCard({
     <div className={cn('bg-card p-5', instance.featured && 'bg-[#fbfff2]')}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[13px] text-foreground">{instance.name}</p>
-          <p className="mt-2 text-[13px] text-muted-foreground">{instance.note}</p>
+          <p className="font-mono text-[13px] text-foreground">
+            {instance.name}
+          </p>
+          <p className="mt-2 text-[13px] text-muted-foreground">
+            {instance.note}
+          </p>
         </div>
         {instance.featured ? (
           <span className="border border-primary bg-primary px-2 py-1 font-mono text-[10px] text-primary-foreground">
@@ -383,27 +461,62 @@ function GpuInstanceCard({
   billingMode: BillingMode
 }) {
   return (
-    <div className={cn('bg-card p-5', instance.featured && 'bg-[#101310] text-white')}>
+    <div
+      className={cn(
+        'bg-card p-5',
+        instance.featured && 'bg-[#101310] text-white',
+      )}
+    >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className={cn('font-mono text-[13px]', instance.featured ? 'text-primary' : 'text-foreground')}>
+          <p
+            className={cn(
+              'font-mono text-[13px]',
+              instance.featured ? 'text-primary' : 'text-foreground',
+            )}
+          >
             NVIDIA {instance.name}
           </p>
-          <p className={cn('mt-2 text-[13px]', instance.featured ? 'text-white/58' : 'text-muted-foreground')}>
+          <p
+            className={cn(
+              'mt-2 text-[13px]',
+              instance.featured ? 'text-white/58' : 'text-muted-foreground',
+            )}
+          >
             reserved from
           </p>
         </div>
-        <Server className={cn('size-5', instance.featured ? 'text-primary' : 'text-muted-foreground')} />
+        <Server
+          className={cn(
+            'size-5',
+            instance.featured ? 'text-primary' : 'text-muted-foreground',
+          )}
+        />
       </div>
       <div className="mt-7 flex items-end gap-2">
-        <span className={cn('text-[32px] leading-none sm:text-[34px]', instance.featured && 'text-primary')}>
+        <span
+          className={cn(
+            'text-[32px] leading-none sm:text-[34px]',
+            instance.featured && 'text-primary',
+          )}
+        >
           ${formatPrice(instance.priceReserved, billingMode)}
         </span>
-        <span className={cn('pb-1 text-[13px]', instance.featured ? 'text-white/58' : 'text-muted-foreground')}>
+        <span
+          className={cn(
+            'pb-1 text-[13px]',
+            instance.featured ? 'text-white/58' : 'text-muted-foreground',
+          )}
+        >
           /GPU/{billingMode === 'monthly' ? 'month' : 'hour'}
         </span>
       </div>
-      <p className={cn('mt-2 text-[13px]', instance.featured ? 'text-white/58' : 'text-muted-foreground')}>
+      <p
+        className={cn(
+          'mt-2 text-[13px]',
+          instance.featured ? 'text-white/58' : 'text-muted-foreground',
+        )}
+      >
         On-demand ${formatPrice(instance.priceOnDemand, billingMode)}/
         {billingMode === 'monthly' ? 'month' : 'hour'}
       </p>
@@ -415,7 +528,11 @@ function GpuInstanceCard({
           ['Reserved savings', instance.savings],
         ]}
       />
-      <ActionLink href={instance.href} variant={instance.featured ? 'primary' : 'outline'} compact>
+      <ActionLink
+        href={instance.href}
+        variant={instance.featured ? 'primary' : 'outline'}
+        compact
+      >
         View details
       </ActionLink>
     </div>
@@ -430,13 +547,34 @@ function SpecRows({
   invert?: boolean
 }) {
   return (
-    <div className={cn('mt-6 grid max-w-full gap-px', invert ? 'bg-white/12' : 'bg-border')}>
+    <div
+      className={cn(
+        'mt-6 grid max-w-full gap-px',
+        invert ? 'bg-white/12' : 'bg-border',
+      )}
+    >
       {rows.map(([label, value]) => (
-        <div key={label} className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2', invert ? 'bg-[#101310]' : 'bg-card')}>
-          <span className={cn('font-mono text-[11px]', invert ? 'text-white/44' : 'text-muted-foreground')}>
+        <div
+          key={label}
+          className={cn(
+            'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2',
+            invert ? 'bg-[#101310]' : 'bg-card',
+          )}
+        >
+          <span
+            className={cn(
+              'font-mono text-[11px]',
+              invert ? 'text-white/44' : 'text-muted-foreground',
+            )}
+          >
             {label}
           </span>
-          <span className={cn('text-right text-[13px]', invert ? 'text-white' : 'text-foreground')}>
+          <span
+            className={cn(
+              'text-right text-[13px]',
+              invert ? 'text-white' : 'text-foreground',
+            )}
+          >
             {value}
           </span>
         </div>
@@ -456,7 +594,10 @@ function PricingFaq() {
           </div>
           <div className="grid gap-px border border-border bg-border">
             {faqItems.map((item, index) => (
-              <div key={item.question} className="grid gap-4 bg-card p-5 md:grid-cols-[56px_1fr]">
+              <div
+                key={item.question}
+                className="grid gap-4 bg-card p-5 md:grid-cols-[56px_1fr]"
+              >
                 <span className="font-mono text-[16px] text-primary">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -489,7 +630,8 @@ function PricingCta() {
           <div className="p-6 md:p-8">
             <p className="max-w-[560px] text-[16px] leading-7 text-white/66">
               Verified accounts get $20 in CVM credits. For GPU capacity,
-              enterprise clusters, or volume commitments, talk to the Phala team.
+              enterprise clusters, or volume commitments, talk to the Phala
+              team.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ActionLink href="https://cloud.phala.com/register" external>
@@ -538,7 +680,7 @@ function ActionLink({
         variant === 'outline' &&
           'border-border bg-card text-foreground hover:border-foreground',
         variant === 'ghost' &&
-          'border-transparent bg-transparent text-foreground hover:border-border'
+          'border-transparent bg-transparent text-foreground hover:border-border',
       )}
     >
       {children}

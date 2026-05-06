@@ -43,22 +43,37 @@ const DEFAULT_AGENTS: Agent[] = [
 ]
 
 const APP_LOGOS: Record<string, string> = {
-  google: '/confidential-ai-models/solution-assets/clawdi-agent/logos/google.png',
+  google:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/google.png',
   gmail: '/confidential-ai-models/solution-assets/clawdi-agent/logos/gmail.png',
-  telegram: '/confidential-ai-models/solution-assets/clawdi-agent/logos/telegram.png',
-  whatsapp: '/confidential-ai-models/solution-assets/clawdi-agent/logos/whatsapp.png',
-  linkedin: '/confidential-ai-models/solution-assets/clawdi-agent/logos/linkedin.png',
-  x_twitter: '/confidential-ai-models/solution-assets/clawdi-agent/logos/x_twitter.png',
-  salesforce: '/confidential-ai-models/solution-assets/clawdi-agent/logos/salesforce.png',
-  github: '/confidential-ai-models/solution-assets/clawdi-agent/logos/github.png',
-  notion: '/confidential-ai-models/solution-assets/clawdi-agent/logos/notion.png',
+  telegram:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/telegram.png',
+  whatsapp:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/whatsapp.png',
+  linkedin:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/linkedin.png',
+  x_twitter:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/x_twitter.png',
+  salesforce:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/salesforce.png',
+  github:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/github.png',
+  notion:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/notion.png',
   slack: '/confidential-ai-models/solution-assets/clawdi-agent/logos/slack.png',
-  uniswap: '/confidential-ai-models/solution-assets/clawdi-agent/logos/uniswap.png',
-  outlook: '/confidential-ai-models/solution-assets/clawdi-agent/logos/outlook.png',
-  hackernews: '/confidential-ai-models/solution-assets/clawdi-agent/logos/hackernews.png',
+  uniswap:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/uniswap.png',
+  outlook:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/outlook.png',
+  hackernews:
+    '/confidential-ai-models/solution-assets/clawdi-agent/logos/hackernews.png',
 }
 
-export function AgentsOrbital({ agents = DEFAULT_AGENTS }: { agents?: Agent[] }) {
+export function AgentsOrbital({
+  agents = DEFAULT_AGENTS,
+}: {
+  agents?: Agent[]
+}) {
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLDivElement | null>(null)
 
@@ -71,7 +86,10 @@ export function AgentsOrbital({ agents = DEFAULT_AGENTS }: { agents?: Agent[] })
     const applyScale = () => {
       const scale = Math.max(
         0.05,
-        Math.min(wrapper.clientWidth / canvasSize, wrapper.clientHeight / canvasSize),
+        Math.min(
+          wrapper.clientWidth / canvasSize,
+          wrapper.clientHeight / canvasSize,
+        ),
       )
       canvas.style.transform = `translate(-50%, -50%) scale(${scale})`
     }

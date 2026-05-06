@@ -21,10 +21,10 @@ type ComparisonFeature = ComparisonData['features'][number]
 
 const compareTypeVars = {
   fontFamily: 'var(--compare-body)',
-  '--compare-heading': '"ABCArizonaFlare", Georgia, serif',
-  '--compare-body': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--compare-ui': '"ABCDiatype", "Trebuchet MS", sans-serif',
-  '--compare-mono': '"SuisseIntlMono", "SFMono-Regular", Consolas, monospace',
+  '--compare-heading': 'var(--v3-heading)',
+  '--compare-body': 'var(--v3-body)',
+  '--compare-ui': 'var(--v3-ui)',
+  '--compare-mono': 'var(--v3-mono)',
 } as CSSProperties
 
 const allComparisons = [
@@ -90,9 +90,7 @@ function HeroSection({ data }: { data: ComparisonData }) {
       <CompareContainer>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] lg:gap-16">
           <div>
-            <p className="compare-label text-[#686b63]">
-              Platform comparison
-            </p>
+            <p className="compare-label text-[#686b63]">Platform comparison</p>
             <h1 className="compare-hero-title mt-6 max-w-[760px] text-balance text-[40px] leading-[.98] text-[#202320] sm:text-[68px] lg:text-[76px]">
               {data.hero.title}
             </h1>
@@ -127,7 +125,7 @@ function HeroSection({ data }: { data: ComparisonData }) {
 
 function HeroMedia({ data }: { data: ComparisonData }) {
   return (
-    <div className="relative w-full max-w-[calc(100vw-40px)] overflow-hidden border border-[#d8d6cc] bg-white p-4 shadow-[0_30px_90px_rgba(7,9,8,.08)] sm:max-w-full">
+    <div className="relative w-full max-w-[calc(100vw-40px)] overflow-hidden border border-[#d8d6cc] bg-white p-4 shadow-none sm:max-w-full">
       <div className="relative w-full max-w-full overflow-hidden border border-[#d8d6cc] bg-[#eef5ff]">
         {data.hero.bannerImage ? (
           <Image
@@ -139,7 +137,7 @@ function HeroMedia({ data }: { data: ComparisonData }) {
             className="aspect-[16/9] w-full bg-[#1c63e8] object-contain"
           />
         ) : null}
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#101310]/82 px-4 py-3 text-white backdrop-blur-sm">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#101310]/82 px-4 py-3 text-white ">
           <span className="font-mono text-[12px] text-[#c5ff2e]">
             Phala Cloud
           </span>
@@ -170,10 +168,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
     number
   >
   const phalaWins = data.features.filter(
-    (feature) => score[feature.phala] > score[feature.competitor]
+    (feature) => score[feature.phala] > score[feature.competitor],
   )
   const competitorWins = data.features.filter(
-    (feature) => score[feature.competitor] > score[feature.phala]
+    (feature) => score[feature.competitor] > score[feature.phala],
   )
   const phalaHighlights = phalaWins.slice(0, 3)
   const competitorHighlights = competitorWins.slice(0, 3)
@@ -195,9 +193,9 @@ function VerdictSection({ data }: { data: ComparisonData }) {
               Own the proof, not just the account.
             </h2>
             <p className="mt-4 max-w-[390px] text-[14px] leading-6 text-white/66">
-              {data.competitor.name} keeps trust close to its cloud control plane.
-              Phala turns the workload, attestation, and AI runtime into portable
-              evidence you can verify outside a single account.
+              {data.competitor.name} keeps trust close to its cloud control
+              plane. Phala turns the workload, attestation, and AI runtime into
+              portable evidence you can verify outside a single account.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-px bg-white/12">
@@ -256,7 +254,12 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 </div>
                 <DecisionFlow
                   tone="neutral"
-                  steps={['workload', 'provider TEE', 'cloud API', 'audit trail']}
+                  steps={[
+                    'workload',
+                    'provider TEE',
+                    'cloud API',
+                    'audit trail',
+                  ]}
                 />
                 <div className="mt-4 grid flex-1 content-start gap-2">
                   {(competitorHighlights.length
@@ -290,11 +293,19 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 </div>
                 <DecisionFlow
                   tone="phala"
-                  steps={['workload', 'dstack proof', 'public verify', 'portable AI']}
+                  steps={[
+                    'workload',
+                    'dstack proof',
+                    'public verify',
+                    'portable AI',
+                  ]}
                 />
                 <div className="mt-4 grid flex-1 content-start gap-2">
                   {decisionPoints.map((point) => (
-                    <div key={point.label} className="border border-[#101310]/12 bg-[#e4ff94] p-3">
+                    <div
+                      key={point.label}
+                      className="border border-[#101310]/12 bg-[#e4ff94] p-3"
+                    >
                       <p className="font-mono text-[11px] uppercase text-[#4d5f00]">
                         {point.label}
                       </p>
@@ -306,7 +317,6 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </CompareContainer>
@@ -330,7 +340,7 @@ function DecisionFlow({
               'flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[12px]',
               tone === 'phala'
                 ? 'border-[#101310]/18 bg-[#101310] text-[#c5ff2e]'
-                : 'border-[#d8d6cc] bg-white text-[#4f534d]'
+                : 'border-[#d8d6cc] bg-white text-[#4f534d]',
             )}
           >
             {index + 1}
@@ -340,7 +350,7 @@ function DecisionFlow({
               'flex min-h-8 flex-1 items-center border px-3 font-mono text-[12px]',
               tone === 'phala'
                 ? 'border-[#101310]/14 bg-[#d9ff72] text-[#101310]'
-                : 'border-[#d8d6cc] bg-[#f7f8f3] text-[#4f534d]'
+                : 'border-[#d8d6cc] bg-[#f7f8f3] text-[#4f534d]',
             )}
           >
             {step}
@@ -349,7 +359,7 @@ function DecisionFlow({
             <ArrowRight
               className={cn(
                 'hidden h-4 w-4 sm:block',
-                tone === 'phala' ? 'text-[#101310]' : 'text-[#9a9d94]'
+                tone === 'phala' ? 'text-[#101310]' : 'text-[#9a9d94]',
               )}
             />
           ) : null}
@@ -374,7 +384,12 @@ function ProofMapSection({ data }: { data: ComparisonData }) {
             <ProofLane
               title="Phala"
               tone="phala"
-              steps={['workload', 'dstack proof', 'public verify', 'portable AI']}
+              steps={[
+                'workload',
+                'dstack proof',
+                'public verify',
+                'portable AI',
+              ]}
             />
             <ProofLane
               title={data.competitor.name}
@@ -397,7 +412,12 @@ function ProofLane({
   tone?: 'phala' | 'neutral'
 }) {
   return (
-    <div className={cn('bg-[#f7f8f3] p-5 md:p-7', tone === 'phala' && 'bg-[#fbfff2]')}>
+    <div
+      className={cn(
+        'bg-[#f7f8f3] p-5 md:p-7',
+        tone === 'phala' && 'bg-[#fbfff2]',
+      )}
+    >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h3 className="text-[28px] leading-tight text-[#202320]">{title}</h3>
         <span
@@ -587,7 +607,9 @@ function MatrixSection({ data }: { data: ComparisonData }) {
           <div style={{ minWidth: 860 }}>
             <div className="grid grid-cols-[1.08fr_1fr_1fr] bg-[#101310] text-white">
               <HeaderCell>Capability</HeaderCell>
-              <HeaderCell icon={<ShieldCheck className="size-5 text-[#c5ff2e]" />}>
+              <HeaderCell
+                icon={<ShieldCheck className="size-5 text-[#c5ff2e]" />}
+              >
                 Phala Cloud
               </HeaderCell>
               <HeaderCell>{data.competitor.name}</HeaderCell>
@@ -793,7 +815,10 @@ function DecisionSection({ data }: { data: ComparisonData }) {
             </h2>
             <div className="mt-8 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc]">
               {data.sections.howToChoose.content.map((item, index) => (
-                <div key={item} className="grid gap-4 bg-white p-5 sm:grid-cols-[56px_1fr]">
+                <div
+                  key={item}
+                  className="grid gap-4 bg-white p-5 sm:grid-cols-[56px_1fr]"
+                >
                   <span className="font-mono text-[18px] text-[#80a800]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -853,7 +878,12 @@ function PriceBlock({
   highlight?: boolean
 }) {
   return (
-    <div className={cn('border p-4', highlight ? 'border-[#c5ff2e] bg-[#fbfff2]' : 'border-[#d8d6cc]')}>
+    <div
+      className={cn(
+        'border p-4',
+        highlight ? 'border-[#c5ff2e] bg-[#fbfff2]' : 'border-[#d8d6cc]',
+      )}
+    >
       <p className="text-[20px] leading-tight text-[#202320]">{title}</p>
       <p className="mt-3 text-[15px] leading-6 text-[#5c6059]">{children}</p>
     </div>
@@ -1001,14 +1031,29 @@ function SectionHeading({
   return (
     <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
       <div>
-        <p className={cn('compare-label', invert ? 'text-white/55' : 'text-[#686b63]')}>
+        <p
+          className={cn(
+            'compare-label',
+            invert ? 'text-white/55' : 'text-[#686b63]',
+          )}
+        >
           {label}
         </p>
-        <h2 className={cn('compare-section-title mt-4', invert ? 'text-white' : 'text-[#202320]')}>
+        <h2
+          className={cn(
+            'compare-section-title mt-4',
+            invert ? 'text-white' : 'text-[#202320]',
+          )}
+        >
           {title}
         </h2>
       </div>
-      <p className={cn('max-w-2xl text-base leading-7 lg:justify-self-end', invert ? 'text-white/68' : 'text-[#585c56]')}>
+      <p
+        className={cn(
+          'max-w-2xl text-base leading-7 lg:justify-self-end',
+          invert ? 'text-white/68' : 'text-[#585c56]',
+        )}
+      >
         {copy}
       </p>
     </div>
@@ -1084,30 +1129,6 @@ function summarizeChoice(value: string) {
 function CompareStyles() {
   return (
     <style>{`
-      @font-face {
-        font-family: 'ABCArizonaFlare';
-        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'ABCDiatype';
-        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'SuisseIntlMono';
-        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
       .compare-v3 {
         font-family: var(--compare-body);
         font-weight: 400;

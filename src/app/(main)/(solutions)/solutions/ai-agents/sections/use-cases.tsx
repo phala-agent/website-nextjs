@@ -14,7 +14,20 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Check, Lock, ShieldCheck } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Brain,
+  Check,
+  Code2,
+  Lock,
+  type LucideIcon,
+  MessageCircle,
+  Plug,
+  Shield,
+  ShieldCheck,
+  TrendingUp,
+  User,
+} from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
@@ -55,12 +68,19 @@ function Typed({
   const elapsed = Math.max(0, now - startAt)
   const visible = Math.min(text.length, Math.floor(elapsed * cps))
   const done = visible >= text.length
-  if (now < startAt) return null
   return (
-    <>
-      {text.slice(0, visible)}
-      {cursor && !done ? <BlinkingCursor /> : null}
-    </>
+    <span className="inline-grid align-baseline">
+      <span
+        aria-hidden="true"
+        className="invisible col-start-1 row-start-1 whitespace-pre-wrap"
+      >
+        {text}
+      </span>
+      <span className="col-start-1 row-start-1 whitespace-pre-wrap">
+        {now >= startAt ? text.slice(0, visible) : '\u00A0'}
+        {now >= startAt && cursor && !done ? <BlinkingCursor /> : null}
+      </span>
+    </span>
   )
 }
 
@@ -93,13 +113,14 @@ type Framework = {
   href: string
   logo: string
   logoBg: string
-  blurb: string
+  b: string
 }
 
 type Category = {
   id: string
   label: string
   kicker: string
+  Icon: LucideIcon
   frameworks: Framework[]
 }
 
@@ -108,6 +129,7 @@ const CATEGORIES: Category[] = [
     id: 'personal',
     label: 'Personal agents',
     kicker: 'phone · sealed sessions',
+    Icon: User,
     frameworks: [
       {
         id: 'clawdi',
@@ -116,8 +138,7 @@ const CATEGORIES: Category[] = [
         href: 'https://clawdi.ai/',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png',
         logoBg: '#ffffff',
-        blurb:
-          'Personal computer-use agent. Sessions, calendars, and inbox sealed in a CVM whose compose-hash IS the permission scope.',
+        b: 'Personal computer-use agent. Sessions, calendars, and inbox sealed in a CVM whose compose-hash IS the permission scope.',
       },
       {
         id: 'hermes',
@@ -126,8 +147,7 @@ const CATEGORIES: Category[] = [
         href: 'https://nousresearch.com/',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png',
         logoBg: '#dadada',
-        blurb:
-          'Tool-use model with sealed system prompt + Sign-RPC action log. Every external call attested against the registered build.',
+        b: 'Tool-use model with sealed system prompt + Sign-RPC action log. Every external call attested against the registered build.',
       },
     ],
   },
@@ -135,6 +155,7 @@ const CATEGORIES: Category[] = [
     id: 'coding',
     label: 'Coding agents',
     kicker: 'terminal · sealed repo',
+    Icon: Code2,
     frameworks: [
       {
         id: 'claude-code',
@@ -143,8 +164,7 @@ const CATEGORIES: Category[] = [
         href: 'https://claude.com/code',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/claudecode-logo.png',
         logoBg: '#f5f3ed',
-        blurb:
-          'Wrap Claude Code in a CVM so the repo, secrets, and tool tokens stay sealed against the registered compose-hash.',
+        b: 'Wrap Claude Code in a CVM so the repo, secrets, and tool tokens stay sealed against the registered compose-hash.',
       },
       {
         id: 'codex',
@@ -153,8 +173,7 @@ const CATEGORIES: Category[] = [
         href: 'https://github.com/openai/codex',
         logo: '/confidential-ai-models/solution-assets/clawdi-agent/codex-new.png',
         logoBg: '#fef3e0',
-        blurb:
-          "OpenAI's autonomous coding agent. Sandbox + sealed env vars + signed action log — every diff is attested before merge.",
+        b: "OpenAI's autonomous coding agent. Sandbox + sealed env vars + signed action log — every diff is attested before merge.",
       },
     ],
   },
@@ -162,6 +181,7 @@ const CATEGORIES: Category[] = [
     id: 'security',
     label: 'Security',
     kicker: 'on-chain revoke · verifiable CI',
+    Icon: Shield,
     frameworks: [
       {
         id: 'ironclaw',
@@ -170,8 +190,7 @@ const CATEGORIES: Category[] = [
         href: 'https://www.ironclaw.com/',
         logo: '/agents/ironclaw.png',
         logoBg: '#000000',
-        blurb:
-          'Security-first agent orchestration. Revoking the compose-hash on-chain kills agent access globally in one tx.',
+        b: 'Security-first agent orchestration. Revoking the compose-hash on-chain kills agent access globally in one tx.',
       },
       {
         id: 'vijil',
@@ -180,8 +199,7 @@ const CATEGORIES: Category[] = [
         href: 'https://vijil.ai/',
         logo: '/partnerships/vijil.png',
         logoBg: '#ffffff',
-        blurb:
-          'Verifiable agent CI. Every PR carries a Sign-RPC receipt binding the build, prompt, and tool calls — security review you can verify offline.',
+        b: 'Verifiable agent CI. Every PR carries a Sign-RPC receipt binding the build, prompt, and tool calls — security review you can verify offline.',
       },
     ],
   },
@@ -189,6 +207,7 @@ const CATEGORIES: Category[] = [
     id: 'financial',
     label: 'Financial',
     kicker: 'wallet scope = compose-hash',
+    Icon: TrendingUp,
     frameworks: [
       {
         id: 'wallet',
@@ -197,8 +216,7 @@ const CATEGORIES: Category[] = [
         href: 'https://www.x402.org/',
         logo: '/agents/coinbase.png',
         logoBg: '#ffffff',
-        blurb:
-          'Wallet-bound agents. Spending scope is fixed at the compose-hash; multi-sig DstackApp gates every signing key.',
+        b: 'Wallet-bound agents. Spending scope is fixed at the compose-hash; multi-sig DstackApp gates every signing key.',
       },
     ],
   },
@@ -206,6 +224,7 @@ const CATEGORIES: Category[] = [
     id: 'social',
     label: 'Social',
     kicker: 'browser · attested post',
+    Icon: MessageCircle,
     frameworks: [
       {
         id: 'eliza',
@@ -214,8 +233,7 @@ const CATEGORIES: Category[] = [
         href: 'https://elizaos.ai/',
         logo: '/partnerships/eliza-os.svg',
         logoBg: '#ffffff',
-        blurb:
-          'Social/personality agents whose memory and persona are sealed to the build — character drift becomes physically impossible.',
+        b: 'Social/personality agents whose memory and persona are sealed to the build — character drift becomes physically impossible.',
       },
     ],
   },
@@ -223,6 +241,7 @@ const CATEGORIES: Category[] = [
     id: 'memory',
     label: 'Agent memory',
     kicker: 'sealed memory shards',
+    Icon: Brain,
     frameworks: [
       {
         id: 'xtrace',
@@ -231,8 +250,7 @@ const CATEGORIES: Category[] = [
         href: 'https://xtrace.ai/',
         logo: '/partnerships/xtrace.jpg',
         logoBg: '#ffffff',
-        blurb:
-          'Long-term agent memory backend. Memory shards KMS-wrapped per app-id; revoking the build evicts memory cleanly.',
+        b: 'Long-term agent memory backend. Memory shards KMS-wrapped per app-id; revoking the build evicts memory cleanly.',
       },
     ],
   },
@@ -240,6 +258,7 @@ const CATEGORIES: Category[] = [
     id: 'mcp',
     label: 'MCP runtime',
     kicker: 'mutual RA-TLS tools',
+    Icon: Plug,
     frameworks: [
       {
         id: 'bluenexus',
@@ -248,8 +267,7 @@ const CATEGORIES: Category[] = [
         href: 'https://bluenexus.ai/',
         logo: '/agents/bluenexus.png',
         logoBg: '#ffffff',
-        blurb:
-          'MCP server runtime with mutual RA-TLS between agent CVMs. Tool servers attest to clients before they accept a connection.',
+        b: 'MCP server runtime with mutual RA-TLS between agent CVMs. Tool servers attest to clients before they accept a connection.',
       },
     ],
   },
@@ -298,11 +316,12 @@ export function AgentsUseCases() {
                   className={cn(
                     'flex flex-col items-start gap-0.5 border px-3.5 py-3 text-left transition',
                     isActive
-                      ? 'border-foreground bg-card shadow-[0_8px_20px_-12px_rgba(0,0,0,0.18)]'
+                      ? 'border-foreground bg-card shadow-none'
                       : 'border-border bg-card/60 hover:bg-card',
                   )}
                 >
-                  <p className="font-display text-[16px] font-medium leading-tight text-foreground">
+                  <p className="flex items-center gap-2 font-display text-[16px] font-medium leading-tight text-foreground">
+                    <c.Icon className="size-4 text-foreground/65" />
                     {c.label}
                   </p>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -375,7 +394,7 @@ export function AgentsUseCases() {
             )}
 
             <p className="max-w-2xl text-[13px] leading-6 text-muted-foreground">
-              {framework.blurb}
+              {framework.b}
             </p>
 
             <div className="grid h-[480px] place-items-center bg-[#f7f8f3] md:h-[560px]">
@@ -393,25 +412,57 @@ export function AgentsUseCases() {
 function Mockup({ id }: { id: string }) {
   switch (id) {
     case 'clawdi':
-      return <PhoneFrame><TelegramChat resetKey={id} /></PhoneFrame>
+      return (
+        <PhoneFrame>
+          <TelegramChat resetKey={id} />
+        </PhoneFrame>
+      )
     case 'hermes':
-      return <PhoneFrame><WhatsappChat resetKey={id} /></PhoneFrame>
+      return (
+        <PhoneFrame>
+          <WhatsappChat resetKey={id} />
+        </PhoneFrame>
+      )
     case 'ironclaw':
-      return <PhoneFrame><SecurityScopeView resetKey={id} /></PhoneFrame>
+      return (
+        <PhoneFrame>
+          <SecurityScopeView resetKey={id} />
+        </PhoneFrame>
+      )
     case 'wallet':
       return <SplitFinancial resetKey={id} />
     case 'eliza':
       return <SplitSocial resetKey={id} />
     case 'claude-code':
-      return <TerminalFrame title="marvin — Claude Code"><ClaudeCodeSession resetKey={id} /></TerminalFrame>
+      return (
+        <TerminalFrame title="marvin — Claude Code">
+          <ClaudeCodeSession resetKey={id} />
+        </TerminalFrame>
+      )
     case 'codex':
-      return <TerminalFrame title="codex — OpenAI's coding agent"><CodexSession resetKey={id} /></TerminalFrame>
+      return (
+        <TerminalFrame title="codex — OpenAI's coding agent">
+          <CodexSession resetKey={id} />
+        </TerminalFrame>
+      )
     case 'vijil':
-      return <TerminalFrame title="vijil — verifiable coding agent"><VijilSession resetKey={id} /></TerminalFrame>
+      return (
+        <TerminalFrame title="vijil — verifiable coding agent">
+          <VijilSession resetKey={id} />
+        </TerminalFrame>
+      )
     case 'xtrace':
-      return <PhoneFrame><MemoryToolView resetKey={id} /></PhoneFrame>
+      return (
+        <PhoneFrame>
+          <MemoryToolView resetKey={id} />
+        </PhoneFrame>
+      )
     case 'bluenexus':
-      return <TerminalFrame title="bluenexus — attested MCP servers"><McpSession resetKey={id} /></TerminalFrame>
+      return (
+        <TerminalFrame title="bluenexus — attested MCP servers">
+          <McpSession resetKey={id} />
+        </TerminalFrame>
+      )
     default:
       return null
   }
@@ -435,7 +486,7 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
         className="absolute left-1/2 top-1.5 z-10 h-4 -translate-x-1/2 rounded-full bg-[#050505]"
         style={{ width: 70 }}
       />
-      <div className="grid h-full grid-rows-[26px_46px_1fr_50px] overflow-hidden rounded-[28px]">
+      <div className="grid h-full grid-rows-[26px_46px_1fr_50px] overflow-hidden rounded-[2px]">
         {children}
       </div>
     </div>
@@ -455,7 +506,7 @@ function TerminalFrame({
 }) {
   return (
     <div
-      className="flex w-full flex-col overflow-hidden rounded-[8px] border border-black/15 bg-[#2b3340] shadow-[0_24px_70px_rgba(0,0,0,0.42)]"
+      className="flex w-full flex-col overflow-hidden rounded-[2px] border border-black/15 bg-[#2b3340] shadow-none"
       style={{ maxWidth: width, minHeight }}
     >
       <div className="flex items-center justify-between bg-[#dee0e3] px-3 py-2">
@@ -487,7 +538,7 @@ function BrowserFrame({
 }) {
   return (
     <div
-      className="flex w-full flex-col overflow-hidden rounded-[6px] border border-black/15 bg-white shadow-[0_24px_70px_rgba(0,0,0,0.42)]"
+      className="flex w-full flex-col overflow-hidden rounded-[2px] border border-black/15 bg-white shadow-none"
       style={{ maxWidth: width, minHeight }}
     >
       <div className="flex items-center gap-3 border-b border-black/10 bg-[#f3f4f6] px-3 py-2">
@@ -496,7 +547,7 @@ function BrowserFrame({
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
         </div>
-        <div className="flex-1 truncate rounded-md bg-white px-2 py-1 font-mono text-[10px] text-[#5a5f66]">
+        <div className="flex-1 truncate rounded-[4px] bg-white px-2 py-1 font-mono text-[10px] text-[#5a5f66]">
           🔒 {url}
         </div>
       </div>
@@ -518,24 +569,38 @@ type Msg = {
 }
 
 const CHAT_CPS = 32
-const TERMINAL_CPS = 28
+const TERMINAL_CPS = 18
 const MSG_GAP = 0.55
 
 // ─── Phone — Telegram (Clawdi) ────────────────────────────────────────
 
 function TelegramChat({ resetKey }: { resetKey: string }) {
   const messages: Msg[] = [
-    { mine: false, text: "Hey, can you triage today's inbox and summarise threads with Stanford?" },
-    { mine: true, kicker: 'tool call · gmail.search', text: '3 threads · 11 messages with @stanford.edu' },
+    {
+      mine: false,
+      text: "Hey, can you triage today's inbox and summarise threads with Stanford?",
+    },
+    {
+      mine: true,
+      kicker: 'tool call · gmail.search',
+      text: '3 threads · 11 messages with @stanford.edu',
+    },
     { mine: true, text: 'Drafted a recap. sealed-token: gmail.compose ✓' },
-    { mine: false, kicker: 'sign-rpc receipt', text: '0x9c1a…f7e2 · compose 0xa1b2…' },
+    {
+      mine: false,
+      kicker: 'sign-rpc receipt',
+      text: '0x9c1a…f7e2 · compose 0xa1b2…',
+    },
   ]
   const starts = timeline(
     messages.map((m) => ({ len: m.text.length + (m.kicker?.length ?? 0) })),
     CHAT_CPS,
     MSG_GAP,
   )
-  const totalLen = messages.reduce((s, m) => s + m.text.length + (m.kicker?.length ?? 0), 0)
+  const totalLen = messages.reduce(
+    (s, m) => s + m.text.length + (m.kicker?.length ?? 0),
+    0,
+  )
   const loopAfter = totalLen / CHAT_CPS + (messages.length - 1) * MSG_GAP + 4
   const now = useElapsed(resetKey, loopAfter)
 
@@ -551,7 +616,13 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
           className="flex size-7 items-center justify-center overflow-hidden rounded-full"
           style={{ background: '#ffffff', border: '2px solid #E53935' }}
         >
-          <Image src="/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png" alt="" width={20} height={20} className="size-5 object-contain" />
+          <Image
+            src="/confidential-ai-models/solution-assets/clawdi-agent/openclaw-logo.png"
+            alt=""
+            width={20}
+            height={20}
+            className="size-5 object-contain"
+          />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">OpenClaw</p>
@@ -562,7 +633,8 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
       <div
         className="flex flex-col gap-2 overflow-hidden p-3"
         style={{
-          background: 'radial-gradient(circle at 16px 16px, rgba(80,130,70,0.16) 2px, transparent 3px), #b8d7a8',
+          background:
+            'radial-gradient(circle at 16px 16px, rgba(80,130,70,0.16) 2px, transparent 3px), #b8d7a8',
           backgroundSize: '40px 40px',
         }}
       >
@@ -576,7 +648,14 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
                 </p>
               ) : null}
               <p className={m.kicker ? 'mt-1' : ''}>
-                <Typed text={m.text} cps={CHAT_CPS} startAt={starts[i] + (m.kicker ? m.kicker.length / CHAT_CPS : 0)} now={now} />
+                <Typed
+                  text={m.text}
+                  cps={CHAT_CPS}
+                  startAt={
+                    starts[i] + (m.kicker ? m.kicker.length / CHAT_CPS : 0)
+                  }
+                  now={now}
+                />
               </p>
             </ChatBubble>
           )
@@ -592,16 +671,30 @@ function TelegramChat({ resetKey }: { resetKey: string }) {
 function WhatsappChat({ resetKey }: { resetKey: string }) {
   const messages: Msg[] = [
     { mine: false, text: 'Find the launch positioning doc and summarise.' },
-    { mine: true, kicker: 'tool · vault.search', text: 'found launch_positioning.md (sealed)' },
-    { mine: true, text: 'Pulled 4 sections. Key claim: "permission as identity, scope as compose-hash".' },
-    { mine: false, kicker: 'attested · ✓', text: 'sig 0x4ef3…7a2 · compose 0xa1b2…' },
+    {
+      mine: true,
+      kicker: 'tool · vault.search',
+      text: 'found launch_positioning.md (sealed)',
+    },
+    {
+      mine: true,
+      text: 'Pulled 4 sections. Key claim: "permission as identity, scope as compose-hash".',
+    },
+    {
+      mine: false,
+      kicker: 'attested · ✓',
+      text: 'sig 0x4ef3…7a2 · compose 0xa1b2…',
+    },
   ]
   const starts = timeline(
     messages.map((m) => ({ len: m.text.length + (m.kicker?.length ?? 0) })),
     CHAT_CPS,
     MSG_GAP,
   )
-  const totalLen = messages.reduce((s, m) => s + m.text.length + (m.kicker?.length ?? 0), 0)
+  const totalLen = messages.reduce(
+    (s, m) => s + m.text.length + (m.kicker?.length ?? 0),
+    0,
+  )
   const loopAfter = totalLen / CHAT_CPS + (messages.length - 1) * MSG_GAP + 4
   const now = useElapsed(resetKey, loopAfter)
 
@@ -613,8 +706,17 @@ function WhatsappChat({ resetKey }: { resetKey: string }) {
       </div>
       <div className="flex items-center gap-2 bg-[#075e54] px-3 text-white">
         <span className="text-[18px]">‹</span>
-        <span className="flex size-7 items-center justify-center overflow-hidden rounded-full" style={{ background: '#dadada' }}>
-          <Image src="/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png" alt="" width={24} height={24} className="size-7 object-cover" />
+        <span
+          className="flex size-7 items-center justify-center overflow-hidden rounded-full"
+          style={{ background: '#dadada' }}
+        >
+          <Image
+            src="/confidential-ai-models/solution-assets/clawdi-agent/hermes-logo.png"
+            alt=""
+            width={24}
+            height={24}
+            className="size-7 object-cover"
+          />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">Hermes</p>
@@ -625,7 +727,8 @@ function WhatsappChat({ resetKey }: { resetKey: string }) {
       <div
         className="flex flex-col gap-2 overflow-hidden p-3"
         style={{
-          background: 'linear-gradient(45deg, rgba(0,0,0,0.025) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.025) 25%, transparent 25%), #efeae2',
+          background:
+            'linear-gradient(45deg, rgba(0,0,0,0.025) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.025) 25%, transparent 25%), #efeae2',
           backgroundSize: '24px 24px',
         }}
       >
@@ -639,7 +742,14 @@ function WhatsappChat({ resetKey }: { resetKey: string }) {
                 </p>
               ) : null}
               <p className={m.kicker ? 'mt-1' : ''}>
-                <Typed text={m.text} cps={CHAT_CPS} startAt={starts[i] + (m.kicker ? m.kicker.length / CHAT_CPS : 0)} now={now} />
+                <Typed
+                  text={m.text}
+                  cps={CHAT_CPS}
+                  startAt={
+                    starts[i] + (m.kicker ? m.kicker.length / CHAT_CPS : 0)
+                  }
+                  now={now}
+                />
               </p>
             </ChatBubble>
           )
@@ -661,9 +771,14 @@ function ChatBubble({
 }) {
   const mineBg = platform === 'telegram' ? '#dff6cf' : '#d9fdd3'
   return (
-    <div className={cn('flex animate-[bubble-in_0.25s_ease-out]', mine ? 'justify-end' : 'justify-start')}>
+    <div
+      className={cn(
+        'flex animate-[bubble-in_0.25s_ease-out]',
+        mine ? 'justify-end' : 'justify-start',
+      )}
+    >
       <div
-        className="max-w-[85%] px-2 py-1.5 text-[11px] leading-snug text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.14)]"
+        className="max-w-[85%] px-2 py-1.5 text-[11px] leading-snug text-[#111] shadow-none"
         style={{
           background: mine ? mineBg : '#ffffff',
           borderRadius: 14,
@@ -678,14 +793,26 @@ function ChatBubble({
   )
 }
 
-function ChatInput({ platform, placeholder }: { platform: 'telegram' | 'whatsapp'; placeholder: string }) {
+function ChatInput({
+  platform,
+  placeholder,
+}: {
+  platform: 'telegram' | 'whatsapp'
+  placeholder: string
+}) {
   const isTelegram = platform === 'telegram'
   return (
-    <div className="flex items-center gap-2 px-2" style={{ background: isTelegram ? '#fff' : '#f0f2f5' }}>
+    <div
+      className="flex items-center gap-2 px-2"
+      style={{ background: isTelegram ? '#fff' : '#f0f2f5' }}
+    >
       <span className="text-[18px] text-[#8b8b8b]">＋</span>
       <div
         className="flex-1 rounded-full px-3 py-1.5 text-[10px] text-[#9ca3af]"
-        style={{ background: '#fff', border: isTelegram ? 'none' : '1px solid rgba(0,0,0,0.05)' }}
+        style={{
+          background: '#fff',
+          border: isTelegram ? 'none' : '1px solid rgba(0,0,0,0.05)',
+        }}
       >
         {placeholder}
       </div>
@@ -705,7 +832,10 @@ function SecurityScopeView({ resetKey }: { resetKey: string }) {
   ]
   const composeHash = 'compose-hash 0xa1b2…d1f3'
   const starts = timeline(
-    [{ len: composeHash.length }, ...lines.map((l) => ({ len: l.label.length + 8 }))],
+    [
+      { len: composeHash.length },
+      ...lines.map((l) => ({ len: l.label.length + 8 })),
+    ],
     34,
     0.35,
   )
@@ -725,14 +855,24 @@ function SecurityScopeView({ resetKey }: { resetKey: string }) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">Ironclaw</p>
-          <p className="truncate text-[9px] text-white/60">on NEAR · attested</p>
+          <p className="truncate text-[9px] text-white/60">
+            on NEAR · attested
+          </p>
         </div>
       </div>
       <div className="overflow-hidden bg-[#0c0d09] p-3 text-white/85">
-        <p className="font-mono text-[9px] uppercase tracking-wider text-emerald-400">agent scope · live</p>
+        <p className="font-mono text-[9px] uppercase tracking-wider text-emerald-400">
+          agent scope · live
+        </p>
         <p className="mt-1 text-[12px] font-medium">Trading agent · DCA</p>
         <p className="mt-0.5 font-mono text-[9px] text-white/55">
-          <Typed text={composeHash} cps={34} startAt={starts[0]} now={now} cursor={false} />
+          <Typed
+            text={composeHash}
+            cps={34}
+            startAt={starts[0]}
+            now={now}
+            cursor={false}
+          />
         </p>
 
         <div className="mt-3 space-y-1.5 border-t border-white/10 pt-3 font-mono text-[10px]">
@@ -754,11 +894,17 @@ function SecurityScopeView({ resetKey }: { resetKey: string }) {
         </div>
 
         <div className="mt-3 border border-red-500/40 bg-red-500/10 px-2 py-1.5">
-          <p className="font-mono text-[9px] uppercase tracking-wider text-red-300">revoke compose-hash</p>
-          <p className="mt-0.5 text-[10px] text-white/80">One on-chain tx kills agent access globally.</p>
+          <p className="font-mono text-[9px] uppercase tracking-wider text-red-300">
+            revoke compose-hash
+          </p>
+          <p className="mt-0.5 text-[10px] text-white/80">
+            One on-chain tx kills agent access globally.
+          </p>
         </div>
       </div>
-      <div className="flex items-center justify-center bg-black px-3 text-white/40 text-[9px]">attested by dstack-kms</div>
+      <div className="flex items-center justify-center bg-black px-3 text-white/40 text-[9px]">
+        attested by dstack-kms
+      </div>
     </>
   )
 }
@@ -783,8 +929,10 @@ function SplitFrame({
 // ─── Financial split: terminal (human) + phone (agent wallet) ─────────
 
 function SplitFinancial({ resetKey }: { resetKey: string }) {
-  const userPrompt = 'Pay the inference invoice from api.confidential-llm.ai — but cap at $50/day.'
-  const agentReply = '✓ scope set · queued payment $24.00 USDC · awaiting your sign'
+  const userPrompt =
+    'Pay the inference invoice from api.confidential-llm.ai — but cap at $50/day.'
+  const agentReply =
+    '✓ scope set · queued payment $24.00 USDC · awaiting your sign'
   const promptStart = 0
   const replyStart = userPrompt.length / TERMINAL_CPS + 0.6
   const walletReveal = replyStart + agentReply.length / TERMINAL_CPS + 0.4
@@ -798,24 +946,50 @@ function SplitFinancial({ resetKey }: { resetKey: string }) {
           <p className="text-white/65">$ agent ask wallet</p>
           <p className="mt-2 text-white/85">
             <span className="text-[#1688d3]">›</span>{' '}
-            <Typed text={userPrompt} cps={TERMINAL_CPS} startAt={promptStart} now={now} />
+            <Typed
+              text={userPrompt}
+              cps={TERMINAL_CPS}
+              startAt={promptStart}
+              now={now}
+            />
           </p>
-          {now >= replyStart - 0.2 ? (
-            <>
-              <div className="mt-3 h-px bg-white/35" />
-              <p className="mt-2 text-emerald-400">
-                <Typed text={agentReply} cps={TERMINAL_CPS} startAt={replyStart} now={now} />
-              </p>
-              {now >= replyStart + agentReply.length / TERMINAL_CPS + 0.1 ? (
-                <p className="mt-2 text-amber-300">→ delegating to Agent Wallet (x402) …</p>
-              ) : null}
-            </>
-          ) : null}
+          <div
+            className={cn(
+              'mt-3 h-px bg-white/35',
+              now < replyStart - 0.2 && 'invisible',
+            )}
+          />
+          <p
+            className={cn(
+              'mt-2 text-emerald-400',
+              now < replyStart - 0.2 && 'invisible',
+            )}
+          >
+            <Typed
+              text={agentReply}
+              cps={TERMINAL_CPS}
+              startAt={replyStart}
+              now={now}
+            />
+          </p>
+          <p
+            className={cn(
+              'mt-2 text-amber-300',
+              now < replyStart + agentReply.length / TERMINAL_CPS + 0.1 &&
+                'invisible',
+            )}
+          >
+            → delegating to Agent Wallet (x402) …
+          </p>
         </TerminalFrame>
       }
       right={
         <PhoneFrame>
-          <WalletSigningView resetKey={resetKey} startAt={walletReveal - 0.3} now={now} />
+          <WalletSigningView
+            resetKey={resetKey}
+            startAt={walletReveal - 0.3}
+            now={now}
+          />
         </PhoneFrame>
       }
     />
@@ -840,7 +1014,13 @@ function WalletSigningView({
       </div>
       <div className="flex items-center gap-2 bg-[#0052ff] px-3 text-white">
         <span className="flex size-6 items-center justify-center overflow-hidden rounded-full bg-white">
-          <Image src="/agents/coinbase.png" alt="" width={20} height={20} className="size-5 object-contain" />
+          <Image
+            src="/agents/coinbase.png"
+            alt=""
+            width={20}
+            height={20}
+            className="size-5 object-contain"
+          />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">Agent Wallet</p>
@@ -848,12 +1028,24 @@ function WalletSigningView({
         </div>
         <Lock className="size-3.5 text-white/85" />
       </div>
-      <div className="overflow-hidden bg-white p-3" style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.4s ease' }}>
-        <p className="font-mono text-[9px] uppercase tracking-wider text-[#0052ff]">payment request · x402</p>
-        <p className="mt-1 text-[14px] font-bold text-[#111]">
-          <Typed text="$24.00 USDC" cps={20} startAt={startAt + 0.2} now={now} />
+      <div
+        className="overflow-hidden bg-white p-3"
+        style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.4s ease' }}
+      >
+        <p className="font-mono text-[9px] uppercase tracking-wider text-[#0052ff]">
+          payment request · x402
         </p>
-        <p className="text-[10px] text-[#6b7280]">to: api.confidential-llm.ai · 1 inference batch</p>
+        <p className="mt-1 text-[14px] font-bold text-[#111]">
+          <Typed
+            text="$24.00 USDC"
+            cps={20}
+            startAt={startAt + 0.2}
+            now={now}
+          />
+        </p>
+        <p className="text-[10px] text-[#6b7280]">
+          to: api.confidential-llm.ai · 1 inference batch
+        </p>
 
         <div className="mt-3 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 border-t border-black/5 pt-2 font-mono text-[10px]">
           <span className="text-[#6b7280]">scope</span>
@@ -885,8 +1077,13 @@ function WalletSigningView({
 function SplitSocial({ resetKey }: { resetKey: string }) {
   const userPrompt = 'Eliza, post a thread about why agent privacy matters.'
   const agentReply = '✓ persona sealed · drafting on-character reply…'
-  const composeStart = userPrompt.length / TERMINAL_CPS + 0.5 + agentReply.length / TERMINAL_CPS + 0.4
-  const post = '"Privacy isn\'t a feature — it\'s a property of the build. Every reply from this agent ships with a signed receipt chaining to TDX root. Zero drift between persona and prompt."'
+  const composeStart =
+    userPrompt.length / TERMINAL_CPS +
+    0.5 +
+    agentReply.length / TERMINAL_CPS +
+    0.4
+  const post =
+    '"Privacy isn\'t a feature — it\'s a property of the build. Every reply from this agent ships with a signed receipt chaining to TDX root. Zero drift between persona and prompt."'
   const loopAfter = composeStart + post.length / 32 + 5
   const now = useElapsed(resetKey, loopAfter)
 
@@ -899,17 +1096,33 @@ function SplitSocial({ resetKey }: { resetKey: string }) {
             <span className="text-[#1688d3]">›</span>{' '}
             <Typed text={userPrompt} cps={TERMINAL_CPS} startAt={0} now={now} />
           </p>
-          {now >= userPrompt.length / TERMINAL_CPS + 0.4 ? (
-            <>
-              <div className="mt-3 h-px bg-white/35" />
-              <p className="mt-2 text-emerald-400">
-                <Typed text={agentReply} cps={TERMINAL_CPS} startAt={userPrompt.length / TERMINAL_CPS + 0.5} now={now} />
-              </p>
-              {now >= composeStart - 0.2 ? (
-                <p className="mt-2 text-amber-300">→ posting via x.com (sealed scope: x.compose) …</p>
-              ) : null}
-            </>
-          ) : null}
+          <div
+            className={cn(
+              'mt-3 h-px bg-white/35',
+              now < userPrompt.length / TERMINAL_CPS + 0.4 && 'invisible',
+            )}
+          />
+          <p
+            className={cn(
+              'mt-2 text-emerald-400',
+              now < userPrompt.length / TERMINAL_CPS + 0.4 && 'invisible',
+            )}
+          >
+            <Typed
+              text={agentReply}
+              cps={TERMINAL_CPS}
+              startAt={userPrompt.length / TERMINAL_CPS + 0.5}
+              now={now}
+            />
+          </p>
+          <p
+            className={cn(
+              'mt-2 text-amber-300',
+              now < composeStart - 0.2 && 'invisible',
+            )}
+          >
+            → posting via x.com (sealed scope: x.compose) …
+          </p>
         </TerminalFrame>
       }
       right={
@@ -932,20 +1145,31 @@ function ElizaCompose({
 }) {
   const visible = now >= startAt - 0.4
   return (
-    <div className="flex h-full flex-col bg-white" style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.4s ease' }}>
+    <div
+      className="flex h-full flex-col bg-white"
+      style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.4s ease' }}
+    >
       <div className="flex items-center gap-2 border-b border-black/10 px-3 py-2">
         <span className="flex size-6 items-center justify-center rounded-full bg-black text-[12px] font-bold text-white">
           𝕏
         </span>
         <p className="text-[11px] font-semibold text-[#0f1419]">Compose</p>
-        <p className="ml-auto font-mono text-[9px] text-emerald-700">attested · 0xa1b2…</p>
+        <p className="ml-auto font-mono text-[9px] text-emerald-700">
+          attested · 0xa1b2…
+        </p>
       </div>
       <div className="flex flex-1 gap-2 p-3">
         <span
           className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full"
           style={{ background: '#ffffff', border: '1px solid rgba(0,0,0,0.1)' }}
         >
-          <Image src="/partnerships/eliza-os.svg" alt="" width={28} height={28} className="size-7 object-contain" />
+          <Image
+            src="/partnerships/eliza-os.svg"
+            alt=""
+            width={28}
+            height={28}
+            className="size-7 object-contain"
+          />
         </span>
         <div className="flex-1">
           <p className="text-[11px] font-medium text-[#0f1419]">@eliza_agent</p>
@@ -1004,27 +1228,46 @@ function MemoryToolView({ resetKey }: { resetKey: string }) {
       <div className="flex items-center gap-2 bg-[#111] px-3 text-white">
         <span className="text-[18px]">‹</span>
         <span className="flex size-7 items-center justify-center overflow-hidden rounded-full bg-white">
-          <Image src="/partnerships/xtrace.jpg" alt="" width={24} height={24} className="size-7 object-cover" />
+          <Image
+            src="/partnerships/xtrace.jpg"
+            alt=""
+            width={24}
+            height={24}
+            className="size-7 object-cover"
+          />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[12px] font-bold">Xtrace · memory</p>
-          <p className="truncate text-[9px] text-white/60">sealed shards · 12.4k</p>
+          <p className="truncate text-[9px] text-white/60">
+            sealed shards · 12.4k
+          </p>
         </div>
       </div>
       <div className="overflow-hidden bg-[#0c0d09] p-3">
         <p className="font-mono text-[9px] uppercase tracking-wider text-cyan-400">
-          <Typed text={toolCall} cps={30} startAt={starts[0]} now={now} cursor={false} />
+          <Typed
+            text={toolCall}
+            cps={30}
+            startAt={starts[0]}
+            now={now}
+            cursor={false}
+          />
         </p>
         <p className="mt-1 font-mono text-[10px] text-white/85">
           <Typed text={query} cps={30} startAt={starts[1]} now={now} />
         </p>
-        <p className="font-mono text-[9px] text-white/55">app-id: claude-code · sealed</p>
+        <p className="font-mono text-[9px] text-white/55">
+          app-id: claude-code · sealed
+        </p>
 
         <div className="mt-3 space-y-1.5 border-t border-white/10 pt-3 font-mono text-[10px]">
           {results.map((r, i) => {
             if (now < starts[i + 2]) return null
             return (
-              <div key={r.f} className="flex items-center justify-between animate-[bubble-in_0.25s_ease-out]">
+              <div
+                key={r.f}
+                className="flex items-center justify-between animate-[bubble-in_0.25s_ease-out]"
+              >
                 <span className="text-white/85">{r.f}</span>
                 <span className="text-emerald-400">{r.s}</span>
               </div>
@@ -1050,13 +1293,19 @@ function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
   const cmd = 'refactor agents/use-cases.tsx into category + sub-tabs'
   const lines = [
     { c: 'text-[#fbbf24]', t: '⏺ reading 12 files · sealed vault' },
-    { c: 'text-emerald-400', t: '✓ tools: github.write, fs.read · scope-bound' },
+    {
+      c: 'text-emerald-400',
+      t: '✓ tools: github.write, fs.read · scope-bound',
+    },
     { c: 'text-white/65', t: '⏺ extracting tabs into shared component' },
     { c: 'text-white/65', t: '⏺ writing src/app/.../use-cases.tsx' },
     { c: 'text-emerald-400', t: '✓ Sign-RPC receipt: 0x9c1a…f7e2' },
   ]
   const starts = timeline(
-    [{ len: cmd.length, gap: 0.6 }, ...lines.map((l) => ({ len: l.t.length, gap: 0.45 }))],
+    [
+      { len: cmd.length, gap: 0.6 },
+      ...lines.map((l) => ({ len: l.t.length, gap: 0.45 })),
+    ],
     TERMINAL_CPS,
     0.45,
   )
@@ -1065,19 +1314,32 @@ function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
 
   return (
     <>
-      <p className="text-white/65">Last login: Thu Apr 23 13:56:01 on ttys010</p>
+      <p className="text-white/65">
+        Last login: Thu Apr 23 13:56:01 on ttys010
+      </p>
       <p className="mt-1">[marvin@Mac ~/website-nextjs] % claude</p>
       <div className="mt-3 grid grid-cols-[64px_1fr] gap-3">
-        <span className="whitespace-pre text-[#dc7b58] text-[28px] leading-[0.85]">{'▄ ▄\n█ █\n▄ ▄'}</span>
+        <span className="whitespace-pre text-[#dc7b58] text-[28px] leading-[0.85]">
+          {'▄ ▄\n█ █\n▄ ▄'}
+        </span>
         <div>
           <p className="text-[14px] font-bold text-white">
-            Claude Code <span className="text-white/30 text-[11px] font-medium">v2.1.118</span>
+            Claude Code{' '}
+            <span className="text-white/30 text-[11px] font-medium">
+              v2.1.118
+            </span>
           </p>
-          <p className="mt-0.5 text-[10px] text-white/40">Opus 4.7 · sealed CVM · compose 0xa1b2…</p>
-          <p className="text-[10px] text-white/40">/Users/marvin/website-nextjs</p>
+          <p className="mt-0.5 text-[10px] text-white/40">
+            Opus 4.7 · sealed CVM · compose 0xa1b2…
+          </p>
+          <p className="text-[10px] text-white/40">
+            /Users/marvin/website-nextjs
+          </p>
         </div>
       </div>
-      <p className="mt-3 font-bold text-[#ff8c67]">Welcome to Opus 4.7 (sealed)</p>
+      <p className="mt-3 font-bold text-[#ff8c67]">
+        Welcome to Opus 4.7 (sealed)
+      </p>
       <div className="mt-2 h-px bg-white/35" />
       <div className="mt-2 flex items-center gap-2">
         <span className="text-[18px] text-white/85">›</span>
@@ -1086,10 +1348,22 @@ function ClaudeCodeSession({ resetKey }: { resetKey: string }) {
       <div className="mt-2 h-px bg-white/35" />
       <div className="mt-3 grid gap-1.5">
         {lines.map((l, i) => {
-          if (now < starts[i + 1]) return null
           return (
-            <p key={i} className={cn('animate-[bubble-in_0.25s_ease-out]', l.c)}>
-              <Typed text={l.t} cps={TERMINAL_CPS} startAt={starts[i + 1]} now={now} cursor={false} />
+            <p
+              key={i}
+              className={cn(
+                now >= starts[i + 1] && 'animate-[bubble-in_0.25s_ease-out]',
+                now < starts[i + 1] && 'invisible',
+                l.c,
+              )}
+            >
+              <Typed
+                text={l.t}
+                cps={TERMINAL_CPS}
+                startAt={starts[i + 1]}
+                now={now}
+                cursor={false}
+              />
             </p>
           )
         })}
@@ -1108,7 +1382,10 @@ function CodexSession({ resetKey }: { resetKey: string }) {
     { c: 'text-amber-300', t: '⚠ attestation envelope queued for review' },
   ]
   const starts = timeline(
-    [{ len: cmd.length, gap: 0.6 }, ...lines.map((l) => ({ len: l.t.length, gap: 0.45 }))],
+    [
+      { len: cmd.length, gap: 0.6 },
+      ...lines.map((l) => ({ len: l.t.length, gap: 0.45 })),
+    ],
     TERMINAL_CPS,
     0.45,
   )
@@ -1117,13 +1394,17 @@ function CodexSession({ resetKey }: { resetKey: string }) {
 
   return (
     <>
-      <p className="text-white/65">codex 0.18.0 · sealed sandbox · compose 0xc3d4…</p>
+      <p className="text-white/65">
+        codex 0.18.0 · sealed sandbox · compose 0xc3d4…
+      </p>
       <p className="mt-1">~/clawdi/apps/web/src/components/marketing</p>
       <div className="mt-3 grid grid-cols-[44px_1fr] gap-3">
         <span className="text-[26px] leading-[0.85]">⌬</span>
         <div>
           <p className="text-[14px] font-bold text-white">Codex</p>
-          <p className="mt-0.5 text-[10px] text-white/40">OpenAI · attested CVM</p>
+          <p className="mt-0.5 text-[10px] text-white/40">
+            OpenAI · attested CVM
+          </p>
         </div>
       </div>
       <div className="mt-3 h-px bg-white/35" />
@@ -1134,10 +1415,22 @@ function CodexSession({ resetKey }: { resetKey: string }) {
       <div className="mt-2 h-px bg-white/35" />
       <div className="mt-3 grid gap-1.5">
         {lines.map((l, i) => {
-          if (now < starts[i + 1]) return null
           return (
-            <p key={i} className={cn('animate-[bubble-in_0.25s_ease-out]', l.c)}>
-              <Typed text={l.t} cps={TERMINAL_CPS} startAt={starts[i + 1]} now={now} cursor={false} />
+            <p
+              key={i}
+              className={cn(
+                now >= starts[i + 1] && 'animate-[bubble-in_0.25s_ease-out]',
+                now < starts[i + 1] && 'invisible',
+                l.c,
+              )}
+            >
+              <Typed
+                text={l.t}
+                cps={TERMINAL_CPS}
+                startAt={starts[i + 1]}
+                now={now}
+                cursor={false}
+              />
             </p>
           )
         })}
@@ -1155,7 +1448,10 @@ function VijilSession({ resetKey }: { resetKey: string }) {
     { c: 'text-emerald-400', t: '✓ regulator-grade receipt attached' },
   ]
   const starts = timeline(
-    [{ len: pr.length, gap: 0.6 }, ...lines.map((l) => ({ len: l.t.length, gap: 0.4 }))],
+    [
+      { len: pr.length, gap: 0.6 },
+      ...lines.map((l) => ({ len: l.t.length, gap: 0.4 })),
+    ],
     TERMINAL_CPS,
     0.4,
   )
@@ -1164,7 +1460,9 @@ function VijilSession({ resetKey }: { resetKey: string }) {
 
   return (
     <>
-      <p className="text-white/65">vijil 1.4.2 · attested CI · scope=github.write</p>
+      <p className="text-white/65">
+        vijil 1.4.2 · attested CI · scope=github.write
+      </p>
       <p className="mt-1 text-white/65">repo: phala-network/website-nextjs</p>
 
       <div className="mt-3 h-px bg-white/35" />
@@ -1185,10 +1483,22 @@ function VijilSession({ resetKey }: { resetKey: string }) {
       <div className="mt-3 h-px bg-white/35" />
       <div className="mt-2 grid gap-1">
         {lines.map((l, i) => {
-          if (now < starts[i + 1]) return null
           return (
-            <p key={i} className={cn('animate-[bubble-in_0.25s_ease-out]', l.c)}>
-              <Typed text={l.t} cps={TERMINAL_CPS} startAt={starts[i + 1]} now={now} cursor={false} />
+            <p
+              key={i}
+              className={cn(
+                now >= starts[i + 1] && 'animate-[bubble-in_0.25s_ease-out]',
+                now < starts[i + 1] && 'invisible',
+                l.c,
+              )}
+            >
+              <Typed
+                text={l.t}
+                cps={TERMINAL_CPS}
+                startAt={starts[i + 1]}
+                now={now}
+                cursor={false}
+              />
             </p>
           )
         })}
@@ -1200,7 +1510,10 @@ function VijilSession({ resetKey }: { resetKey: string }) {
 function McpSession({ resetKey }: { resetKey: string }) {
   const cmd = 'bluenexus mcp connect'
   const lines = [
-    { c: 'text-white/65', t: '→ requesting RA-TLS handshake with mcp.bluenexus.ai' },
+    {
+      c: 'text-white/65',
+      t: '→ requesting RA-TLS handshake with mcp.bluenexus.ai',
+    },
     { c: 'text-cyan-300', t: '▸ verifying TDX quote · MRTD ✓' },
     { c: 'text-cyan-300', t: '▸ matching compose-hash on-chain · ✓' },
     { c: 'text-emerald-400', t: '✓ mutual RA-TLS bound' },
@@ -1208,10 +1521,16 @@ function McpSession({ resetKey }: { resetKey: string }) {
     { c: 'text-white/85', t: '• calendar.list (sealed scope)' },
     { c: 'text-white/85', t: '• filesystem.read (sealed scope)' },
     { c: 'text-white/85', t: '• vault.unlock (multi-sig gated)' },
-    { c: 'text-amber-300', t: '⚠ session sealed to compose 0xa1b2… · revoke on-chain to drop' },
+    {
+      c: 'text-amber-300',
+      t: '⚠ session sealed to compose 0xa1b2… · revoke on-chain to drop',
+    },
   ]
   const starts = timeline(
-    [{ len: cmd.length, gap: 0.5 }, ...lines.map((l) => ({ len: l.t.length, gap: 0.32 }))],
+    [
+      { len: cmd.length, gap: 0.5 },
+      ...lines.map((l) => ({ len: l.t.length, gap: 0.32 })),
+    ],
     TERMINAL_CPS,
     0.32,
   )
@@ -1221,16 +1540,27 @@ function McpSession({ resetKey }: { resetKey: string }) {
   return (
     <>
       <p className="text-white/65">
-        ${' '}
-        <Typed text={cmd} cps={TERMINAL_CPS} startAt={starts[0]} now={now} />
+        $ <Typed text={cmd} cps={TERMINAL_CPS} startAt={starts[0]} now={now} />
       </p>
       <div className="mt-2 h-px bg-white/35" />
       <div className="mt-2 grid gap-0.5">
         {lines.map((l, i) => {
-          if (now < starts[i + 1]) return null
           return (
-            <p key={i} className={cn('animate-[bubble-in_0.25s_ease-out]', l.c)}>
-              <Typed text={l.t} cps={TERMINAL_CPS} startAt={starts[i + 1]} now={now} cursor={false} />
+            <p
+              key={i}
+              className={cn(
+                now >= starts[i + 1] && 'animate-[bubble-in_0.25s_ease-out]',
+                now < starts[i + 1] && 'invisible',
+                l.c,
+              )}
+            >
+              <Typed
+                text={l.t}
+                cps={TERMINAL_CPS}
+                startAt={starts[i + 1]}
+                now={now}
+                cursor={false}
+              />
             </p>
           )
         })}

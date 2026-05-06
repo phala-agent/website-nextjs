@@ -4,6 +4,7 @@ import { ExternalLink, ShieldCheck } from 'lucide-react'
 import Lottie from 'lottie-react'
 import { useRef, useState, type PointerEvent } from 'react'
 
+import { TypingAnimation } from '@/components/magicui/terminal'
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
 const privateLlmCommand =
@@ -53,7 +54,13 @@ const evidenceNodes = [
     detail:
       'Measured boot logs explain how each runtime register reached its final value.',
     receipt: 'rtmr_digest',
-    fields: ['event_log_0', 'event_log_1', 'event_log_2', 'event_log_3', 'rtmr0'],
+    fields: [
+      'event_log_0',
+      'event_log_1',
+      'event_log_2',
+      'event_log_3',
+      'rtmr0',
+    ],
     color: '#8f79ff',
     x: 42,
     y: 12,
@@ -197,10 +204,13 @@ function TrustEvidenceGraph() {
           <div className="absolute top-3 right-3 z-30 flex border border-black/10 bg-white">
             {[
               ['-', () => setZoom((value) => Math.max(0.72, value - 0.12))],
-              ['reset', () => {
-                setZoom(0.8)
-                setPan({ x: 0, y: 0 })
-              }],
+              [
+                'reset',
+                () => {
+                  setZoom(0.8)
+                  setPan({ x: 0, y: 0 })
+                },
+              ],
               ['+', () => setZoom((value) => Math.min(1.16, value + 0.12))],
             ].map(([label, action]) => (
               <button
@@ -302,53 +312,53 @@ function TrustEvidenceGraph() {
               />
             </svg>
 
-          {evidenceNodes.map((node) => (
-            <button
-              key={node.title}
-              type="button"
-              onClick={() => setSelected(node)}
-              className="absolute w-[116px] border bg-white p-2 text-left shadow-[0_8px_22px_rgba(17,20,18,.07)] transition-colors hover:bg-[#fbfcf8]"
-              style={{
-                borderColor:
-                  selected.id === node.id ? node.color : 'rgba(17,20,18,.14)',
-                boxShadow:
-                  selected.id === node.id
-                    ? `0 0 0 1px ${node.color}, 0 14px 32px rgba(17,20,18,.12)`
-                    : undefined,
-                left: `${node.x}%`,
-                top: `${node.y}%`,
-                transform: 'translate(-50%, -50%)',
-              }}
-            >
-              <span
-                className="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rounded-full border border-white"
-                style={{ backgroundColor: node.color }}
-              />
-              <span
-                className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full border border-white"
-                style={{ backgroundColor: node.color }}
-              />
-              <div className="mb-1.5 flex items-start justify-between gap-2 border-black/10 border-b pb-1.5">
-                <h4 className="text-[11px] font-semibold leading-tight">
-                  {node.title}
-                </h4>
+            {evidenceNodes.map((node) => (
+              <button
+                key={node.title}
+                type="button"
+                onClick={() => setSelected(node)}
+                className="absolute w-[116px] border bg-white p-2 text-left shadow-none transition-colors hover:bg-[#fbfcf8]"
+                style={{
+                  borderColor:
+                    selected.id === node.id ? node.color : 'rgba(17,20,18,.14)',
+                  boxShadow:
+                    selected.id === node.id
+                      ? `0 0 0 1px ${node.color}, 0 14px 32px rgba(17,20,18,.12)`
+                      : undefined,
+                  left: `${node.x}%`,
+                  top: `${node.y}%`,
+                  transform: 'translate(-50%, -50%)',
+                }}
+              >
                 <span
-                  className="mt-1 size-2 shrink-0 rounded-full"
+                  className="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rounded-full border border-white"
                   style={{ backgroundColor: node.color }}
                 />
-              </div>
-              <div className="space-y-0.5 font-mono text-[9.5px] leading-[14px]">
-                {node.fields.slice(0, 3).map((field) => (
-                  <p key={field} className="truncate">
-                    {field}
-                  </p>
-                ))}
-              </div>
-              <p className="mt-1.5 truncate border-black/10 border-t pt-1.5 font-mono text-[9px] text-muted-foreground">
-                {node.proof}
-              </p>
-            </button>
-          ))}
+                <span
+                  className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full border border-white"
+                  style={{ backgroundColor: node.color }}
+                />
+                <div className="mb-1.5 flex items-start justify-between gap-2 border-black/10 border-b pb-1.5">
+                  <h4 className="text-[11px] font-semibold leading-tight">
+                    {node.title}
+                  </h4>
+                  <span
+                    className="mt-1 size-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: node.color }}
+                  />
+                </div>
+                <div className="space-y-0.5 font-mono text-[9.5px] leading-[14px]">
+                  {node.fields.slice(0, 3).map((field) => (
+                    <p key={field} className="truncate">
+                      {field}
+                    </p>
+                  ))}
+                </div>
+                <p className="mt-1.5 truncate border-black/10 border-t pt-1.5 font-mono text-[9px] text-muted-foreground">
+                  {node.proof}
+                </p>
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -381,7 +391,13 @@ const Integrate = () => {
               className="mt-4 inline-flex max-w-full items-center gap-3 border border-black bg-[#070908] px-4 py-3 text-left font-mono text-[12px] leading-none text-white"
             >
               <span className="text-primary">$</span>
-              <span className="truncate">curl /v1/chat/completions</span>
+              <TypingAnimation
+                as="span"
+                className="truncate font-mono text-[12px] leading-none text-white"
+                duration={14}
+              >
+                curl /v1/chat/completions
+              </TypingAnimation>
               <span className="text-white/45">copy</span>
             </button>
           </div>

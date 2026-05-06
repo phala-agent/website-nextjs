@@ -6,7 +6,7 @@ const demo: DemoData = {
   title: 'Confidential AI Agents on dstack',
   subtitle:
     'Mutual RA-TLS between agent CVMs · compose-hash IS the scope · signed action log',
-  accentColor: 'orange',
+  accentColor: 'phalaBlue',
   steps: [
     {
       id: 'attested-launch',

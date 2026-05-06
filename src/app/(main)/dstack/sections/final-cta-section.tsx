@@ -1,6 +1,12 @@
 import { ArrowRight, ExternalLink } from 'lucide-react'
 
-import { DEEPWIKI, DOCS, DSTACK_CLOUD, DSTACK_GITHUB, DSTACK_NITRO } from './data'
+import {
+  DEEPWIKI,
+  DOCS,
+  DSTACK_CLOUD,
+  DSTACK_GITHUB,
+  DSTACK_NITRO,
+} from './data'
 import { PageContainer, PrimaryLink, QuietLink, SecondaryLink } from './shared'
 
 export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
@@ -14,8 +20,9 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               Build a confidential cloud you can inspect.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/62">
-              Use the repo when you want ownership. Use Phala Cloud when you want managed
-              capacity. Keep GitHub, DeepWiki, and docs one click away.
+              Use the repo when you want ownership. Use Phala Cloud when you
+              want managed capacity. Keep GitHub, DeepWiki, and docs one click
+              away.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <PrimaryLink href={DSTACK_GITHUB}>
@@ -41,10 +48,13 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="font-mono text-[12px] text-muted-foreground">self-hosted</p>
+              <p className="font-mono text-[12px] text-muted-foreground">
+                self-hosted
+              </p>
               <p className="mt-5 text-[28px] leading-none">dstack-cloud</p>
               <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                Run dstack control plane for your own hosts, AWS, GCP, or BYOH path.
+                Run dstack control plane for your own hosts, AWS, GCP, or BYOH
+                path.
               </p>
               <ArrowRight className="mt-8 size-5 transition group-hover:translate-x-1" />
             </a>
@@ -57,7 +67,8 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               <p className="font-mono text-[12px] opacity-70">AWS path</p>
               <p className="mt-5 text-[28px] leading-none">Nitro support</p>
               <p className="mt-4 text-sm leading-6 opacity-75">
-                Use the Nitro Enclave support repo when AWS is the deployment boundary.
+                Use the Nitro Enclave support repo when AWS is the deployment
+                boundary.
               </p>
               <ArrowRight className="mt-8 size-5 transition group-hover:translate-x-1" />
             </a>

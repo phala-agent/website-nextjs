@@ -149,21 +149,90 @@ export default async function SuccessStoryPage({
           </div>
         </section>
 
-        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1220px]">
-            <div className="mb-6 flex items-end justify-between gap-6">
-              <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                Report preview
-              </h2>
-              <div className="hidden h-px flex-1 bg-border sm:block" />
+            {/* Section header with primary actions */}
+            <div className="mb-6 grid gap-4 sm:flex sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                  Full report
+                </p>
+                <h2 className="mt-3 font-display text-2xl leading-tight text-foreground sm:text-3xl">
+                  {story.title} · {category}
+                </h2>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={story.pdfPath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-1.5 border border-border bg-background px-4 font-mono text-[12px] text-foreground transition hover:border-foreground hover:bg-muted"
+                >
+                  Open in new tab
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 items-center gap-1.5 border border-foreground bg-foreground px-4 font-mono text-[12px] text-background transition hover:bg-foreground/90"
+                >
+                  <Download className="size-3.5" />
+                  Download PDF
+                </a>
+              </div>
             </div>
-            <div className="overflow-hidden border border-border bg-background">
+
+            {/* Document viewer frame */}
+            <div className="overflow-hidden border border-border bg-background shadow-[0_2px_24px_-12px_rgba(9,11,10,.18)]">
+              {/* Viewer chrome */}
+              <div className="flex items-center justify-between gap-3 border-border border-b bg-card/70 px-4 py-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center bg-primary/15">
+                    <FileText className="size-3.5 text-primary-700 dark:text-primary" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-mono text-[12px] text-foreground">
+                      {story.pdfPath.split('/').pop() ?? 'report.pdf'}
+                    </p>
+                    <p className="font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground">
+                      {category} · case study · attested deployment
+                    </p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground">
+                  <span className="hidden items-center gap-1.5 sm:inline-flex">
+                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    PDF · live
+                  </span>
+                  <span className="hidden sm:inline">read in viewer</span>
+                </div>
+              </div>
+
+              {/* The PDF itself */}
               <iframe
-                src={story.pdfPath}
-                className="h-[72vh] min-h-[620px] w-full border-0 bg-background"
+                src={`${story.pdfPath}#view=FitH&pagemode=none`}
+                className="h-[82vh] min-h-[680px] w-full border-0 bg-background"
                 title={`${story.title} - ${category} Success Story`}
                 loading="lazy"
               />
+
+              {/* Footer with redundant download + back-to-top */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t bg-card/70 px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
+                <span>
+                  Trouble viewing the report? Download or open it in a new tab.
+                </span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={story.pdfPath}
+                    download
+                    className="inline-flex items-center gap-1.5 text-foreground transition hover:text-primary-700 dark:hover:text-primary"
+                  >
+                    <Download className="size-3" />
+                    {story.pdfPath.split('/').pop()?.replace('.pdf', '') ??
+                      'report'}
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>

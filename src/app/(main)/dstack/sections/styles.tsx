@@ -1,30 +1,6 @@
 export function DstackFontStyles() {
   return (
     <style>{`
-      @font-face {
-        font-family: 'ABCArizonaFlare';
-        src: url('/fonts/exa/ABCArizonaFlare-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'ABCDiatype';
-        src: url('/fonts/exa/ABCDiatype-Regular.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'SuisseIntlMono';
-        src: url('/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2') format('woff2');
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-      }
-
       .dstack-v3 {
         background: #f7f8f3;
         color: #111412;

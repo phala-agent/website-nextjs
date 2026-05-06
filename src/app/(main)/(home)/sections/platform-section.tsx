@@ -3,12 +3,9 @@ import { platformCards } from './data'
 
 export function PlatformSection() {
   return (
-    <section className="border-border border-b bg-card py-20 md:py-28">
+    <section className="border-border border-b bg-card py-12 md:py-16">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mb-12 max-w-3xl">
-          <p className="mb-4 text-[13px] font-medium text-muted-foreground">
-            Private cloud compute
-          </p>
+        <div className="mb-6 max-w-3xl">
           <h2 className="demo-heading demo-section-title">
             All-in-one confidential compute platform for AI workloads.
           </h2>

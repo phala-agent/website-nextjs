@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 
+import { TypingAnimation } from '@/components/magicui/terminal'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -180,6 +181,17 @@ export function CommandPanel({
 }: CommandPanelProps) {
   const [copied, setCopied] = useState(false)
   const copyText = Array.isArray(command) ? command.join('\n') : command
+  const commandLines = Array.isArray(command) ? command : [command]
+  const typeDuration = 14
+  const lineGap = 140
+  const lineDelay = (index: number) =>
+    commandLines
+      .slice(0, index)
+      .reduce(
+        (delay, line) => delay + line.length * typeDuration + lineGap,
+        0,
+      )
+  const resultDelay = lineDelay(commandLines.length)
 
   async function copyCommand() {
     await navigator.clipboard.writeText(copyText)
@@ -209,20 +221,42 @@ export function CommandPanel({
       <div className="space-y-4 p-5 font-mono text-sm leading-6">
         {Array.isArray(command) ? (
           <div className="space-y-2">
-            {command.map((line) => (
+            {commandLines.map((line, index) => (
               <p key={line}>
                 <span className="text-primary">$</span>{' '}
-                <span className="break-words text-white">{line}</span>
+                <TypingAnimation
+                  as="span"
+                  className="break-words font-mono text-sm text-white"
+                  delay={lineDelay(index)}
+                  duration={typeDuration}
+                >
+                  {line}
+                </TypingAnimation>
               </p>
             ))}
           </div>
         ) : (
           <p>
             <span className="text-primary">$</span>{' '}
-            <span className="break-words text-white">{command}</span>
+            <TypingAnimation
+              as="span"
+              className="break-words font-mono text-sm text-white"
+              duration={typeDuration}
+            >
+              {command}
+            </TypingAnimation>
           </p>
         )}
-        {result ? <p className="text-white/55">{result}</p> : null}
+        {result ? (
+          <TypingAnimation
+            as="p"
+            className="font-mono text-sm text-white/55"
+            delay={resultDelay}
+            duration={typeDuration}
+          >
+            {result}
+          </TypingAnimation>
+        ) : null}
       </div>
     </button>
   )
@@ -266,7 +300,7 @@ export function InlineCommandButton({
       <Copy className="size-4 shrink-0 text-primary" />
       {prefix ? <span className="shrink-0 text-primary">{prefix}</span> : null}
       <span className="min-w-0 truncate">
-        {copied ? 'copied' : label ?? command}
+        {copied ? 'copied' : (label ?? command)}
       </span>
     </button>
   )
@@ -323,7 +357,9 @@ export function ProductVisualStack({
   className,
 }: ProductVisualStackProps) {
   return (
-    <div className={cn('rounded-none border bg-muted/30 p-3 md:p-4', className)}>
+    <div
+      className={cn('rounded-none border bg-muted/30 p-3 md:p-4', className)}
+    >
       <div className="grid gap-3">{children}</div>
     </div>
   )

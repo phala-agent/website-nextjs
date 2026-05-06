@@ -32,7 +32,7 @@ const navigation = [
       { name: 'GPU TEE', href: '/gpu-tee' },
       { name: 'H100 GPU', href: '/gpu-tee/h100' },
       { name: 'H200 GPU', href: '/gpu-tee/h200' },
-      { name: 'B200 GPU', href: '/gpu-tee/b200' },
+      { name: 'B300 GPU', href: '/gpu-tee/b300' },
       { name: 'Confidential VM', href: '/confidential-vm' },
       { name: 'dStack SDK', href: '/dstack' },
     ],
@@ -207,25 +207,27 @@ const SiteFooter: React.FC = () => {
   }
 
   return (
-    <section className="py-12 sm:py-16 md:py-24 bg-muted">
-      <div className="max-w-(--breakpoint-2xl) mx-auto px-4 sm:px-6">
+    <section className="v3-chrome border-border border-t bg-[#f7f8f3] py-12 sm:py-14">
+      <div className="mx-auto max-w-[1920px] px-5 sm:px-8">
         {/* Logo and newsletter section */}
-        <div className="mb-10 flex flex-col items-start justify-between gap-10 border-b pb-10 sm:mb-16 sm:pb-12 lg:flex-row">
-          <div className="w-full max-w-sm flex flex-col items-start">
-            <Logo url="/" className="mb-6">
+        <div className="mb-8 grid gap-8 border-b border-border pb-8 lg:grid-cols-[340px_1fr]">
+          <div className="flex w-full max-w-sm flex-col items-start">
+            <Logo url="/" className="mb-5">
               <LogoImageDesktop src="/home/logo.svg" alt="Phala" />
               <LogoImageMobile src="/home/logo.svg" alt="Phala" />
             </Logo>
 
-            <p className="mb-8 text-base text-muted-foreground">
+            <p className="mb-6 max-w-[260px] text-[15px] leading-6 text-muted-foreground">
               Private execution. Verifiable results.
             </p>
 
-            <p className="mb-2 font-medium">Subscribe to our newsletter</p>
+            <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              Newsletter
+            </p>
 
             {/* Newsletter subscription */}
-            <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md">
-              <div className="flex w-full gap-3">
+            <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-sm">
+              <div className="flex w-full gap-2">
                 <Input
                   type="email"
                   autoComplete="email"
@@ -235,7 +237,11 @@ const SiteFooter: React.FC = () => {
                     onChange: resetState,
                   })}
                 />
-                <Button type="submit" disabled={isPending} className="w-24">
+                <Button
+                  type="submit"
+                  disabled={isPending}
+                  className="h-11 w-28 shrink-0"
+                >
                   {isPending ? (
                     <AiOutlineLoading3Quarters className="h-4 w-4 animate-spin" />
                   ) : (
@@ -246,21 +252,21 @@ const SiteFooter: React.FC = () => {
 
               {/* Validation error */}
               {errors.email && (
-                <div className="mt-2 text-sm text-red-600 dark:text-red-400">
+                <div className="mt-2 text-[13px] text-red-600 dark:text-red-400">
                   {errors.email.message}
                 </div>
               )}
 
               {/* Success message */}
               {state.message && !state.isError && showMessages && (
-                <div className="mt-2 text-sm text-green-600 dark:text-green-400">
+                <div className="mt-2 text-[13px] text-green-600 dark:text-green-400">
                   {state.message}
                 </div>
               )}
 
               {/* Server error message */}
               {state.message && state.isError && showMessages && (
-                <div className="mt-2 text-sm text-red-600 dark:text-red-400">
+                <div className="mt-2 text-[13px] text-red-600 dark:text-red-400">
                   {state.message}
                 </div>
               )}
@@ -268,14 +274,14 @@ const SiteFooter: React.FC = () => {
           </div>
 
           {/* Navigation Section */}
-          <div className="w-full border-t pt-8 lg:border-t-0 lg:pt-0">
-            <nav className="grid w-full gap-x-6 lg:gap-x-8 gap-y-10 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="w-full border-t border-border pt-6 lg:border-t-0 lg:pt-0">
+            <nav className="grid w-full grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {navigation.map((section) => (
                 <div key={section.title} className="min-w-[140px]">
-                  <h2 className="mb-4 font-semibold font-sans">
+                  <h2 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                     {section.title}
                   </h2>
-                  <ul className="space-y-0.5 text-sm">
+                  <ul className="space-y-1 text-[14px] leading-5">
                     {section.links.map((link) => {
                       const isExternal = link.href.startsWith('http')
                       return (
@@ -283,7 +289,7 @@ const SiteFooter: React.FC = () => {
                           {isExternal ? (
                             <a
                               href={link.href}
-                              className="inline-block py-1 text-muted-foreground transition-colors duration-200 hover:text-foreground active:text-primary"
+                              className="inline-block py-0.5 text-foreground/75 transition-colors duration-200 hover:text-foreground active:text-primary"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
@@ -292,7 +298,7 @@ const SiteFooter: React.FC = () => {
                           ) : (
                             <Link
                               href={link.href}
-                              className="inline-block py-1 text-muted-foreground transition-colors duration-200 hover:text-foreground active:text-primary"
+                              className="inline-block py-0.5 text-foreground/75 transition-colors duration-200 hover:text-foreground active:text-primary"
                             >
                               {link.name}
                             </Link>
@@ -308,14 +314,14 @@ const SiteFooter: React.FC = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <div className="order-1 flex items-center justify-center gap-2 md:gap-4 lg:gap-6 md:justify-start sm:order-2 shrink-0">
+        <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
+          <div className="order-1 flex shrink-0 items-center justify-center gap-1 md:justify-start sm:order-2">
             {socialLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 aria-label={`Visit our ${link.name} page`}
-                className="rounded-full p-3 text-muted-foreground transition duration-200 hover:bg-accent hover:text-foreground active:bg-accent/70"
+                className="border border-transparent p-2 text-foreground/65 transition duration-200 hover:border-border hover:bg-background hover:text-foreground active:bg-muted"
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -341,7 +347,7 @@ const SiteFooter: React.FC = () => {
 
         <p
           suppressHydrationWarning
-          className="mt-8 sm:mt-12 max-sm:text-center sm:pl-3 text-sm"
+          className="mt-6 text-[13px] text-muted-foreground max-sm:text-center sm:pl-1"
         >
           © {new Date().getFullYear()} Hashforest Technology. All rights
           reserved.{' '}

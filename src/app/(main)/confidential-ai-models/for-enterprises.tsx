@@ -2,10 +2,10 @@
 
 import {
   ArrowRight,
-  BrainCircuit,
+  Bot,
   Database,
-  MessagesSquare,
-  WandSparkles,
+  Dna,
+  MessageSquareCode,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
@@ -14,7 +14,7 @@ const solutionRows = [
   {
     title: 'Private AI inference',
     href: '/solutions/private-ai-inference',
-    icon: MessagesSquare,
+    icon: MessageSquareCode,
     text: 'Serve OpenAI-compatible model calls where prompts, outputs, and customer context need encrypted-in-use protection.',
     tag: 'LLM API',
     mockup: 'models',
@@ -22,7 +22,7 @@ const solutionRows = [
   {
     title: 'Private AI agents',
     href: '/solutions/ai-agents',
-    icon: BrainCircuit,
+    icon: Bot,
     text: 'Run agents with keys, tools, memory, and actions inside a verified runtime instead of a visible automation cloud.',
     tag: 'Agents',
     mockup: 'agents',
@@ -30,7 +30,7 @@ const solutionRows = [
   {
     title: 'Private model training',
     href: '/solutions/private-training',
-    icon: WandSparkles,
+    icon: Dna,
     text: 'Adapt models on proprietary data while keeping datasets, gradients, checkpoints, and evaluation traces inside the boundary.',
     tag: 'Training',
     mockup: 'training',
@@ -47,11 +47,21 @@ const solutionRows = [
 
 function ModelsMockup() {
   const models = [
-    ['DeepSeek V3.1', '$0.27/M', '128K', '/confidential-ai-models/deepseek.svg'],
+    [
+      'DeepSeek V3.1',
+      '$0.27/M',
+      '128K',
+      '/confidential-ai-models/deepseek.svg',
+    ],
     ['Qwen3 Coder', '$0.40/M', '256K', '/confidential-ai-models/qwen.svg'],
     ['Llama 3.3 70B', '$0.15/M', '128K', '/confidential-ai-models/meta.svg'],
     ['GPT OSS 120B', '$0.10/M', '128K', '/confidential-ai-models/openai.svg'],
-    ['Claude Sonnet 4.5', '$3.00/M', '200K', '/confidential-ai-models/claude.svg'],
+    [
+      'Claude Sonnet 4.5',
+      '$3.00/M',
+      '200K',
+      '/confidential-ai-models/claude.svg',
+    ],
     ['Gemini 2.5 Pro', '$1.25/M', '1M', '/confidential-ai-models/google.svg'],
   ]
 
@@ -120,7 +130,10 @@ function AgentsMockup() {
     const applyScale = () => {
       const scale = Math.max(
         0.05,
-        Math.min(wrapper.clientWidth / canvasSize, wrapper.clientHeight / canvasSize),
+        Math.min(
+          wrapper.clientWidth / canvasSize,
+          wrapper.clientHeight / canvasSize,
+        ),
       )
       canvas.style.transform = `translate(-50%, -50%) scale(${scale})`
     }
@@ -137,19 +150,32 @@ function AgentsMockup() {
     if (!canvas) return
 
     const appLogos: Record<string, string> = {
-      google: '/confidential-ai-models/solution-assets/clawdi-agent/logos/google.png',
-      gmail: '/confidential-ai-models/solution-assets/clawdi-agent/logos/gmail.png',
-      telegram: '/confidential-ai-models/solution-assets/clawdi-agent/logos/telegram.png',
-      whatsapp: '/confidential-ai-models/solution-assets/clawdi-agent/logos/whatsapp.png',
-      linkedin: '/confidential-ai-models/solution-assets/clawdi-agent/logos/linkedin.png',
-      x_twitter: '/confidential-ai-models/solution-assets/clawdi-agent/logos/x_twitter.png',
-      salesforce: '/confidential-ai-models/solution-assets/clawdi-agent/logos/salesforce.png',
-      github: '/confidential-ai-models/solution-assets/clawdi-agent/logos/github.png',
-      notion: '/confidential-ai-models/solution-assets/clawdi-agent/logos/notion.png',
-      slack: '/confidential-ai-models/solution-assets/clawdi-agent/logos/slack.png',
-      uniswap: '/confidential-ai-models/solution-assets/clawdi-agent/logos/uniswap.png',
-      outlook: '/confidential-ai-models/solution-assets/clawdi-agent/logos/outlook.png',
-      hackernews: '/confidential-ai-models/solution-assets/clawdi-agent/logos/hackernews.png',
+      google:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/google.png',
+      gmail:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/gmail.png',
+      telegram:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/telegram.png',
+      whatsapp:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/whatsapp.png',
+      linkedin:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/linkedin.png',
+      x_twitter:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/x_twitter.png',
+      salesforce:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/salesforce.png',
+      github:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/github.png',
+      notion:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/notion.png',
+      slack:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/slack.png',
+      uniswap:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/uniswap.png',
+      outlook:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/outlook.png',
+      hackernews:
+        '/confidential-ai-models/solution-assets/clawdi-agent/logos/hackernews.png',
     }
 
     const cx = 540
@@ -394,11 +420,7 @@ function AgentsMockup() {
 
   return (
     <div className="relative h-full overflow-hidden border border-black/10 bg-white">
-      <div
-        ref={wrapperRef}
-        className="absolute inset-0"
-        aria-hidden
-      >
+      <div ref={wrapperRef} className="absolute inset-0" aria-hidden>
         <div
           ref={canvasRef}
           className="absolute top-1/2 left-1/2"
@@ -438,7 +460,9 @@ function TrainingMockup() {
       <div className="relative z-10 grid h-full grid-rows-[auto_1fr_auto] gap-5">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-[#6b6d67]">private training run</p>
+            <p className="font-mono text-xs text-[#6b6d67]">
+              private training run
+            </p>
             <h4 className="mt-2 text-3xl leading-none text-[#111412]">
               Observe without exposing weights.
             </h4>
@@ -458,7 +482,7 @@ function TrainingMockup() {
           {stages.map(([title, state], index) => (
             <div
               key={title}
-              className="relative z-10 border border-black/10 bg-white p-4 shadow-[0_12px_34px_rgba(0,0,0,.07)]"
+              className="relative z-10 border border-black/10 bg-white p-4 shadow-none"
             >
               <p className="font-mono text-[11px] text-[#6b6d67]">
                 0{index + 1}
@@ -513,7 +537,11 @@ function DataMockup() {
         }
       `}</style>
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.035)_1px,transparent_1px)] bg-[size:28px_28px]" />
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 720 430" aria-hidden="true">
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 720 430"
+        aria-hidden="true"
+      >
         <path
           id="data-flow-path"
           d="M120 118 C245 92 265 190 358 208 C470 230 496 142 610 164"
@@ -552,7 +580,10 @@ function DataMockup() {
       <div className="relative z-10 grid h-full grid-cols-[1fr_1.15fr_1fr] items-center gap-4">
         <div className="grid gap-3">
           {['EHR data', 'Customer records', 'Internal docs'].map((item) => (
-            <div key={item} className="border border-black/10 bg-white px-4 py-3">
+            <div
+              key={item}
+              className="border border-black/10 bg-white px-4 py-3"
+            >
               <p className="font-mono text-xs text-[#6b6d67]">source</p>
               <p className="mt-1 text-lg leading-tight">{item}</p>
             </div>
@@ -565,7 +596,9 @@ function DataMockup() {
           <div className="absolute inset-5 border border-primary/60" />
           <div className="text-center">
             <p className="font-mono text-xs text-[#4d6f00]">TEE clean room</p>
-            <h4 className="mt-3 text-3xl leading-none">query without raw access</h4>
+            <h4 className="mt-3 text-3xl leading-none">
+              query without raw access
+            </h4>
           </div>
         </div>
         <div className="border border-black/10 bg-white p-4">
@@ -592,16 +625,43 @@ function SolutionMockup({
   return <DataMockup />
 }
 
-const ForEnterprises = ({ compact = false }: { compact?: boolean }) => {
+const ForEnterprises = ({
+  compact = false,
+  excludeHref,
+}: {
+  compact?: boolean
+  /** Hide the row whose `href` matches this — used on solution pages so the
+   *  cross-link grid doesn't repeat the page you're already on. */
+  excludeHref?: string
+}) => {
+  const visibleRows = excludeHref
+    ? solutionRows.filter((row) => row.href !== excludeHref)
+    : solutionRows
   return (
-    <section className={compact ? 'bg-[#f7f8f3] py-12 md:py-14' : 'bg-[#f7f8f3] py-16 md:py-20'}>
+    <section
+      className={
+        compact ? 'bg-[#f7f8f3] py-12 md:py-14' : 'bg-[#f7f8f3] py-16 md:py-20'
+      }
+    >
       <div className="container">
-        <div className={compact ? 'mb-9 grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:items-end' : 'mb-12 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'}>
+        <div
+          className={
+            compact
+              ? 'mb-9 grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'
+              : 'mb-12 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end'
+          }
+        >
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
               AI solution paths
             </p>
-            <h2 className={compact ? 'font-display max-w-3xl text-[36px] leading-[1.02] md:text-[44px] lg:text-[52px]' : 'font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-[58px]'}>
+            <h2
+              className={
+                compact
+                  ? 'font-display max-w-3xl text-[36px] leading-[1.02] md:text-[44px] lg:text-[52px]'
+                  : 'font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-[58px]'
+              }
+            >
               Use private models where AI touches secrets.
             </h2>
           </div>
@@ -612,7 +672,7 @@ const ForEnterprises = ({ compact = false }: { compact?: boolean }) => {
         </div>
 
         <div className="grid gap-8">
-          {solutionRows.map((solution, index) => {
+          {visibleRows.map((solution, index) => {
             const Icon = solution.icon
             const reverse = index % 2 === 1
 
@@ -632,9 +692,7 @@ const ForEnterprises = ({ compact = false }: { compact?: boolean }) => {
                 >
                   <div>
                     <div className="mb-16 flex items-start justify-between gap-4">
-                      <div className="flex size-12 items-center justify-center border border-black/10 bg-white">
-                        <Icon className="size-5 text-primary" />
-                      </div>
+                      <Icon className="size-10 shrink-0 text-primary-700 dark:text-primary" />
                       <span className="font-mono text-xs text-muted-foreground">
                         {solution.tag}
                       </span>

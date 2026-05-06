@@ -6,86 +6,132 @@ import { ExternalLink } from 'lucide-react'
 import { BENEFITS, DSTACK_CLOUD_URL, HERO_DEPLOY_COMMAND } from './data'
 import { CopyCommandButton } from './shared'
 
-type IntegrationItem = { src?: string; text: string; mark?: string; className?: string }
+type IntegrationItem = {
+  src: string
+  text: string
+}
 
-const integrationsList1: IntegrationItem[] = [
-  { text: 'GitHub', mark: 'GH' },
+// All apps + infra Phala Cloud is compatible with. One flat list rendered in
+// a tight grid below the 6-feature card block — reads as "works with the
+// stack you already run" rather than a marketing logo wall. Brand logos come
+// from Iconify (simple-icons set) where there's no local asset.
+const COMPATIBLE_APPS: IntegrationItem[] = [
+  { src: 'https://api.iconify.design/simple-icons:github.svg', text: 'GitHub' },
   { src: '/home/docker-mark-blue.svg', text: 'Docker' },
-  { text: 'Supabase', mark: 'SB' },
+  { src: '/home/kubernetes.svg', text: 'Kubernetes' },
   { src: '/home/openai.svg', text: 'OpenAI' },
   { src: '/confidential-ai-models/anthropic.svg', text: 'Anthropic' },
-  { text: 'Jupyter', mark: 'JP' },
-  { text: 'Databricks', mark: 'DB' },
-]
-
-const integrationsList2: IntegrationItem[] = [
-  { text: 'TensorFlow', mark: 'TF' },
-  { text: 'PyTorch', mark: 'PT' },
-  { src: '/home/kubernetes.svg', text: 'Kubernetes' },
-  { text: 'MongoDB', mark: 'MG' },
-  { text: 'Ethereum', mark: 'ETH' },
-  { text: 'Coinbase', mark: 'CB' },
-  { text: 'Solana', mark: 'SOL' },
-]
-
-const integrationsList3: IntegrationItem[] = [
+  {
+    src: 'https://api.iconify.design/simple-icons:huggingface.svg',
+    text: 'Hugging Face',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:tensorflow.svg',
+    text: 'TensorFlow',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:pytorch.svg',
+    text: 'PyTorch',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:langchain.svg',
+    text: 'LangChain',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:jupyter.svg',
+    text: 'Jupyter',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:databricks.svg',
+    text: 'Databricks',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:supabase.svg',
+    text: 'Supabase',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:mongodb.svg',
+    text: 'MongoDB',
+  },
   { src: '/aws-emblem.png', text: 'AWS' },
-  { src: '/confidential-ai-models/google.svg', text: 'Google Cloud' },
+  { src: '/confidential-ai-models/google.svg', text: 'GCP' },
+  { src: '/home/nvidia.svg', text: 'NVIDIA' },
+  { src: '/home/intel.svg', text: 'Intel' },
+  {
+    src: 'https://api.iconify.design/simple-icons:ethereum.svg',
+    text: 'Ethereum',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:solana.svg',
+    text: 'Solana',
+  },
+  { src: '/agents/coinbase.png', text: 'Coinbase' },
+  {
+    src: 'https://api.iconify.design/simple-icons:vercel.svg',
+    text: 'Vercel',
+  },
+  {
+    src: 'https://api.iconify.design/simple-icons:nextdotjs.svg',
+    text: 'Next.js',
+  },
   { src: '/home/logo.svg', text: 'Phala Cloud' },
   { src: '/dstack-icon.svg', text: 'dstack' },
-  { text: 'LangChain', mark: 'LC' },
-  { text: 'Vercel', mark: '▲' },
-  { text: 'Next.js', mark: 'N' },
 ]
 
-const IntegrationList = ({ list }: { list: IntegrationItem[] }) => {
+function CompatibilityWall() {
   return (
-    <div className="flex gap-3 flex-wrap">
-      {list.map((item, i) => (
-        <div
-          className="inline-flex h-11 shrink-0 items-center gap-2 border border-border bg-background px-3"
-          key={`list-item-${i}`}
-        >
-          <span className="flex size-5 items-center justify-center overflow-hidden bg-white">
-            {item.src ? (
+    <div className="border border-border bg-background">
+      <div className="flex items-baseline justify-between border-border border-b px-4 py-3">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
+          Works with the apps and infra you already run
+        </p>
+        <p className="font-mono text-[10px] text-muted-foreground">
+          {COMPATIBLE_APPS.length} integrations
+        </p>
+      </div>
+      <div className="grid gap-px bg-border grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {COMPATIBLE_APPS.map((item) => (
+          <div
+            key={item.text}
+            className="flex h-14 items-center gap-2.5 bg-background px-3 transition hover:bg-muted/40"
+          >
+            <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden">
               <img
                 src={item.src}
-                alt=""
-                className="max-h-4 max-w-4 object-contain"
+                alt={item.text}
+                loading="lazy"
+                className="max-h-5 max-w-5 object-contain"
               />
-            ) : (
-              <span className="font-mono text-[9px] text-foreground">
-                {item.mark ?? item.text.slice(0, 2)}
-              </span>
-            )}
-          </span>
-          <span className="font-mono text-primary text-xs">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <p className="text-sm">{item.text}</p>
-        </div>
-      ))}
+            </span>
+            <span className="text-[13px] leading-tight text-foreground">
+              {item.text}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
 
 export function BenefitsSection() {
   return (
-    <section className="overflow-hidden py-16 md:py-24">
+    <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
-        <div className="mb-8 grid gap-8 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-start">
+        {/* Title row uses the SAME grid columns as the cards row below so the
+            heading + description align with the cards' left/right gutters. */}
+        <div className="mb-8 grid gap-8 border-border border-b pb-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
           <h2 className="cvm-section-title max-w-2xl text-foreground">
             What Phala handles for the CVM path.
           </h2>
-          <p className="max-w-xl text-muted-foreground text-lg leading-7 lg:pt-8">
+          <p className="max-w-xl text-muted-foreground text-lg leading-7 lg:pt-4">
             The point is not to make teams assemble TEE primitives by hand.
-            Phala turns private runtime, proof, deployment, and operations
-            into one product surface.
+            Phala turns private runtime, proof, deployment, and operations into
+            one product surface.
           </p>
         </div>
-        <div className="grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-stretch">
-          <div className="flex min-h-full flex-col">
-            <div className="grid flex-1 w-full grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
+          <div className="flex flex-col gap-6">
+            <div className="grid w-full grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {BENEFITS.map((item, idx) => (
                 <BenefitCard
                   key={idx}
@@ -95,8 +141,9 @@ export function BenefitsSection() {
                 />
               ))}
             </div>
+            <CompatibilityWall />
           </div>
-          <div className="grid h-full gap-px border border-border bg-border lg:grid-rows-2">
+          <div className="grid w-full gap-px border border-border bg-border lg:grid-rows-2">
             <CvmPathCard
               mode="Quick Win Confidential VM"
               title="Phala Cloud"
@@ -151,13 +198,6 @@ export function BenefitsSection() {
             />
           </div>
         </div>
-        <div className="mt-10 space-y-3 border-border border-t pt-6">
-          <IntegrationList list={integrationsList1} />
-          <div className="sm:ml-8">
-            <IntegrationList list={integrationsList2} />
-          </div>
-          <IntegrationList list={integrationsList3} />
-        </div>
       </div>
     </section>
   )
@@ -178,21 +218,25 @@ function CvmPathCard({
 }) {
   return (
     <div
-      className={`grid min-h-[330px] gap-5 p-5 md:grid-cols-[1fr_1.08fr] md:items-stretch ${
+      className={`grid min-h-[240px] gap-4 p-4 md:grid-cols-[1fr_1.08fr] md:items-stretch md:p-5 ${
         dark ? 'bg-[#090b0a] text-white' : 'bg-[#f7f8f3] text-foreground'
       }`}
     >
       <div className="flex flex-col">
-        <p className={`font-mono text-[11px] ${dark ? 'text-primary' : 'text-primary'}`}>
+        <p
+          className={`font-mono text-[11px] ${dark ? 'text-primary' : 'text-primary'}`}
+        >
           {mode}
         </p>
-        <h3 className="mt-5 text-4xl leading-[.98]">{title}</h3>
-        <p className={`mt-5 text-sm leading-6 ${dark ? 'text-white/62' : 'text-muted-foreground'}`}>
+        <h3 className="mt-3 text-2xl leading-[1.05] md:text-3xl">{title}</h3>
+        <p
+          className={`mt-3 text-sm leading-6 ${dark ? 'text-white/62' : 'text-muted-foreground'}`}
+        >
           {description}
         </p>
-        <div className="mt-auto flex flex-wrap gap-2 pt-7">{action}</div>
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">{action}</div>
       </div>
-      <div className="min-h-[220px]">
+      <div className="min-h-[160px]">
         <SecureRackSketch dark={dark} />
       </div>
     </div>
@@ -202,7 +246,7 @@ function CvmPathCard({
 function SecureRackSketch({ dark }: { dark: boolean }) {
   return (
     <div
-      className={`relative h-full min-h-[220px] overflow-hidden border ${
+      className={`relative h-full min-h-[160px] overflow-hidden border ${
         dark ? 'border-white/15 bg-black' : 'border-border bg-white'
       }`}
     >
@@ -241,7 +285,9 @@ function SecureRackSketch({ dark }: { dark: boolean }) {
       </div>
       <div
         className={`absolute bottom-4 right-4 px-3 py-2 font-mono text-[11px] ${
-          dark ? 'bg-white text-[#090b0a]' : 'bg-primary text-primary-foreground'
+          dark
+            ? 'bg-white text-[#090b0a]'
+            : 'bg-primary text-primary-foreground'
         }`}
       >
         CVM
@@ -260,15 +306,10 @@ const BenefitCard = ({
   icon: ComponentType<{ className?: string }>
 }) => {
   return (
-    <div className="flex h-full min-h-36 flex-col gap-3 bg-background p-4 transition hover:bg-muted/50">
-      <Icon className="text-muted-foreground size-5 stroke-1" />
-      <h3 className="text-foreground text-lg leading-6">
-        {title}
-      </h3>
-      <p className="text-muted-foreground text-xs leading-5">
-        {description}
-      </p>
+    <div className="group flex flex-col gap-3 bg-background p-4 transition-colors hover:bg-muted/50">
+      <Icon className="size-5 stroke-1 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-primary-700 dark:group-hover:text-primary" />
+      <h3 className="text-foreground text-base leading-5">{title}</h3>
+      <p className="text-muted-foreground text-xs leading-5">{description}</p>
     </div>
   )
 }
-

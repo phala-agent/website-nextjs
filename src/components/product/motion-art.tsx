@@ -23,7 +23,7 @@ export function MotionArt({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-lg border bg-background shadow-sm',
+        'overflow-hidden rounded-[2px] border bg-background shadow-none',
         className,
       )}
     >

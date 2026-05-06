@@ -1,6 +1,12 @@
 'use client'
 
-import { Canvas, ThreeEvent, useFrame, useLoader, useThree } from '@react-three/fiber'
+import {
+  Canvas,
+  ThreeEvent,
+  useFrame,
+  useLoader,
+  useThree,
+} from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import * as THREE from 'three'
@@ -31,19 +37,97 @@ const turnPerRung = (Math.PI * 2) / 10.5
 const ignoreRaycast = () => undefined
 
 const chipAssets: ChipAsset[] = [
-  { category: 'GPU', label: 'NVIDIA H100 SXM5', tee: 'CC Mode (Hopper)', url: '/chips_final_webp/nvidia_h100.webp', vendor: 'NVIDIA' },
-  { category: 'CPU', label: 'Intel Xeon 6980P', tee: 'TDX (Granite Rapids)', url: '/chips_final_webp/intel_xeon.webp', vendor: 'INTEL' },
-  { category: 'GPU', label: 'AMD Instinct MI300X', tee: 'Infinity Guard', url: '/chips_final_webp/amd_instinct.webp', vendor: 'AMD' },
-  { category: 'SoC', label: 'Apple M4', tee: 'Secure Enclave', url: '/chips_final_webp/apple_m4.webp', vendor: 'APPLE' },
-  { category: 'TPU', label: 'Google TPU v5p', tee: 'Confidential VM (TPU)', url: '/chips_final_webp/google_tpu.webp', vendor: 'GOOGLE' },
-  { category: 'GPU', label: 'NVIDIA B300 (HGX SXM6)', tee: 'CC Mode (Blackwell)', url: '/chips_final_webp/nvidia_b300.webp', vendor: 'NVIDIA' },
-  { category: 'CPU', label: 'Intel Xeon CPU Max 9480', tee: 'TDX + SGX', url: '/chips_final_webp/intel_xeon_cpu_max.webp', vendor: 'INTEL' },
-  { category: 'CPU', label: 'AMD EPYC 9654', tee: 'SEV-SNP + TDISP', url: '/chips_final_webp/amd_epyc.webp', vendor: 'AMD' },
-  { category: 'SoC', label: 'Apple A17 Pro', tee: 'Secure Enclave', url: '/chips_final_webp/apple_a17.webp', vendor: 'APPLE' },
-  { category: 'TPU', label: 'Google TPU v5e', tee: 'Confidential VM (TPU)', url: '/chips_final_webp/google_tpu_2.webp', vendor: 'GOOGLE' },
-  { category: 'GPU', label: 'NVIDIA H200 SXM', tee: 'CC Mode (Hopper)', url: '/chips_final_webp/nvidia_h200.webp', vendor: 'NVIDIA' },
-  { category: 'GPU', label: 'NVIDIA RTX PRO 6000 Blackwell', tee: 'CC Mode (Blackwell)', url: '/chips_final_webp/nvidia_rtx.webp', vendor: 'NVIDIA' },
-  { category: 'SoC', label: 'Apple T2 Security Chip', tee: 'Secure Enclave', url: '/chips_final_webp/apple_t2.webp', vendor: 'APPLE' },
+  {
+    category: 'GPU',
+    label: 'NVIDIA H100 SXM5',
+    tee: 'CC Mode (Hopper)',
+    url: '/chips_final_webp/nvidia_h100.webp',
+    vendor: 'NVIDIA',
+  },
+  {
+    category: 'CPU',
+    label: 'Intel Xeon 6980P',
+    tee: 'TDX (Granite Rapids)',
+    url: '/chips_final_webp/intel_xeon.webp',
+    vendor: 'INTEL',
+  },
+  {
+    category: 'GPU',
+    label: 'AMD Instinct MI300X',
+    tee: 'Infinity Guard',
+    url: '/chips_final_webp/amd_instinct.webp',
+    vendor: 'AMD',
+  },
+  {
+    category: 'SoC',
+    label: 'Apple M4',
+    tee: 'Secure Enclave',
+    url: '/chips_final_webp/apple_m4.webp',
+    vendor: 'APPLE',
+  },
+  {
+    category: 'TPU',
+    label: 'Google TPU v5p',
+    tee: 'Confidential VM (TPU)',
+    url: '/chips_final_webp/google_tpu.webp',
+    vendor: 'GOOGLE',
+  },
+  {
+    category: 'GPU',
+    label: 'NVIDIA B300 (HGX SXM6)',
+    tee: 'CC Mode (Blackwell)',
+    url: '/chips_final_webp/nvidia_b300.webp',
+    vendor: 'NVIDIA',
+  },
+  {
+    category: 'CPU',
+    label: 'Intel Xeon CPU Max 9480',
+    tee: 'TDX + SGX',
+    url: '/chips_final_webp/intel_xeon_cpu_max.webp',
+    vendor: 'INTEL',
+  },
+  {
+    category: 'CPU',
+    label: 'AMD EPYC 9654',
+    tee: 'SEV-SNP + TDISP',
+    url: '/chips_final_webp/amd_epyc.webp',
+    vendor: 'AMD',
+  },
+  {
+    category: 'SoC',
+    label: 'Apple A17 Pro',
+    tee: 'Secure Enclave',
+    url: '/chips_final_webp/apple_a17.webp',
+    vendor: 'APPLE',
+  },
+  {
+    category: 'TPU',
+    label: 'Google TPU v5e',
+    tee: 'Confidential VM (TPU)',
+    url: '/chips_final_webp/google_tpu_2.webp',
+    vendor: 'GOOGLE',
+  },
+  {
+    category: 'GPU',
+    label: 'NVIDIA H200 SXM',
+    tee: 'CC Mode (Hopper)',
+    url: '/chips_final_webp/nvidia_h200.webp',
+    vendor: 'NVIDIA',
+  },
+  {
+    category: 'GPU',
+    label: 'NVIDIA RTX PRO 6000 Blackwell',
+    tee: 'CC Mode (Blackwell)',
+    url: '/chips_final_webp/nvidia_rtx.webp',
+    vendor: 'NVIDIA',
+  },
+  {
+    category: 'SoC',
+    label: 'Apple T2 Security Chip',
+    tee: 'Secure Enclave',
+    url: '/chips_final_webp/apple_t2.webp',
+    vendor: 'APPLE',
+  },
 ]
 
 function helixPosition(index: number, phaseOffset: number) {
@@ -51,7 +135,7 @@ function helixPosition(index: number, phaseOffset: number) {
   return new THREE.Vector3(
     Math.cos(angle) * helixRadius,
     (index - (runCount - 1) / 2) * helixPitch,
-    Math.sin(angle) * helixRadius
+    Math.sin(angle) * helixRadius,
   )
 }
 
@@ -105,7 +189,11 @@ function createChipLayout() {
       ...asset,
       id: `rung-${index}`,
       kind: 'rung',
-      position: new THREE.Vector3(0, (index - (runCount - 1) / 2) * helixPitch, 0),
+      position: new THREE.Vector3(
+        0,
+        (index - (runCount - 1) / 2) * helixPitch,
+        0,
+      ),
       quaternion: rungQuaternion(index),
       scale: asset.category === 'GPU' ? 0.88 : 0.78,
     })
@@ -114,7 +202,10 @@ function createChipLayout() {
   return chips
 }
 
-function createBackboneSegmentGeometry(phaseOffset: number, segmentIndex: number) {
+function createBackboneSegmentGeometry(
+  phaseOffset: number,
+  segmentIndex: number,
+) {
   const points = []
   const chipGap = 0.34
 
@@ -125,12 +216,18 @@ function createBackboneSegmentGeometry(phaseOffset: number, segmentIndex: number
       new THREE.Vector3(
         Math.cos(angle) * helixRadius,
         (t - (runCount - 1) / 2) * helixPitch,
-        Math.sin(angle) * helixRadius
-      )
+        Math.sin(angle) * helixRadius,
+      ),
     )
   }
 
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 24, 0.072, 14, false)
+  return new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(points),
+    24,
+    0.072,
+    14,
+    false,
+  )
 }
 
 function createRungGeometry(index: number) {
@@ -151,7 +248,7 @@ function createRungGeometry(index: number) {
     16,
     0.04,
     10,
-    false
+    false,
   )
 }
 
@@ -181,7 +278,11 @@ function createRoundedPlate(size: number, radius: number, depth: number) {
   const uv = geometry.attributes.uv
   const position = geometry.attributes.position
   for (let index = 0; index < position.count; index += 1) {
-    uv.setXY(index, (position.getX(index) + half) / size, (position.getY(index) + half) / size)
+    uv.setXY(
+      index,
+      (position.getX(index) + half) / size,
+      (position.getY(index) + half) / size,
+    )
   }
   uv.needsUpdate = true
 
@@ -204,8 +305,17 @@ function DnaLineMaterial({ opacity = 1 }: { opacity?: number }) {
   )
 }
 
-function BackboneSegment({ index, phaseOffset }: { index: number; phaseOffset: number }) {
-  const geometry = useMemo(() => createBackboneSegmentGeometry(phaseOffset, index), [index, phaseOffset])
+function BackboneSegment({
+  index,
+  phaseOffset,
+}: {
+  index: number
+  phaseOffset: number
+}) {
+  const geometry = useMemo(
+    () => createBackboneSegmentGeometry(phaseOffset, index),
+    [index, phaseOffset],
+  )
 
   return (
     <mesh geometry={geometry} renderOrder={6}>
@@ -240,12 +350,22 @@ function ChipMesh({
   const meshRef = useRef<THREE.Mesh>(null)
   const glowRef = useRef<THREE.Mesh>(null)
   const geometry = useMemo(
-    () => createRoundedPlate(chip.kind === 'node' ? 1.32 : 0.92, chip.kind === 'node' ? 0.08 : 0.06, chip.kind === 'node' ? 0.16 : 0.12),
-    [chip.kind]
+    () =>
+      createRoundedPlate(
+        chip.kind === 'node' ? 1.32 : 0.92,
+        chip.kind === 'node' ? 0.08 : 0.06,
+        chip.kind === 'node' ? 0.16 : 0.12,
+      ),
+    [chip.kind],
   )
   const hitGeometry = useMemo(
-    () => createRoundedPlate(chip.kind === 'node' ? 1.72 : 1.22, chip.kind === 'node' ? 0.1 : 0.07, 0.08),
-    [chip.kind]
+    () =>
+      createRoundedPlate(
+        chip.kind === 'node' ? 1.72 : 1.22,
+        chip.kind === 'node' ? 0.1 : 0.07,
+        0.08,
+      ),
+    [chip.kind],
   )
 
   useFrame(() => {
@@ -254,11 +374,17 @@ function ChipMesh({
     if (!mesh) return
 
     mesh.scale.lerp(new THREE.Vector3(chip.scale, chip.scale, chip.scale), 0.12)
-    ;(mesh.material as THREE.MeshPhysicalMaterial).emissiveIntensity += ((active ? 0.75 : 0.42) - (mesh.material as THREE.MeshPhysicalMaterial).emissiveIntensity) * 0.15
+    ;(mesh.material as THREE.MeshPhysicalMaterial).emissiveIntensity +=
+      ((active ? 0.75 : 0.42) -
+        (mesh.material as THREE.MeshPhysicalMaterial).emissiveIntensity) *
+      0.15
 
     if (glow) {
       glow.scale.copy(mesh.scale).multiplyScalar(active ? 1.18 : 1.08)
-      ;(glow.material as THREE.MeshBasicMaterial).opacity += ((active ? 0.22 : 0.035) - (glow.material as THREE.MeshBasicMaterial).opacity) * 0.12
+      ;(glow.material as THREE.MeshBasicMaterial).opacity +=
+        ((active ? 0.22 : 0.035) -
+          (glow.material as THREE.MeshBasicMaterial).opacity) *
+        0.12
     }
   })
 
@@ -286,7 +412,12 @@ function ChipMesh({
 
   return (
     <group position={chip.position} quaternion={chip.quaternion}>
-      <mesh geometry={geometry} raycast={ignoreRaycast} ref={glowRef} renderOrder={11}>
+      <mesh
+        geometry={geometry}
+        raycast={ignoreRaycast}
+        ref={glowRef}
+        renderOrder={11}
+      >
         <meshBasicMaterial
           blending={THREE.AdditiveBlending}
           color={brand}
@@ -324,7 +455,13 @@ function ChipMesh({
         position={[0, 0, 0.08]}
         renderOrder={20}
       >
-        <meshBasicMaterial color="#ffffff" depthWrite={false} opacity={0} side={THREE.DoubleSide} transparent />
+        <meshBasicMaterial
+          color="#ffffff"
+          depthWrite={false}
+          opacity={0}
+          side={THREE.DoubleSide}
+          transparent
+        />
       </mesh>
     </group>
   )
@@ -364,20 +501,29 @@ function DnaScene({
 
     outerRef.current.rotation.x = pointer.y * 0.035
     outerRef.current.rotation.y = -0.22 + pointer.x * 0.035
-    outerRef.current.rotation.z = (isMobile ? -0.48 : -0.56) + Math.sin(clock.elapsedTime * 0.12) * 0.01
-    outerRef.current.position.x = (isMobile ? 2.86 : 5.16) + pointer.x * 0.12
-    outerRef.current.position.y = isMobile ? -1.05 : -0.04
-    outerRef.current.scale.setScalar(isMobile ? 0.62 : 0.98)
+    outerRef.current.rotation.z =
+      (isMobile ? -0.48 : -0.56) + Math.sin(clock.elapsedTime * 0.12) * 0.01
+    outerRef.current.position.x = (isMobile ? 3.28 : 7.15) + pointer.x * 0.08
+    outerRef.current.position.y = isMobile ? -1.02 : -0.2
+    outerRef.current.scale.setScalar(isMobile ? 0.5 : 0.68)
   })
 
   return (
     <group ref={outerRef}>
       <group ref={axisRef}>
         {Array.from({ length: runCount - 1 }, (_, index) => (
-          <BackboneSegment index={index} key={`backbone-a-${index}`} phaseOffset={0} />
+          <BackboneSegment
+            index={index}
+            key={`backbone-a-${index}`}
+            phaseOffset={0}
+          />
         ))}
         {Array.from({ length: runCount - 1 }, (_, index) => (
-          <BackboneSegment index={index} key={`backbone-b-${index}`} phaseOffset={Math.PI} />
+          <BackboneSegment
+            index={index}
+            key={`backbone-b-${index}`}
+            phaseOffset={Math.PI}
+          />
         ))}
         {Array.from({ length: runCount }, (_, index) => (
           <RungWire index={index} key={`wire-${index}`} />
@@ -403,8 +549,8 @@ function ComputeGenomeFallback() {
   return (
     <div className="absolute inset-0 z-[2] overflow-hidden">
       <div className="absolute inset-y-[-12%] right-[-8%] w-[68%]">
-        <div className="absolute inset-0 rounded-[50%] border-[18px] border-[#c5ff2e]/35 blur-[1px] [clip-path:polygon(8%_0,100%_0,100%_100%,22%_100%)]" />
-        <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#151915]/85 shadow-[0_38px_110px_rgba(0,0,0,.16)]" />
+        <div className="absolute inset-0 rounded-[50%] border-[18px] border-[#c5ff2e]/35  [clip-path:polygon(8%_0,100%_0,100%_100%,22%_100%)]" />
+        <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#151915]/85 shadow-none" />
         <div className="absolute left-[18%] top-[18%] h-[62%] w-[50%] rotate-[17deg] rounded-[50%] border-[14px] border-[#c5ff2e]/80" />
 
         {fallbackChips.map((chip, index) => {
@@ -415,7 +561,7 @@ function ComputeGenomeFallback() {
           return (
             <img
               alt=""
-              className="absolute drop-shadow-[0_20px_24px_rgba(0,0,0,.28)]"
+              className="absolute drop-shadow-none"
               key={chip.url}
               src={chip.url}
               style={{
@@ -428,7 +574,7 @@ function ComputeGenomeFallback() {
           )
         })}
       </div>
-      <div className="absolute right-[18%] bottom-[18%] border border-[#c5ff2e]/35 bg-[#080b05]/90 px-4 py-3 text-white shadow-[0_20px_60px_rgba(0,0,0,.22)]">
+      <div className="absolute right-[18%] bottom-[18%] border border-[#c5ff2e]/35 bg-[#080b05]/90 px-4 py-3 text-white shadow-none">
         <div className="demo-mono text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]">
           Secured Hardware
         </div>
@@ -465,34 +611,52 @@ export function ComputeGenomeHero({
             className="absolute inset-0"
             dpr={[1, 1.35]}
             fallback={<ComputeGenomeFallback />}
-            gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+            gl={{
+              alpha: true,
+              antialias: true,
+              powerPreference: 'high-performance',
+            }}
             onPointerMissed={() => setPinnedChip(null)}
           >
             <ambientLight intensity={0.72} />
             <directionalLight intensity={1.1} position={[6, 8, 10]} />
-            <directionalLight color="#bfd1ff" intensity={0.45} position={[-8, -2, -4]} />
+            <directionalLight
+              color="#bfd1ff"
+              intensity={0.45}
+              position={[-8, -2, -4]}
+            />
             <pointLight color={brand} intensity={0.55} position={[0, 0, 6]} />
-            <DnaScene activeChip={activeChip} onActivate={setPinnedChip} onHover={setHoveredChip} />
+            <DnaScene
+              activeChip={activeChip}
+              onActivate={setPinnedChip}
+              onHover={setHoveredChip}
+            />
           </Canvas>
         </div>
       )}
 
       {webglSupported !== false && activeChip ? (
-        <div className="pointer-events-none absolute right-[8vw] bottom-24 z-[4] w-[260px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-5 text-white shadow-[0_30px_80px_rgba(0,0,0,.35),inset_0_0_60px_rgba(197,255,46,.08)] backdrop-blur">
+        <div className="pointer-events-none absolute right-[10vw] bottom-12 z-[4] hidden w-[200px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-4 text-white shadow-none xl:block">
           <div className="demo-mono mb-3 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-[0_0_12px_#c5ff2e]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-none" />
             Secured Hardware
           </div>
-          <div className="text-[18px] font-medium leading-tight">{activeChip.label}</div>
-          <div className="demo-mono mt-4 grid grid-cols-[74px_1fr] gap-x-3 gap-y-2 text-[11px]">
-            <span className="uppercase tracking-[.16em] text-white/45">Vendor</span>
+          <div className="text-[16px] font-medium leading-tight">
+            {activeChip.label}
+          </div>
+          <div className="demo-mono mt-3 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[10px]">
+            <span className="uppercase tracking-[.16em] text-white/45">
+              Vendor
+            </span>
             <span>{activeChip.vendor}</span>
-            <span className="uppercase tracking-[.16em] text-white/45">Type</span>
+            <span className="uppercase tracking-[.16em] text-white/45">
+              Type
+            </span>
             <span>{activeChip.category}</span>
           </div>
-          <div className="mt-4 border border-[#c5ff2e]/25 bg-[#c5ff2e]/[.04] px-3 py-3">
+          <div className="mt-3 border border-[#c5ff2e]/25 bg-[#c5ff2e]/[.04] px-3 py-2.5">
             <div className="demo-mono mb-1 text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]/85">
-              Confidential Compute · TEE
+              TEE Type
             </div>
             <div className="text-[14px] font-medium">{activeChip.tee}</div>
           </div>
