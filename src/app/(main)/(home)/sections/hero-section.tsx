@@ -12,15 +12,12 @@ export function HeroSection() {
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[720px] max-w-[1440px] items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12 xl:px-16">
         <div className="pointer-events-auto w-[calc(100vw-40px)] min-w-0 max-w-[680px] sm:w-full">
           <h1 className="demo-heading max-w-[340px] text-base-1000 sm:max-w-[760px]">
-            <span className="block text-[64px] leading-[.86] sm:text-[106px] lg:text-[142px]">
-              AI Trust
+            <span className="block text-[58px] leading-[.88] sm:text-[96px] lg:text-[126px]">
+              Trusted AI
             </span>
           </h1>
 
           <p className="mt-7 max-w-[330px] text-[21px] leading-[1.14] text-base-900 sm:max-w-[620px] sm:text-[31px]">
-            <span className="mr-2 text-[15px] text-base-600 sm:text-[19px]">
-              by
-            </span>
             Private execution. Verifiable results.
           </p>
 

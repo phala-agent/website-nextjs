@@ -636,15 +636,15 @@ export function ComputeGenomeHero({
       )}
 
       {webglSupported !== false && activeChip ? (
-        <div className="pointer-events-none absolute right-[10vw] bottom-12 z-[4] hidden w-[200px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-4 text-white shadow-none xl:block">
-          <div className="demo-mono mb-3 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
+        <div className="pointer-events-none absolute right-[clamp(120px,16vw,240px)] bottom-10 z-[4] hidden w-[180px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-3 text-white shadow-none xl:block">
+          <div className="demo-mono mb-2.5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-none" />
             Secured Hardware
           </div>
-          <div className="text-[16px] font-medium leading-tight">
+          <div className="text-[14px] font-medium leading-tight">
             {activeChip.label}
           </div>
-          <div className="demo-mono mt-3 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[10px]">
+          <div className="demo-mono mt-2.5 grid grid-cols-[58px_1fr] gap-x-2.5 gap-y-1 text-[10px]">
             <span className="uppercase tracking-[.16em] text-white/45">
               Vendor
             </span>
@@ -654,11 +654,13 @@ export function ComputeGenomeHero({
             </span>
             <span>{activeChip.category}</span>
           </div>
-          <div className="mt-3 border border-[#c5ff2e]/25 bg-[#c5ff2e]/[.04] px-3 py-2.5">
+          <div className="mt-2.5 border border-[#c5ff2e]/25 bg-[#c5ff2e]/[.04] px-2.5 py-2">
             <div className="demo-mono mb-1 text-[10px] uppercase tracking-[.2em] text-[#c5ff2e]/85">
               TEE Type
             </div>
-            <div className="text-[14px] font-medium">{activeChip.tee}</div>
+            <div className="text-[12px] font-medium leading-snug">
+              {activeChip.tee}
+            </div>
           </div>
         </div>
       ) : null}
