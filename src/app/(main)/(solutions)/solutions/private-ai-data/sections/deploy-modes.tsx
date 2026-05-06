@@ -24,7 +24,7 @@ export function DataDeployModes() {
             {/* Row 1 */}
             <FeatureBlurb
               title="CLI · sealing"
-              body="Each owner runs phala data seal locally. Plaintext never leaves the silo; only ciphertext + a recipe-bound wrap-key envelope is published."
+              body="Each owner runs the local sealing script (HKDF-derived wrap-key bound to the analysis compose-hash). Plaintext never leaves the silo; only ciphertext + a recipe-bound envelope is published."
               align="right"
             />
             <ModeChip tag="CLI" mockup={<CliMockup />} />
@@ -112,8 +112,8 @@ function ModeChip({ tag, mockup }: { tag: string; mockup: React.ReactNode }) {
 function CliMockup() {
   return (
     <div className="flex h-full flex-col gap-1.5 bg-[#0c0d09] p-3 font-mono text-[11px] leading-relaxed text-emerald-300">
-      <span className="text-white/60">$ phala data seal</span>
-      <span className="pl-2 text-white/85">--owner hospital-A</span>
+      <span className="text-white/60">$ python seal-dataset.py \</span>
+      <span className="pl-2 text-white/85">--owner hospital-A \</span>
       <span className="pl-2 text-white/85">--in cohort-A.parquet</span>
       <span className="text-amber-300">→ HKDF wrap-key derived</span>
       <span className="text-white/60">→ ./sealed/cohort-A.tar</span>

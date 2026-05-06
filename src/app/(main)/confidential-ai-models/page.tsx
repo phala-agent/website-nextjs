@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import FinalCTA from '@/components/final-cta'
 import { fetchAiModels } from '@/lib/ai-models'
 import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { INFERENCE_CALL_PROMPT } from '@/lib/skills'
 import Benefits from './benefits'
 import Faq from './faq'
 import ForEnterprises from './for-enterprises'
@@ -138,6 +139,7 @@ export default async function ConfidentialAiModelsPage() {
             commandTitle="private-llm.ts"
             commands={PRIVATE_LLM_CURL}
             commandResult="One OpenAI-compatible call. Set REDPILL_API_KEY, copy, and run."
+            agentPrompt={INFERENCE_CALL_PROMPT}
           />
         </div>
       </div>

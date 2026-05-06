@@ -4,7 +4,7 @@ import { ExternalLink, ShieldCheck } from 'lucide-react'
 import Lottie from 'lottie-react'
 import { useRef, useState, type PointerEvent } from 'react'
 
-import { TypingAnimation } from '@/components/magicui/terminal'
+import { InlineCommandButton } from '@/components/product/marketing'
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
 const privateLlmCommand =
@@ -385,21 +385,12 @@ const Integrate = () => {
               endpoint, choose a Phala model slug, and read the proof when the
               output needs an audit trail.
             </p>
-            <button
-              type="button"
-              onClick={() => navigator.clipboard.writeText(privateLlmCommand)}
-              className="mt-4 inline-flex max-w-full items-center gap-3 border border-black bg-[#070908] px-4 py-3 text-left font-mono text-[12px] leading-none text-white"
-            >
-              <span className="text-primary">$</span>
-              <TypingAnimation
-                as="span"
-                className="truncate font-mono text-[12px] leading-none text-white"
-                duration={14}
-              >
-                curl /v1/chat/completions
-              </TypingAnimation>
-              <span className="text-white/45">copy</span>
-            </button>
+            <div className="mt-4">
+              <InlineCommandButton
+                command={privateLlmCommand}
+                label="curl /v1/chat/completions"
+              />
+            </div>
           </div>
         </div>
 

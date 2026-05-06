@@ -3,10 +3,12 @@
 import type { CSSProperties } from 'react'
 import { Cpu, ExternalLink } from 'lucide-react'
 
+import { InlineAgentPromptButton } from '@/components/product/marketing'
 import { PhalaCloudMockup } from '@/components/product/phala-cloud-mockup'
+import { VERIFY_ATTESTATION_PROMPT } from '@/lib/skills'
 import cvmArchitectureAnimation from '../cvm-architecture-animation.json'
-import { CHAIN_CHIPS, HERO_VERIFY_COMMAND } from './data'
-import { CopyCommandButton, FastLottie } from './shared'
+import { CHAIN_CHIPS } from './data'
+import { FastLottie } from './shared'
 
 function ChipTrustChain({ className = '' }: { className?: string }) {
   return (
@@ -145,14 +147,13 @@ export function MultiTEESection() {
                 hardware layer and exposes proof for verification.
               </p>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <CopyCommandButton
-                command={HERO_VERIFY_COMMAND}
-                label="$ phala attest"
-                variant="outline"
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <InlineAgentPromptButton
+                prompt={VERIFY_ATTESTATION_PROMPT}
+                label="Vibe coding · verify"
               />
               <a
-                className="inline-flex h-11 items-center gap-2 rounded-[4px] px-3 text-[15px] transition hover:bg-muted"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/attestation/overview"
                 target="_blank"
                 rel="noopener noreferrer"

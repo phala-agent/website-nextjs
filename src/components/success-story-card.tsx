@@ -1,11 +1,10 @@
 'use client'
 
 import { ArrowUpRight } from 'lucide-react'
-import { getImageProps } from 'next/image'
+import Image from 'next/image'
 import Link, { type LinkProps } from 'next/link'
 
 import type { SuccessStory } from '@/data/success-stories-data'
-import { getBackgroundImage } from '@/lib/image'
 import { cn } from '@/lib/utils'
 
 interface SuccessStoryCardProps
@@ -20,53 +19,55 @@ export const SuccessStoryCard = ({
   className,
   ...props
 }: SuccessStoryCardProps) => {
-  const {
-    props: { srcSet },
-  } = getImageProps({
-    alt: '',
-    width: 640,
-    height: 800,
-    src: story.bgImage,
-  })
-  const backgroundImage = `${story.isDark ? 'linear-gradient(180deg, rgba(7,9,8,.18) 0%, rgba(7,9,8,.22) 42%, rgba(7,9,8,.78) 100%)' : 'linear-gradient(180deg, rgba(247,248,243,.9) 0%, rgba(247,248,243,.45) 42%, rgba(7,9,8,.72) 100%)'}, ${getBackgroundImage(srcSet)}`
+  const category = story.category.replace('\n', ' / ')
+  const visibleStats = story.stats
+    .slice(0, 2)
+    .map((stat) => stat.replace('• ', ''))
 
   return (
     <Link
       href={`/success-stories/${story.slug}`}
       className={cn(
-        'group relative flex aspect-[4/5] min-h-[400px] overflow-hidden bg-muted bg-cover bg-left-bottom p-5 text-white transition duration-300 hover:brightness-105',
-        story.bgColor,
+        'group grid h-full min-h-[330px] grid-rows-[150px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#fbfff3]',
         className,
       )}
-      style={{ backgroundImage }}
       {...props}
     >
-      <div className="flex min-h-full flex-1 flex-col">
-        <div className="flex items-start gap-4">
-          <div className="flex-1 whitespace-pre-line font-mono text-xs uppercase tracking-[.08em] text-primary">
-            {story.category}
-          </div>
-          <div className="flex size-10 shrink-0 items-center justify-center border border-white/35 bg-white/12 text-white transition group-hover:border-primary group-hover:bg-primary group-hover:text-[#070908]">
-            <ArrowUpRight className="size-4" />
-          </div>
+      <div className={cn('relative overflow-hidden', story.bgColor)}>
+        <Image
+          src={story.bgImage}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-center transition duration-500 group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070908]/30 via-transparent to-transparent" />
+        <div className="absolute left-4 top-4 bg-[#070908]/86 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[.08em] text-primary">
+          {category}
         </div>
+      </div>
 
-        <div className="mt-auto">
-          <div className="mb-3 text-2xl leading-tight text-white">
+      <div className="flex min-h-0 flex-col border-border border-t p-4 sm:p-5">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="max-w-[18rem] text-[22px] leading-[1.08] text-foreground">
             {story.title}
-          </div>
-          <div className="line-clamp-4 text-sm leading-relaxed text-white/78">
-            {story.description}
+          </h3>
+          <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-background text-foreground transition group-hover:border-primary group-hover:bg-primary">
+            <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
 
-        <div className="mt-5 border-white/22 border-t pt-4">
-          {story.stats.map((stat, index) => (
+        <p className="mt-3 line-clamp-3 text-[14px] leading-6 text-muted-foreground">
+          {story.description}
+        </p>
+
+        <div className="mt-auto grid gap-px border border-border bg-border">
+          {visibleStats.map((stat, index) => (
             <div
               key={`${story.id}-stat-${index}`}
-              className="border-white/16 border-b py-2 font-mono text-[11px] uppercase tracking-[.04em] text-white/74 last:border-b-0"
+              className="bg-background px-3 py-2 font-mono text-[11px] uppercase leading-snug tracking-[.04em] text-muted-foreground transition group-hover:bg-[#f7f8f3]"
             >
-              {stat.replace('• ', '')}
+              {stat}
             </div>
           ))}
         </div>

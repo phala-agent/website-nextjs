@@ -215,7 +215,7 @@ function EasyMockup() {
       'out',
       'public_urls[0].app → https://ai-agent-7bd8.dstack-prod.phala.network',
     ],
-    ['cmd', 'npx phala cvms verify <cvm-id>'],
+    ['cmd', 'phala cvms attestation <cvm-id>'],
     ['ok', 'Attestation valid. Image digest matches. Safe to use.'],
   ]
   const terminalTextLines = terminalLines.map(([, line]) => line)

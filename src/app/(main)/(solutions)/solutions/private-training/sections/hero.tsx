@@ -12,12 +12,8 @@
 import type { CSSProperties } from 'react'
 import { ExternalLink } from 'lucide-react'
 
-import { InlineCommandButton } from '@/components/product/marketing'
-
-const TRAIN_COMMAND =
-  'phala train --compose docker-compose.yaml --datasets s3://sealed/cohort-A.tar'
-
-const TRAIN_LABEL = 'phala train …'
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { TRAINING_RUN_PROMPT } from '@/lib/skills'
 
 // Side-profile brain (24 × 14). Pixel-art lateral view facing left.
 //   • rounded cortex on top
@@ -289,10 +285,7 @@ export function PrivateTrainingHero() {
               sealed end-to-end. Signed manifest out, no logs by construction.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton
-                command={TRAIN_COMMAND}
-                label={TRAIN_LABEL}
-              />
+              <InlineAgentPromptButton prompt={TRAINING_RUN_PROMPT} />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"

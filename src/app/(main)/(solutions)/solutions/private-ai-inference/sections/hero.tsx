@@ -7,15 +7,10 @@
 
 import { ExternalLink } from 'lucide-react'
 
-import { InlineCommandButton } from '@/components/product/marketing'
+import { InlineAgentPromptButton } from '@/components/product/marketing'
 import { LazyLottie } from '@/components/product/lazy-lottie'
+import { INFERENCE_CALL_PROMPT } from '@/lib/skills'
 import personalAnimation from '@/animations/home-persona-personal-1.json'
-
-const INFER_COMMAND = `curl https://api.redpill.ai/v1/chat/completions \\
-  -H "Authorization: Bearer $RP_KEY" \\
-  -d '{"model":"phala/llama-3.1-70b","messages":[{"role":"user","content":"…"}]}'`
-
-const INFER_LABEL = 'curl …/v1/chat/completions'
 
 function HeroVisual() {
   return (
@@ -56,10 +51,7 @@ export function InferenceHero() {
               OpenAI-compatible. Signed receipts. By construction, no logs.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <InlineCommandButton
-                command={INFER_COMMAND}
-                label={INFER_LABEL}
-              />
+              <InlineAgentPromptButton prompt={INFERENCE_CALL_PROMPT} />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"

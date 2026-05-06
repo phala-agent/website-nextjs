@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
+import { TRAINING_RUN_PROMPT } from '@/lib/skills'
 import PrivateTrainingCard from '@/components/solutions/confidential-flow/private-training-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { makeDescription, makeTitle } from '@/lib/seo'
@@ -57,7 +58,8 @@ export default function PrivateTrainingPage() {
         eyebrow="Deploy private training"
         title="Train on sealed data. Hand a regulator the manifest."
         description="Fine-tune for one customer or co-train across silos. Per-owner HKDF, multi-sig DstackApp gate, signed manifest binding code, datasets, and model. TDX + H100/H200."
-        command="phala train --compose docker-compose.yaml --datasets s3://sealed/cohort-A.tar"
+        command="phala deploy -c docker-compose.yml -n training-run --kms phala"
+        agentPrompt={TRAINING_RUN_PROMPT}
         commandLabel="Deploy recipe"
         docsLabel="View docs"
         contactLabel="Talk to sales"

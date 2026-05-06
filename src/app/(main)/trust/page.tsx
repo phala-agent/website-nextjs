@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { VERIFY_ATTESTATION_PROMPT } from '@/lib/skills'
 import TrustTabs from './trust-tabs'
 
 export const metadata: Metadata = {
@@ -38,6 +40,20 @@ export default function TrustPage() {
                 <h1 className="exa-hero-claim mt-6 max-w-[340px] text-balance sm:max-w-[760px]">
                   Security, compliance, and proof in one place.
                 </h1>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <InlineAgentPromptButton
+                    prompt={VERIFY_ATTESTATION_PROMPT}
+                    label="Vibe coding · verify"
+                  />
+                  <a
+                    className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
+                    href="https://docs.phala.com/phala-cloud/attestation/overview"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read attestation docs
+                  </a>
+                </div>
               </div>
               <div className="border border-border bg-card p-5">
                 <p className="font-mono text-[12px] text-muted-foreground">

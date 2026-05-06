@@ -421,7 +421,7 @@ export const featureShowcases = [
     title: 'Every result can carry proof',
     description:
       'Instead of asking users to trust a cloud claim, Phala emits runtime measurements that software can verify.',
-    cta: 'npx phala cvms verify <cvm-id>',
+    cta: 'phala cvms attestation <cvm-id>',
     secondaryCta: 'Read attestation docs',
     ctaTitle: 'Verify the runtime',
     ctaCopy:

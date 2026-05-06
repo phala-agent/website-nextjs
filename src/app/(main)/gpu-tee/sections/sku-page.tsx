@@ -11,6 +11,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import { SkuPerformanceComparisonSection } from './comparison'
 import { gpuSkus, instanceTypes, skuBuyerRows, skuProfiles } from './data'
 import { PROOF_PATH_FEATURES } from './proof-path'
@@ -125,15 +127,13 @@ function SkuHero({
             <p className="mt-4 max-w-[600px] text-base leading-6 text-[#5c6059]">
               {seoLine}
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <ActionLink href={cloudHref} external>
                 Trial now
               </ActionLink>
-              <ActionLink href="#pricing" variant="outline">
+              <InlineAgentPromptButton prompt={GPU_VLLM_PROMPT} />
+              <ActionLink href="/contact" variant="outline">
                 Quote price
-              </ActionLink>
-              <ActionLink href="/contact" variant="ghost">
-                Talk to sales
               </ActionLink>
             </div>
           </div>

@@ -97,7 +97,7 @@ export default async function SuccessStoryPage({
                   <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
                     Report
                   </div>
-                  <div className="mt-4 flex gap-3">
+                  <div className="mt-4 flex flex-wrap gap-3">
                     <a
                       href={story.pdfPath}
                       target="_blank"
@@ -115,6 +115,13 @@ export default async function SuccessStoryPage({
                       <Download className="size-4" />
                       PDF
                     </a>
+                    <Link
+                      href="/contact"
+                      className="inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-sm text-[#070908] transition hover:bg-primary/85"
+                    >
+                      Talk to expert
+                      <ArrowUpRight className="size-4" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -183,56 +190,23 @@ export default async function SuccessStoryPage({
             </div>
 
             {/* Document viewer frame */}
-            <div className="overflow-hidden border border-border bg-background shadow-[0_2px_24px_-12px_rgba(9,11,10,.18)]">
-              {/* Viewer chrome */}
-              <div className="flex items-center justify-between gap-3 border-border border-b bg-card/70 px-4 py-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex size-7 shrink-0 items-center justify-center bg-primary/15">
-                    <FileText className="size-3.5 text-primary-700 dark:text-primary" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-mono text-[12px] text-foreground">
-                      {story.pdfPath.split('/').pop() ?? 'report.pdf'}
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground">
-                      {category} · case study · attested deployment
-                    </p>
-                  </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] uppercase tracking-[.08em] text-muted-foreground">
-                  <span className="hidden items-center gap-1.5 sm:inline-flex">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
-                    PDF · live
-                  </span>
-                  <span className="hidden sm:inline">read in viewer</span>
-                </div>
-              </div>
-
-              {/* The PDF itself */}
+            <div className="mx-auto max-w-[980px] overflow-hidden border border-border bg-background shadow-[0_2px_24px_-12px_rgba(9,11,10,.18)]">
               <iframe
-                src={`${story.pdfPath}#view=FitH&pagemode=none`}
-                className="h-[82vh] min-h-[680px] w-full border-0 bg-background"
+                src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                className="h-[82vh] min-h-[640px] w-full border-0 bg-background"
                 title={`${story.title} - ${category} Success Story`}
                 loading="lazy"
               />
+            </div>
 
-              {/* Footer with redundant download + back-to-top */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t bg-card/70 px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
-                <span>
-                  Trouble viewing the report? Download or open it in a new tab.
-                </span>
-                <div className="flex items-center gap-3">
-                  <a
-                    href={story.pdfPath}
-                    download
-                    className="inline-flex items-center gap-1.5 text-foreground transition hover:text-primary-700 dark:hover:text-primary"
-                  >
-                    <Download className="size-3" />
-                    {story.pdfPath.split('/').pop()?.replace('.pdf', '') ??
-                      'report'}
-                  </a>
-                </div>
-              </div>
+            <div className="mx-auto mt-4 flex max-w-[980px] justify-end">
+              <Link
+                href="/contact"
+                className="group inline-flex h-11 items-center justify-center gap-2 border border-foreground bg-foreground px-4 text-sm text-background transition hover:border-primary hover:bg-primary hover:text-[#070908]"
+              >
+                Talk to expert
+                <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             </div>
           </div>
         </section>

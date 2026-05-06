@@ -4,12 +4,9 @@ import Lottie from 'lottie-react'
 import { Check, ExternalLink } from 'lucide-react'
 
 import cvmHeroAnimation from '../cvm-hero-animation.json'
-import {
-  DSTACK_CLOUD_URL,
-  HERO_DEPLOY_COMMAND,
-  HERO_VERIFY_COMMAND,
-} from './data'
-import { CopyCommandButton } from './shared'
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
+import { DSTACK_CLOUD_URL } from './data'
 
 function PlatformStrip() {
   return (
@@ -141,10 +138,7 @@ export function HeroSection() {
           <div className="flex min-w-0 flex-col">
             <HeroVisual />
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center lg:mt-auto lg:pt-6">
-              <CopyCommandButton
-                command={HERO_DEPLOY_COMMAND}
-                label="$ phala deploy"
-              />
+              <InlineAgentPromptButton prompt={CLI_QUICKSTART_PROMPT} />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/phala-cloud-cli/start-from-cloud-cli"

@@ -4,6 +4,7 @@ import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import ModelsList from '@/app/(main)/confidential-ai-models/models-list'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
+import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import PrivateInferenceCard from '@/components/solutions/confidential-flow/private-inference-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { fetchAiModels } from '@/lib/ai-models'
@@ -67,6 +68,8 @@ export default async function PrivateAIInferencePage() {
         description="Drop-in with the OpenAI SDK you already use. Point at api.redpill.ai. Get a signed receipt with every response."
         command={`curl https://api.redpill.ai/v1/chat/completions \\\n  -H "Authorization: Bearer $RP_KEY" \\\n  -d '{"model":"phala/llama-3.1-70b","messages":[{"role":"user","content":"…"}]}'`}
         commandLabel="Deploy recipe"
+        agentPrompt={GPU_VLLM_PROMPT}
+        agentPromptLabel="Vibe coding · self-host"
         docsLabel="View docs"
         contactLabel="Talk to sales"
         bullets={[

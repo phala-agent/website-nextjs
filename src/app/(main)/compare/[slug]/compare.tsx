@@ -14,10 +14,13 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 
 import FinalCTA from '@/components/final-cta'
+import { CLOUD_MIGRATION_PROMPT } from '@/lib/skills'
 import type { ComparisonData, ComparisonStatus } from '@/data/comparisons'
 import { cn } from '@/lib/utils'
+import DotMatrixLogoMorph from './dot-matrix-logo-morph'
 
 type ComparisonFeature = ComparisonData['features'][number]
+type CompetitorLogoKey = 'aws' | 'gcp' | 'tinfoil'
 
 const compareTypeVars = {
   fontFamily: 'var(--compare-body)',
@@ -32,6 +35,7 @@ const allComparisons = [
     slug: 'phala-vs-aws-nitro',
     heading: 'Phala vs AWS Nitro',
     label: 'Enclave isolation',
+    logoKey: 'aws',
     description:
       'Compare dstack and Phala Cloud against AWS Nitro Enclaves for confidential computing and AI infrastructure.',
     image: '/compare/compare-aws.png',
@@ -41,6 +45,7 @@ const allComparisons = [
     slug: 'phala-vs-gcp',
     heading: 'Phala vs Google Cloud',
     label: 'Confidential VMs',
+    logoKey: 'gcp',
     description:
       'Compare public verification, GPU confidential computing, and cloud portability against Google Cloud Confidential VM.',
     image: '/compare/compare-gcp.png',
@@ -50,6 +55,7 @@ const allComparisons = [
     slug: 'phala-vs-tinfoil',
     heading: 'Phala vs Tinfoil',
     label: 'Confidential AI',
+    logoKey: 'tinfoil',
     description:
       'Compare managed confidential AI with Phala infrastructure control, open-source proofs, and private agent support.',
     image: '/compare/compare-tinfoil.png',
@@ -79,7 +85,10 @@ export default function Compare({ data, currentSlug }: CompareProps) {
       <MatrixSection data={data} />
       <SourcesSection data={data} />
       <MoreComparisons comparisons={otherComparisons} />
-      <FinalCTA />
+      <FinalCTA
+        agentPrompt={CLOUD_MIGRATION_PROMPT}
+        agentPromptLabel="Vibe coding · migrate"
+      />
     </div>
   )
 }
@@ -91,7 +100,7 @@ function HeroSection({ data }: { data: ComparisonData }) {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] lg:gap-16">
           <div>
             <p className="compare-label text-[#686b63]">Platform comparison</p>
-            <h1 className="compare-hero-title mt-6 max-w-[760px] text-balance text-[40px] leading-[.98] text-[#202320] sm:text-[68px] lg:text-[76px]">
+            <h1 className="compare-hero-title mt-6 max-w-[680px] text-balance text-[34px] leading-[1.05] text-[#202320] sm:text-[44px] lg:text-[52px]">
               {data.hero.title}
             </h1>
             <p className="mt-7 max-w-[640px] text-balance text-[23px] leading-[1.16] text-[#202320] sm:text-[28px]">
@@ -124,41 +133,28 @@ function HeroSection({ data }: { data: ComparisonData }) {
 }
 
 function HeroMedia({ data }: { data: ComparisonData }) {
+  const competitorKey = getCompetitorLogoKey(data.competitor.name)
+
   return (
     <div className="relative w-full max-w-[calc(100vw-40px)] overflow-hidden border border-[#d8d6cc] bg-white p-4 shadow-none sm:max-w-full">
-      <div className="relative w-full max-w-full overflow-hidden border border-[#d8d6cc] bg-[#eef5ff]">
-        {data.hero.bannerImage ? (
-          <Image
-            src={data.hero.bannerImage}
-            alt={`${data.competitor.name} comparison visual`}
-            width={1280}
-            height={718}
-            priority
-            className="aspect-[16/9] w-full bg-[#1c63e8] object-contain"
-          />
-        ) : null}
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#101310]/82 px-4 py-3 text-white ">
-          <span className="font-mono text-[12px] text-[#c5ff2e]">
-            Phala Cloud
-          </span>
-          <span className="font-mono text-[12px] text-white/62">vs</span>
-          <span className="max-w-[46%] truncate text-right font-mono text-[12px] text-white/78">
-            {data.competitor.name}
-          </span>
+      <div className="relative w-full overflow-hidden border border-[#d8d6cc] bg-[#f7f8f3]">
+        <div className="compare-grid absolute inset-0 opacity-80" />
+        <div className="relative p-4 sm:p-5">
+          <div className="relative aspect-[16/10] overflow-hidden border border-[#d8d6cc] bg-white/50">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(197,255,46,.18),transparent_58%)]" />
+            <DotMatrixLogoMorph competitorKey={competitorKey} />
+          </div>
         </div>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {['trust model', 'AI fit', 'portability'].map((item) => (
-          <span
-            key={item}
-            className="border border-[#d8d6cc] bg-[#f7f8f3] px-3 py-2 font-mono text-[12px] text-[#686b63]"
-          >
-            {item}
-          </span>
-        ))}
       </div>
     </div>
   )
+}
+
+function getCompetitorLogoKey(name: string): CompetitorLogoKey {
+  const normalized = name.toLowerCase()
+  if (normalized.includes('gcp') || normalized.includes('google')) return 'gcp'
+  if (normalized.includes('tinfoil')) return 'tinfoil'
+  return 'aws'
 }
 
 function VerdictSection({ data }: { data: ComparisonData }) {
@@ -938,36 +934,31 @@ function MoreComparisons({
   }
 
   return (
-    <CompareSection>
+    <CompareSection className="py-8 md:py-10">
       <CompareContainer>
-        <SectionHeading
-          label="More comparisons"
-          title="Compare Phala with other providers."
-          copy="Keep evaluating the same questions: who controls the keys, where proof is visible, and how the workload reaches confidential AI capacity."
-        />
-        <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:grid-cols-2">
+        <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:grid-cols-2">
           {comparisons.map((comparison) => (
             <Link
               key={comparison.slug}
               href={comparison.url}
-              className="group bg-white"
+              className="group grid min-h-[180px] bg-white transition hover:bg-[#f7f8f3] sm:grid-cols-[180px_1fr]"
             >
-              <Image
-                src={comparison.image}
-                alt={comparison.heading}
-                width={1280}
-                height={718}
-                className="aspect-[16/9] w-full border-[#d8d6cc] border-b object-cover"
-              />
-              <div className="p-5">
+              <div className="relative min-h-[160px] overflow-hidden border-[#d8d6cc] border-b bg-[#f7f8f3] sm:border-r sm:border-b-0">
+                <div className="compare-grid absolute inset-0 opacity-80" />
+                <DotMatrixLogoMorph
+                  competitorKey={comparison.logoKey as CompetitorLogoKey}
+                  compact
+                />
+              </div>
+              <div className="flex min-w-0 flex-col justify-center p-5">
                 <p className="compare-label text-[#686b63]">
                   {comparison.label}
                 </p>
-                <h3 className="mt-3 flex items-center justify-between gap-4 text-[28px] leading-[1.05] text-[#202320]">
+                <h3 className="mt-2 flex items-center justify-between gap-4 text-[22px] leading-[1.08] text-[#202320]">
                   {comparison.heading}
                   <ArrowRight className="size-5 shrink-0 transition group-hover:translate-x-1" />
                 </h3>
-                <p className="mt-4 text-[15px] leading-6 text-[#5c6059]">
+                <p className="mt-3 line-clamp-2 text-[14px] leading-6 text-[#5c6059]">
                   {comparison.description}
                 </p>
               </div>
@@ -1200,7 +1191,7 @@ function CompareStyles() {
 
       @media (max-width: 639px) {
         .compare-v3 .compare-hero-title {
-          font-size: 40px;
+          font-size: 34px;
         }
 
         .compare-v3 .compare-section-title {

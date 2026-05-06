@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
+import { AGENT_DEPLOY_PROMPT } from '@/lib/skills'
 import AIAgentsCard from '@/components/solutions/confidential-flow/ai-agents-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { makeDescription, makeTitle } from '@/lib/seo'
@@ -62,7 +63,8 @@ export default function AIAgentsPage() {
         eyebrow="Deploy a confidential agent"
         title="Permission as identity. Scope as compose-hash."
         description="Ship the agent as a docker-compose. Register the compose-hash. Seal the OAuth tokens. Every cross-agent call re-verifies the peer over RA-TLS."
-        command="phala agent deploy --compose ./agent.yaml --seal-creds"
+        command="phala deploy -c docker-compose.yml -n my-agent --kms phala"
+        agentPrompt={AGENT_DEPLOY_PROMPT}
         commandLabel="Deploy recipe"
         docsLabel="View docs"
         contactLabel="Talk to sales"

@@ -220,7 +220,7 @@ export default function PrivateCloudCompute() {
                 <div className="absolute top-[116px] bottom-4 left-1/2 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 rounded-[2px] bg-primary/50 p-2">
                   <Terminal className="h-full max-h-none max-w-none" startOnView>
                     <TypingAnimation>
-                      &gt; npx phala cvms create -n app
+                      &gt; phala deploy -c docker-compose.yml -n app
                     </TypingAnimation>
                     <AnimatedSpan>Name for the CVM: app</AnimatedSpan>
                     <AnimatedSpan className="text-muted-foreground">

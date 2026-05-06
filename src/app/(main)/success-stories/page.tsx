@@ -121,10 +121,10 @@ export default function SuccessStoriesPage() {
                 <FileText className="mt-1 size-5 shrink-0" />
                 <div>
                   <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground group-hover:text-[#070908]/62">
-                    Bring your case
+                    Talk to expert
                   </div>
                   <p className="mt-2 text-lg leading-snug">
-                    Map your private compute path with Phala.
+                    Get help mapping your private compute path.
                   </p>
                 </div>
               </div>
@@ -135,13 +135,21 @@ export default function SuccessStoriesPage() {
 
         <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
           <div className="mx-auto max-w-[1220px]">
-            <div className="mb-6 flex items-end justify-between gap-6">
-              <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                Reports
-              </h2>
-              <div className="hidden h-px flex-1 bg-border sm:block" />
+            <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                  Reports
+                </p>
+                <h2 className="mt-2 text-3xl leading-tight text-foreground sm:text-4xl">
+                  Production evidence library.
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-6 text-muted-foreground sm:text-right">
+                Browse private AI deployments by sector, trust boundary, and
+                proof pattern.
+              </p>
             </div>
-            <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {successStories.map((story) => (
                 <SuccessStoryCard key={story.id} story={story} />
               ))}

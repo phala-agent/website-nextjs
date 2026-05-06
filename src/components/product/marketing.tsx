@@ -306,6 +306,55 @@ export function InlineCommandButton({
   )
 }
 
+type InlineAgentPromptButtonProps = {
+  /** The full natural-language prompt the user pastes into Claude / Cursor / Codex.
+   *  Typically a 2-3 line "Set up X. Fetch <skill-url>. Confirm with <command>." */
+  prompt: string
+  /** Visible button label. Defaults to "Vibe coding". */
+  label?: string
+  variant?: 'solid' | 'outline'
+  className?: string
+}
+
+/** Companion to InlineCommandButton — copies a paste-into-AI-agent prompt
+ *  instead of a single-line shell command. Shares the same solid-dark
+ *  "terminal CTA" shell as InlineCommandButton so they feel like a family.
+ *  The full prompt is shown as a tooltip via `title`. */
+export function InlineAgentPromptButton({
+  prompt,
+  label = 'Vibe coding',
+  variant = 'solid',
+  className,
+}: InlineAgentPromptButtonProps) {
+  const [copied, setCopied] = useState(false)
+
+  async function copyPrompt() {
+    await navigator.clipboard.writeText(prompt)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copyPrompt}
+      title={prompt}
+      className={cn(
+        'inline-flex h-11 max-w-full items-center justify-center gap-2 overflow-hidden !rounded-none border px-4 text-[14px] leading-none tracking-normal transition',
+        variant === 'solid'
+          ? 'border-[#070908] bg-[#070908] text-white hover:border-primary/70'
+          : 'border-border bg-background text-foreground hover:border-foreground',
+        className,
+      )}
+    >
+      <Copy className="size-4 shrink-0 text-primary" />
+      <span className="min-w-0 truncate">
+        {copied ? 'copied' : label}
+      </span>
+    </button>
+  )
+}
+
 type ProofPanelProps = {
   title?: string
   items?: Array<{ label: string; value: string }>

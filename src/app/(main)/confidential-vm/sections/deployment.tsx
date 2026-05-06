@@ -10,6 +10,8 @@ import {
   TypingAnimation,
 } from '@/components/magicui/terminal'
 import { CvmIcon } from '@/components/icons/cvm'
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 import { DEPLOYMENT_STEPS } from './data'
 
 // Per-step icon by index — matches DEPLOYMENT_STEPS order in data.ts.
@@ -163,11 +165,16 @@ export function DeploymentSection() {
                 Vibe-code a CVM
               </h2>
             </div>
-            <p className="max-w-xl text-muted-foreground text-lg leading-7 lg:pt-8">
-              A developer or coding agent can generate a compose file, deploy it
-              to a CVM, seal secrets, and fetch attestation without learning TEE
-              provisioning.
-            </p>
+            <div className="max-w-xl lg:pt-8">
+              <p className="text-muted-foreground text-lg leading-7">
+                A developer or coding agent can generate a compose file, deploy
+                it to a CVM, seal secrets, and fetch attestation without
+                learning TEE provisioning.
+              </p>
+              <div className="mt-5">
+                <InlineAgentPromptButton prompt={CLI_QUICKSTART_PROMPT} />
+              </div>
+            </div>
           </div>
           <div className="relative z-10 mt-6">
             <BuilderTerminalMockup />

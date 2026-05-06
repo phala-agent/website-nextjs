@@ -280,6 +280,34 @@ The card+icon coordinated hover: card border darkens to `primary-700`, icon turn
 </div>
 ```
 
+### Footer / sitemap
+Footer is a structured navigation surface, not a full sitemap dump.
+
+- Use the phala-blue tint family for footer chrome: `bg-phala-blue-100` outer wash, `bg-phala-blue-50` cells, `border-phala-blue-300` gutters.
+- Container target: `max-w-[1440px] px-5 sm:px-8 lg:px-12`.
+- Group links into decision buckets, usually `Build`, `Platform`, `Solutions`, `Proof`, `Learn`, `Company`.
+- Avoid duplicated Blog/Learn/docs links across multiple groups.
+- Use `gap-px border bg-phala-blue-300` grid gutters, matching the menu/card system.
+- Keep footer text compact: group headings use mono `text-[11px] uppercase tracking-[0.14em]`; links use body `text-[14px]`.
+- Social/status/legal are a separate bottom grid, not mixed into navigation columns.
+
+### Report cards
+Success-story and report cards should read like documents, not poster ads.
+
+- Keep images in a fixed media region (`grid-rows-[150px_1fr]` or equivalent), with text on a clean card surface.
+- Do not place long descriptions directly over variable imagery.
+- Use max 3 columns for report grids (`sm:grid-cols-2 lg:grid-cols-3`) so category, title, and stats remain legible.
+- Show only the strongest 1–2 stat rows on cards. Full detail belongs on the slug page.
+- Use a direct CTA (`Talk to expert`) on success-story list/detail pages when the page is evidence-led.
+
+### PDF report embed
+PDF reports are document content. Keep the viewer quiet.
+
+- Put actions above the embed: `Open in new tab`, `Download PDF`, and any sales CTA.
+- Embed the PDF itself without redundant filename/status/helper chrome.
+- Use page-fit anchors for A4 portrait reports: `#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`.
+- Constrain wide pages with a document frame such as `max-w-[980px]` so portrait PDFs do not become clipped landscape canvases.
+
 ## Do's and Don'ts
 
 ### Do
@@ -301,7 +329,7 @@ The card+icon coordinated hover: card border darkens to `primary-700`, icon turn
 - Don't introduce new saturated palettes; stick to lime + phala-blue + phala-purple + phala-orange + base.
 - Don't use the lime accent for body text on light bg — too pale. Use `primary-700` if you must.
 - Don't put body content inside `<article>`/`<div>` with hover effects unless it's a real link — clickable affordances must be `<a>` or `<Link>`.
-- Don't render PDFs as bare iframes — wrap them in a viewer chrome (toolbar + filename + actions).
+- Don't add PDF filename/status/helper chrome when the page already has report actions and context.
 
 ## Layout
 

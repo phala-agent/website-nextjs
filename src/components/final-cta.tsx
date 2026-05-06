@@ -1,9 +1,16 @@
-import { CommandPanel, CTAGroup } from '@/components/product/marketing'
+import {
+  CommandPanel,
+  CTAGroup,
+  InlineAgentPromptButton,
+} from '@/components/product/marketing'
 
 type FinalCTAProps = {
   commandTitle?: string
   commands?: string | string[]
   commandResult?: string
+  /** Optional vibe-code prompt — renders an InlineAgentPromptButton beside CTAs. */
+  agentPrompt?: string
+  agentPromptLabel?: string
 }
 
 export default function FinalCTA({
@@ -14,6 +21,8 @@ export default function FinalCTA({
     'phala cvms get my-app',
   ],
   commandResult = 'Operate the workload from CLI after the first deploy.',
+  agentPrompt,
+  agentPromptLabel,
 }: FinalCTAProps) {
   return (
     <section className="py-20 md:py-28">
@@ -44,6 +53,14 @@ export default function FinalCTA({
               }}
               tertiary={{ label: 'Talk to sales', href: '/contact' }}
             />
+            {agentPrompt ? (
+              <div className="mt-4">
+                <InlineAgentPromptButton
+                  prompt={agentPrompt}
+                  label={agentPromptLabel}
+                />
+              </div>
+            ) : null}
           </div>
           <CommandPanel
             title={commandTitle}

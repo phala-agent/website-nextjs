@@ -5,7 +5,10 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { TypingAnimation } from '@/components/magicui/terminal'
-import { InlineCommandButton } from '@/components/product/marketing'
+import {
+  InlineAgentPromptButton,
+  InlineCommandButton,
+} from '@/components/product/marketing'
 import { cn } from '@/lib/utils'
 
 // Shared sharp blocks that replace the V2 marketing components on the
@@ -20,6 +23,10 @@ type FinalCtaProps = {
   description: string
   command: string
   commandLabel?: string
+  /** Optional natural-language prompt to paste into Claude Code / Cursor / Codex.
+   *  Renders an InlineAgentPromptButton next to the command button. */
+  agentPrompt?: string
+  agentPromptLabel?: string
   docsHref?: string
   docsLabel?: string
   contactHref?: string
@@ -33,6 +40,8 @@ export function FinalCta({
   description,
   command,
   commandLabel,
+  agentPrompt,
+  agentPromptLabel,
   docsHref = 'https://docs.phala.com/phala-cloud/confidential-ai/overview',
   docsLabel = 'Read the docs',
   contactHref = '/contact',
@@ -54,11 +63,18 @@ export function FinalCta({
               {description}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
               <InlineCommandButton
                 command={command}
                 label={commandLabel ?? command.split(' ').slice(0, 2).join(' ')}
               />
+              {agentPrompt ? (
+                <InlineAgentPromptButton
+                  prompt={agentPrompt}
+                  label={agentPromptLabel ?? 'Vibe-code with Claude / Cursor / Codex'}
+                  className="border-white/15 bg-white/[0.04] text-white hover:border-white/40 hover:bg-white/10"
+                />
+              ) : null}
               <a
                 href={docsHref}
                 target="_blank"

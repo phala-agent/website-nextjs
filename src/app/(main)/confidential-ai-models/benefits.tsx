@@ -194,7 +194,7 @@ function MethodGraph() {
   const secure = mode === 'privateLlm'
 
   return (
-    <div className="relative mx-auto w-full max-w-[940px] overflow-hidden border border-white/12 bg-[#f6f5f1] p-5 text-[#161513] md:p-6">
+    <div className="relative mx-auto flex h-full w-full max-w-[940px] flex-col overflow-hidden border border-white/12 bg-[#f6f5f1] p-5 text-[#161513] md:p-6">
       <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8a8780]">
@@ -229,7 +229,7 @@ function MethodGraph() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
+      <div className="grid flex-1 gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
         <div className="grid content-start gap-px border border-[#e2dfd7] bg-[#e2dfd7]">
           {active.proof.map((item, index) => (
             <div
@@ -251,7 +251,7 @@ function MethodGraph() {
         <button
           type="button"
           onClick={() => setMode(secure ? 'thirdParty' : 'privateLlm')}
-          className={`group relative aspect-square overflow-hidden border border-[#e2dfd7] text-left transition-colors duration-700 ${
+          className={`group relative h-full min-h-[460px] overflow-hidden border border-[#e2dfd7] text-left transition-colors duration-700 ${
             secure ? 'bg-[#f7faea]' : 'bg-[#f0eee6]'
           }`}
           aria-label="Toggle private LLM diagram"

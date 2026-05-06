@@ -478,7 +478,7 @@ function DnaScene({
 }) {
   const outerRef = useRef<THREE.Group>(null)
   const axisRef = useRef<THREE.Group>(null)
-  const { size } = useThree()
+  const { size, viewport } = useThree()
   const isMobile = size.width < 640
   const chips = useMemo(() => createChipLayout(), [])
   const urls = useMemo(() => chipAssets.map((asset) => asset.url), [])
@@ -493,19 +493,44 @@ function DnaScene({
     return map
   }, [textures])
 
+  // Anchor the helix's right edge to a safe fraction of the viewport so chips
+  // never clip off-screen. The helix has radius 3.2 in unscaled coords; after
+  // rotation.z tilt (~-32°), its effective horizontal extent is roughly
+  // helixRadius * 1.15 from the cluster center. We solve for the cluster
+  // center such that center + extent ≤ rightSafeLimit * halfWidth.
+  const halfWidth = viewport.width / 2
+  const aspect = viewport.width / viewport.height
+  const aspectScale = THREE.MathUtils.clamp((aspect - 0.6) / 1.4, 0, 1)
+
   useFrame(({ clock, pointer }, delta) => {
     if (!outerRef.current || !axisRef.current) return
 
     axisRef.current.rotation.y += delta * 0.18
     axisRef.current.rotation.x = Math.sin(clock.elapsedTime * 0.15) * 0.035
 
+    const tilt = isMobile
+      ? -0.48
+      : THREE.MathUtils.lerp(-0.52, -0.56, aspectScale)
+    const baseScale = isMobile
+      ? THREE.MathUtils.lerp(0.4, 0.5, aspectScale)
+      : THREE.MathUtils.lerp(0.46, 0.68, aspectScale)
+    // helixRadius (3.2) scaled and inflated for the diagonal tilt → ≈ 1.15× radius.
+    const clusterExtent = 3.2 * 1.15 * baseScale
+    // Target the cluster center so its right edge sits at 95% of halfWidth.
+    // Keep a hard upper cap at the original desktop value (7.15) so chips
+    // don't drift further right than the design intends on ultra-wide screens.
+    const baseX = Math.min(halfWidth * 0.95 - clusterExtent, 7.15)
+    const baseY = isMobile
+      ? -1.02
+      : THREE.MathUtils.lerp(-0.4, -0.2, aspectScale)
+
     outerRef.current.rotation.x = pointer.y * 0.035
     outerRef.current.rotation.y = -0.22 + pointer.x * 0.035
     outerRef.current.rotation.z =
-      (isMobile ? -0.48 : -0.56) + Math.sin(clock.elapsedTime * 0.12) * 0.01
-    outerRef.current.position.x = (isMobile ? 3.28 : 7.15) + pointer.x * 0.08
-    outerRef.current.position.y = isMobile ? -1.02 : -0.2
-    outerRef.current.scale.setScalar(isMobile ? 0.5 : 0.68)
+      tilt + Math.sin(clock.elapsedTime * 0.12) * 0.01
+    outerRef.current.position.x = baseX + pointer.x * 0.08
+    outerRef.current.position.y = baseY
+    outerRef.current.scale.setScalar(baseScale)
   })
 
   return (
@@ -605,7 +630,7 @@ export function ComputeGenomeHero({
       {webglSupported === false ? (
         <ComputeGenomeFallback />
       ) : (
-        <div className="pointer-events-auto absolute inset-0 z-[2] opacity-[.18] sm:opacity-100">
+        <div className="pointer-events-auto absolute inset-0 z-[2] opacity-[.18] sm:opacity-60 md:opacity-100">
           <Canvas
             camera={{ fov: 38, position: [0, 0, 24] }}
             className="absolute inset-0"
@@ -636,7 +661,7 @@ export function ComputeGenomeHero({
       )}
 
       {webglSupported !== false && activeChip ? (
-        <div className="pointer-events-none absolute right-[clamp(120px,16vw,240px)] bottom-10 z-[4] hidden w-[180px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-3 text-white shadow-none xl:block">
+        <div className="pointer-events-none absolute right-[28%] bottom-[38%] z-[4] hidden w-[200px] border border-[#c5ff2e]/35 bg-[#080b05]/90 p-3 text-white shadow-none sm:block">
           <div className="demo-mono mb-2.5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.22em] text-[#c5ff2e]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff2e] shadow-none" />
             Secured Hardware

@@ -1,6 +1,10 @@
 import Link from 'next/link'
 
-import { CommandPanel } from '@/components/product/marketing'
+import {
+  CommandPanel,
+  InlineAgentPromptButton,
+} from '@/components/product/marketing'
+import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 
 export function FinalCTASection() {
   return (
@@ -31,6 +35,7 @@ export function FinalCTASection() {
               >
                 Open dashboard
               </a>
+              <InlineAgentPromptButton prompt={CLI_QUICKSTART_PROMPT} />
               <Link
                 href="/contact"
                 className="inline-flex h-11 items-center rounded-[4px] border border-border bg-background px-4 text-[15px] font-medium"

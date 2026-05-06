@@ -3,6 +3,7 @@ import Script from 'next/script'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
+import { DATA_COANALYSIS_PROMPT } from '@/lib/skills'
 import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
@@ -84,7 +85,8 @@ export default function PrivateAIDataPage() {
         eyebrow="Run compute-to-data"
         title="Compute travels. Data stays."
         description="Sealed datasets at source. Multi-sig approval on-chain. Only the agreed aggregate leaves the CVM, signed."
-        command="phala data run --compose ./analysis.yaml --owners 0x...,0x... --output dp-aggregate"
+        command="phala deploy -c docker-compose.yml -n cohort-analysis --kms phala"
+        agentPrompt={DATA_COANALYSIS_PROMPT}
         commandLabel="Deploy recipe"
         docsLabel="View docs"
         contactLabel="Talk to sales"

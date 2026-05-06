@@ -183,10 +183,10 @@ function LoraMockup() {
 function ContinuedPtMockup() {
   return (
     <div className="flex h-full flex-col gap-1.5 bg-[#0c0d09] p-3 font-mono text-[11px] leading-relaxed text-emerald-300">
-      <span className="text-white/60">$ phala train --phase pt \</span>
-      <span className="pl-2 text-white/85">--base llama-3.1-8b \</span>
-      <span className="pl-2 text-white/85">--shards sealed/legal-*.tar \</span>
-      <span className="pl-2 text-white/85">--tokens 1.2B</span>
+      <span className="text-white/60">$ phala deploy \</span>
+      <span className="pl-2 text-white/85">-c docker-compose.yml \</span>
+      <span className="pl-2 text-white/85">-n llama-cpt \</span>
+      <span className="pl-2 text-white/85">-t h200.small --kms phala</span>
       <span className="text-amber-300">→ stream-unwrap in TDX memory</span>
       <span className="text-cyan-300">✓ manifest · token-hashes signed</span>
     </div>

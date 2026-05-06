@@ -1,3 +1,5 @@
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import { gpuSkus } from './data'
 import {
   ActionLink,
@@ -27,15 +29,13 @@ export function GpuMarketplaceHero() {
               TDX runtime, NVIDIA attestation, and the DevOps required to keep
               it working.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <ActionLink href={cloudHref} external>
                 Trial now
               </ActionLink>
-              <ActionLink href="#pricing" variant="outline">
+              <InlineAgentPromptButton prompt={GPU_VLLM_PROMPT} />
+              <ActionLink href="/contact" variant="outline">
                 Quote price
-              </ActionLink>
-              <ActionLink href="/contact" variant="ghost">
-                Talk to sales
               </ActionLink>
             </div>
           </div>

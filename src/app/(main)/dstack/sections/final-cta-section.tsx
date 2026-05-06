@@ -1,5 +1,7 @@
 import { ArrowRight, ExternalLink } from 'lucide-react'
 
+import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { DSTACK_SELF_HOST_PROMPT } from '@/lib/skills'
 import {
   DEEPWIKI,
   DOCS,
@@ -24,10 +26,14 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               want managed capacity. Keep GitHub, DeepWiki, and docs one click
               away.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryLink href={DSTACK_GITHUB}>
                 GitHub <ExternalLink className="size-4" />
               </PrimaryLink>
+              <InlineAgentPromptButton
+                prompt={DSTACK_SELF_HOST_PROMPT}
+                className="border-white/15 bg-white/[0.04] text-white hover:border-white/40 hover:bg-white/10"
+              />
               <SecondaryLink href={DEEPWIKI} dark>
                 DeepWiki
               </SecondaryLink>

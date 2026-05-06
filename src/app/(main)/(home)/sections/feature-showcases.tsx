@@ -291,7 +291,7 @@ function FleetVisual() {
       </div>
       <div className="absolute right-10 bottom-10 left-10 border border-base-50/15 bg-base-950/90 p-4">
         <p className="demo-mono text-[13px] leading-6 text-base-50">
-          phala deploy --fleet ai-workers
+          phala deploy -c docker-compose.yml -n ai-workers
           <br />
           sealed: 48 workloads · proofs streaming
         </p>

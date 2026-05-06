@@ -154,10 +154,9 @@ export function BenefitsSection() {
                   <CopyCommandButton
                     command={HERO_DEPLOY_COMMAND}
                     label="$ phala deploy"
-                    variant="outline"
                   />
                   <a
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] px-3 text-sm transition hover:bg-muted"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-sm text-foreground transition hover:bg-muted"
                     href="https://docs.phala.com/phala-cloud/phala-cloud-cli/start-from-cloud-cli"
                     target="_blank"
                     rel="noopener noreferrer"
