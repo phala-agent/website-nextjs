@@ -412,10 +412,10 @@ export function DnaManifestSnake({
   copyClassName?: string
 }) {
   const defaultMinHeightClass = showCards
-    ? 'min-h-[640px] md:min-h-[680px]'
+    ? 'min-h-[620px] md:min-h-[720px]'
     : compact
-      ? 'min-h-[520px]'
-      : 'min-h-[760px]'
+      ? 'min-h-[540px]'
+      : 'min-h-[720px]'
   const manifestLines =
     customManifestLines ??
     (variant === 'tee'
@@ -537,20 +537,20 @@ export function DnaManifestSnake({
         const fontSize =
           entry.tone === 'hero'
             ? clamp(
-                48 * sizeScale,
-                isMobileManifest ? 28 : 34,
-                isMobileManifest ? 40 : showCards ? 64 : 72,
+                56 * sizeScale,
+                isMobileManifest ? 30 : 40,
+                isMobileManifest ? 46 : showCards ? 72 : 84,
               )
             : entry.tone === 'wide'
               ? clamp(
-                  38 * sizeScale,
-                  isMobileManifest ? 22 : 28,
-                  isMobileManifest ? 34 : showCards ? 52 : 60,
+                  44 * sizeScale,
+                  isMobileManifest ? 24 : 32,
+                  isMobileManifest ? 38 : showCards ? 58 : 68,
                 )
               : clamp(
-                  22 * sizeScale,
-                  isMobileManifest ? 13 : 15,
-                  isMobileManifest ? 21 : showCards ? 28 : 32,
+                  28 * sizeScale,
+                  isMobileManifest ? 15 : 18,
+                  isMobileManifest ? 24 : showCards ? 32 : 38,
                 )
         const lineHeight = fontSize * (entry.tone === 'body' ? 1.18 : 1.08)
         const font = makeFont(entry.tone, fontSize, families)
@@ -975,10 +975,10 @@ function _LegacyDnaManifestSnake({
   copyClassName?: string
 }) {
   const defaultMinHeightClass = showCards
-    ? 'min-h-[640px] md:min-h-[680px]'
+    ? 'min-h-[620px] md:min-h-[720px]'
     : compact
-      ? 'min-h-[520px]'
-      : 'min-h-[760px]'
+      ? 'min-h-[540px]'
+      : 'min-h-[720px]'
   const manifestLines =
     customManifestLines ??
     (variant === 'tee'

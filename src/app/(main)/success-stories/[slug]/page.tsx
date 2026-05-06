@@ -56,7 +56,7 @@ export default async function SuccessStoryPage({
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <main>
-        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto max-w-[1180px]">
             <Link
               href="/success-stories"
@@ -156,7 +156,7 @@ export default async function SuccessStoryPage({
           </div>
         </section>
 
-        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <section className="bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto max-w-[1180px]">
             {/* Section header with primary actions */}
             <div className="mb-6 grid gap-4 sm:flex sm:items-end sm:justify-between">
@@ -193,7 +193,7 @@ export default async function SuccessStoryPage({
             <div className="mx-auto max-w-[980px] overflow-hidden border border-border bg-background shadow-[0_2px_24px_-12px_rgba(9,11,10,.18)]">
               <iframe
                 src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
-                className="h-[82vh] min-h-[640px] w-full border-0 bg-background"
+                className="h-[82vh] min-h-[620px] w-full border-0 bg-background"
                 title={`${story.title} - ${category} Success Story`}
                 loading="lazy"
               />

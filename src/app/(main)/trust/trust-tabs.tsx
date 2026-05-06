@@ -43,7 +43,7 @@ function ComplianceTab() {
         {complianceReports.map((report) => (
           <div
             key={report.id}
-            className="flex min-h-[420px] flex-col bg-card p-5"
+            className="flex min-h-[460px] flex-col bg-card p-5"
           >
             <div className="flex min-h-40 items-center justify-center border border-border bg-[#f7f8f3] p-6">
               <Image

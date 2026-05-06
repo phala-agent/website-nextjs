@@ -44,10 +44,10 @@ export function GpuMarketplaceHero() {
           </div>
 
           <div className="border border-[#d8d6cc] bg-white shadow-none">
-            <div className="gpu-grid relative min-h-[380px] overflow-hidden bg-[#f7f8f3] p-4 sm:min-h-[420px] sm:p-5">
+            <div className="gpu-grid relative min-h-[380px] overflow-hidden bg-[#f7f8f3] p-4 sm:min-h-[460px] sm:p-5">
               <div className="absolute inset-x-0 top-1/2 h-px bg-[#101310]/10" />
               <div className="absolute inset-y-0 left-1/2 w-px bg-[#101310]/10" />
-              <div className="relative flex min-h-[348px] flex-col justify-between sm:min-h-[380px]">
+              <div className="relative flex min-h-[380px] flex-col justify-between sm:min-h-[380px]">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="gpu-label text-[#686b63]">

@@ -84,8 +84,8 @@ function FeatureVisual({ type, dark }: { type: string; dark?: boolean }) {
     <div
       className={
         dark
-          ? 'relative min-h-[320px] overflow-hidden bg-base-1000 md:min-h-[420px]'
-          : 'relative min-h-[320px] overflow-hidden bg-primary/80 md:min-h-[420px]'
+          ? 'relative min-h-[300px] overflow-hidden bg-base-1000 md:min-h-[460px]'
+          : 'relative min-h-[300px] overflow-hidden bg-primary/80 md:min-h-[460px]'
       }
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.14)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.14)_1px,transparent_1px)] bg-[size:64px_64px] opacity-35" />

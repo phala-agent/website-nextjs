@@ -163,7 +163,7 @@ export function PhalaNodeMap() {
           </div>
 
           {/* Right Side Panel - Same height as globe */}
-          <div className="flex h-full min-h-[340px] flex-col gap-4">
+          <div className="flex h-full min-h-[380px] flex-col gap-4">
             {/* Node Details Card - Always visible, takes full height */}
             <Card className="flex h-full flex-col rounded-none border-border bg-[#f7f8f3] p-3 shadow-none md:p-4">
               {selectedNode ? (

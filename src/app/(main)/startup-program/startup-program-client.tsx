@@ -141,7 +141,7 @@ export default function StartupProgramClient() {
 
 function HeroSection() {
   return (
-    <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+    <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
       <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
         <div className="max-w-[720px]">
           <p className="exa-kicker font-mono">Startup Program</p>

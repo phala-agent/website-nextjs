@@ -456,11 +456,11 @@ function PrivacyMotion() {
     <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,900px)_minmax(460px,520px)] xl:items-stretch">
       <MethodGraph />
 
-      <div className="min-h-[520px] xl:min-h-[620px]">
+      <div className="min-h-[540px] xl:min-h-[620px]">
         <DnaManifestSnake
-          copyClassName="!top-10 !bottom-10"
+          copyClassName="!top-4 !bottom-4"
           manifestLines={confidentialAiManifest}
-          minHeightClass="min-h-[520px] xl:min-h-[620px]"
+          minHeightClass="min-h-[540px] xl:min-h-[620px]"
           showCards={false}
           snakeHome={{ x: 70, y: 56 }}
         />

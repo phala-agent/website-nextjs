@@ -181,7 +181,7 @@ function TrustCenterMockup() {
           Open Trust Center <ExternalLink className="size-4" />
         </a>
       </div>
-      <div className="relative min-h-[360px] overflow-hidden bg-[#fbfcf8] md:min-h-[420px]">
+      <div className="relative min-h-[380px] overflow-hidden bg-[#fbfcf8] md:min-h-[460px]">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(17,20,18,.18)_1px,transparent_1px)] bg-[size:18px_18px]" />
         <svg
           className="absolute inset-0 h-full w-full"

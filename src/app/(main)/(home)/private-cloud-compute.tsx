@@ -80,9 +80,9 @@ export default function PrivateCloudCompute() {
       </div>
 
       {/* Main Content Grid - Phala Cloud Intro */}
-      <div className="mt-6 grid min-h-[320px] grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid min-h-[300px] grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Left Column - Green Card with Animation */}
-        <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-[2px] bg-primary">
+        <div className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[2px] bg-primary">
           {/* Ellipse background */}
           <div className="pointer-events-none absolute top-[88px] left-1/2 h-[420px] w-[420px] -translate-x-1/2 opacity-25">
             <div className="h-full w-full rounded-full bg-gradient-radial from-white/40 to-transparent" />
@@ -108,7 +108,7 @@ export default function PrivateCloudCompute() {
         </div>
 
         {/* Right Column - White Card with Info */}
-        <div className="flex min-h-[320px] flex-col justify-between rounded-[2px] bg-white p-6 lg:p-8">
+        <div className="flex min-h-[300px] flex-col justify-between rounded-[2px] bg-white p-6 lg:p-8">
           {/* Top Section */}
           <div className="flex flex-col gap-4 max-w-[280px]">
             <h3 className="font-display font-semibold text-2xl leading-none tracking-tight md:text-3xl">

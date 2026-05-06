@@ -11,7 +11,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
   const docsUrl = 'https://docs.phala.com/dstack/overview'
 
   return (
-    <section className="py-24 max-w-6xl mx-auto">
+    <section className="py-16 md:py-24 max-w-6xl mx-auto">
       <div className="container">
         <div className="grid grid-cols-1 flex-col gap-10 rounded-[2px] border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
           <div>

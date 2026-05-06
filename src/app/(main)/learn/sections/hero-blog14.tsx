@@ -48,7 +48,7 @@ export default function HeroBlog14({
 
           <Link
             href={`/learn/${featuredArticle.slug}`}
-            className="group grid min-h-[520px] bg-[#070908] text-white"
+            className="group grid min-h-[540px] bg-[#070908] text-white"
           >
             <div className="relative min-h-[280px] overflow-hidden border-white/10 border-b">
               <CdnImage

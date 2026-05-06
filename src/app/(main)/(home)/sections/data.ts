@@ -46,16 +46,27 @@ export const platformCards = [
     title: 'Easy',
     subtitle: 'Build in minutes',
     copy: 'Write code, dockerize, and deploy it as trustless TEE apps.',
+    cta: { kind: 'vibe' as const },
   },
   {
     title: 'Open',
     subtitle: 'Audit everything',
     copy: 'Explore the chain of trust, public verification, and open-source infrastructure.',
+    cta: {
+      kind: 'link' as const,
+      label: 'View Trust Center',
+      href: 'https://trust.phala.com',
+    },
   },
   {
     title: 'Private',
     subtitle: 'Hardware-level security',
     copy: 'Only you can access your data: no one else, not even us.',
+    cta: {
+      kind: 'link' as const,
+      label: 'Explore GPU TEE',
+      href: '/gpu-tee',
+    },
   },
 ]
 

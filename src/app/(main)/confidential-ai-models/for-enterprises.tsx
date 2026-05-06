@@ -683,7 +683,7 @@ const ForEnterprises = ({
             return (
               <div
                 key={solution.href}
-                className={`grid overflow-hidden border border-black/10 bg-[#f7f8f3] ${compact ? 'min-h-[360px]' : 'min-h-[420px]'} ${
+                className={`grid overflow-hidden border border-black/10 bg-[#f7f8f3] ${compact ? 'min-h-[380px]' : 'min-h-[460px]'} ${
                   reverse
                     ? 'lg:grid-cols-[minmax(0,0.62fr)_minmax(0,0.38fr)]'
                     : 'lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]'
@@ -718,7 +718,7 @@ const ForEnterprises = ({
                 </div>
 
                 <div className="bg-[#070908] p-3 md:p-5">
-                  <div className="h-full min-h-[300px] overflow-hidden md:min-h-[340px]">
+                  <div className="h-full min-h-[300px] overflow-hidden md:min-h-[380px]">
                     <SolutionMockup type={solution.mockup} />
                   </div>
                 </div>

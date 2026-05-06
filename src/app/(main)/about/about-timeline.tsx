@@ -77,7 +77,7 @@ export function AboutTimeline({
         style={{ height: `${milestones.length * 100}vh` }}
       >
         <div className="sticky top-0 flex h-screen items-center overflow-hidden px-5 sm:px-8 lg:px-12">
-          <div className="mx-auto grid h-[calc(100vh-88px)] min-h-[520px] w-full max-w-[1180px] gap-5 lg:max-h-[700px] lg:grid-cols-[0.54fr_0.46fr]">
+          <div className="mx-auto grid h-[calc(100vh-88px)] min-h-[540px] w-full max-w-[1180px] gap-5 lg:max-h-[700px] lg:grid-cols-[0.54fr_0.46fr]">
             <div className="min-h-0">
               <div className="flex h-full min-h-0 flex-col border border-[#d8d6cc] bg-[#f7f8f3] p-5 md:p-7">
                 <div className="flex items-start justify-between gap-4">

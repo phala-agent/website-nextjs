@@ -139,7 +139,7 @@ function SkuHero({
           </div>
 
           <div className="border border-[#d8d6cc] bg-white shadow-none">
-            <div className="gpu-grid flex min-h-[420px] flex-col justify-between bg-[#f7f8f3] p-5">
+            <div className="gpu-grid flex min-h-[460px] flex-col justify-between bg-[#f7f8f3] p-5">
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <p className="gpu-label text-[#686b63]">Capacity cell</p>
@@ -186,7 +186,7 @@ function SkuDetailSection({ sku }: { sku: GpuSku }) {
           copy="GPU sellers usually stop at price and availability. This page makes the extra TEE requirements visible: runtime boundary, confidential GPU mode, attestation, and operations."
         />
 
-        <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[.9fr_1.1fr]">
+        <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
           <div className="bg-white p-6">
             <p className="gpu-label text-[#686b63]">Best fit</p>
             <h3 className="mt-6 text-[26px] leading-[1.08] text-[#202320]">
@@ -251,7 +251,7 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
   return (
     <GpuSection className="bg-[#f7f8f3]">
       <GpuContainer>
-        <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[.82fr_1.18fr]">
+        <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
           <div className="bg-[#d5dbf8] p-6 md:p-8">
             <p className="gpu-label text-[#686b63]">
               {sku.shortName} technical profile

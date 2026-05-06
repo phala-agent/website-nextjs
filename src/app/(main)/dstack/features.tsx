@@ -34,7 +34,7 @@ const features: ReadonlyArray<{
 
 const Features = () => {
   return (
-    <section className="py-24 mx-auto">
+    <section className="py-16 md:py-24 mx-auto">
       <div className="container">
         <div className="grid gap-4 overflow-hidden rounded-[2px] md:grid-cols-2 md:gap-6">
           {features.map((feature, index) => {

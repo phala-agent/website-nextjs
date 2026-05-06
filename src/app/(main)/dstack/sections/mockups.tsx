@@ -135,7 +135,7 @@ export function PhalaCloudProfessionalMockup() {
         </div>
       </div>
 
-      <div className="grid min-h-[420px] grid-cols-[148px_minmax(0,1fr)] bg-white">
+      <div className="grid min-h-[460px] grid-cols-[148px_minmax(0,1fr)] bg-white">
         <aside className="border-[#d8d6cc] border-r bg-[#fbfcf8]">
           <div className="flex items-center gap-2 border-[#d8d6cc] border-b px-3 py-3">
             <span className="grid size-7 place-items-center bg-primary font-mono text-[13px] font-bold text-black">
@@ -494,7 +494,7 @@ export function PhalaCloudAgentsMockup() {
 
 export function AuditPdfWindow() {
   return (
-    <div className="h-full min-h-[360px] border border-border bg-white md:min-h-[420px]">
+    <div className="h-full min-h-[380px] border border-border bg-white md:min-h-[460px]">
       <div className="flex items-center justify-between border-border border-b bg-[#f7f8f3] px-5 py-4">
         <div>
           <p className="font-mono text-[12px] text-muted-foreground">

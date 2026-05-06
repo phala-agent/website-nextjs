@@ -1,4 +1,4 @@
-import { Container, Cpu, Github, Shield } from 'lucide-react'
+import { Container, Cpu, ExternalLink, Github, Shield } from 'lucide-react'
 
 import { GpuTeeIcon } from '@/components/icons/gpu-tee'
 import {
@@ -22,6 +22,7 @@ const benefits = [
     copy: 'Intel TDX protects app memory from host operators. Reproducible OS images, workload identity, RTMR event logs, and attestation reports make the runtime state inspectable.',
     visual: <TrustCenterVisual />,
     Icon: Cpu,
+    cta: { label: 'View Trust Center', href: 'https://trust.phala.com' },
   },
   {
     label: 'Trustless operations',
@@ -81,6 +82,17 @@ export function FeatureSection() {
                   <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted-foreground">
                     {benefit.copy}
                   </p>
+                  {'cta' in benefit && benefit.cta ? (
+                    <a
+                      href={benefit.cta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[14px] font-medium text-foreground transition hover:bg-muted"
+                    >
+                      {benefit.cta.label}
+                      <ExternalLink className="size-4" />
+                    </a>
+                  ) : null}
                 </div>
                 <div className="mt-6 grid grid-cols-3 gap-px border border-border bg-border">
                   {['compose', 'proof', 'policy'].map((item) => (
@@ -95,7 +107,7 @@ export function FeatureSection() {
               </div>
             )
             const visual = (
-              <div className="min-h-[320px] bg-[#070908] p-3 md:min-h-[360px] md:p-4">
+              <div className="min-h-[300px] bg-[#070908] p-3 md:min-h-[380px] md:p-4">
                 <div className="h-full min-h-[296px] overflow-hidden md:min-h-[328px]">
                   {benefit.visual}
                 </div>
@@ -181,7 +193,7 @@ function PolicyLifecycleVisual() {
           governed
         </span>
       </div>
-      <div className="relative min-h-[300px] overflow-hidden md:min-h-[330px]">
+      <div className="relative min-h-[300px] overflow-hidden md:min-h-[380px]">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(17,20,18,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.07)_1px,transparent_1px)] bg-[size:28px_28px]" />
         <svg
           className="absolute inset-0 h-full w-full"
@@ -318,7 +330,7 @@ function TrustCenterVisual() {
           </div>
         </div>
       </div>
-      <div className="relative min-h-[300px] overflow-hidden bg-[#fbfcf8] md:min-h-[330px]">
+      <div className="relative min-h-[300px] overflow-hidden bg-[#fbfcf8] md:min-h-[380px]">
         <div className="absolute inset-0 bg-[radial-gradient(rgba(17,20,18,.2)_1px,transparent_1px)] bg-[size:18px_18px]" />
         <svg
           className="absolute inset-0 h-full w-full"

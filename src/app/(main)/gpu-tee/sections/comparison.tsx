@@ -199,7 +199,7 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
       </div>
 
       <div
-        className="mt-6 grid min-h-[330px] gap-6 border-[#bfc8f0] border-y py-6"
+        className="mt-6 grid min-h-[380px] gap-6 border-[#bfc8f0] border-y py-6"
         style={{
           gridTemplateColumns: `repeat(${metricRows.length}, minmax(0, 1fr))`,
         }}

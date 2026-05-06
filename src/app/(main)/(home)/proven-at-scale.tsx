@@ -29,7 +29,7 @@ const certifications = [
 
 export default function ProvenAtScaleSection() {
   return (
-    <section className="py-24 w-full max-w-6xl mx-auto bg-white">
+    <section className="py-16 md:py-24 w-full max-w-6xl mx-auto bg-white">
       <div className="container">
         {/* Section Header */}
         <div className="mb-4 sm:mb-12">

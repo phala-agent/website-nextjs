@@ -1,9 +1,14 @@
 'use client'
 
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { InlineCommandButton } from '@/components/product/marketing'
+import {
+  InlineAgentPromptButton,
+  InlineCommandButton,
+} from '@/components/product/marketing'
 import { TerminalMockup } from '@/components/product/terminal-mockup'
+import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 
 const tabs = [
   {
@@ -96,7 +101,7 @@ export function SolutionTabsClient() {
       </div>
 
       <div className="grid gap-4 p-4 md:grid-cols-[1fr_0.86fr]">
-        <div className="min-h-[320px] border border-border bg-card p-5">
+        <div className="min-h-[300px] border border-border bg-card p-5">
           <p className="mb-16 text-[13px] text-muted-foreground">
             ACTIVE SOLUTION
           </p>
@@ -113,7 +118,7 @@ export function SolutionTabsClient() {
           </a>
         </div>
 
-        <div className="relative min-h-[320px] overflow-hidden border border-border bg-base-1000 text-base-50">
+        <div className="relative min-h-[300px] overflow-hidden border border-border bg-base-1000 text-base-50">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_34%_32%,rgba(190,246,49,.22),transparent_26%),linear-gradient(to_right,rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:auto,42px_42px,42px_42px] opacity-70" />
           <div className="absolute top-8 right-8 left-8 border border-base-50/15 bg-base-950/86 p-4">
             <p className="text-[13px] text-muted-foreground">{tab.eyebrow}</p>
@@ -147,10 +152,19 @@ export function SolutionTabsClient() {
   )
 }
 
+type PlatformCta =
+  | { kind: 'link'; label: string; href: string }
+  | { kind: 'vibe' }
+
 export function PlatformFeatureSwitch({
   cards,
 }: {
-  cards: Array<{ title: string; subtitle: string; copy: string }>
+  cards: Array<{
+    title: string
+    subtitle: string
+    copy: string
+    cta?: PlatformCta
+  }>
 }) {
   const [active, setActive] = useState(0)
   const card = cards[active]
@@ -193,6 +207,31 @@ export function PlatformFeatureSwitch({
             <span className="border-l border-base-1000/10" key={index} />
           ))}
         </div>
+        {card.cta ? (
+          <div className="absolute right-5 top-5 z-20 md:right-7 md:top-7">
+            {card.cta.kind === 'vibe' ? (
+              <InlineAgentPromptButton prompt={CLI_QUICKSTART_PROMPT} />
+            ) : (
+              <a
+                href={card.cta.href}
+                target={card.cta.href.startsWith('http') ? '_blank' : undefined}
+                rel={
+                  card.cta.href.startsWith('http')
+                    ? 'noopener noreferrer'
+                    : undefined
+                }
+                className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[14px] font-medium text-foreground transition hover:bg-muted"
+              >
+                {card.cta.label}
+                {card.cta.href.startsWith('http') ? (
+                  <ExternalLink className="size-4" />
+                ) : (
+                  <ArrowRight className="size-4" />
+                )}
+              </a>
+            )}
+          </div>
+        ) : null}
         <div className="relative z-10 flex h-full min-h-[406px] items-center">
           {active === 0 && <EasyMockup />}
           {active === 1 && <OpenMockup />}

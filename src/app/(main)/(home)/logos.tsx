@@ -63,7 +63,7 @@ const LogoRow = ({ companies, gridCols }: LogoRowProps) => (
 
 const Logos = () => {
   return (
-    <section className="py-24 w-full bg-white">
+    <section className="py-16 md:py-24 w-full bg-white">
       <div className="container space-y-10 flex flex-col items-center">
         <div className="text-center">
           <h2 className="mb-4 font-display font-semibold text-balance text-2xl leading-none md:text-3xl xl:text-4xl">

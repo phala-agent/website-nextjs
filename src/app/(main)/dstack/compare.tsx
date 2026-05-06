@@ -111,7 +111,7 @@ function StatusIcon({ status }: { status: Status }) {
 
 const Compare3 = () => {
   return (
-    <section className="py-24 max-w-6xl mx-auto bg-white">
+    <section className="py-16 md:py-24 max-w-6xl mx-auto bg-white">
       <div className="container">
         <div className="flex flex-col items-center gap-5">
           <h2 className="font-display max-w-2xl text-center text-3xl font-semibold leading-none sm:text-4xl">

@@ -291,7 +291,7 @@ export default function About() {
               compact
               copyClassName="!top-[86px] !bottom-[118px] max-sm:!bottom-[92px]"
               manifestLines={ABOUT_MANIFEST}
-              minHeightClass="min-h-[560px] sm:min-h-[620px] md:min-h-[680px]"
+              minHeightClass="min-h-[540px] sm:min-h-[620px] md:min-h-[720px]"
               snakeHome={{ x: 78, y: 56 }}
               showCards={false}
             />

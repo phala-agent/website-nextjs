@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 const Feature102 = () => {
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container">
         <div className="mx-auto flex max-w-3xl flex-col justify-center gap-5 md:text-center">
           <h2 className="font-display text-2xl leading-none md:text-4xl font-semibold">

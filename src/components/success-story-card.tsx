@@ -28,7 +28,7 @@ export const SuccessStoryCard = ({
     <Link
       href={`/success-stories/${story.slug}`}
       className={cn(
-        'group grid h-full min-h-[330px] grid-rows-[150px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#f4ffd8]',
+        'group grid h-full min-h-[380px] grid-rows-[150px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#f4ffd8]',
         className,
       )}
       {...props}

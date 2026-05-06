@@ -128,7 +128,7 @@ export default async function ConfidentialAiModelsPage() {
       />
 
       <div className="ai-models-v3 w-full" style={aiModelPageStyle}>
-        <div className="mx-auto max-w-(--breakpoint-2xl)">
+        <div className="mx-auto max-w-[1440px]">
           <Hero />
           <Benefits />
           <ModelsList models={models.slice(0, 12)} />

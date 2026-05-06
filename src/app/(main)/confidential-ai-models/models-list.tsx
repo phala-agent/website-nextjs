@@ -29,7 +29,7 @@ const ModelsList = ({ models }: ModelsListProps) => {
 
         <div className="overflow-hidden border border-border bg-card">
           {models.length === 0 ? (
-            <div className="flex min-h-[480px] items-center justify-center bg-background p-8 text-muted-foreground">
+            <div className="flex min-h-[460px] items-center justify-center bg-background p-8 text-muted-foreground">
               No models available
             </div>
           ) : (

@@ -1244,7 +1244,7 @@ export function ConfidentialAICard({
 
         <div
           ref={flowContainerRef}
-          className="relative bg-background min-h-[420px] h-full w-full hidden lg:block"
+          className="relative bg-background min-h-[460px] h-full w-full hidden lg:block"
           role="img"
           aria-label={`Architecture diagram: ${demo.title}. Step ${currentStep + 1} of ${demo.steps.length}: ${step.title}.`}
         >

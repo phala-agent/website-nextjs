@@ -31,7 +31,7 @@ const TrustCenter = () => {
   const trustCenterUrl = 'https://trust.phala.com'
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container max-w-7xl mx-auto">
         <div className="flex flex-col justify-between gap-8 lg:flex-row max-w-5xl mx-auto">
           {/* Left side - Main content */}

@@ -421,7 +421,7 @@ const resourcesMenu: MegaMenuConfig = {
         {
           title: 'Trust Center',
           description: 'Controls, evidence, and compliance.',
-          href: '/trust',
+          href: 'https://trust.phala.com',
           icon: ShieldCheck,
         },
         {

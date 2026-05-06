@@ -92,7 +92,7 @@ export default function DstackFAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="w-full py-24 max-w-7xl mx-auto">
+      <section className="w-full py-16 md:py-24 max-w-7xl mx-auto">
         <div className="container mx-auto">
           <div className="text-center">
             <Badge className="text-xs leading-4 font-medium">FAQ</Badge>

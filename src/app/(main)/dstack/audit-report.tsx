@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 
 const AuditReport = () => {
   return (
-    <section className="py-24 max-w-6xl mx-auto">
+    <section className="py-16 md:py-24 max-w-6xl mx-auto">
       <div className="container">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">

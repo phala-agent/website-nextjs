@@ -113,7 +113,7 @@ function HeroVisual() {
 export function HeroSection() {
   return (
     <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-6 pb-10 md:pt-8 md:pb-12">
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-12">
           {/* LEFT — copy on top, PlatformStrip pushed to bottom on lg */}
           <div className="flex min-w-0 flex-col">

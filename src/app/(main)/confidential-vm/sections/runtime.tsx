@@ -70,7 +70,7 @@ function ArchitectureTrustVisual() {
 
 function HardwareProofRailBlock() {
   return (
-    <div className="relative min-h-[380px] overflow-hidden border border-border bg-[#090b0a] p-4 text-white md:min-h-[440px] md:p-5">
+    <div className="relative min-h-[380px] overflow-hidden border border-border bg-[#090b0a] p-4 text-white md:min-h-[460px] md:p-5">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(197,255,46,.18),transparent_34%)]" />
       <ChipTrustChain className="absolute inset-x-4 top-5 h-44 opacity-95 md:h-52" />
       <div className="relative z-10 flex h-full flex-col justify-end">
@@ -147,7 +147,7 @@ export function MultiTEESection() {
                 hardware layer and exposes proof for verification.
               </p>
             </div>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <InlineAgentPromptButton
                 prompt={VERIFY_ATTESTATION_PROMPT}
                 label="Vibe coding · verify"
@@ -161,12 +161,21 @@ export function MultiTEESection() {
                 Read attestation docs
                 <ExternalLink className="size-4" />
               </a>
+              <a
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
+                href="https://trust.phala.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Trust Center
+                <ExternalLink className="size-4" />
+              </a>
             </div>
           </div>
         </div>
         <div className="mt-6 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
           <HardwareProofRailBlock />
-          <PhalaCloudMockup view="cvm" className="min-h-[380px] md:min-h-[440px]" />
+          <PhalaCloudMockup view="cvm" className="min-h-[380px] md:min-h-[460px]" />
         </div>
       </div>
     </section>

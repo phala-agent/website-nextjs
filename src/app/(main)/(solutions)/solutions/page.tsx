@@ -95,7 +95,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
+      <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-6 flex items-end justify-between gap-6">
             <h2 className="font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
