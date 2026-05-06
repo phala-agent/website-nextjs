@@ -15,7 +15,7 @@ const Code = ({ block }: { block: ParsedBlock }) => {
     'idle',
   )
 
-  const code = codeBlock.code.rich_text[0]?.plain_text || ''
+  const code = codeBlock.code.rich_text.map((item) => item.plain_text).join('')
   const language = codeBlock.code.language
 
   // Check if this is a Mermaid diagram
@@ -62,7 +62,7 @@ const Code = ({ block }: { block: ParsedBlock }) => {
 
   // Render regular code block
   return (
-    <div className="notion_code relative group bg-muted rounded-lg border overflow-hidden">
+    <div className="notion_code relative group bg-muted rounded-[2px] border overflow-hidden">
       <Button
         variant="outline"
         onClick={copyCode}

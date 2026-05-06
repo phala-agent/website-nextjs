@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { cn } from '@/lib/utils'
+import { getTagTone } from './partner-theme'
 
 interface PartnerTagFilterProps {
   allTags: string[]
@@ -22,78 +23,75 @@ export default function PartnerTagFilter({
   totalCount,
 }: PartnerTagFilterProps) {
   const [isExpanded, setIsExpanded] = useState(false)
-
-  // Show priority tags and most common ones first
-  const priorityTags = ['AI', 'Partner', 'Builder', 'Blockchain', 'DeFi']
-  const otherTags = allTags.filter((tag) => !priorityTags.includes(tag))
-  const displayTags = isExpanded
-    ? allTags
-    : priorityTags.filter((tag) => allTags.includes(tag))
+  const visibleTags = isExpanded ? allTags : allTags.slice(0, 10)
+  const hiddenCount = Math.max(allTags.length - visibleTags.length, 0)
 
   return (
-    <div className="flex flex-col gap-4 mb-8 text-center">
-      <div className="flex items-center justify-center gap-4">
-        <h3 className="text-lg font-semibold text-black-800">Filter by Tags</h3>
-        {selectedTags.length > 0 && (
+    <div className="border border-border bg-card">
+      <div className="flex flex-col gap-3 border-border border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-[12px] text-muted-foreground">
+          {selectedTags.length > 0
+            ? `${filteredCount} of ${totalCount} partners`
+            : `${totalCount} partners`}
+        </p>
+        {selectedTags.length > 0 ? (
           <button
+            type="button"
             onClick={onClearAll}
-            className="text-sm text-gray-600 hover:text-gray-800 underline"
+            className="h-9 border border-border px-3 text-[13px] transition hover:border-foreground"
           >
-            Clear all ({selectedTags.length})
+            Clear filters
           </button>
-        )}
+        ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-2 justify-center">
-        {displayTags.map((tag) => (
-          <button
-            key={tag}
-            onClick={() => onTagToggle(tag)}
-            className={cn(
-              'px-3 py-1 text-xs rounded-sm border transition-all',
-              selectedTags.includes(tag)
-                ? 'bg-primary-500 text-white border-primary-500'
-                : 'bg-white text-black-800 border-gray-300 hover:border-primary-500 hover:bg-primary-50',
-            )}
-          >
-            {tag}
-          </button>
-        ))}
+      <div className="flex flex-wrap gap-px bg-border">
+        {visibleTags.map((tag) => {
+          const tagTone = getTagTone(tag)
+          const isSelected = selectedTags.includes(tag)
 
-        {!isExpanded && otherTags.some((tag) => allTags.includes(tag)) && (
+          return (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => onTagToggle(tag)}
+              className={cn(
+                'h-10 border-r border-border bg-card px-3 font-mono text-[12px] transition',
+                isSelected
+                  ? 'text-foreground'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+              style={
+                isSelected
+                  ? {
+                      backgroundColor: tagTone.background,
+                      borderColor: tagTone.border,
+                      color: tagTone.text,
+                    }
+                  : undefined
+              }
+            >
+              {tag}
+            </button>
+          )
+        })}
+        {hiddenCount > 0 ? (
           <button
+            type="button"
             onClick={() => setIsExpanded(true)}
-            className={cn(
-              'px-3 py-1 text-xs rounded-sm border',
-              'bg-gray-100 text-gray-700 border-gray-300 hover:border-gray-400',
-            )}
+            className="h-10 bg-card px-3 font-mono text-[12px] text-muted-foreground transition hover:bg-[#f7f8f3] hover:text-foreground"
           >
-            + More tags (
-            {otherTags.filter((tag) => allTags.includes(tag)).length})
+            +{hiddenCount} tags
           </button>
-        )}
-
-        {isExpanded && (
+        ) : isExpanded ? (
           <button
+            type="button"
             onClick={() => setIsExpanded(false)}
-            className={cn(
-              'px-3 py-1 text-xs rounded-sm border',
-              'bg-gray-100 text-gray-700 border-gray-300 hover:border-gray-400',
-            )}
+            className="h-10 bg-card px-3 font-mono text-[12px] text-muted-foreground transition hover:bg-[#f7f8f3] hover:text-foreground"
           >
             Show less
           </button>
-        )}
-      </div>
-
-      <div className="text-sm text-gray-600 text-center">
-        {selectedTags.length > 0 ? (
-          <>
-            Showing {filteredCount} of {totalCount} partners
-          </>
-        ) : (
-          <>Showing all {totalCount} partners</>
-        )}
+        ) : null}
       </div>
     </div>
   )

@@ -29,6 +29,7 @@ const useItemIndex = () => useContext(ItemIndexContext)
 interface AnimatedSpanProps extends MotionProps {
   children: React.ReactNode
   delay?: number
+  duration?: number
   className?: string
   startOnView?: boolean
 }
@@ -36,6 +37,7 @@ interface AnimatedSpanProps extends MotionProps {
 export const AnimatedSpan = ({
   children,
   delay = 0,
+  duration = 14,
   className,
   startOnView = false,
   ...props
@@ -49,6 +51,8 @@ export const AnimatedSpan = ({
   const sequence = useSequence()
   const itemIndex = useItemIndex()
   const [hasStarted, setHasStarted] = useState(false)
+  const [displayedText, setDisplayedText] = useState('')
+  const childText = typeof children === 'string' ? children : null
   useEffect(() => {
     if (!sequence || itemIndex === null) return
     if (!sequence.sequenceStarted) return
@@ -60,6 +64,27 @@ export const AnimatedSpan = ({
 
   const shouldAnimate = sequence ? hasStarted : startOnView ? isInView : true
 
+  useEffect(() => {
+    if (!childText) return
+    if (!shouldAnimate) return
+
+    let index = 0
+    setDisplayedText('')
+    const typingEffect = setInterval(() => {
+      if (index < childText.length) {
+        setDisplayedText(childText.substring(0, index + 1))
+        index++
+      } else {
+        clearInterval(typingEffect)
+        if (sequence && itemIndex !== null) {
+          sequence.completeItem(itemIndex)
+        }
+      }
+    }, duration)
+
+    return () => clearInterval(typingEffect)
+  }, [childText, duration, shouldAnimate])
+
   return (
     <motion.div
       ref={elementRef}
@@ -68,13 +93,28 @@ export const AnimatedSpan = ({
       transition={{ duration: 0.3, delay: sequence ? 0 : delay / 1000 }}
       className={cn('grid text-sm font-normal tracking-tight', className)}
       onAnimationComplete={() => {
+        if (childText) return
         if (!sequence) return
         if (itemIndex === null) return
         sequence.completeItem(itemIndex)
       }}
       {...props}
     >
-      {children}
+      {childText ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="invisible col-start-1 row-start-1 whitespace-pre-wrap"
+          >
+            {childText}
+          </span>
+          <span className="col-start-1 row-start-1 whitespace-pre-wrap">
+            {displayedText || '\u00A0'}
+          </span>
+        </>
+      ) : (
+        children
+      )}
     </motion.div>
   )
 }
@@ -91,7 +131,7 @@ interface TypingAnimationProps extends MotionProps {
 export const TypingAnimation = ({
   children,
   className,
-  duration = 60,
+  duration = 14,
   delay = 0,
   as: Component = 'span',
   startOnView = true,
@@ -173,10 +213,18 @@ export const TypingAnimation = ({
   return (
     <MotionComponent
       ref={elementRef}
-      className={cn('text-sm font-normal tracking-tight', className)}
+      className={cn('inline-grid text-sm font-normal tracking-tight', className)}
       {...props}
     >
-      {displayedText}
+      <span
+        aria-hidden="true"
+        className="invisible col-start-1 row-start-1 whitespace-pre-wrap"
+      >
+        {children}
+      </span>
+      <span className="col-start-1 row-start-1 whitespace-pre-wrap">
+        {displayedText || '\u00A0'}
+      </span>
     </MotionComponent>
   )
 }
@@ -229,7 +277,7 @@ export const Terminal = ({
     <div
       ref={containerRef}
       className={cn(
-        'z-0 h-full max-h-[400px] w-full max-w-lg rounded-xl border border-border bg-background',
+        'z-0 h-full max-h-[400px] w-full max-w-lg rounded-[2px] border border-border bg-background',
         className,
       )}
     >

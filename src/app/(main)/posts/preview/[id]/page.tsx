@@ -43,7 +43,7 @@ export default async function PostPreviewPage({ params }: Props) {
     <div className="min-h-screen py-12 md:py-24 max-w-7xl mx-auto">
       <div className="container">
         {/* Preview Banner */}
-        <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+        <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-[4px]">
           <p className="text-yellow-800 font-medium">
             🔍 Preview Mode - Status: {page.status}
           </p>

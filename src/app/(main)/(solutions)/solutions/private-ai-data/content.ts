@@ -174,22 +174,19 @@ export const privateAIDataContent: SolutionContent = {
       {
         language: 'bash',
         filename: 'deploy-enclave.sh',
-        code: `# Deploy a confidential data enclave on Phala
-phala run \\
-  --enclave \\
-  --attest \\
-  --policy policy.json \\
-  --image ghcr.io/my-org/data-processor:latest \\
-  --mount /data:/encrypted-data \\
-  --env KMS_ENDPOINT=https://kms.phala.network
+        code: `# Deploy a confidential data workload on Phala Cloud
+phala deploy \\
+  -c docker-compose.yml \\
+  -n data-processor \\
+  -t h200.small \\
+  --kms phala \\
+  -e KMS_ENDPOINT=https://kms.phala.network
 
-# Verify attestation
-phala attest verify \\
-  --enclave-id \${ENCLAVE_ID} \\
-  --policy policy.json
+# Verify attestation (TDX + GPU CC)
+phala cvms attestation data-processor --json
 
-# Check audit logs
-phala logs --enclave-id \${ENCLAVE_ID} --attestation`,
+# Stream container logs
+phala logs -f`,
       },
       {
         language: 'python',
@@ -370,7 +367,7 @@ if (verification.verified) {
     title: 'Ready to unlock your data?',
     description:
       "Deploy confidential data workloads on Phala's trusted execution environment. Start with our free tier or talk to our team about enterprise deployments.",
-    buttonText: 'Get Started',
+    buttonText: 'phala deploy',
     buttonUrl: 'https://cloud.phala.com',
     items: [
       'Deploy in minutes',

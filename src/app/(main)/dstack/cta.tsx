@@ -13,15 +13,14 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
   return (
     <section className="py-24 max-w-6xl mx-auto">
       <div className="container">
-        <div className="grid grid-cols-1 flex-col gap-10 rounded-lg border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
+        <div className="grid grid-cols-1 flex-col gap-10 rounded-[2px] border p-6 lg:grid-cols-2 lg:px-20 lg:py-16 bg-card">
           <div>
             <h1 className="font-display mb-2 text-2xl font-semibold leading-none lg:text-3xl">
-              Ready for Confidential Computing?
+              Build apps that can prove where they ran.
             </h1>
             <p className="font-display text-muted-foreground leading-6">
-              Join the open-source community building the future of secure
-              computing. Get started with confidential AI and private cloud
-              applications.
+              Deploy Docker workloads, bind HTTPS to attestation, and give users
+              verifiable runtime proof.
             </p>
             <div className="mt-8 flex flex-col items-center gap-2 sm:flex-row">
               <Button className="w-full sm:w-auto" asChild>
@@ -30,7 +29,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Get Started
+                  Run dstack
                   <ArrowRight className="ml-2 size-4" />
                 </a>
               </Button>
@@ -48,7 +47,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
 
           <div className="flex flex-col gap-4">
             <a href={docsUrl} target="_blank" rel="noopener noreferrer">
-              <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-accent">
+              <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-muted">
                 <div className="flex items-start gap-2">
                   <File className="size-4" />
                   <div>
@@ -69,7 +68,7 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-accent">
+                <Card className="flex flex-row items-center justify-between gap-2 px-6 py-4 shadow-none hover:bg-muted">
                   <div className="flex items-start gap-2">
                     <Book className="size-4" />
                     <div>

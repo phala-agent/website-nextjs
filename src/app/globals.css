@@ -3,8 +3,32 @@
 @import "./theme/colors.css";
 @import "./theme/typography.css";
 
+@font-face {
+  font-family: "ABCArizonaFlare";
+  src: url("/fonts/exa/ABCArizonaFlare-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABCDiatype";
+  src: url("/fonts/exa/ABCDiatype-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SuisseIntlMono";
+  src: url("/fonts/exa/SuisseIntlMono-Regular-WebTrial.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
-@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/typography";
 
 @utility container {
   margin-inline: auto;
@@ -17,6 +41,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--v3-body);
   }
   h1,
   h2,
@@ -49,6 +74,21 @@
       display: none;
     }
   }
+
+  /* v3 icon defaults: lucide ships round caps + 2px stroke. Re-style to
+     schematic / Bauhaus / CLI lineage — square caps, miter joins, 1.25px
+     stroke. Applies wherever lucide-react renders, since every output gets
+     the `.lucide` class. Per-call-site `strokeWidth={N}` (SVG attribute) is
+     overridden by this CSS rule, which is the intended global default. */
+  .lucide {
+    stroke-width: 1.25;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+}
+
+.v3-chrome {
+  font-family: var(--v3-ui);
 }
 
 @theme inline {

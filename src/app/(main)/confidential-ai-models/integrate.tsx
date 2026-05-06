@@ -1,176 +1,436 @@
 'use client'
 
-import { Check } from 'lucide-react'
+import { ExternalLink, ShieldCheck } from 'lucide-react'
 import Lottie from 'lottie-react'
-import { getImageProps } from 'next/image'
+import { useRef, useState, type PointerEvent } from 'react'
 
-import { iconMap } from '@/lib/ai-models'
-import { getBackgroundImage } from '@/lib/image'
-
+import { InlineCommandButton } from '@/components/product/marketing'
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
-const Integrate = () => {
-  const trustCenterImage = getImageProps({
-    alt: '',
-    width: 535,
-    height: 434,
-    src: '/home/trust-center.png',
-  })
+const privateLlmCommand =
+  'curl https://api.redpill.ai/v1/chat/completions -d model=phala/deepseek-chat-v3'
 
-  const trustCenterBackgroundImage = getBackgroundImage(
-    trustCenterImage.props.srcSet,
-  )
+const evidenceNodes = [
+  {
+    id: 'gateway',
+    title: 'Private LLM Gateway',
+    proof: 'tls_endpoint',
+    detail:
+      'The OpenAI-compatible endpoint terminates inside the verified gateway boundary.',
+    receipt: 'gateway_app_id',
+    fields: ['app_id', 'endpoint', 'policy', 'app_cert'],
+    color: '#77bfff',
+    x: 12,
+    y: 38,
+  },
+  {
+    id: 'gateway-code',
+    title: 'Gateway Code',
+    proof: 'compose_hash',
+    detail:
+      'The gateway service is linked to a source repo, compose file, version, and commit.',
+    receipt: 'git_commit',
+    fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
+    color: '#77bfff',
+    x: 12,
+    y: 88,
+  },
+  {
+    id: 'gateway-report',
+    title: 'Gateway Attestation',
+    proof: 'reportdata',
+    detail:
+      'The gateway attestation binds TCB, measurements, runtime config, and RTMR logs.',
+    receipt: 'quote_valid',
+    fields: ['tee_tcb_svn', 'mrtd', 'rtmr0', 'rtmr1', 'rtmr2', 'rtmr3'],
+    color: '#77bfff',
+    x: 42,
+    y: 57,
+  },
+  {
+    id: 'rtmr',
+    title: 'Event Logs for RTMRs',
+    proof: 'event_log_0..12',
+    detail:
+      'Measured boot logs explain how each runtime register reached its final value.',
+    receipt: 'rtmr_digest',
+    fields: [
+      'event_log_0',
+      'event_log_1',
+      'event_log_2',
+      'event_log_3',
+      'rtmr0',
+    ],
+    color: '#8f79ff',
+    x: 42,
+    y: 12,
+  },
+  {
+    id: 'kms',
+    title: 'Key Management Service',
+    proof: 'intel_attestation_report',
+    detail:
+      'KMS controls encryption keys inside a TEE and only releases them to verified workloads.',
+    receipt: 'key_policy_ok',
+    fields: ['blockchain', 'cert_pubkey', 'gateway_app_id', 'wallet_pubkey'],
+    color: '#57dc8a',
+    x: 78,
+    y: 27,
+  },
+  {
+    id: 'kms-code',
+    title: 'KMS Code',
+    proof: 'compose_hash',
+    detail:
+      'The KMS runtime is linked to source, compose hash, version, and build artifacts.',
+    receipt: 'version_lock',
+    fields: ['compose_file', 'github_repo', 'git_commit', 'version'],
+    color: '#57dc8a',
+    x: 80,
+    y: 88,
+  },
+  {
+    id: 'model-runtime',
+    title: 'Model Runtime',
+    proof: 'gpu_quote',
+    detail:
+      'The model worker runs on confidential CPU and GPU resources with verifiable hardware state.',
+    receipt: 'H100_CC_ON',
+    fields: ['model_slug', 'gpu_quote', 'image_hash', 'policy_id'],
+    color: '#d7a2ff',
+    x: 58,
+    y: 82,
+  },
+  {
+    id: 'receipt',
+    title: 'Response Receipt',
+    proof: 'attestation.json',
+    detail:
+      'The final model response can carry the proof chain needed by downstream systems.',
+    receipt: 'result_verified',
+    fields: ['request_id', 'model_slug', 'runtime_hash', 'proof_url'],
+    color: '#c5ff2e',
+    x: 94,
+    y: 55,
+  },
+]
+
+function TrustEvidenceGraph() {
+  const [selected, setSelected] = useState(evidenceNodes[0])
+  const [zoom, setZoom] = useState(0.8)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const dragRef = useRef<{
+    startX: number
+    startY: number
+    panX: number
+    panY: number
+  } | null>(null)
+
+  const beginDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return
+    dragRef.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      panX: pan.x,
+      panY: pan.y,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return
+    setPan({
+      x: dragRef.current.panX + event.clientX - dragRef.current.startX,
+      y: dragRef.current.panY + event.clientY - dragRef.current.startY,
+    })
+  }
+
+  const endDrag = () => {
+    dragRef.current = null
+  }
+
   return (
-    <section className="py-24">
-      <div className="container">
-        <div className="mx-auto mb-20 max-w-3xl text-center">
-          <h2 className="font-display mb-6 font-semibold text-foreground text-3xl leading-tight md:text-4xl lg:text-5xl">
-            Integrate in Minutes
-          </h2>
-          <p className="font-display text-muted-foreground leading-6 text-balance">
-            The easiest way to add cryptographic privacy to your AI
-            applications. Drop-in replacement for OpenAI, Anthropic, and other
-            major providers.
-          </p>
+    <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8]">
+      <div className="relative z-10 grid min-h-[380px] lg:grid-cols-[170px_1fr]">
+        <div className="flex flex-col border-black/10 bg-white p-3 lg:border-r">
+          <div className="flex items-center justify-between gap-3 border-black/10 border-b pb-3">
+            <div>
+              <p className="font-mono text-[11px] text-muted-foreground">
+                selected proof
+              </p>
+              <h3 className="mt-1 text-lg leading-tight">{selected.title}</h3>
+            </div>
+            <span
+              className="size-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: selected.color }}
+            />
+          </div>
+
+          <div className="py-3">
+            <p className="text-xs leading-5 text-muted-foreground">
+              {selected.detail}
+            </p>
+            <div className="mt-3 grid grid-cols-[54px_1fr] gap-y-1.5 font-mono text-[11px]">
+              <span className="text-muted-foreground">report</span>
+              <span>{selected.proof}</span>
+              <span className="text-muted-foreground">receipt</span>
+              <span>{selected.receipt}</span>
+              <span className="text-muted-foreground">status</span>
+              <span className="text-emerald-700">verified</span>
+            </div>
+          </div>
+
+          <div className="mt-auto border border-black/10 bg-[#fbfcf8] p-2.5 font-mono text-[10px] leading-5">
+            {selected.fields.slice(0, 4).map((field) => (
+              <div key={field} className="flex justify-between gap-3">
+                <span className="text-muted-foreground">{field}</span>
+                <span>linked</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mx-auto grid gap-10 lg:grid-cols-3">
-          <div className="order-1 flex flex-col h-full min-h-108 items-center rounded-lg bg-background p-8 lg:order-none">
-            <Lottie animationData={traditionalAiAnimation} loop={true} />
-          </div>
-          <div className="order-3 h-full min-h-108 rounded-lg bg-background lg:order-none relative overflow-hidden p-8">
-            <p className="text-muted-foreground text-center mb-4">
-              Built-in Trust Features
-            </p>
-            <ul className="flex flex-col gap-3 w-fit mx-auto">
-              {[
-                'Real-time proof generation',
-                'Audit-ready documentation',
-                'Customer-facing dashboard',
-              ].map((item) => (
-                <li
-                  className="flex items-center gap-2 text-sm font-medium"
-                  key={item}
-                >
-                  <Check size={16} className="text-green-500" />
-                  {item}
-                </li>
-              ))}
-            </ul>
 
-            <div className="absolute top-44 left-8 w-full min-w-250 p-3 bg-primary/25 rounded-3xl">
-              <div
-                className="bg-background w-full aspect-video rounded-2xl bg-contain bg-no-repeat bg-top-left border"
-                style={{ backgroundImage: trustCenterBackgroundImage }}
-              ></div>
-            </div>
+        <div
+          className="relative cursor-grab overflow-hidden active:cursor-grabbing"
+          onPointerDown={beginDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        >
+          <div className="absolute inset-0 [background-image:radial-gradient(rgba(17,20,18,.22)_1px,transparent_1px)] [background-size:18px_18px]" />
+          <div className="absolute top-3 left-3 z-30 bg-white/90 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground">
+            drag · zoom · click node
           </div>
-          <div className="order-5 min-h-108 h-full flex flex-col rounded-lg bg-background p-8 lg:order-none">
-            <p className="text-muted-foreground text-center mb-4">
-              Enterprise Features
-            </p>
-            <ul className="grid grid-cols-2 gap-3 mt-2">
-              {[
-                'SLA Support',
-                'Custom Models',
-                'Volume Discounts',
-                'Priority Access',
-              ].map((item) => (
-                <li
-                  className="flex items-center gap-2 text-sm font-medium"
-                  key={item}
-                >
-                  <Check size={16} className="text-green-500" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="absolute top-3 right-3 z-30 flex border border-black/10 bg-white">
+            {[
+              ['-', () => setZoom((value) => Math.max(0.72, value - 0.12))],
+              [
+                'reset',
+                () => {
+                  setZoom(0.8)
+                  setPan({ x: 0, y: 0 })
+                },
+              ],
+              ['+', () => setZoom((value) => Math.min(1.16, value + 0.12))],
+            ].map(([label, action]) => (
+              <button
+                key={label as string}
+                type="button"
+                onClick={action as () => void}
+                className="h-8 border-black/10 border-r px-2.5 font-mono text-[11px] last:border-r-0 hover:bg-black/5"
+              >
+                {label as string}
+              </button>
+            ))}
+          </div>
 
-            <div className="flex justify-between items-center bg-muted px-4 py-3 mt-auto rounded-lg gap-3">
-              {/** biome-ignore lint/performance/noImgElement: svg */}
-              <img
-                src={iconMap.get('deepseek')}
-                alt="DeepSeek V3.1"
-                className="size-6"
+          <div
+            className="absolute inset-0 origin-center transition-transform duration-100"
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+            }}
+          >
+            <svg
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <marker
+                  id="trust-arrow"
+                  markerHeight="6"
+                  markerWidth="6"
+                  orient="auto"
+                  refX="5"
+                  refY="3"
+                >
+                  <path d="M0,0 L6,3 L0,6 Z" fill="rgba(17,20,18,.38)" />
+                </marker>
+              </defs>
+              <path
+                d="M12 38 C 22 42, 31 45, 42 57"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
               />
-              <div className="flex-1">
-                <div className="font-medium text-sm">DeepSeek V3.1</div>
-                <div className="text-muted-foreground text-xs">
-                  Input / Output
-                </div>
-              </div>
-              <div className="font-medium text-muted-foreground text-sm">
-                $0.27 / $1.10
-              </div>
-            </div>
-            <div className="flex justify-between items-center bg-muted px-4 py-3 mt-5 rounded-lg gap-3">
-              {/** biome-ignore lint/performance/noImgElement: svg */}
-              <img
-                src={iconMap.get('qwen')}
-                alt="Qwen3 Coder 480B"
-                className="size-6"
+              <path
+                d="M12 88 C 25 80, 33 68, 42 57"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
               />
-              <div className="flex-1">
-                <div className="font-medium text-sm">Qwen3 Coder 480B</div>
-                <div className="text-muted-foreground text-xs">
-                  Input / Output
-                </div>
-              </div>
-              <div className="font-medium text-muted-foreground text-sm">
-                $0.9 / $1.5
-              </div>
-            </div>
-            <div className="flex justify-between items-center bg-muted px-4 py-3 mt-5 rounded-lg gap-3">
-              {/** biome-ignore lint/performance/noImgElement: svg */}
-              <img
-                src={iconMap.get('openai')}
-                alt="GPT OSS 120B"
-                className="size-6"
+              <path
+                d="M42 12 C 42 28, 42 44, 42 57"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
               />
-              <div className="flex-1">
-                <div className="font-medium text-sm">GPT OSS 120B</div>
-                <div className="text-muted-foreground text-xs">
-                  Input / Output
+              <path
+                d="M42 57 C 55 48, 66 36, 78 27"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M78 27 C 78 52, 79 70, 80 88"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M80 88 C 70 87, 63 84, 58 82"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M58 82 C 73 78, 86 68, 94 55"
+                fill="none"
+                markerEnd="url(#trust-arrow)"
+                stroke="rgba(17,20,18,.32)"
+                strokeDasharray="3 4"
+                strokeWidth="0.7"
+              />
+              <path
+                d="M12 38 C 30 35, 35 50, 42 57 C 56 70, 67 49, 78 27 C 88 17, 94 42, 94 55"
+                fill="none"
+                stroke="rgba(197,255,46,.75)"
+                strokeDasharray="7 8"
+                strokeWidth="0.5"
+              />
+            </svg>
+
+            {evidenceNodes.map((node) => (
+              <button
+                key={node.title}
+                type="button"
+                onClick={() => setSelected(node)}
+                className="absolute w-[116px] border bg-white p-2 text-left shadow-none transition-colors hover:bg-[#fbfcf8]"
+                style={{
+                  borderColor:
+                    selected.id === node.id ? node.color : 'rgba(17,20,18,.14)',
+                  boxShadow:
+                    selected.id === node.id
+                      ? `0 0 0 1px ${node.color}, 0 14px 32px rgba(17,20,18,.12)`
+                      : undefined,
+                  left: `${node.x}%`,
+                  top: `${node.y}%`,
+                  transform: 'translate(-50%, -50%)',
+                }}
+              >
+                <span
+                  className="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rounded-full border border-white"
+                  style={{ backgroundColor: node.color }}
+                />
+                <span
+                  className="absolute top-1/2 -right-1 size-2 -translate-y-1/2 rounded-full border border-white"
+                  style={{ backgroundColor: node.color }}
+                />
+                <div className="mb-1.5 flex items-start justify-between gap-2 border-black/10 border-b pb-1.5">
+                  <h4 className="text-[11px] font-semibold leading-tight">
+                    {node.title}
+                  </h4>
+                  <span
+                    className="mt-1 size-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: node.color }}
+                  />
                 </div>
-              </div>
-              <div className="font-medium text-muted-foreground text-sm">
-                $0.14 / $0.49
-              </div>
-            </div>
+                <div className="space-y-0.5 font-mono text-[9.5px] leading-[14px]">
+                  {node.fields.slice(0, 3).map((field) => (
+                    <p key={field} className="truncate">
+                      {field}
+                    </p>
+                  ))}
+                </div>
+                <p className="mt-1.5 truncate border-black/10 border-t pt-1.5 font-mono text-[9px] text-muted-foreground">
+                  {node.proof}
+                </p>
+              </button>
+            ))}
           </div>
-          <div className="order-2 max-w-xl lg:order-none">
-            <h3 className="mb-3 font-display font-semibold text-foreground text-xl leading-snug md:text-2xl lg:mb-6">
-              Drop-in Replacement
-            </h3>
-            <p className="mb-6 text-muted-foreground">
-              Simply replace your API endpoint. Zero code changes required.
-              Works with existing SDKs and frameworks.
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const Integrate = () => {
+  return (
+    <section className="bg-[#eceee7] py-12 md:py-14">
+      <div className="container">
+        <div className="mb-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="mb-5 text-sm font-medium text-muted-foreground">
+              Integrate in minutes
             </p>
+            <h2 className="font-display max-w-3xl text-4xl leading-[0.96] md:text-5xl lg:text-6xl">
+              Same SDK, Change Endpoint, Verify E2EE.
+            </h2>
           </div>
-          <div className="order-4 max-w-xl lg:order-none">
-            <h3 className="mb-3 font-display font-semibold text-foreground text-xl leading-snug md:text-2xl lg:mb-6">
-              Built-in Trust Center
-            </h3>
-            <p className="mb-6 text-muted-foreground">
-              Every request generates cryptographic proof. Show customers
-              exactly how their data is protected with our Trust Center.{' '}
+          <div className="max-w-2xl lg:justify-self-end">
+            <p className="text-base leading-7 text-muted-foreground">
+              Keep your OpenAI-compatible client. Point it at the private
+              endpoint, choose a Phala model slug, and read the proof when the
+              output needs an audit trail.
+            </p>
+            <div className="mt-4">
+              <InlineCommandButton
+                command={privateLlmCommand}
+                label="curl /v1/chat/completions"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.54fr)_minmax(0,1.46fr)]">
+          <div className="ai-flat-panel aspect-square overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="relative size-full overflow-hidden bg-[#f1f2eb]">
+              <div className="absolute inset-0 flex items-center justify-center opacity-95">
+                <Lottie
+                  animationData={traditionalAiAnimation}
+                  loop={true}
+                  rendererSettings={{ preserveAspectRatio: 'xMidYMid slice' }}
+                  style={{
+                    height: '132%',
+                    width: '132%',
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <TrustEvidenceGraph />
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="https://trust.phala.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline"
+                className="inline-flex h-11 items-center gap-2 border border-black bg-black px-5 text-sm font-medium text-white"
               >
-                View demo →
+                View Trust Center <ExternalLink className="size-4" />
               </a>
-            </p>
-          </div>
-          <div className="order-6 max-w-xl lg:order-none">
-            <h3 className="mb-3 font-display font-semibold text-foreground text-xl leading-snug md:text-2xl lg:mb-6">
-              Enterprise Ready
-            </h3>
-            <p className="mb-6 text-muted-foreground">
-              Competitive pricing with enterprise features. Scale with
-              confidence knowing costs won't surprise you.
-            </p>
+              <a
+                href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 border border-black/15 bg-white px-5 text-sm font-medium"
+              >
+                Read model docs <ShieldCheck className="size-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

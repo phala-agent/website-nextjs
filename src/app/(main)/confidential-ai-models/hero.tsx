@@ -1,57 +1,78 @@
 'use client'
-import Lottie from 'lottie-react'
 
-import { Button } from '@/components/ui/button'
+import { ArrowRight, Terminal } from 'lucide-react'
+import Lottie from 'lottie-react'
 
 import chatAnimationData from './chat-animation.json'
 
 const Hero = () => {
   return (
-    <section className="py-24">
+    <section className="border-black/10 border-b pt-10 pb-16 md:pt-14 md:pb-24">
       <div className="container">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.5fr] items-center">
-          <div className="flex flex-col gap-6 lg:gap-10 lg:pl-8">
-            <h1 className="font-display font-semibold text-foreground text-3xl leading-none sm:text-5xl md:text-6xl">
-              Confidential <br className="hidden lg:block" /> AI Models
-            </h1>
-            <p className="font-display text-muted-foreground text-lg leading-7">
-              Others claim privacy. We prove it. Access frontier AI models on
-              cloud, with proof that your data is protected end-to-end.
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(520px,1fr)]">
+          <div className="max-w-2xl">
+            <p className="mb-6 text-sm font-medium text-muted-foreground">
+              Confidential AI Models
             </p>
-            <div className="flex gap-4">
-              <Button
-                size="lg"
-                className="shrink-0 w-full lg:h-12 lg:text-base sm:w-40"
-              >
-                <a
-                  href="https://chat.redpill.ai/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Private Chat
-                </a>
-              </Button>
+            <h1 className="font-display max-w-3xl text-5xl leading-[0.92] text-foreground md:text-6xl lg:text-7xl">
+              Private LLMs.
+              <br />
+              Verified results.
+            </h1>
+            <p className="mt-7 max-w-xl text-2xl leading-8 text-foreground">
+              Frontier inference without exposing prompts, tools, or memory.
+            </p>
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+              OpenAI-compatible APIs run inside hardware-backed TEEs and return
+              proof of the runtime that handled the request.
+            </p>
 
-              <Button
-                variant="outline"
-                size="lg"
-                className="max-sm:px-6 w-full sm:w-40 lg:h-12 lg:text-base lg:w-40"
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 bg-primary px-5 text-sm font-semibold text-black"
               >
-                <a
-                  href="https://docs.phala.com/phala-cloud/confidential-ai/overview"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Developer Docs
-                </a>
-              </Button>
+                <Terminal className="size-4" />
+                Call a private LLM
+              </a>
+              <a
+                href="#models"
+                className="inline-flex h-11 items-center justify-center gap-2 border border-black/15 bg-white px-5 text-sm font-semibold text-foreground"
+              >
+                View models
+                <ArrowRight className="size-4" />
+              </a>
+              <a
+                href="/contact"
+                className="inline-flex h-11 items-center justify-center px-3 text-sm font-semibold text-foreground"
+              >
+                Talk to sales
+              </a>
             </div>
           </div>
 
-          <div className="flex justify-center">
-            <div className="w-full rounded-3xl overflow-hidden">
-              <Lottie animationData={chatAnimationData} loop={true} />
+          <div className="ai-flat-panel relative overflow-hidden bg-[#fbfcf8] p-0">
+            <div className="absolute inset-x-0 top-0 h-12 border-black/10 border-b bg-white/70" />
+            <div className="absolute top-4 left-5 flex gap-2">
+              <span className="size-2 rounded-full bg-red-400" />
+              <span className="size-2 rounded-full bg-yellow-300" />
+              <span className="size-2 rounded-full bg-green-400" />
             </div>
+            <div className="overflow-hidden p-0 pt-12">
+              <div className="aspect-[1.524/1] w-full bg-[linear-gradient(to_right,rgba(17,20,18,.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(17,20,18,.04)_1px,transparent_1px)] bg-[size:22px_22px]">
+                <Lottie
+                  animationData={chatAnimationData}
+                  loop={true}
+                  rendererSettings={{
+                    preserveAspectRatio: 'xMidYMid meet',
+                  }}
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(197,255,46,.22),transparent_32%)]" />
           </div>
         </div>
       </div>

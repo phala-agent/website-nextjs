@@ -91,7 +91,9 @@ const HeroCommits = () => {
           <div className="flex items-center gap-2 md:gap-3">
             <GitCommit className="h-4 w-4 md:h-5 md:w-5 text-primary" />
             <div>
-              <div className="font-display text-lg md:text-2xl font-bold leading-none">30K+</div>
+              <div className="font-display text-lg md:text-2xl font-bold leading-none">
+                30K+
+              </div>
               <div className="font-display text-xs md:text-sm leading-5 text-muted-foreground">
                 Commits
               </div>
@@ -100,7 +102,9 @@ const HeroCommits = () => {
           <div className="flex items-center gap-2 md:gap-3">
             <Users className="h-4 w-4 md:h-5 md:w-5 text-primary" />
             <div>
-              <div className="font-display text-lg md:text-2xl font-bold leading-none">25+</div>
+              <div className="font-display text-lg md:text-2xl font-bold leading-none">
+                25+
+              </div>
               <div className="font-display text-xs md:text-sm leading-5 text-muted-foreground">
                 Team
               </div>
@@ -131,7 +135,7 @@ const HeroCommits = () => {
         </div>
 
         {/* Commit Chart - Mobile optimized */}
-        <div className="h-fit w-full rounded-xl md:rounded-2xl bg-card p-3 md:p-6 lg:h-[400px]">
+        <div className="h-fit w-full rounded-[2px] md:rounded-[2px] bg-card p-3 md:p-6 lg:h-[400px]">
           <div className="mb-3 md:mb-4">
             <h3 className="font-display text-base md:text-lg font-semibold leading-tight">
               Commit History
@@ -196,7 +200,11 @@ const HeroCommits = () => {
 
         {/* Action Buttons - Mobile optimized */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 mt-6 md:mt-8">
-          <Button size="lg" className="font-medium w-full sm:w-auto min-w-[200px]" asChild>
+          <Button
+            size="lg"
+            className="font-medium w-full sm:w-auto min-w-[200px]"
+            asChild
+          >
             <a
               href="https://github.com/Phala-Network"
               target="_blank"

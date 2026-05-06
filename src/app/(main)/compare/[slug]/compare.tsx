@@ -1,23 +1,67 @@
-import { AlertCircle, CheckCircle, CircleMinus } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  CircleMinus,
+  Cpu,
+  ExternalLink,
+  LockKeyhole,
+  Network,
+  ShieldCheck,
+} from 'lucide-react'
 import Image from 'next/image'
-import { Fragment } from 'react'
+import Link from 'next/link'
+import type { CSSProperties, ReactNode } from 'react'
 
 import FinalCTA from '@/components/final-cta'
-import { Feature13 } from '@/components/shadcn-blocks/feature13'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { CLOUD_MIGRATION_PROMPT } from '@/lib/skills'
 import type { ComparisonData, ComparisonStatus } from '@/data/comparisons'
+import { cn } from '@/lib/utils'
+import DotMatrixLogoMorph from './dot-matrix-logo-morph'
 
-function StatusIcon({ status }: { status: ComparisonStatus }) {
-  switch (status) {
-    case 'good':
-      return <CheckCircle className="size-5 text-green-600" />
-    case 'bad':
-      return <CircleMinus className="size-5 text-red-600" />
-    case 'partial':
-      return <AlertCircle className="size-5 text-orange-500" />
-  }
-}
+type ComparisonFeature = ComparisonData['features'][number]
+type CompetitorLogoKey = 'aws' | 'gcp' | 'tinfoil'
+
+const compareTypeVars = {
+  fontFamily: 'var(--compare-body)',
+  '--compare-heading': 'var(--v3-heading)',
+  '--compare-body': 'var(--v3-body)',
+  '--compare-ui': 'var(--v3-ui)',
+  '--compare-mono': 'var(--v3-mono)',
+} as CSSProperties
+
+const allComparisons = [
+  {
+    slug: 'phala-vs-aws-nitro',
+    heading: 'Phala vs AWS Nitro',
+    label: 'Enclave isolation',
+    logoKey: 'aws',
+    description:
+      'Compare dstack and Phala Cloud against AWS Nitro Enclaves for confidential computing and AI infrastructure.',
+    image: '/compare/compare-aws.png',
+    url: '/compare/phala-vs-aws-nitro',
+  },
+  {
+    slug: 'phala-vs-gcp',
+    heading: 'Phala vs Google Cloud',
+    label: 'Confidential VMs',
+    logoKey: 'gcp',
+    description:
+      'Compare public verification, GPU confidential computing, and cloud portability against Google Cloud Confidential VM.',
+    image: '/compare/compare-gcp.png',
+    url: '/compare/phala-vs-gcp',
+  },
+  {
+    slug: 'phala-vs-tinfoil',
+    heading: 'Phala vs Tinfoil',
+    label: 'Confidential AI',
+    logoKey: 'tinfoil',
+    description:
+      'Compare managed confidential AI with Phala infrastructure control, open-source proofs, and private agent support.',
+    image: '/compare/compare-tinfoil.png',
+    url: '/compare/phala-vs-tinfoil',
+  },
+]
 
 interface CompareProps {
   data: ComparisonData
@@ -25,365 +69,1136 @@ interface CompareProps {
 }
 
 export default function Compare({ data, currentSlug }: CompareProps) {
-  // Define all comparison pages with Feature13 format using hero banner images
-  const allComparisons = [
-    {
-      id: 'compare-aws',
-      slug: 'phala-vs-aws-nitro',
-      heading: 'Phala vs AWS Nitro',
-      label: 'CONFIDENTIAL COMPUTING',
-      description:
-        'Compare confidential computing features, pricing, and deployment options. See how Phala stacks up against AWS Nitro Enclaves.',
-      image: '/compare/compare-aws.png', // Using hero banner image
-      url: '/compare/phala-vs-aws-nitro',
-    },
-    {
-      id: 'compare-gcp',
-      slug: 'phala-vs-gcp',
-      heading: 'Phala vs Google Cloud',
-      label: 'TEE TECHNOLOGY',
-      description:
-        'See the differences in TEE technology, GPU support, and pricing. Detailed comparison with Google Cloud Confidential Computing.',
-      image: '/compare/compare-gcp.png', // Using hero banner image
-      url: '/compare/phala-vs-gcp',
-    },
-    {
-      id: 'compare-tinfoil',
-      slug: 'phala-vs-tinfoil',
-      heading: 'Phala vs Tinfoil',
-      label: 'INFRASTRUCTURE',
-      description:
-        'Explore the key differences in deployment, features, and infrastructure. Full comparison between Phala and Tinfoil.',
-      image: '/compare/compare-tinfoil.png', // Using hero banner image
-      url: '/compare/phala-vs-tinfoil',
-    },
-  ]
-
-  // Filter out current page from comparisons
   const otherComparisons = allComparisons.filter(
-    (comp) => comp.slug !== currentSlug,
+    (comparison) => comparison.slug !== currentSlug,
   )
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-muted via-background to-muted opacity-60" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+    <div
+      className="compare-v3 min-h-screen bg-[#f7f8f3] text-[#101310]"
+      style={compareTypeVars}
+    >
+      <CompareStyles />
+      <HeroSection data={data} />
+      <VerdictSection data={data} />
+      <SignalBoardSection data={data} />
+      <MatrixSection data={data} />
+      <SourcesSection data={data} />
+      <MoreComparisons comparisons={otherComparisons} />
+      <FinalCTA
+        agentPrompt={CLOUD_MIGRATION_PROMPT}
+        agentPromptLabel="Vibe coding · migrate"
+      />
+    </div>
+  )
+}
 
-        <div className="container relative">
-          <div className="flex flex-col items-center justify-between gap-12 md:flex-row md:gap-16">
-            <div className="flex-1 md:max-w-2xl">
-              <div className="flex flex-col items-start">
-                <Badge variant="outline" className="mb-6 text-xs font-medium uppercase tracking-wider">
-                  Platform Comparison
-                </Badge>
-                <h1 className="mb-6 font-display text-5xl font-semibold leading-none text-foreground lg:text-6xl xl:text-7xl">
-                  {data.hero.title}
-                </h1>
-                {data.hero.alternativeText && (
-                  <p className="mb-8 text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                    {data.hero.alternativeText}
-                  </p>
-                )}
-                {data.hero.subtitle && (
-                  <p className="mb-8 text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                    {data.hero.subtitle}
-                  </p>
-                )}
-                <Button size="lg" className="font-medium" asChild>
-                  <a href={data.cta.href}>{data.cta.text}</a>
-                </Button>
-              </div>
+function HeroSection({ data }: { data: ComparisonData }) {
+  return (
+    <section className="border-[#d8d6cc] border-b pt-12 pb-16 md:pt-16 md:pb-20">
+      <CompareContainer>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] lg:gap-16">
+          <div>
+            <p className="compare-label text-[#686b63]">Platform comparison</p>
+            <h1 className="compare-hero-title mt-6 max-w-[680px] text-balance text-[34px] leading-[1.05] text-[#202320] sm:text-[44px] lg:text-[52px]">
+              {data.hero.title}
+            </h1>
+            <p className="mt-7 max-w-[640px] text-balance text-[23px] leading-[1.16] text-[#202320] sm:text-[28px]">
+              {data.hero.alternativeText ??
+                `A practical comparison for teams choosing between Phala Cloud and ${data.competitor.name}.`}
+            </p>
+            {data.hero.subtitle ? (
+              <p className="mt-5 max-w-[640px] text-base leading-7 text-[#5c6059] md:text-lg">
+                {data.hero.subtitle}
+              </p>
+            ) : null}
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ActionLink href={data.cta.href} external>
+                {data.cta.text}
+              </ActionLink>
+              <ActionLink href="#comparison" variant="outline">
+                Compare details
+              </ActionLink>
+              <ActionLink href="/contact" variant="ghost">
+                Talk to sales
+              </ActionLink>
             </div>
-            {data.hero.bannerImage && (
-              <div className="flex-1 max-w-xl">
-                <div className="w-full rounded-sm border overflow-hidden">
-                  <Image
-                    src={data.hero.bannerImage}
-                    alt={`${data.competitor.name} comparison`}
-                    width={1280}
-                    height={718}
-                    className="w-full h-auto object-video"
-                  />
-                </div>
-              </div>
-            )}
+          </div>
+
+          <HeroMedia data={data} />
+        </div>
+      </CompareContainer>
+    </section>
+  )
+}
+
+function HeroMedia({ data }: { data: ComparisonData }) {
+  const competitorKey = getCompetitorLogoKey(data.competitor.name)
+
+  return (
+    <div className="relative w-full max-w-[calc(100vw-40px)] overflow-hidden border border-[#d8d6cc] bg-white p-4 shadow-none sm:max-w-full">
+      <div className="relative w-full overflow-hidden border border-[#d8d6cc] bg-[#f7f8f3]">
+        <div className="compare-grid absolute inset-0 opacity-80" />
+        <div className="relative p-4 sm:p-5">
+          <div className="relative aspect-[16/10] overflow-hidden border border-[#d8d6cc] bg-white/50">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(197,255,46,.18),transparent_58%)]" />
+            <DotMatrixLogoMorph competitorKey={competitorKey} />
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  )
+}
 
-      {/* Main Content */}
-      <div className="container py-16">
-        <div className="mx-auto max-w-4xl">
-          {/* Quick Takeaways */}
-          <section className="mb-20">
-            <div className="mb-8">
-              <Badge variant="outline" className="mb-4 text-xs font-medium uppercase tracking-wider">
-                Quick Overview
-              </Badge>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-foreground">
-                Why Choose Phala?
-              </h2>
+function getCompetitorLogoKey(name: string): CompetitorLogoKey {
+  const normalized = name.toLowerCase()
+  if (normalized.includes('gcp') || normalized.includes('google')) return 'gcp'
+  if (normalized.includes('tinfoil')) return 'tinfoil'
+  return 'aws'
+}
+
+function VerdictSection({ data }: { data: ComparisonData }) {
+  const proofPoints = data.proofPoints ?? []
+  const score = { bad: 0, partial: 1, good: 2 } satisfies Record<
+    ComparisonStatus,
+    number
+  >
+  const phalaWins = data.features.filter(
+    (feature) => score[feature.phala] > score[feature.competitor],
+  )
+  const competitorWins = data.features.filter(
+    (feature) => score[feature.competitor] > score[feature.phala],
+  )
+  const phalaHighlights = phalaWins.slice(0, 3)
+  const competitorHighlights = competitorWins.slice(0, 3)
+  const decisionPoints = proofPoints.length
+    ? proofPoints
+    : [
+        { label: 'Trust primitive', value: 'public verification' },
+        { label: 'Runtime', value: 'portable deployment' },
+        { label: 'AI shape', value: 'confidential capacity' },
+      ]
+
+  return (
+    <CompareSection className="py-8 md:py-10">
+      <CompareContainer>
+        <div className="grid overflow-hidden border border-[#d8d6cc] bg-[#101310] text-white lg:grid-cols-[360px_1fr] xl:grid-cols-[420px_1fr]">
+          <div className="flex flex-col border-white/10 border-b p-5 md:p-6 lg:border-r lg:border-b-0 lg:p-7">
+            <p className="compare-label text-white/45">Decision map</p>
+            <h2 className="mt-3 max-w-[380px] text-balance text-[28px] leading-[1.04] text-white md:text-[36px]">
+              Own the proof, not just the account.
+            </h2>
+            <p className="mt-4 max-w-[390px] text-[14px] leading-6 text-white/66">
+              {data.competitor.name} keeps trust close to its cloud control
+              plane. Phala turns the workload, attestation, and AI runtime into
+              portable evidence you can verify outside a single account.
+            </p>
+
+            <div className="mt-6 grid grid-cols-2 gap-px bg-white/12">
+              <div className="bg-[#101310] p-3">
+                <p className="font-mono text-[11px] uppercase text-white/44">
+                  Phala
+                </p>
+                <p className="mt-2 text-[30px] leading-none text-[#c5ff2e]">
+                  {phalaWins.length}
+                </p>
+              </div>
+              <div className="bg-[#101310] p-3">
+                <p className="font-mono text-[11px] uppercase text-white/44">
+                  Other
+                </p>
+                <p className="mt-2 text-[30px] leading-none text-white">
+                  {competitorWins.length}
+                </p>
+              </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
-              {data.quickTakeaways.map((takeaway) => (
-                <div
-                  key={takeaway}
-                  className="group flex items-start gap-4 rounded-xl border bg-gradient-to-br from-green-50/50 via-background to-background p-6 transition-all hover:shadow-md hover:border-green-200 dark:from-green-950/10 dark:hover:border-green-800"
-                >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/30">
-                    <CheckCircle className="size-5 text-green-600 dark:text-green-500" />
+
+            <div className="mt-5 grid gap-px bg-white/12">
+              {phalaHighlights.map((feature) => (
+                <div key={feature.feature} className="bg-[#101310] p-3">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-[#c5ff2e]" />
+                    <p className="font-mono text-[11px] uppercase text-white/44">
+                      Phala edge
+                    </p>
                   </div>
-                  <span className="text-foreground text-base leading-6 lg:text-lg lg:leading-7 pt-1.5">
-                    {takeaway}
-                  </span>
+                  <p className="mt-2 text-[15px] leading-tight text-white">
+                    {feature.feature}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-tight text-white/58">
+                    {feature.phalaText}
+                  </p>
                 </div>
               ))}
             </div>
-          </section>
+          </div>
 
-          {/* Comparison Table */}
-          <section className="mb-20">
-            <div className="mb-12 text-center">
-              <Badge variant="outline" className="mb-4 text-xs font-medium uppercase tracking-wider">
-                Feature Comparison
-              </Badge>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-foreground">
-                See How We Stack Up
-              </h2>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-border bg-background/50 backdrop-blur-sm">
-              <div className="overflow-x-auto">
-                <div className="grid min-w-2xl grid-cols-3">
-                  {/* Header Row */}
-                  <div className="border-b border-border/50 p-6"></div>
-                  <div className="flex flex-col items-center gap-2 border-b border-border/50 bg-green-50/50 p-6 dark:bg-green-950/20">
-                    <CheckCircle className="mb-2 size-8 text-green-600" />
-                    <p className="font-display text-lg font-medium">Phala</p>
-                    <p className="mt-1 text-center text-sm leading-5 text-muted-foreground">
-                      Open-source confidential AI
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-center gap-2 border-b border-border/50 p-6">
-                    <div className="mb-2 size-8" />
-                    <p className="font-display text-lg font-medium">
+          <div className="relative overflow-hidden bg-[#f7f8f3] p-4 text-[#101310] md:p-5">
+            <div className="absolute inset-y-0 left-1/2 hidden w-px bg-[#d8d6cc] lg:block" />
+            <div className="grid h-full gap-4 lg:grid-cols-2">
+              <div className="relative flex h-full flex-col border border-[#d8d6cc] bg-white p-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="compare-label text-[#686b63]">
                       {data.competitor.name}
                     </p>
-                    <p className="mt-1 text-center text-sm leading-5 text-muted-foreground">
-                      {data.competitor.description}
-                    </p>
+                    <h3 className="mt-2 text-[21px] leading-tight text-[#202320]">
+                      Cloud-bound control
+                    </h3>
                   </div>
-
-                {/* Feature Rows */}
-                {data.features.map((feature, index) => (
-                  <Fragment key={feature.feature}>
-                    <div
-                      className={`flex items-center gap-2 p-6 transition-colors hover:bg-muted/30 ${index === data.features.length - 1 ? 'border-border' : 'border-b border-border/50'}`}
-                    >
-                      <span className="font-display font-medium text-foreground">
-                        {feature.feature}
-                      </span>
-                    </div>
-                    <div
-                      className={`flex flex-col items-center justify-center gap-2 p-6 transition-all hover:shadow-sm ${
-                        feature.phala === 'good'
-                          ? 'bg-green-50/50 dark:bg-green-950/20'
-                          : feature.phala === 'bad'
-                            ? 'bg-red-50/50 dark:bg-red-950/20'
-                            : 'bg-muted/30'
-                      } ${index === data.features.length - 1 ? 'border-border' : 'border-b border-border/50'}`}
-                    >
-                      <StatusIcon status={feature.phala} />
-                      <span className="text-center text-sm leading-5 text-muted-foreground">
-                        {feature.phalaText}
-                      </span>
-                    </div>
-                    <div
-                      className={`flex flex-col items-center justify-center gap-2 p-6 transition-all hover:bg-muted/30 ${
-                        feature.competitor === 'good'
-                          ? 'bg-green-50/50 dark:bg-green-950/20'
-                          : feature.competitor === 'bad'
-                            ? 'bg-red-50/50 dark:bg-red-950/20'
-                            : ''
-                      } ${index === data.features.length - 1 ? '' : 'border-b border-border/50'}`}
-                    >
-                      <StatusIcon status={feature.competitor} />
-                      <span className="text-center text-sm leading-5 text-muted-foreground">
-                        {feature.competitorText}
-                      </span>
-                    </div>
-                  </Fragment>
-                ))}
-
-                {/* CTA Row */}
-                <div className="p-6"></div>
-                <div className="flex items-center justify-center gap-2 bg-green-50/50 p-6 dark:bg-green-950/20">
-                  <Button className="w-full font-medium" size="lg" asChild>
-                    <a href={data.cta.href}>{data.cta.text}</a>
-                  </Button>
+                  <LockKeyhole className="mt-1 h-5 w-5 text-[#7b7f77]" />
                 </div>
-                <div className="p-6"></div>
-              </div>
-            </div>
-            </div>
-          </section>
-
-          {/* What does Phala do? */}
-          <section className="mb-20">
-            <h2 className="mb-6 font-display text-3xl font-semibold leading-tight text-foreground">
-              {data.sections.whatIsPhala.title}
-            </h2>
-            <div className="prose prose-lg max-w-none">
-              <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                {data.sections.whatIsPhala.content}
-              </p>
-            </div>
-          </section>
-
-          {/* What does Competitor do? */}
-          <section className="mb-20">
-            <h2 className="mb-6 font-display text-3xl font-semibold leading-tight text-foreground">
-              {data.sections.whatIsCompetitor.title}
-            </h2>
-            <div className="prose prose-lg max-w-none">
-              <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                {data.sections.whatIsCompetitor.content}
-              </p>
-            </div>
-          </section>
-
-          {/* Key Differentiators */}
-          <section className="mb-20">
-            <div className="mb-8 text-center">
-              <Badge variant="outline" className="mb-4 text-xs font-medium uppercase tracking-wider">
-                Key Advantages
-              </Badge>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-foreground">
-                {data.sections.differentiators.title}
-              </h2>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {data.sections.differentiators.content.map((item, index) => (
-                <div
-                  key={item.title}
-                  className="group relative overflow-hidden rounded-xl border bg-background/50 p-8 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 backdrop-blur-sm"
-                >
-                  <div className="absolute -right-4 -top-4 size-24 rounded-full bg-primary/5 blur-2xl transition-all group-hover:bg-primary/10" />
-                  <div className="relative">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <CheckCircle className="size-5" />
-                      </div>
-                      <h3 className="font-display text-xl font-medium leading-tight text-foreground">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <div className="prose prose-lg max-w-none">
-                      <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                        {item.description}
+                <DecisionFlow
+                  tone="neutral"
+                  steps={[
+                    'workload',
+                    'provider TEE',
+                    'cloud API',
+                    'audit trail',
+                  ]}
+                />
+                <div className="mt-4 grid flex-1 content-start gap-2">
+                  {(competitorHighlights.length
+                    ? competitorHighlights
+                    : data.features.slice(0, 3)
+                  ).map((feature) => (
+                    <div
+                      key={feature.feature}
+                      className="border border-[#d8d6cc] bg-[#f7f8f3] p-3"
+                    >
+                      <p className="font-mono text-[11px] uppercase text-[#686b63]">
+                        {feature.feature}
+                      </p>
+                      <p className="mt-1 text-[14px] leading-tight text-[#202320]">
+                        {feature.competitorText}
                       </p>
                     </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
+              </div>
 
-          {/* How to Choose */}
-          <section className="mb-20">
-            <h2 className="mb-8 font-display text-3xl font-semibold leading-tight text-foreground">
+              <div className="relative flex h-full flex-col border border-[#b8ee24] bg-[#c5ff2e] p-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="compare-label text-[#4d5f00]">Phala</p>
+                    <h3 className="mt-2 text-[21px] leading-tight text-[#101310]">
+                      Public proof path
+                    </h3>
+                  </div>
+                  <ShieldCheck className="mt-1 h-5 w-5 text-[#101310]" />
+                </div>
+                <DecisionFlow
+                  tone="phala"
+                  steps={[
+                    'workload',
+                    'dstack proof',
+                    'public verify',
+                    'portable AI',
+                  ]}
+                />
+                <div className="mt-4 grid flex-1 content-start gap-2">
+                  {decisionPoints.map((point) => (
+                    <div
+                      key={point.label}
+                      className="border border-[#101310]/12 bg-[#e4ff94] p-3"
+                    >
+                      <p className="font-mono text-[11px] uppercase text-[#4d5f00]">
+                        {point.label}
+                      </p>
+                      <p className="mt-1 text-[14px] leading-tight text-[#101310]">
+                        {point.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function DecisionFlow({
+  steps,
+  tone,
+}: {
+  steps: string[]
+  tone: 'phala' | 'neutral'
+}) {
+  return (
+    <div className="mt-4 grid gap-2">
+      {steps.map((step, index) => (
+        <div key={step} className="flex items-center gap-2">
+          <div
+            className={cn(
+              'flex h-8 w-8 shrink-0 items-center justify-center border font-mono text-[12px]',
+              tone === 'phala'
+                ? 'border-[#101310]/18 bg-[#101310] text-[#c5ff2e]'
+                : 'border-[#d8d6cc] bg-white text-[#4f534d]',
+            )}
+          >
+            {index + 1}
+          </div>
+          <div
+            className={cn(
+              'flex min-h-8 flex-1 items-center border px-3 font-mono text-[12px]',
+              tone === 'phala'
+                ? 'border-[#101310]/14 bg-[#d9ff72] text-[#101310]'
+                : 'border-[#d8d6cc] bg-[#f7f8f3] text-[#4f534d]',
+            )}
+          >
+            {step}
+          </div>
+          {index < steps.length - 1 ? (
+            <ArrowRight
+              className={cn(
+                'hidden h-4 w-4 sm:block',
+                tone === 'phala' ? 'text-[#101310]' : 'text-[#9a9d94]',
+              )}
+            />
+          ) : null}
+        </div>
+      ))}
+    </div>
+  )
+}
+function ProofMapSection({ data }: { data: ComparisonData }) {
+  return (
+    <CompareSection className="bg-white">
+      <CompareContainer>
+        <div className="grid gap-8 lg:grid-cols-[.44fr_1fr] lg:items-center">
+          <div>
+            <p className="compare-label text-[#686b63]">Trust path</p>
+            <h2 className="compare-section-title mt-4 text-[#202320]">
+              Less reading. Follow the proof.
+            </h2>
+          </div>
+
+          <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc]">
+            <ProofLane
+              title="Phala"
+              tone="phala"
+              steps={[
+                'workload',
+                'dstack proof',
+                'public verify',
+                'portable AI',
+              ]}
+            />
+            <ProofLane
+              title={data.competitor.name}
+              steps={['workload', 'provider TEE', 'cloud API', 'account trust']}
+            />
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function ProofLane({
+  title,
+  steps,
+  tone = 'neutral',
+}: {
+  title: string
+  steps: string[]
+  tone?: 'phala' | 'neutral'
+}) {
+  return (
+    <div
+      className={cn(
+        'bg-[#f7f8f3] p-5 md:p-7',
+        tone === 'phala' && 'bg-[#fbfff2]',
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h3 className="text-[28px] leading-tight text-[#202320]">{title}</h3>
+        <span
+          className={cn(
+            'px-3 py-2 font-mono text-[12px]',
+            tone === 'phala'
+              ? 'bg-[#c5ff2e] text-[#070908]'
+              : 'border border-[#d8d6cc] bg-white text-[#686b63]',
+          )}
+        >
+          {tone === 'phala' ? 'verifiable' : 'provider-native'}
+        </span>
+      </div>
+      <div className="mt-6 grid gap-3 md:grid-cols-4 md:gap-0">
+        {steps.map((step, index) => (
+          <div key={step} className="relative">
+            {index > 0 ? (
+              <div className="absolute left-[-50%] top-6 hidden h-px w-full bg-[#c8c8be] md:block" />
+            ) : null}
+            <div className="relative z-10 flex items-center gap-3 md:flex-col md:items-start">
+              <div
+                className={cn(
+                  'grid size-12 place-items-center border font-mono text-[13px]',
+                  tone === 'phala'
+                    ? 'border-[#9fc900] bg-[#c5ff2e] text-[#070908]'
+                    : 'border-[#d8d6cc] bg-white text-[#686b63]',
+                )}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <p className="font-mono text-[13px] leading-tight text-[#4f534d]">
+                {step}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SignalBoardSection({ data }: { data: ComparisonData }) {
+  const signals = selectSignalFeatures(data.features)
+
+  return (
+    <CompareSection id="comparison" className="py-12 md:py-16">
+      <CompareContainer>
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="compare-label text-[#686b63]">Signal board</p>
+            <h2 className="compare-section-title mt-4 text-[#202320]">
+              Four things to scan.
+            </h2>
+          </div>
+          <Link
+            href="#sources"
+            className="inline-flex items-center gap-2 font-mono text-[13px] text-[#686b63] hover:text-[#101310]"
+          >
+            official sources
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+
+        <div className="mt-9 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:grid-cols-2 xl:grid-cols-4">
+          {signals.map((feature) => (
+            <SignalCard
+              key={feature.feature}
+              feature={feature}
+              competitorName={data.competitor.name}
+            />
+          ))}
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function SignalCard({
+  feature,
+  competitorName,
+}: {
+  feature: ComparisonFeature
+  competitorName: string
+}) {
+  return (
+    <div className="bg-white p-5">
+      <p className="compare-label text-[#686b63]">{feature.feature}</p>
+      <div className="mt-6 space-y-5">
+        <SignalMeter
+          label="Phala"
+          status={feature.phala}
+          value={shortenSignal(feature.phalaText)}
+        />
+        <SignalMeter
+          label={competitorName}
+          status={feature.competitor}
+          value={shortenSignal(feature.competitorText)}
+        />
+      </div>
+    </div>
+  )
+}
+
+function SignalMeter({
+  label,
+  status,
+  value,
+}: {
+  label: string
+  status: ComparisonStatus
+  value: string
+}) {
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <span className="truncate text-[15px] text-[#202320]">{label}</span>
+        <StatusIcon status={status} />
+      </div>
+      <div className="mt-2 h-2 bg-[#ecebe3]">
+        <div
+          className={cn(
+            'h-full',
+            status === 'good' && 'bg-[#c5ff2e]',
+            status === 'partial' && 'bg-[#d6b84a]',
+            status === 'bad' && 'bg-[#9b2f25]',
+          )}
+          style={{ width: `${statusWidth(status)}%` }}
+        />
+      </div>
+      <p className="mt-2 text-[13px] leading-5 text-[#686b63]">{value}</p>
+    </div>
+  )
+}
+
+function PositioningSection({ data }: { data: ComparisonData }) {
+  return (
+    <CompareSection>
+      <CompareContainer>
+        <div className="grid gap-10 lg:grid-cols-[.52fr_1fr] lg:items-start">
+          <div>
+            <p className="compare-label text-[#686b63]">Plain English</p>
+            <h2 className="compare-section-title mt-4 text-[#202320]">
+              Two products with different centers of gravity.
+            </h2>
+          </div>
+          <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc]">
+            <ExplainerPanel
+              icon={<Cpu className="size-5" />}
+              label="Phala"
+              title={data.sections.whatIsPhala.title}
+              copy={data.sections.whatIsPhala.content}
+            />
+            <ExplainerPanel
+              icon={<Network className="size-5" />}
+              label="Alternative"
+              title={data.sections.whatIsCompetitor.title}
+              copy={data.sections.whatIsCompetitor.content}
+            />
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function MatrixSection({ data }: { data: ComparisonData }) {
+  return (
+    <CompareSection id="comparison" className="bg-white">
+      <CompareContainer>
+        <SectionHeading
+          label="Feature matrix"
+          title="Where each platform is strong."
+          copy={`This matrix keeps the comparison concrete: Phala's open proof model and AI deployment path versus ${possessiveName(data.competitor.name)} native cloud posture.`}
+        />
+
+        <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:hidden">
+          {data.features.map((feature) => (
+            <MobileFeatureCard
+              key={feature.feature}
+              feature={feature}
+              competitorName={data.competitor.name}
+            />
+          ))}
+        </div>
+
+        <div className="mt-10 hidden overflow-x-auto border border-[#d8d6cc] md:block">
+          <div style={{ minWidth: 860 }}>
+            <div className="grid grid-cols-[1.08fr_1fr_1fr] bg-[#101310] text-white">
+              <HeaderCell>Capability</HeaderCell>
+              <HeaderCell
+                icon={<ShieldCheck className="size-5 text-[#c5ff2e]" />}
+              >
+                Phala Cloud
+              </HeaderCell>
+              <HeaderCell>{data.competitor.name}</HeaderCell>
+            </div>
+            {data.features.map((feature) => (
+              <FeatureRow key={feature.feature} feature={feature} />
+            ))}
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function MobileFeatureCard({
+  feature,
+  competitorName,
+}: {
+  feature: ComparisonFeature
+  competitorName: string
+}) {
+  return (
+    <div className="bg-white p-5">
+      <h3 className="text-[22px] leading-tight text-[#202320]">
+        {feature.feature}
+      </h3>
+      <div className="mt-5 grid gap-4">
+        <MobileStatusLine
+          label="Phala Cloud"
+          status={feature.phala}
+          value={feature.phalaText}
+        />
+        <MobileStatusLine
+          label={competitorName}
+          status={feature.competitor}
+          value={feature.competitorText}
+        />
+      </div>
+    </div>
+  )
+}
+
+function MobileStatusLine({
+  label,
+  status,
+  value,
+}: {
+  label: string
+  status: ComparisonStatus
+  value: string
+}) {
+  return (
+    <div className="grid grid-cols-[112px_1fr] gap-4 border border-[#d8d6cc] p-4">
+      <div>
+        <p className="compare-label text-[#686b63]">{label}</p>
+      </div>
+      <div className="flex items-start gap-3">
+        <StatusIcon status={status} />
+        <p className="text-[15px] leading-6 text-[#4f534d]">{value}</p>
+      </div>
+    </div>
+  )
+}
+
+function FeatureRow({ feature }: { feature: ComparisonFeature }) {
+  return (
+    <div className="grid grid-cols-[1.08fr_1fr_1fr] border-[#d8d6cc] border-t bg-[#d8d6cc]">
+      <div className="bg-white p-5">
+        <p className="text-[18px] leading-tight text-[#202320]">
+          {feature.feature}
+        </p>
+      </div>
+      <StatusCell status={feature.phala}>{feature.phalaText}</StatusCell>
+      <StatusCell status={feature.competitor}>
+        {feature.competitorText}
+      </StatusCell>
+    </div>
+  )
+}
+
+function HeaderCell({
+  children,
+  icon,
+}: {
+  children: ReactNode
+  icon?: ReactNode
+}) {
+  return (
+    <div className="flex min-h-20 items-end gap-3 border-white/10 border-r p-5 last:border-r-0">
+      {icon}
+      <p className="text-[18px] leading-tight">{children}</p>
+    </div>
+  )
+}
+
+function StatusCell({
+  status,
+  children,
+}: {
+  status: ComparisonStatus
+  children: ReactNode
+}) {
+  return (
+    <div className="flex items-start gap-3 border-[#d8d6cc] border-l bg-white p-5">
+      <StatusIcon status={status} />
+      <p className="text-[15px] leading-6 text-[#4f534d]">{children}</p>
+    </div>
+  )
+}
+
+function StatusIcon({ status }: { status: ComparisonStatus }) {
+  if (status === 'good') {
+    return <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#80a800]" />
+  }
+  if (status === 'partial') {
+    return <AlertCircle className="mt-0.5 size-5 shrink-0 text-[#9d6b00]" />
+  }
+  return <CircleMinus className="mt-0.5 size-5 shrink-0 text-[#9b2f25]" />
+}
+
+function ExplainerPanel({
+  icon,
+  label,
+  title,
+  copy,
+}: {
+  icon: ReactNode
+  label: string
+  title: string
+  copy: string
+}) {
+  return (
+    <div className="bg-white p-6 md:p-8">
+      <div className="flex items-center gap-3 text-[#686b63]">
+        {icon}
+        <p className="compare-label">{label}</p>
+      </div>
+      <h2 className="compare-section-title mt-5 max-w-2xl text-[#202320]">
+        {title}
+      </h2>
+      <p className="mt-6 max-w-2xl text-[17px] leading-7 text-[#5c6059]">
+        {copy}
+      </p>
+    </div>
+  )
+}
+
+function DifferentiatorsSection({ data }: { data: ComparisonData }) {
+  const [lead, ...rest] = data.sections.differentiators.content
+
+  return (
+    <CompareSection className="bg-[#101310] text-white">
+      <CompareContainer>
+        <SectionHeading
+          label="Differentiators"
+          title={data.sections.differentiators.title}
+          copy="The biggest differences are not only feature checkboxes. They are the trust model, audit surface, and how much operational control the buyer keeps."
+          invert
+        />
+        <div className="mt-10 grid gap-px border border-white/14 bg-white/14 lg:grid-cols-[1.15fr_.85fr]">
+          {lead ? (
+            <div className="relative overflow-hidden bg-[#101310] p-7 md:p-10">
+              <div className="absolute inset-x-0 top-0 h-1 bg-[#c5ff2e]" />
+              <p className="compare-label text-[#c5ff2e]">Most important</p>
+              <h3 className="mt-6 max-w-2xl text-balance text-[42px] leading-[1] text-white md:text-[58px]">
+                {lead.title}
+              </h3>
+              <p className="mt-7 max-w-2xl text-[18px] leading-8 text-white/68">
+                {lead.description}
+              </p>
+            </div>
+          ) : null}
+          <div className="grid gap-px bg-white/14">
+            {rest.map((item, index) => (
+              <div key={item.title} className="bg-[#101310] p-6 md:p-8">
+                <p className="compare-label text-white/45">
+                  {String(index + 2).padStart(2, '0')}
+                </p>
+                <h3 className="mt-4 text-[26px] leading-[1.05] text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-[16px] leading-7 text-white/66">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function DecisionSection({ data }: { data: ComparisonData }) {
+  return (
+    <CompareSection>
+      <CompareContainer>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.75fr)]">
+          <div>
+            <p className="compare-label text-[#686b63]">Decision guide</p>
+            <h2 className="compare-section-title mt-4 text-[#202320]">
               {data.sections.howToChoose.title}
             </h2>
-            <ol className="space-y-6 list-decimal list-outside ml-6">
-              {data.sections.howToChoose.content.map((item) => (
-                <li key={item} className="pl-2">
-                  <div className="prose prose-lg max-w-none">
-                    <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                      {item}
-                    </p>
-                  </div>
-                </li>
+            <div className="mt-8 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc]">
+              {data.sections.howToChoose.content.map((item, index) => (
+                <div
+                  key={item}
+                  className="grid gap-4 bg-white p-5 sm:grid-cols-[56px_1fr]"
+                >
+                  <span className="font-mono text-[18px] text-[#80a800]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <p className="text-[17px] leading-7 text-[#4f534d]">{item}</p>
+                </div>
               ))}
-            </ol>
-          </section>
-
-          {/* Pricing Comparison */}
-          <section className="mb-20">
-            <div className="mb-8 text-center">
-              <Badge variant="outline" className="mb-4 text-xs font-medium uppercase tracking-wider">
-                Pricing
-              </Badge>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-foreground">
-                {data.sections.pricing.title}
-              </h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <div className="group relative overflow-hidden rounded-xl border-2 border-primary/20 p-8 bg-gradient-to-br from-primary/5 via-background to-background transition-all hover:border-primary/40 hover:shadow-xl">
-                <div className="absolute right-0 top-0">
-                  <Badge className="rounded-bl-lg rounded-tr-xl">Recommended</Badge>
-                </div>
-                <h3 className="mb-4 mt-8 font-display text-xl font-medium text-foreground flex items-center gap-2">
-                  <CheckCircle className="size-5 text-primary" />
-                  Phala Cloud
-                </h3>
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                    {data.sections.pricing.phalaContent}
-                  </p>
-                </div>
-              </div>
-              <div className="group rounded-xl border p-8 bg-background/50 backdrop-blur-sm transition-all hover:border-border/60 hover:shadow-lg">
-                <h3 className="mb-4 font-display text-xl font-medium text-foreground">
-                  {data.competitor.name}
-                </h3>
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
-                    {data.sections.pricing.competitorContent}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+          </div>
 
-          {/* Why Choose Section */}
-          {data.sections.whyChoose && (
-            <section className="mb-20">
-              <h2 className="mb-8 font-display text-3xl font-semibold leading-tight text-foreground">
-                {data.sections.whyChoose.title}
-              </h2>
-              <div className="grid gap-6 md:grid-cols-2">
-                {data.sections.whyChoose.content.map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-lg border p-8 bg-background"
-                  >
-                    <div className="prose prose-lg max-w-none">
-                      <span className="text-muted-foreground text-base leading-6 lg:text-lg lg:leading-7">
+          <div className="border border-[#d8d6cc] bg-white p-6 md:p-7">
+            <div className="flex items-center gap-3 text-[#686b63]">
+              <LockKeyhole className="size-5" />
+              <p className="compare-label">Pricing posture</p>
+            </div>
+            <h3 className="mt-5 text-[30px] leading-[1.05] text-[#202320]">
+              {data.sections.pricing.title}
+            </h3>
+            <div className="mt-7 space-y-6">
+              <PriceBlock title="Phala Cloud" highlight>
+                {data.sections.pricing.phalaContent}
+              </PriceBlock>
+              <PriceBlock title={data.competitor.name}>
+                {data.sections.pricing.competitorContent}
+              </PriceBlock>
+            </div>
+            {data.sections.whyChoose ? (
+              <div className="mt-8 border-[#d8d6cc] border-t pt-6">
+                <p className="compare-label text-[#686b63]">
+                  {data.sections.whyChoose.title}
+                </p>
+                <div className="mt-4 space-y-3">
+                  {data.sections.whyChoose.content.map((item) => (
+                    <div key={item} className="flex gap-3">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#80a800]" />
+                      <p className="text-[15px] leading-6 text-[#4f534d]">
                         {item}
-                      </span>
+                      </p>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </section>
-          )}
-
+            ) : null}
+          </div>
         </div>
-      </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
 
-      {/* Compare with Others Section - Cross-linking using Feature13 */}
-      {otherComparisons.length > 0 && (
-        <Feature13
-          title="Compare Phala with Other Providers"
-          features={otherComparisons}
-        />
+function PriceBlock({
+  title,
+  children,
+  highlight = false,
+}: {
+  title: string
+  children: ReactNode
+  highlight?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        'border p-4',
+        highlight ? 'border-[#c5ff2e] bg-[#fbfff2]' : 'border-[#d8d6cc]',
       )}
-
-      {/* Final CTA */}
-      <FinalCTA />
+    >
+      <p className="text-[20px] leading-tight text-[#202320]">{title}</p>
+      <p className="mt-3 text-[15px] leading-6 text-[#5c6059]">{children}</p>
     </div>
+  )
+}
+
+function SourcesSection({ data }: { data: ComparisonData }) {
+  const sourceNotes = data.sections.sourceNotes
+
+  if (!sourceNotes?.length) {
+    return null
+  }
+
+  return (
+    <CompareSection id="sources" className="bg-white py-10 md:py-12">
+      <CompareContainer>
+        <div className="grid gap-6 lg:grid-cols-[.5fr_1fr]">
+          <div>
+            <p className="compare-label text-[#686b63]">Source notes</p>
+            <h2 className="mt-3 text-[28px] leading-[1.05] text-[#202320]">
+              Official docs only.
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {sourceNotes.map((source) => (
+              <a
+                key={source.href}
+                href={source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={source.description}
+                className="group inline-flex items-center gap-2 border border-[#d8d6cc] bg-[#f7f8f3] px-3 py-2 font-mono text-[12px] text-[#4f534d] transition hover:border-[#101310]"
+              >
+                {source.title}
+                <ExternalLink className="size-3.5 text-[#686b63] transition group-hover:text-[#80a800]" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function MoreComparisons({
+  comparisons,
+}: {
+  comparisons: typeof allComparisons
+}) {
+  if (!comparisons.length) {
+    return null
+  }
+
+  return (
+    <CompareSection className="py-8 md:py-10">
+      <CompareContainer>
+        <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:grid-cols-2">
+          {comparisons.map((comparison) => (
+            <Link
+              key={comparison.slug}
+              href={comparison.url}
+              className="group grid min-h-[180px] bg-white transition hover:bg-[#f7f8f3] sm:grid-cols-[180px_1fr]"
+            >
+              <div className="relative min-h-[160px] overflow-hidden border-[#d8d6cc] border-b bg-[#f7f8f3] sm:border-r sm:border-b-0">
+                <div className="compare-grid absolute inset-0 opacity-80" />
+                <DotMatrixLogoMorph
+                  competitorKey={comparison.logoKey as CompetitorLogoKey}
+                  compact
+                />
+              </div>
+              <div className="flex min-w-0 flex-col justify-center p-5">
+                <p className="compare-label text-[#686b63]">
+                  {comparison.label}
+                </p>
+                <h3 className="mt-2 flex items-center justify-between gap-4 text-[22px] leading-[1.08] text-[#202320]">
+                  {comparison.heading}
+                  <ArrowRight className="size-5 shrink-0 transition group-hover:translate-x-1" />
+                </h3>
+                <p className="mt-3 line-clamp-2 text-[14px] leading-6 text-[#5c6059]">
+                  {comparison.description}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </CompareContainer>
+    </CompareSection>
+  )
+}
+
+function CompareSection({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode
+  className?: string
+  id?: string
+}) {
+  return (
+    <section
+      id={id}
+      className={cn('border-[#d8d6cc] border-b py-16 md:py-20', className)}
+    >
+      {children}
+    </section>
+  )
+}
+
+function CompareContainer({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        'mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+function SectionHeading({
+  label,
+  title,
+  copy,
+  invert = false,
+}: {
+  label: string
+  title: string
+  copy: string
+  invert?: boolean
+}) {
+  return (
+    <div className="grid gap-6 lg:grid-cols-[0.76fr_1fr] lg:items-end">
+      <div>
+        <p
+          className={cn(
+            'compare-label',
+            invert ? 'text-white/55' : 'text-[#686b63]',
+          )}
+        >
+          {label}
+        </p>
+        <h2
+          className={cn(
+            'compare-section-title mt-4',
+            invert ? 'text-white' : 'text-[#202320]',
+          )}
+        >
+          {title}
+        </h2>
+      </div>
+      <p
+        className={cn(
+          'max-w-2xl text-base leading-7 lg:justify-self-end',
+          invert ? 'text-white/68' : 'text-[#585c56]',
+        )}
+      >
+        {copy}
+      </p>
+    </div>
+  )
+}
+
+function ActionLink({
+  href,
+  children,
+  variant = 'primary',
+  external,
+}: {
+  href: string
+  children: ReactNode
+  variant?: 'primary' | 'outline' | 'ghost'
+  external?: boolean
+}) {
+  return (
+    <Link
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className={cn(
+        'inline-flex h-11 items-center justify-center gap-2 border px-4 text-[15px] leading-none transition',
+        variant === 'primary' &&
+          'border-[#b6f61e] bg-[#c5ff2e] text-[#070908] hover:bg-[#b6f61e]',
+        variant === 'outline' &&
+          'border-[#d8d6cc] bg-white text-[#101310] hover:border-[#070908]',
+        variant === 'ghost' &&
+          'border-transparent bg-transparent text-current hover:border-[#d8d6cc]',
+      )}
+    >
+      {children}
+      <ArrowRight className="size-4" />
+    </Link>
+  )
+}
+
+function possessiveName(name: string) {
+  return name.endsWith('s') ? `${name}'` : `${name}'s`
+}
+
+function selectSignalFeatures(features: ComparisonFeature[]) {
+  const preferred = [
+    ['Open Source'],
+    ['GPU TEE Support'],
+    ['Decentralized Trust', 'Decentralized Governance'],
+    ['Multi-Cloud Support', 'Public Verifiability', 'Public Auditability'],
+  ]
+
+  return preferred
+    .map((names) => features.find((feature) => names.includes(feature.feature)))
+    .filter((feature): feature is ComparisonFeature => Boolean(feature))
+}
+
+function statusWidth(status: ComparisonStatus) {
+  if (status === 'good') return 100
+  if (status === 'partial') return 58
+  return 18
+}
+
+function shortenSignal(value: string) {
+  return value.length > 34 ? `${value.slice(0, 31)}...` : value
+}
+
+function summarizeChoice(value: string) {
+  return value
+    .replace(/^Choose Phala Cloud if you /, 'Use Phala when you ')
+    .replace(/^Choose .* if you're /, "Use it when you're ")
+    .replace(/^Choose .* if you /, 'Use it when you ')
+}
+
+function CompareStyles() {
+  return (
+    <style>{`
+      .compare-v3 {
+        font-family: var(--compare-body);
+        font-weight: 400;
+        line-height: 1.4;
+        overflow-x: hidden;
+      }
+
+      .compare-v3 * {
+        min-width: 0;
+      }
+
+      .compare-v3 h1,
+      .compare-v3 h2,
+      .compare-v3 .font-display {
+        font-family: var(--compare-heading);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .compare-v3 h3,
+      .compare-v3 p,
+      .compare-v3 a,
+      .compare-v3 button,
+      .compare-v3 span {
+        font-family: var(--compare-ui);
+        font-weight: 400;
+        overflow-wrap: break-word;
+      }
+
+      .compare-v3 a,
+      .compare-v3 button {
+        font-weight: 500;
+        border-radius: 4px;
+      }
+
+      .compare-v3 .compare-hero-title,
+      .compare-v3 .compare-section-title {
+        font-family: var(--compare-heading);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .compare-v3 .compare-section-title {
+        font-size: clamp(30px, 2.8vw, 46px);
+        line-height: 1.08;
+      }
+
+      .compare-v3 .compare-label {
+        font-family: var(--compare-mono);
+        font-size: 13px;
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      .compare-v3 .font-mono,
+      .compare-v3 code,
+      .compare-v3 pre {
+        font-family: var(--compare-mono);
+        font-weight: 400;
+      }
+
+      .compare-v3 .compare-grid {
+        background-image:
+          linear-gradient(rgba(16, 19, 16, .08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 19, 16, .08) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-color: #f7f8f3;
+      }
+
+      @media (max-width: 639px) {
+        .compare-v3 .compare-hero-title {
+          font-size: 34px;
+        }
+
+        .compare-v3 .compare-section-title {
+          font-size: 30px;
+          line-height: 1.08;
+        }
+      }
+    `}</style>
   )
 }

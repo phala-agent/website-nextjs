@@ -1,13 +1,7 @@
+import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
+import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
 import { queryDatabase } from '@/lib/notion-client'
 import LearnTagClient from './learn-tag-client'
@@ -95,34 +89,32 @@ export default async function LearnTagPage({ params }: Props) {
   const { initialPages, nextCursor } = await getLearnTagData(tag)
 
   return (
-    <div className="min-h-screen">
-      <section className="py-12 md:py-32 max-w-7xl mx-auto">
-        <div className="container">
-          <div className="mb-8 md:mb-14 lg:mb-16">
-            <div>
-              <Breadcrumb className="mb-4">
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="/learn">Learn</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="capitalize">
-                      {tag}
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <h1 className="mb-4 w-full text-4xl font-bold md:mb-5 md:text-5xl lg:mb-6 capitalize">
-                {tag}
-              </h1>
-              <p className="text-muted-foreground text-lg">
-                {initialPages.length}{' '}
-                {initialPages.length === 1 ? 'article' : 'articles'} about {tag}
-              </p>
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <section className="bg-[#f7f8f3] px-5 pt-10 pb-8 sm:px-8 lg:px-12 lg:pt-12">
+        <div className="mx-auto max-w-[1220px]">
+          <a
+            href="/learn"
+            className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+          >
+            <ArrowLeft className="size-3.5" />
+            Learn
+          </a>
+          <div className="max-w-[760px]">
+            <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+              Learn tag
             </div>
+            <h1 className="exa-blog-index-title max-w-[720px] text-balance capitalize">
+              {tag}
+            </h1>
+            <p className="mt-5 max-w-[640px] text-[18px] leading-7 text-muted-foreground">
+              {initialPages.length} articles filed under this topic.
+            </p>
           </div>
+        </div>
+      </section>
 
+      <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mx-auto max-w-[1220px]">
           <LearnTagClient
             tag={tag}
             initialPages={initialPages}
@@ -130,6 +122,6 @@ export default async function LearnTagPage({ params }: Props) {
           />
         </div>
       </section>
-    </div>
+    </ExaSurface>
   )
 }

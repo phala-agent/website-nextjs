@@ -13,6 +13,8 @@ export type Model = {
   updatedAt: string
   enabled: boolean
   verifiable: boolean
+  teeProviders: string[]
+  thumbnailUrl?: string
 }
 
 type ServiceApiModel = {
@@ -24,6 +26,14 @@ type ServiceApiModel = {
     context_length: number
   }
   providers: string[]
+  thumbnail?: string
+  thumbnail_url?: string
+  icon?: string
+  icon_url?: string
+  logo?: string
+  logo_url?: string
+  avatar?: string
+  avatar_url?: string
   pricing: {
     prompt: string
     completion: string
@@ -36,8 +46,39 @@ type ServiceApiResponse = {
   data: ServiceApiModel[]
 }
 
-// GPU TEE infrastructure providers using NVIDIA Confidential Compute
-const GPU_TEE_PROVIDERS = ['phala', 'nearai', 'tinfoil', 'chutes']
+// GPU TEE infrastructure providers using NVIDIA Confidential Compute.
+// Redpill has used both `near` and `nearai`; normalize both to `near`.
+export const GPU_TEE_PROVIDERS = ['phala', 'near', 'tinfoil', 'chutes'] as const
+
+function normalizeProvider(provider: string) {
+  const normalized = provider.toLowerCase().trim().replace(/[_\s-]/g, '')
+  if (normalized === 'nearai') return 'near'
+  return normalized
+}
+
+function getTeeProviders(providers: string[]) {
+  return providers
+    .map(normalizeProvider)
+    .filter((provider): provider is (typeof GPU_TEE_PROVIDERS)[number] =>
+      GPU_TEE_PROVIDERS.includes(
+        provider as (typeof GPU_TEE_PROVIDERS)[number],
+      ),
+    )
+}
+
+function getModelThumbnail(apiModel: ServiceApiModel) {
+  return (
+    apiModel.thumbnail_url ||
+    apiModel.thumbnail ||
+    apiModel.icon_url ||
+    apiModel.icon ||
+    apiModel.logo_url ||
+    apiModel.logo ||
+    apiModel.avatar_url ||
+    apiModel.avatar ||
+    undefined
+  )
+}
 
 // Local icon overrides - use local SVGs when available for better quality
 const LOCAL_ICONS: Record<string, string> = {
@@ -70,10 +111,15 @@ const PROVIDER_URLS: Record<string, string> = {
   llama: 'https://ai.meta.com/',
   deepseek: 'https://deepseek.com/',
   qwen: 'https://qwenlm.github.io/',
+  'z-ai': 'https://z.ai/',
+  zai: 'https://z.ai/',
+  glm: 'https://z.ai/',
   minimax: 'https://www.minimaxi.com/',
   moonshotai: 'https://www.moonshot.cn/',
   moonshot: 'https://www.moonshot.cn/',
   kimi: 'https://www.moonshot.cn/',
+  xiaomi: 'https://www.mi.com/global/',
+  mimo: 'https://github.com/XiaomiMiMo',
   together: 'https://www.together.xyz/',
   groq: 'https://groq.com/',
   phala: 'https://phala.network/',
@@ -137,14 +183,23 @@ export const iconMap = new Map(icons.map((icon) => [icon.name, icon.icon]))
 export type Icon = (typeof icons)[number]['name']
 
 export const fetchAiModels = async (limit: number = 20, skip: number = 0) => {
-  const res = await fetch('https://service.redpill.ai/api/models', {
-    next: { revalidate: 3600 }, // Cache for 1 hour
-  })
-  const apiData: ServiceApiResponse = await res.json()
+  let apiData: ServiceApiResponse
 
-  // Filter models that have GPU TEE providers (phala, nearai, tinfoil)
-  const gpuTeeModels = apiData.data.filter((model) =>
-    model.providers.some((provider) => GPU_TEE_PROVIDERS.includes(provider)),
+  try {
+    const res = await fetch('https://service.redpill.ai/api/models', {
+      next: { revalidate: 3600 }, // Cache for 1 hour
+    })
+    if (!res.ok) return []
+    apiData = await res.json()
+  } catch {
+    return []
+  }
+
+  const apiModels = Array.isArray(apiData.data) ? apiData.data : []
+
+  // Filter to TEE model providers only: phala, near, tinfoil, chutes.
+  const gpuTeeModels = apiModels.filter(
+    (model) => getTeeProviders(model.providers).length > 0,
   )
 
   // Sort by created timestamp (newest first)
@@ -188,6 +243,8 @@ export const fetchAiModels = async (limit: number = 20, skip: number = 0) => {
       updatedAt: new Date(apiModel.created * 1000).toISOString(),
       enabled: true,
       verifiable: true,
+      teeProviders: getTeeProviders(apiModel.providers),
+      thumbnailUrl: getModelThumbnail(apiModel),
     }
   })
 

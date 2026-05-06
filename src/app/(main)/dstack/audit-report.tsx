@@ -34,7 +34,9 @@ const AuditReport = () => {
             </div>
 
             <div className="flex flex-col gap-2 mt-8">
-              <p className="font-display text-muted-foreground text-sm leading-5">Sponsored by</p>
+              <p className="font-display text-muted-foreground text-sm leading-5">
+                Sponsored by
+              </p>
               <div className="flex items-center gap-10 mt-2">
                 <a href="https://phala.com" target="_blank" rel="noopener">
                   <img className="h-6" src="/home/logo.svg" alt="Phala" />
@@ -64,7 +66,7 @@ const AuditReport = () => {
             href="/dstack/dstack-audit.pdf"
             target="_blank"
             rel="noopener"
-            className="relative rounded-md border shadow-lg overflow-hidden"
+            className="relative rounded-[4px] border shadow-none overflow-hidden"
           >
             <Image
               src="/dstack/audit-cover.png"

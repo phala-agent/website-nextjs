@@ -93,7 +93,7 @@ const TrustCenter = () => {
             height={1080}
             src="/dstack/trust-center.png"
             alt="Trust Center Interface"
-            className="w-full h-auto rounded-sm object-contain shadow-lg border"
+            className="w-full h-auto rounded-[2px] object-contain shadow-none border"
           />
         </div>
       </div>

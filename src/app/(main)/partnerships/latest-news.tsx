@@ -1,19 +1,27 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-
-import { Button } from '@/components/ui/button'
 
 export default function LatestNews() {
   return (
-    <section className="mx-auto max-w-6xl px-8 py-16">
-      <header>
-        <h2 className="text-2xl lg:text-4xl font-semibold text-black-800 mb-4 lg:mb-10 text-center">
-          Latest News
-        </h2>
-      </header>
-      <div className="mt-16 flex flex-col lg:flex-row gap-4 justify-center">
-        <Button asChild>
-          <Link href="/tags/Partnerships">View Partnership News</Link>
-        </Button>
+    <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+      <div className="mx-auto grid w-full max-w-[1180px] gap-px border border-border bg-border md:grid-cols-[1fr_auto] md:items-stretch">
+        <div className="bg-[#101310] p-5 text-white sm:p-6">
+          <p className="font-mono text-[12px] text-white/45">
+            Partnership news
+          </p>
+          <h2 className="mt-4 max-w-[620px] text-[34px] leading-[1.04] sm:text-[44px]">
+            Follow new ecosystem launches and integration notes.
+          </h2>
+        </div>
+        <div className="flex items-center bg-[#101310] p-5 sm:p-6">
+          <Link
+            href="/tags/Partnerships"
+            className="inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
+          >
+            View news
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </div>
     </section>
   )

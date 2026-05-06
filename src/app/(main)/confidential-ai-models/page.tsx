@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 
 import FinalCTA from '@/components/final-cta'
-import SolutionsCTA from '@/components/solutions-cta'
 import { fetchAiModels } from '@/lib/ai-models'
 import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { INFERENCE_CALL_PROMPT } from '@/lib/skills'
 import Benefits from './benefits'
 import Faq from './faq'
 import ForEnterprises from './for-enterprises'
 import Hero from './hero'
 import Integrate from './integrate'
 import ModelsList from './models-list'
-import ModelsMarquee from './models-marquee'
 
 export const revalidate = 7200
 
@@ -18,7 +18,7 @@ export const revalidate = 7200
 export const metadata: Metadata = {
   title: makeTitle('Confidential AI Models - Private LLM Inference'),
   description: makeDescription(
-    'Access frontier AI models with proven privacy. Hardware-secured LLM inference with TEE protection. Deploy confidential AI models on-prem or cloud with compliance guarantees.',
+    'Run private LLM inference with OpenAI-compatible APIs, hardware-backed privacy, runtime attestation, and a faster path than operating on-prem model infrastructure.',
   ),
   keywords: [
     'confidential AI inferernce',
@@ -27,6 +27,85 @@ export const metadata: Metadata = {
     'on prem AI',
     'compliance AI',
   ],
+}
+
+const aiModelPageStyle = {
+  '--ai-model-heading': 'var(--v3-heading)',
+  '--ai-model-body': 'var(--v3-body)',
+  '--ai-model-mono': 'var(--v3-mono)',
+} as CSSProperties
+
+const PRIVATE_LLM_CURL =
+  'curl https://api.redpill.ai/v1/chat/completions -H "Authorization: Bearer $REDPILL_API_KEY" -H "Content-Type: application/json" -d \'{"model":"phala/deepseek-chat-v3-0324","messages":[{"role":"user","content":"Say hello from a private LLM."}]}\''
+
+function AiModelFontStyles() {
+  return (
+    <style>{`
+      .ai-models-v3 {
+        background: #f7f8f3;
+        color: #111412;
+        font-family: var(--ai-model-body);
+        font-weight: 400;
+      }
+
+      .ai-models-v3 .font-display,
+      .ai-models-v3 h1,
+      .ai-models-v3 h2,
+      .ai-models-v3 h3 {
+        font-family: var(--ai-model-heading);
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+
+      .ai-models-v3 h3,
+      .ai-models-v3 p,
+      .ai-models-v3 a,
+      .ai-models-v3 button {
+        font-family: var(--ai-model-body);
+        font-weight: 400;
+      }
+
+      .ai-models-v3 .font-mono,
+      .ai-models-v3 code,
+      .ai-models-v3 pre {
+        font-family: var(--ai-model-mono);
+      }
+
+      .ai-models-v3 h2 {
+        font-size: clamp(30px, 2.8vw, 46px);
+        line-height: 1.08;
+      }
+
+      .ai-models-v3 .ai-flat-panel {
+        border: 1px solid rgba(17, 20, 18, 0.12);
+        border-radius: 0;
+        background: #fbfcf8;
+        box-shadow: none;
+      }
+
+      .ai-models-v3 .ai-black-panel {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 0;
+        background: #070908;
+        color: #f7f8f3;
+      }
+
+      @keyframes aiFlow {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(220%); }
+      }
+
+      @keyframes aiPulseLine {
+        0%, 100% { stroke-dashoffset: 0; opacity: .38; }
+        50% { stroke-dashoffset: -18; opacity: .78; }
+      }
+
+      @keyframes aiNodeFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+    `}</style>
+  )
 }
 
 export default async function ConfidentialAiModelsPage() {
@@ -41,23 +120,27 @@ export default async function ConfidentialAiModelsPage() {
 
   return (
     <>
+      <AiModelFontStyles />
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
-      <div className="w-full bg-card">
+      <div className="ai-models-v3 w-full" style={aiModelPageStyle}>
         <div className="mx-auto max-w-(--breakpoint-2xl)">
           <Hero />
-          <ModelsMarquee models={models} />
           <Benefits />
-          <Integrate />
           <ModelsList models={models.slice(0, 12)} />
-          <SolutionsCTA />
+          <Integrate />
           <ForEnterprises />
           <Faq />
-          <FinalCTA />
+          <FinalCTA
+            commandTitle="private-llm.ts"
+            commands={PRIVATE_LLM_CURL}
+            commandResult="One OpenAI-compatible call. Set REDPILL_API_KEY, copy, and run."
+            agentPrompt={INFERENCE_CALL_PROMPT}
+          />
         </div>
       </div>
     </>

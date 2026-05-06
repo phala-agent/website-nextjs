@@ -44,10 +44,7 @@ export default function ProvenAtScaleSection() {
         {/* Metrics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3">
           {metrics.map((metric) => (
-            <div
-              key={metric.value}
-              className="text-center px-4 lg:px-8 py-8"
-            >
+            <div key={metric.value} className="text-center px-4 lg:px-8 py-8">
               <p className="text-sm leading-5 lg:text-base lg:leading-6 font-medium text-muted-foreground mb-4">
                 {metric.description}
               </p>
@@ -62,7 +59,7 @@ export default function ProvenAtScaleSection() {
         </div>
 
         {/* Enterprise Section - bordered card */}
-        <div className="mt-8 rounded-xl border border-border p-8 sm:p-10">
+        <div className="mt-8 rounded-[2px] border border-border p-8 sm:p-10">
           <h3 className="font-display text-xl leading-7 sm:text-2xl sm:leading-none font-semibold mb-8">
             Enterprise Trust & Compliance
           </h3>

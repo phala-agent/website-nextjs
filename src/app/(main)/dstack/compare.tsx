@@ -129,7 +129,7 @@ const Compare3 = () => {
             {columns.map((col, idx) => (
               <div
                 key={col.title}
-                className={`${idx === 0 ? 'rounded-t-2xl bg-muted ' : ''}flex flex-col items-center gap-2 border-b border-border p-4`}
+                className={`${idx === 0 ? 'rounded-t-[2px] bg-muted ' : ''}flex flex-col items-center gap-2 border-b border-border p-4`}
               >
                 {idx === 0 ? (
                   <Image
@@ -141,7 +141,9 @@ const Compare3 = () => {
                     priority
                   />
                 ) : (
-                  <p className="font-display text-center font-semibold leading-4">{col.title}</p>
+                  <p className="font-display text-center font-semibold leading-4">
+                    {col.title}
+                  </p>
                 )}
                 <p className="font-display mt-1 text-center text-xs leading-4 text-muted-foreground">
                   {col.subtitle}
@@ -161,7 +163,9 @@ const Compare3 = () => {
                 <Fragment key={`${row.key}-${row.label}`}>
                   <div className={`flex items-center gap-2 p-4 ${rowBorder}`}>
                     <row.icon className="size-4 shrink-0" />
-                    <span className="font-display font-semibold leading-4">{row.label}</span>
+                    <span className="font-display font-semibold leading-4">
+                      {row.label}
+                    </span>
                   </div>
                   {row.cells.map((cell, idx) => (
                     <div
@@ -180,7 +184,7 @@ const Compare3 = () => {
 
             {/* CTA Row */}
             <div className="border-border p-4" />
-            <div className="flex items-center justify-center gap-2 rounded-b-2xl border-border bg-muted p-4">
+            <div className="flex items-center justify-center gap-2 rounded-b-[2px] border-border bg-muted p-4">
               <Button className="w-full" asChild>
                 <a
                   href="https://docs.phala.com/dstack/design-documents"

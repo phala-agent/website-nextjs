@@ -1,10 +1,3 @@
-import { Montserrat } from 'next/font/google'
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-sans',
-})
-
-const fontVariables = montserrat.variable
+const fontVariables = ''
 
 export default fontVariables

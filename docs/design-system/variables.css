@@ -1,0 +1,149 @@
+/*
+ * Phala v3 — Design tokens as plain CSS custom properties.
+ *
+ * Source of truth in the live site:
+ *   - src/app/theme/colors.css       (full :root + .dark)
+ *   - src/app/theme/typography.css   (font CSS vars)
+ *   - src/app/globals.css            (.lucide global rule + @font-face)
+ *
+ * This file is a flat export for reference / external tools.
+ */
+
+:root {
+  /* ─── Base scale (greige, OKLCH) ─────────────────────────────────── */
+  --base-50: oklch(0.983 0.0034 145.55);
+  --base-100: oklch(0.9691 0.0037 146.57);
+  --base-200: oklch(0.9258 0.0048 147.01);
+  --base-300: oklch(0.869 0.0054 148);
+  --base-400: oklch(0.7067 0.0061 149.29);
+  --base-500: oklch(0.5535 0.0066 150.55);
+  --base-600: oklch(0.4449 0.0065 151.33);
+  --base-700: oklch(0.3731 0.0059 150.75);
+  --base-800: oklch(0.2731 0.0051 150.35);
+  --base-900: oklch(0.2123 0.0048 151.01);
+  --base-950: oklch(0.1386 0.0044 150.49);
+  --base-1000: oklch(0.0909 0.0041 150.95);
+
+  /* ─── Primary scale (phala lime) ─────────────────────────────────── */
+  --primary-50: oklch(0.9861 0.0309 118.52);
+  --primary-100: oklch(0.9676 0.0683 119.72);
+  --primary-200: oklch(0.9387 0.1289 121.44);
+  --primary-300: oklch(0.8962 0.1971 123.29);
+  --primary-400: oklch(0.8421 0.2371 125.02);
+  --primary-500: oklch(0.7708 0.2308 126.52);
+  --primary-600: oklch(0.6514 0.1967 127.14);
+  --primary-700: oklch(0.5343 0.1568 126.91);
+  --primary-800: oklch(0.4554 0.1246 126.16);
+  --primary-900: oklch(0.4067 0.1017 125.95);
+  --primary-950: oklch(0.2752 0.0724 126.79);
+  --primary-1000: oklch(0.1899 0.0531 127.24);
+
+  /* ─── Brand accent palettes ──────────────────────────────────────── */
+  /* Phala Blue (periwinkle) */
+  --phala-blue-50: #f0f2ff;
+  --phala-blue-100: #d5dbf8;
+  --phala-blue-200: #bfc8f0;
+  --phala-blue-300: #aabbff;
+  --phala-blue-400: #8b9fe0;
+  --phala-blue-500: #6b80cc;
+  --phala-blue-900: #2d3250;
+
+  /* Phala Purple */
+  --phala-purple-50: #f5f0f8;
+  --phala-purple-100: #e7e1eb;
+  --phala-purple-200: #d4c0e8;
+  --phala-purple-300: #b88fd0;
+  --phala-purple-400: #9b6bbf;
+  --phala-purple-500: #7e3daf;
+  --phala-purple-900: #3d2055;
+
+  /* Phala Orange */
+  --phala-orange-50: #fff5ec;
+  --phala-orange-100: #f8e7d5;
+  --phala-orange-200: #f0cca0;
+  --phala-orange-300: #f5902c;
+  --phala-orange-400: #d87a20;
+  --phala-orange-500: #a07830;
+  --phala-orange-900: #4a3520;
+
+  /* ─── Semantic tokens (light) ────────────────────────────────────── */
+  --background: var(--base-50);
+  --foreground: var(--base-800);
+  --card: #ffffff;
+  --card-foreground: var(--base-800);
+  --popover: #ffffff;
+  --popover-foreground: var(--base-800);
+  --primary: var(--primary-300);
+  --primary-foreground: #000000;
+  --secondary: var(--base-200);
+  --secondary-foreground: var(--base-950);
+  --muted: var(--base-100);
+  --muted-foreground: var(--base-600);
+  --accent: var(--base-100);
+  --accent-foreground: var(--base-800);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--base-200);
+  --input: var(--base-300);
+  --ring: var(--primary-300);
+  --cream: var(--primary-50);
+
+  /* ─── Typography — families ──────────────────────────────────────── */
+  --v3-heading: "ABCArizonaFlare", Georgia, serif;
+  --v3-body: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --v3-ui: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --v3-mono: "SuisseIntlMono", "SFMono-Regular", Consolas, monospace;
+  --display-weight: 600;
+
+  /* ─── Surfaces (used inline across v3 sections) ──────────────────── */
+  --surface-page: var(--background);
+  --surface-card: var(--card);
+  --surface-marketing: #f7f8f3;
+  --surface-marketing-cool: #f0f1ec;
+  --surface-marketing-light: #fbfcf8;
+  --surface-trust-path: #070908;
+  --surface-trust-card: #101310;
+
+  /* ─── Borders & radii ────────────────────────────────────────────── */
+  --radius: 4px;
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+  /* Default: every other element is sharp (radius 0). */
+
+  /* ─── Section rhythm (used across v3 pages) ──────────────────────── */
+  --container-max: 1280px;
+  --container-max-wide: 1440px;
+  --section-py-default: clamp(48px, 6vw, 64px);
+  --section-py-large: clamp(64px, 8vw, 96px);
+  --hero-py: clamp(40px, 5vw, 80px);
+}
+
+.dark {
+  --background: var(--base-950);
+  --foreground: var(--base-200);
+  --card: var(--base-900);
+  --card-foreground: var(--base-200);
+  --popover: var(--base-900);
+  --popover-foreground: var(--base-200);
+  --primary: var(--primary-300);
+  --primary-foreground: #000000;
+  --secondary: var(--base-700);
+  --secondary-foreground: var(--base-50);
+  --muted: var(--base-800);
+  --muted-foreground: var(--base-300);
+  --accent: var(--base-800);
+  --accent-foreground: var(--base-200);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--base-800);
+  --input: var(--base-700);
+  --ring: var(--primary-300);
+  --cream: var(--primary-1000);
+}
+
+/* ─── Global icon rule (Phala v3 schematic look) ───────────────────── */
+.lucide {
+  stroke-width: 1.25;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}

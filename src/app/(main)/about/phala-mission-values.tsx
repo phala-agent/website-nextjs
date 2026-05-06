@@ -2,8 +2,7 @@
 
 import Image from 'next/image'
 
-import { ScrollableTabsList } from '@/components/shadcnblocks/scrollable-tabslist'
-import { ScrollBar } from '@/components/ui/scroll-area'
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const PhalaMissionValues = () => {
@@ -12,7 +11,7 @@ const PhalaMissionValues = () => {
       <div className="container px-4 md:px-6">
         <Tabs
           defaultValue="mission"
-          className="rounded-2xl md:rounded-4xl border-border grid grid-cols-1 gap-6 md:gap-8 border p-3 md:p-4 lg:grid-cols-2 lg:p-8 xl:gap-20"
+          className="rounded-[2px] md:rounded-[2px] border-border grid grid-cols-1 gap-6 md:gap-8 border p-3 md:p-4 lg:grid-cols-2 lg:p-8 xl:gap-20"
         >
           <div className="flex flex-col-reverse justify-between gap-6 md:gap-8 lg:flex-col">
             <div>
@@ -77,29 +76,29 @@ const PhalaMissionValues = () => {
                 </div>
               </TabsContent>
             </div>
-            <ScrollableTabsList>
-              <TabsList className="mx-auto h-10 md:h-12 rounded-full p-1.5 md:p-2 lg:mx-0">
+            <ScrollArea className="w-full whitespace-nowrap">
+              <TabsList className="mx-auto h-10 rounded-[2px] border border-border bg-background p-1 md:h-12 md:p-1.5 lg:mx-0">
                 <TabsTrigger
                   value="mission"
-                  className="h-full rounded-full px-3 md:px-4 py-1.5 md:py-2 text-sm md:text-base"
+                  className="h-full rounded-[2px] px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base"
                 >
                   Mission
                 </TabsTrigger>
                 <TabsTrigger
                   value="privacy"
-                  className="h-full rounded-full px-3 md:px-4 py-1.5 md:py-2 text-sm md:text-base"
+                  className="h-full rounded-[2px] px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base"
                 >
                   Privacy
                 </TabsTrigger>
                 <TabsTrigger
                   value="innovation"
-                  className="h-full rounded-full px-3 md:px-4 py-1.5 md:py-2 text-sm md:text-base"
+                  className="h-full rounded-[2px] px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base"
                 >
                   Innovation
                 </TabsTrigger>
               </TabsList>
               <ScrollBar orientation="horizontal" className="h-2" />
-            </ScrollableTabsList>
+            </ScrollArea>
           </div>
           <div>
             <TabsContent
@@ -108,9 +107,9 @@ const PhalaMissionValues = () => {
             >
               <div className="relative">
                 {/* Polaroid stack for Mission - Mobile optimized */}
-                <div className="relative h-[300px] md:h-[440px] w-full rounded-2xl md:rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 lg:h-[540px] flex items-center justify-center overflow-hidden md:overflow-visible">
+                <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden rounded-[2px] border border-border bg-[#f7f8f3] md:h-[440px] md:overflow-visible lg:h-[540px]">
                   {/* Background Polaroid - smaller and less offset on mobile */}
-                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-xl transform rotate-3 md:rotate-6 -translate-x-8 sm:-translate-x-12 md:-translate-x-32 translate-y-3 sm:translate-y-4 md:translate-y-12 z-0">
+                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform rotate-3 md:rotate-6 -translate-x-8 sm:-translate-x-12 md:-translate-x-32 translate-y-3 sm:translate-y-4 md:translate-y-12 z-0">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/IMG_1691.jpg"
@@ -127,7 +126,7 @@ const PhalaMissionValues = () => {
                   </div>
 
                   {/* Foreground Polaroid - smaller and less offset on mobile */}
-                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-2xl transform -rotate-2 md:-rotate-3 translate-x-8 sm:translate-x-12 md:translate-x-32 -translate-y-3 sm:-translate-y-4 md:-translate-y-12 z-20">
+                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform -rotate-2 md:-rotate-3 translate-x-8 sm:translate-x-12 md:translate-x-32 -translate-y-3 sm:-translate-y-4 md:-translate-y-12 z-20">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/20220414_110438.jpg"
@@ -144,7 +143,7 @@ const PhalaMissionValues = () => {
                   </div>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-3 md:p-6 bg-gradient-to-t from-black/60 to-transparent rounded-b-2xl md:rounded-b-3xl">
+                <div className="absolute right-0 bottom-0 left-0 rounded-b-[2px] bg-[#070908]/78 p-3 md:p-6">
                   <div className="flex justify-between items-end text-white">
                     <div className="flex flex-col gap-0.5 md:gap-1.5">
                       <p className="font-display text-2xl md:text-4xl font-medium leading-none lg:text-5xl">
@@ -172,9 +171,9 @@ const PhalaMissionValues = () => {
             >
               <div className="relative">
                 {/* Polaroid stack for Privacy - Mobile optimized */}
-                <div className="relative h-[300px] md:h-[440px] w-full rounded-2xl md:rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 lg:h-[540px] flex items-center justify-center overflow-hidden md:overflow-visible">
+                <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden rounded-[2px] border border-border bg-[#f7f8f3] md:h-[440px] md:overflow-visible lg:h-[540px]">
                   {/* Background Polaroid */}
-                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-xl transform rotate-3 md:rotate-5 -translate-x-7 sm:-translate-x-10 md:-translate-x-28 translate-y-2 sm:translate-y-3 md:translate-y-8 z-0">
+                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform rotate-3 md:rotate-5 -translate-x-7 sm:-translate-x-10 md:-translate-x-28 translate-y-2 sm:translate-y-3 md:translate-y-8 z-0">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/IMG_7446.jpg"
@@ -191,7 +190,7 @@ const PhalaMissionValues = () => {
                   </div>
 
                   {/* Foreground Polaroid */}
-                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-2xl transform -rotate-2 md:-rotate-4 translate-x-7 sm:translate-x-10 md:translate-x-28 -translate-y-2 sm:-translate-y-3 md:-translate-y-8 z-20">
+                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform -rotate-2 md:-rotate-4 translate-x-7 sm:translate-x-10 md:translate-x-28 -translate-y-2 sm:-translate-y-3 md:-translate-y-8 z-20">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/IMG_7490.jpg"
@@ -208,7 +207,7 @@ const PhalaMissionValues = () => {
                   </div>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-3 md:p-6 bg-gradient-to-t from-black/60 to-transparent rounded-b-2xl md:rounded-b-3xl">
+                <div className="absolute right-0 bottom-0 left-0 rounded-b-[2px] bg-[#070908]/78 p-3 md:p-6">
                   <div className="flex justify-between items-end text-white">
                     <div className="flex flex-col gap-0.5 md:gap-1.5">
                       <p className="text-2xl md:text-4xl font-medium lg:text-5xl">
@@ -236,9 +235,9 @@ const PhalaMissionValues = () => {
             >
               <div className="relative">
                 {/* Polaroid stack for Innovation - Mobile optimized */}
-                <div className="relative h-[300px] md:h-[440px] w-full rounded-2xl md:rounded-3xl bg-gradient-to-br from-primary/10 to-primary/5 lg:h-[540px] flex items-center justify-center overflow-hidden md:overflow-visible">
+                <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden rounded-[2px] border border-border bg-[#f7f8f3] md:h-[440px] md:overflow-visible lg:h-[540px]">
                   {/* Background Polaroid */}
-                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-xl transform rotate-2 md:rotate-3 -translate-x-8 sm:-translate-x-10 md:-translate-x-30 translate-y-3 sm:translate-y-4 md:translate-y-10 z-0">
+                  <div className="absolute w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform rotate-2 md:rotate-3 -translate-x-8 sm:-translate-x-10 md:-translate-x-30 translate-y-3 sm:translate-y-4 md:translate-y-10 z-0">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/IMG_9884.jpg"
@@ -255,7 +254,7 @@ const PhalaMissionValues = () => {
                   </div>
 
                   {/* Foreground Polaroid */}
-                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-lg shadow-2xl transform -rotate-1 md:-rotate-2 translate-x-8 sm:translate-x-10 md:translate-x-30 -translate-y-3 sm:-translate-y-4 md:-translate-y-10 z-20">
+                  <div className="relative w-40 h-48 sm:w-48 sm:h-56 md:w-72 md:h-84 bg-white rounded-[2px] shadow-none transform -rotate-1 md:-rotate-2 translate-x-8 sm:translate-x-10 md:translate-x-30 -translate-y-3 sm:-translate-y-4 md:-translate-y-10 z-20">
                     <div className="p-2 md:p-3 h-full">
                       <Image
                         src="/team/mission-photos/IMG_4083.jpg"
@@ -272,7 +271,7 @@ const PhalaMissionValues = () => {
                   </div>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-3 md:p-6 bg-gradient-to-t from-black/60 to-transparent rounded-b-2xl md:rounded-b-3xl">
+                <div className="absolute right-0 bottom-0 left-0 rounded-b-[2px] bg-[#070908]/78 p-3 md:p-6">
                   <div className="flex justify-between items-end text-white">
                     <div className="flex flex-col gap-0.5 md:gap-1.5">
                       <p className="text-2xl md:text-4xl font-medium lg:text-5xl">

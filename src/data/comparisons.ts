@@ -25,6 +25,10 @@ export type ComparisonData = {
     bannerImage?: string
   }
   quickTakeaways: string[]
+  proofPoints?: {
+    label: string
+    value: string
+  }[]
   features: ComparisonFeature[]
   sections: {
     whatIsPhala: {
@@ -55,6 +59,11 @@ export type ComparisonData = {
       title: string
       content: string[]
     }
+    sourceNotes?: {
+      title: string
+      href: string
+      description: string
+    }[]
   }
   cta: {
     text: string
@@ -101,11 +110,25 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
     quickTakeaways: [
       'Fully open-source with auditable code',
       'Customer-controlled key management',
-      'GPU-TEE support for confidential AI',
+      'TEE-ready GPU infrastructure for confidential AI',
       'Real-time on-chain attestation',
       'Zero vendor lock-in',
       'Trust Center with 100% visible Chain of Trust',
       'Fully audited by 3rd party security firms',
+    ],
+    proofPoints: [
+      {
+        label: 'Trust primitive',
+        value: 'dstack + on-chain attestation',
+      },
+      {
+        label: 'AI shape',
+        value: 'CVMs with H100/H200/B300 capacity',
+      },
+      {
+        label: 'Portability',
+        value: 'Containerized workloads beyond one cloud',
+      },
     ],
     features: [
       {
@@ -153,9 +176,9 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       {
         feature: 'GPU TEE Support',
         phala: 'good',
-        phalaText: 'NVIDIA H100/H200',
-        competitor: 'bad',
-        competitorText: 'Not available',
+        phalaText: 'TEE-ready NVIDIA GPU cloud',
+        competitor: 'partial',
+        competitorText: 'Accelerated parent instances, enclave model remains CPU/memory isolated',
       },
       {
         feature: 'Multi-Cloud Support',
@@ -196,7 +219,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
           {
             title: 'Beyond CPU-Only Computing',
             description:
-              'AWS Nitro Enclaves are limited to CPU workloads. Phala extends confidential computing to GPU TEE with H100/H200 support, enabling private AI inference and training at enterprise scale.',
+              'AWS documents Nitro Enclaves as isolated environments with vCPU and memory partitioning from a parent EC2 instance. Phala makes confidential AI the product surface, pairing CVMs with TEE-ready GPU capacity and dstack proofs.',
           },
           {
             title: 'Open-Source Transparency',
@@ -218,7 +241,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       howToChoose: {
         title: 'When to Choose Each Solution',
         content: [
-          "Choose AWS Nitro Enclaves if you're already deep in the AWS ecosystem, need immediate enterprise support, and your confidential workloads are CPU-only with no AI/GPU requirements.",
+          "Choose AWS Nitro Enclaves if you're already deep in the AWS ecosystem, need immediate enterprise support, and can fit the protected component into Nitro Enclaves' constrained vCPU, memory, and vsock model.",
           'Choose Phala Cloud if you need GPU TEE support for AI workloads, want infrastructure sovereignty without vendor lock-in, or require full transparency through open-source auditability.',
           'AWS Nitro requires significant AWS expertise and ties you to their proprietary platform, while Phala offers standard container deployment across any infrastructure.',
           'Consider long-term flexibility: AWS creates dependency on their ecosystem, while Phala enables true multi-cloud portability and infrastructure control.',
@@ -229,17 +252,31 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
         phalaContent:
           'Pay-what-you-use pricing starting from $0.10/hour for CPU TEE and $0.50/hour for GPU TEE. No upfront costs, enterprise contracts, or vendor lock-in fees. Transparent community-driven pricing.',
         competitorContent:
-          'Enterprise pricing with AWS Premium Support fees, EC2 instance costs, plus Nitro Enclave compute charges. Requires AWS expertise and often involves long-term enterprise agreements.',
+          'AWS documents no additional charge for Nitro Enclaves itself. You still pay for the parent EC2 instance and any AWS services you attach, such as KMS, networking, logging, and support.',
       },
       whyChoose: {
         title: 'Choose Phala over AWS Nitro Enclaves',
         content: [
           'Complete open-source transparency - audit all code and infrastructure components',
-          'GPU TEE support for next-generation AI workloads with H100/H200 compatibility',
+          'TEE-ready GPU infrastructure for confidential AI workloads with H100/H200/B300 capacity',
           'Multi-cloud deployment flexibility - avoid vendor lock-in with AWS',
           'Decentralized key management secured by Ethereum blockchain governance',
         ],
       },
+      sourceNotes: [
+        {
+          title: 'AWS Nitro Enclaves documentation',
+          href: 'https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html',
+          description:
+            'AWS describes Nitro Enclaves as hardened isolated environments with local socket connectivity, no persistent storage, no interactive access, and no external networking.',
+        },
+        {
+          title: 'AWS KMS attestation support',
+          href: 'https://docs.aws.amazon.com/kms/latest/developerguide/services-nitro-enclaves.html',
+          description:
+            'AWS KMS supports cryptographic attestation for Nitro Enclaves and NitroTPM when enclave attestation documents are attached to selected KMS operations.',
+        },
+      ],
     },
     cta: {
       text: 'Try Phala Cloud',
@@ -272,11 +309,25 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
     quickTakeaways: [
       'Fully open-source with auditable code',
       'Customer-controlled key management',
-      'GPU-TEE support for confidential AI',
+      'Confidential AI infrastructure with GPU capacity and public proof surfaces',
       'Real-time on-chain attestation',
       'Zero vendor lock-in',
       'Trust Center with 100% visible Chain of Trust',
       'Fully audited by 3rd party security firms',
+    ],
+    proofPoints: [
+      {
+        label: 'Trust primitive',
+        value: 'dstack + public verification',
+      },
+      {
+        label: 'AI shape',
+        value: 'GPU TEE operations and managed templates',
+      },
+      {
+        label: 'Portability',
+        value: 'Deploy across clouds or dedicated clusters',
+      },
     ],
     features: [
       {
@@ -324,9 +375,9 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       {
         feature: 'GPU TEE Support',
         phala: 'good',
-        phalaText: 'H100/H200 ready',
-        competitor: 'partial',
-        competitorText: 'A3 VMs without TEE',
+        phalaText: 'GPU TEE operations across Phala capacity',
+        competitor: 'good',
+        competitorText: 'A3 H100 Confidential VM support',
       },
       {
         feature: 'Public Verifiability',
@@ -367,7 +418,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
           {
             title: 'GPU TEE for Confidential AI',
             description:
-              'GCP Confidential VMs only protect CPU workloads. Their A3 GPU instances lack TEE protection, exposing AI models and data. Phala provides true GPU TEE with H100/H200, keeping your AI workloads confidential end-to-end.',
+              'Google Cloud now documents Confidential VMs with NVIDIA Confidential Computing GPUs for H100 workloads. Phala differentiates on the operating model: open dstack components, public proof surfaces, and GPU capacity packaged around confidential AI workflows.',
           },
           {
             title: 'Break Free from Google Lock-in',
@@ -389,8 +440,8 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       howToChoose: {
         title: 'When to Choose Each Solution',
         content: [
-          "Choose GCP Confidential VMs if you're already committed to Google Cloud, need easy lift-and-shift VM migration, and your workloads are CPU-only without AI/GPU requirements.",
-          'Choose Phala Cloud if you need confidential AI with GPU TEE support, want multi-cloud flexibility, or require infrastructure sovereignty with open-source transparency.',
+          "Choose GCP Confidential VMs if you're already committed to Google Cloud, need lift-and-shift VM migration, want native Google Cloud operations, or need the documented A3 H100 Confidential VM path.",
+          'Choose Phala Cloud if you want confidential AI packaged around open dstack primitives, public verification, managed GPU capacity, and infrastructure sovereignty beyond a single hyperscaler.',
           'GCP offers convenient integration with Google services but creates vendor lock-in, while Phala requires containerization but provides true portability.',
           'Consider control vs convenience: GCP manages everything but limits your options, while Phala gives you full control over your confidential computing infrastructure.',
         ],
@@ -406,11 +457,25 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
         title: 'Choose Phala over GCP Confidential VMs',
         content: [
           'Break free from Google vendor lock-in with multi-cloud deployment flexibility',
-          'GPU TEE support for confidential AI workloads with H100/H200 compatibility',
+          'Confidential AI workflows packaged with GPU capacity, dstack proofs, and customer-controlled deployment paths',
           'Blockchain-secured key management instead of centralized Google control',
           'Full open-source transparency - audit every component and process',
         ],
       },
+      sourceNotes: [
+        {
+          title: 'Google Confidential VM overview',
+          href: 'https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/confidential-vm-overview',
+          description:
+            'Google describes Confidential VM as a hardware-based TEE and documents NVIDIA Confidential Computing for secure AI and ML workloads.',
+        },
+        {
+          title: 'Google Confidential VM supported configurations',
+          href: 'https://cloud.google.com/confidential-computing/confidential-vm/docs/supported-configurations',
+          description:
+            'Google lists a3-highgpu-1g with Intel TDX and NVIDIA Confidential Computing GPU support.',
+        },
+      ],
     },
     cta: {
       text: 'Try Phala Cloud',

@@ -1,23 +1,23 @@
 import type { Metadata } from 'next'
 
-import SolutionsCTA from '@/components/solutions-cta'
+import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
+import { ExaSurface } from '@/components/product/exa-typography'
+import { FinalCta } from '@/components/product/solution-blocks'
+import { AGENT_DEPLOY_PROMPT } from '@/lib/skills'
+import AIAgentsCard from '@/components/solutions/confidential-flow/ai-agents-card'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { makeDescription, makeTitle } from '@/lib/seo'
-import AIAgentsFAQ from '@/components/solutions/ai-agents-faq'
-import { Casestudies1Agents } from '@/components/solutions/casestudies1-agents'
-import { Compliance5 } from '@/components/solutions/compliance5'
-import { Feature3Frameworks } from '@/components/solutions/feature3-frameworks'
-import { Feature22 } from '@/components/solutions/feature22'
-import { Feature44 } from '@/components/solutions/feature44'
-import { Feature64 } from '@/components/solutions/feature64'
-import { Feature76Agents } from '@/components/solutions/feature76-agents'
-import { Feature206 } from '@/components/solutions/feature206'
-import { Hero230 } from '@/components/solutions/hero230'
+import { AgentsActionLog } from './sections/action-log'
+import { AgentsArchitecture } from './sections/architecture'
+import { AgentsFleet } from './sections/metrics'
+import { AgentsFrameworks } from './sections/frameworks'
+import { AgentsHero } from './sections/hero'
+import { AgentsUseCases } from './sections/use-cases'
 
-// Keywords from CSV row 9: private AI agents, payment AI agents, autonomous agents, TEE agents, private LangChain
 export const metadata: Metadata = {
   title: makeTitle('Private AI Agents - Autonomous Agents with TEE'),
   description: makeDescription(
-    'Build private AI agents with hardware-enforced security. Deploy autonomous agents for payments, trading, and automation. TEE-protected LangChain and agent frameworks with verifiable execution.',
+    'Mutual RA-TLS between agent CVMs · sealed credentials · compose-hash IS the scope · Sign-RPC action log. Deploy verifiable AI agents on TDX + GPU TEE.',
   ),
   keywords: [
     'private AI agents',
@@ -30,33 +30,52 @@ export const metadata: Metadata = {
 
 export default function AIAgentsPage() {
   return (
-    <>
-      <Hero230 />
-      <Feature76Agents />
-      <Feature3Frameworks />
-      <Feature64 />
-      <Feature22 />
-      <Feature44 />
-      <Casestudies1Agents />
-      <Feature206
-        title="Why Verifiable Agents Matter"
-        description="Traditional AI agents run in black-box environments. Users can't verify behavior, operators can modify code, and keys/secrets are exposed to infrastructure."
-        points={[
-          'Agent actions cannot be cryptographically proven',
-          'Execution can be tampered with by operators',
-          'Private keys exposed to cloud infrastructure',
-          'No guarantee agent code matches what was published',
-        ]}
-        images={[
-          '/solutions/agent/1.png',
-          '/solutions/agent/2.png',
-          '/solutions/agent/3.png',
-          '/solutions/agent/4.png',
+    <ExaSurface>
+      {/* 1. Hero */}
+      <AgentsHero />
+
+      {/* 2. Use cases — live agent partners (left rail + tabbed mockups) */}
+      <AgentsUseCases />
+
+      {/* 3. Agents fleet · live on Phala Cloud */}
+      <AgentsFleet />
+
+      {/* 4. Agent frameworks — 4-feature outside-text grid */}
+      <AgentsFrameworks />
+
+      {/* 5. Architecture: permission is identity, scope is compose-hash */}
+      <AgentsArchitecture />
+      <HowItWorksSection
+        title="Step through a multi-agent pipeline."
+        subtitle="Toggle dstack off to see credentials and tool scope drift loose."
+      >
+        <AIAgentsCard />
+      </HowItWorksSection>
+
+      {/* 6. Live action log */}
+      <AgentsActionLog />
+
+      {/* 7. Other AI solutions cross-link */}
+      <ForEnterprises compact excludeHref="/solutions/ai-agents" />
+
+      {/* 8. Developer CTA */}
+      <FinalCta
+        eyebrow="Deploy a confidential agent"
+        title="Permission as identity. Scope as compose-hash."
+        description="Ship the agent as a docker-compose. Register the compose-hash. Seal the OAuth tokens. Every cross-agent call re-verifies the peer over RA-TLS."
+        command="phala deploy -c docker-compose.yml -n my-agent --kms phala"
+        agentPrompt={AGENT_DEPLOY_PROMPT}
+        commandLabel="Deploy recipe"
+        docsLabel="View docs"
+        contactLabel="Talk to sales"
+        bullets={[
+          'Mutual RA-TLS between agent CVMs',
+          'Sealed OAuth tokens, KMS-gated',
+          'Compose-hash IS the scope',
+          'Outbound tools bounded by attested code',
+          'Sign-RPC action log',
         ]}
       />
-      <Compliance5 />
-      <AIAgentsFAQ />
-      <SolutionsCTA />
-    </>
+    </ExaSurface>
   )
 }

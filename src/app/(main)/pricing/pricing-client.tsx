@@ -1,618 +1,698 @@
 'use client'
 
-import { useState } from 'react'
-import { Check, Clock, HardDrive, Cpu, CirclePause, Zap } from 'lucide-react'
+import {
+  ArrowRight,
+  CheckCircle2,
+  CirclePause,
+  Cpu,
+  Server,
+  Zap,
+} from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
+import type { ReactNode } from 'react'
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Separator } from '@/components/ui/separator'
-import { Switch } from '@/components/ui/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ExaSurface } from '@/components/product/exa-typography'
 import { cn } from '@/lib/utils'
 
-const HOURS_PER_MONTH = 730
-
-const cvmInstances = [
-  {
-    name: 'tdx.medium',
-    cpu: '1 vCPU',
-    ram: '2GB',
-    storage: '40GB',
-    price: 0.069,
-  },
-  {
-    name: 'tdx.large',
-    cpu: '2 vCPU',
-    ram: '4GB',
-    storage: '80GB',
-    price: 0.139,
-    popular: true,
-  },
-  {
-    name: 'tdx.2xlarge',
-    cpu: '4 vCPU',
-    ram: '8GB',
-    storage: '160GB',
-    price: 0.279,
-  },
-]
-
-const gpuInstances = [
-  {
-    name: 'H100',
-    memory: '80GB HBM3',
-    bandwidth: '3.35 TB/s',
-    priceOnDemand: 3.08,
-    priceReserved: 2.38,
-    savings: '23%',
-  },
-  {
-    name: 'H200',
-    memory: '141GB HBM3e',
-    bandwidth: '4.8 TB/s',
-    priceOnDemand: 3.5,
-    priceReserved: 2.56,
-    savings: '27%',
-    popular: true,
-  },
-  {
-    name: 'B200',
-    memory: '192GB HBM3e',
-    bandwidth: '8 TB/s',
-    priceOnDemand: 7.99,
-    priceReserved: 5.63,
-    savings: '29%',
-  },
-]
-
-const formatPrice = (price: number, isMonthly: boolean) => {
-  const value = isMonthly ? price * HOURS_PER_MONTH : price
-  if (value >= 1000) {
-    return value.toLocaleString('en-US', {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    })
-  }
-  return value.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-}
+import {
+  cvmInstances,
+  faqItems,
+  formatPrice,
+  gpuInstances,
+  type BillingMode,
+  type ProductTab,
+} from './pricing-data'
 
 export default function PricingClient() {
-  const [isMonthly, setIsMonthly] = useState(false)
+  const [billingMode, setBillingMode] = useState<BillingMode>('hourly')
+  const [productTab, setProductTab] = useState<ProductTab>('cvm')
 
   return (
-    <div className="pb-16">
-      {/* Hero Section */}
-      <section className="container py-16 md:py-24">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            Simple, Transparent Pricing
-          </h1>
-          <p className="text-lg text-muted-foreground mb-8">
-            Pay only for what you use. Per-minute billing with no minimums,
-            commitments, or hidden fees.
-          </p>
+    <ExaSurface className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-foreground">
+      <main className="w-full max-w-[100vw] overflow-x-hidden">
+        <PricingHero
+          billingMode={billingMode}
+          setBillingMode={setBillingMode}
+        />
+        <BillingModel billingMode={billingMode} />
+        <InstanceMatrix
+          billingMode={billingMode}
+          productTab={productTab}
+          setProductTab={setProductTab}
+        />
+        <PricingFaq />
+        <PricingCta />
+      </main>
+    </ExaSurface>
+  )
+}
 
-          {/* Billing Highlights */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-6 text-sm mb-8">
-            <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
-              <span>Per-minute billing</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-primary" />
-              <span>Compute stops when you stop</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <HardDrive className="h-4 w-4 text-primary" />
-              <span>Storage: $0.10/GB/mo</span>
-            </div>
+function PricingHero({
+  billingMode,
+  setBillingMode,
+}: {
+  billingMode: BillingMode
+  setBillingMode: (mode: BillingMode) => void
+}) {
+  return (
+    <section className="border-border border-b bg-[#f7f8f3] pt-12 pb-16 md:pt-16 md:pb-20">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
+          <div>
+            <p className="exa-kicker font-mono">Pricing</p>
+            <h1 className="exa-hero-claim mt-6 max-w-[780px] text-balance">
+              Usage pricing for private AI compute.
+            </h1>
           </div>
 
-          {/* Time Toggle */}
-          <div className="flex items-center justify-center gap-3">
+          <div className="lg:justify-self-end">
+            <BillingToggle value={billingMode} onChange={setBillingMode} />
+          </div>
+        </div>
+        <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+          <PriceFamily
+            eyebrow="Confidential VM"
+            title="CVMs from"
+            price={formatPrice(0.069, billingMode)}
+            cadence={billingMode === 'monthly' ? '/month' : '/hour'}
+            description="TDX-backed app servers for Docker workloads, APIs, agents, and proof-generating services."
+            href="https://cloud.phala.com/register"
+            cta="Deploy CVM"
+            featured
+          />
+          <PriceFamily
+            eyebrow="GPU TEE"
+            title="Reserved H100 from"
+            price={formatPrice(2.38, billingMode)}
+            cadence={billingMode === 'monthly' ? '/GPU/month' : '/GPU/hour'}
+            description="TEE-ready GPU capacity for private inference, training, and protected batch jobs."
+            href="/gpu-tee"
+            cta="Compare GPUs"
+          />
+          <PriceFamily
+            eyebrow="Storage"
+            title="CVM disk"
+            price={billingMode === 'monthly' ? '0.10' : '0.000139'}
+            cadence={billingMode === 'monthly' ? '/GB/month' : '/GB/hour'}
+            description="Persistent storage is billed while the CVM exists, whether compute is running or stopped."
+            href="/contact"
+            cta="Ask about storage"
+          />
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function BillingToggle({
+  value,
+  onChange,
+}: {
+  value: BillingMode
+  onChange: (value: BillingMode) => void
+}) {
+  return (
+    <div className="grid w-full max-w-[360px] grid-cols-2 gap-px border border-border bg-border">
+      {(['hourly', 'monthly'] as const).map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          onClick={() => onChange(mode)}
+          className={cn(
+            'h-11 bg-card px-2 text-[13px] transition hover:bg-muted sm:px-4 sm:text-[14px]',
+            value === mode &&
+              'bg-primary text-primary-foreground hover:bg-primary',
+          )}
+        >
+          {mode === 'hourly' ? 'Hourly' : 'Monthly'}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function PriceFamily({
+  eyebrow,
+  title,
+  price,
+  cadence,
+  description,
+  href,
+  cta,
+  featured = false,
+}: {
+  eyebrow: string
+  title: string
+  price: string
+  cadence: string
+  description: string
+  href: string
+  cta: string
+  featured?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        'bg-card p-6 md:p-7',
+        featured && 'bg-[#101310] text-white',
+      )}
+    >
+      <p
+        className={cn(
+          'font-mono text-[12px]',
+          featured ? 'text-white/52' : 'text-muted-foreground',
+        )}
+      >
+        {eyebrow}
+      </p>
+      <h2
+        className={cn(
+          'mt-5 text-[24px] leading-tight',
+          featured ? 'text-white' : 'text-foreground',
+        )}
+      >
+        {title}
+      </h2>
+      <div className="mt-4 flex items-end gap-2">
+        <span
+          className={cn(
+            'font-display text-[54px] leading-none',
+            featured ? 'text-primary' : 'text-foreground',
+          )}
+        >
+          ${price}
+        </span>
+        <span
+          className={cn(
+            'pb-2 text-[14px]',
+            featured ? 'text-white/58' : 'text-muted-foreground',
+          )}
+        >
+          {cadence}
+        </span>
+      </div>
+      <p
+        className={cn(
+          'mt-5 min-h-[72px] text-[15px] leading-6',
+          featured ? 'text-white/66' : 'text-muted-foreground',
+        )}
+      >
+        {description}
+      </p>
+      <Link
+        href={href}
+        target={href.startsWith('http') ? '_blank' : undefined}
+        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+        className={cn(
+          'mt-7 inline-flex h-10 items-center gap-2 border px-3 text-[14px]',
+          featured
+            ? 'border-primary bg-primary text-primary-foreground'
+            : 'border-border bg-background text-foreground hover:border-foreground',
+        )}
+      >
+        {cta}
+        <ArrowRight className="size-4" />
+      </Link>
+    </div>
+  )
+}
+
+function BillingModel({ billingMode }: { billingMode: BillingMode }) {
+  const runningCompute =
+    billingMode === 'monthly' ? formatPrice(0.139, billingMode) : '0.139'
+  const runningStorage = billingMode === 'monthly' ? '10.00' : '0.014'
+  const runningTotal =
+    billingMode === 'monthly' ? formatPrice(0.153, billingMode) : '0.153'
+
+  return (
+    <section className="border-border border-b bg-[#101310] py-16 text-white md:py-20">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[.75fr_1fr] lg:items-start">
+          <div>
+            <p className="font-mono text-[13px] text-white/48">Billing model</p>
+            <h2 className="exa-section-title mt-4 max-w-[560px] text-white">
+              Compute stops. Storage stays until you delete it.
+            </h2>
+            <p className="mt-6 max-w-[560px] text-[16px] leading-7 text-white/66">
+              Pricing separates runtime from persistence. That makes short
+              tests, demos, and one-off AI jobs cheaper without hiding disk
+              costs.
+            </p>
+          </div>
+
+          <div className="grid max-w-full gap-px border border-white/12 bg-white/12 md:grid-cols-2">
+            <UsageState
+              icon={<Cpu className="size-5 text-primary" />}
+              title="Running"
+              rows={[
+                [
+                  'Compute',
+                  `$${runningCompute}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Storage 100 GB',
+                  `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Total',
+                  `~$${runningTotal}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+              ]}
+            />
+            <UsageState
+              icon={<CirclePause className="size-5 text-white/62" />}
+              title="Stopped"
+              rows={[
+                ['Compute', `$0.00/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
+                [
+                  'Storage 100 GB',
+                  `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  'Total',
+                  `~$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+              ]}
+            />
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function UsageState({
+  icon,
+  title,
+  rows,
+}: {
+  icon: ReactNode
+  title: string
+  rows: [string, string][]
+}) {
+  return (
+    <div className="bg-[#101310] p-6">
+      <div className="flex items-center gap-3">
+        {icon}
+        <h3 className="text-[22px] leading-tight text-white">{title}</h3>
+      </div>
+      <div className="mt-7 grid max-w-full gap-px bg-white/12">
+        {rows.map(([label, value], index) => (
+          <div
+            key={label}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-[#101310] py-3"
+          >
+            <span className="font-mono text-[12px] text-white/48">{label}</span>
             <span
               className={cn(
-                'text-sm transition-colors',
-                !isMonthly ? 'text-primary font-medium' : 'text-muted-foreground'
+                'text-[15px] text-white',
+                index === rows.length - 1 && 'text-primary',
               )}
             >
-              Hourly
+              {value}
             </span>
-            <Switch checked={isMonthly} onCheckedChange={setIsMonthly} />
-            <span
-              className={cn(
-                'text-sm transition-colors',
-                isMonthly ? 'text-primary font-medium' : 'text-muted-foreground'
-              )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function InstanceMatrix({
+  billingMode,
+  productTab,
+  setProductTab,
+}: {
+  billingMode: BillingMode
+  productTab: ProductTab
+  setProductTab: (value: ProductTab) => void
+}) {
+  return (
+    <section className="border-border border-b py-16 md:py-20">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[.5fr_1fr] lg:items-end">
+          <div>
+            <p className="exa-kicker font-mono">Instance inventory</p>
+            <h2 className="exa-section-title mt-4">Choose the pricing lane.</h2>
+          </div>
+          <div className="grid max-w-full grid-cols-2 gap-px border border-border bg-border lg:min-w-[420px] lg:justify-self-end">
+            <TabButton
+              active={productTab === 'cvm'}
+              onClick={() => setProductTab('cvm')}
             >
-              Monthly (730 hrs)
-            </span>
+              Confidential VM
+            </TabButton>
+            <TabButton
+              active={productTab === 'gpu'}
+              onClick={() => setProductTab('gpu')}
+            >
+              GPU TEE
+            </TabButton>
           </div>
         </div>
-      </section>
 
-      {/* Main Pricing Cards */}
-      <section className="container max-w-5xl">
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* CVM Card */}
-          <Card className="relative">
-            <CardHeader className="text-center pb-2">
-              <CardTitle className="text-2xl">Confidential VM</CardTitle>
-              <CardDescription>
-                Secure virtual machines with Intel TDX
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-center pt-4">
-              <div className="text-5xl font-bold">
-                ${formatPrice(0.069, isMonthly)}
-              </div>
-              <p className="text-sm text-muted-foreground mt-1">
-                {isMonthly ? 'per month' : 'per hour'} (tdx.medium)
-              </p>
-              {!isMonthly && (
-                <p className="text-xs text-muted-foreground mt-2">
-                  ~${formatPrice(0.069, true)}/month for 730 hours
-                </p>
-              )}
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" asChild>
-                <Link href="https://cloud.phala.com/register">Get Started</Link>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          {/* GPU TEE Card */}
-          <Card className="relative border-primary">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-              <Badge>Most Powerful</Badge>
-            </div>
-            <CardHeader className="text-center pb-2">
-              <CardTitle className="text-2xl">GPU TEE</CardTitle>
-              <CardDescription>
-                Full-stack TEE with NVIDIA Confidential Computing
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-center pt-4">
-              <div className="text-5xl font-bold">
-                ${formatPrice(2.38, isMonthly)}
-              </div>
-              <p className="text-sm text-muted-foreground mt-1">
-                {isMonthly ? 'per GPU/month' : 'per GPU/hour'} (H100, reserved)
-              </p>
-              <p className="text-xs text-muted-foreground mt-2">
-                H200 from ${formatPrice(2.56, isMonthly)}/{isMonthly ? 'mo' : 'hr'} | B200 from ${formatPrice(5.63, isMonthly)}/{isMonthly ? 'mo' : 'hr'}
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" variant="outline" asChild>
-                <Link href="/gpu-tee">View GPU Options</Link>
-              </Button>
-            </CardFooter>
-          </Card>
-        </div>
-      </section>
-
-      {/* How Billing Works */}
-      <section className="mt-24 bg-muted/30 py-16">
-        <div className="container max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-3">How Billing Works</h2>
-            <p className="text-muted-foreground">
-              Two components: Compute and Storage
-            </p>
+        {productTab === 'cvm' ? (
+          <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
+            {cvmInstances.map((instance) => (
+              <CvmInstanceCard
+                key={instance.name}
+                instance={instance}
+                billingMode={billingMode}
+              />
+            ))}
           </div>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <Card>
-              <CardHeader className="pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Cpu className="h-5 w-5 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl">Compute</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-sm">
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>Billed per minute based on instance type</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>
-                      <strong>Only charged while running</strong>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>Stop a CVM = compute billing stops instantly</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <HardDrive className="h-5 w-5 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl">Storage</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-sm">
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>
-                      <strong>$0.10/GB/month</strong> (~$0.000139/GB/hour)
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>Charged while CVM exists (running or stopped)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
-                    <span>Delete CVM = storage billing stops</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+        ) : (
+          <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
+            {gpuInstances.map((instance) => (
+              <GpuInstanceCard
+                key={instance.name}
+                instance={instance}
+                billingMode={billingMode}
+              />
+            ))}
           </div>
+        )}
 
-          {/* Pricing Example */}
-          <Card>
-            <CardHeader className="pb-4">
-              <CardTitle className="text-lg">
-                Example: tdx.large with 100GB disk
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-green-50 dark:bg-green-950/30 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Cpu className="h-4 w-4 text-green-600" />
-                    <span className="font-medium text-green-700 dark:text-green-400">
-                      Running
-                    </span>
-                  </div>
-                  <div className="space-y-1 text-sm">
-                    <div className="flex justify-between">
-                      <span>Compute</span>
-                      <span>
-                        ${isMonthly ? formatPrice(0.139, true) : '0.139'}/{isMonthly ? 'mo' : 'hr'}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Storage (100GB)</span>
-                      <span>
-                        ${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
-                      </span>
-                    </div>
-                    <Separator className="my-2" />
-                    <div className="flex justify-between font-semibold">
-                      <span>Total</span>
-                      <span>
-                        ~${isMonthly ? formatPrice(0.153, true) : '0.153'}/{isMonthly ? 'mo' : 'hr'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-amber-50 dark:bg-amber-950/30 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <CirclePause className="h-4 w-4 text-amber-600" />
-                    <span className="font-medium text-amber-700 dark:text-amber-400">
-                      Stopped
-                    </span>
-                  </div>
-                  <div className="space-y-1 text-sm">
-                    <div className="flex justify-between">
-                      <span>Compute</span>
-                      <span>$0.00/{isMonthly ? 'mo' : 'hr'}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Storage (100GB)</span>
-                      <span>
-                        ${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
-                      </span>
-                    </div>
-                    <Separator className="my-2" />
-                    <div className="flex justify-between font-semibold">
-                      <span>Total</span>
-                      <span>
-                        ~${isMonthly ? '10.00' : '0.014'}/{isMonthly ? 'mo' : 'hr'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="mt-5 border border-border bg-card p-4 text-[14px] leading-6 text-muted-foreground">
+          Enterprise clusters, reserved GPU slots, and custom network
+          requirements are quoted through sales. All listed prices are usage
+          estimates and can change with capacity availability.
         </div>
-      </section>
+      </Container>
+    </section>
+  )
+}
 
-      {/* Instance Types with Tabs */}
-      <section className="container py-24 max-w-5xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-3">Instance Types</h2>
-          <p className="text-muted-foreground">
-            Choose the right configuration for your workload
+function TabButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        'h-11 bg-card px-2 text-[13px] transition hover:bg-muted sm:px-4 sm:text-[14px]',
+        active && 'bg-[#101310] text-white hover:bg-[#101310]',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+function CvmInstanceCard({
+  instance,
+  billingMode,
+}: {
+  instance: (typeof cvmInstances)[number]
+  billingMode: BillingMode
+}) {
+  return (
+    <div className={cn('bg-card p-5', instance.featured && 'bg-[#fbfff2]')}>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-mono text-[13px] text-foreground">
+            {instance.name}
+          </p>
+          <p className="mt-2 text-[13px] text-muted-foreground">
+            {instance.note}
           </p>
         </div>
+        {instance.featured ? (
+          <span className="border border-primary bg-primary px-2 py-1 font-mono text-[10px] text-primary-foreground">
+            default
+          </span>
+        ) : null}
+      </div>
+      <div className="mt-7 flex items-end gap-2">
+        <span className="text-[32px] leading-none sm:text-[34px]">
+          ${formatPrice(instance.price, billingMode)}
+        </span>
+        <span className="pb-1 text-[13px] text-muted-foreground">
+          /{billingMode === 'monthly' ? 'month' : 'hour'}
+        </span>
+      </div>
+      <SpecRows
+        rows={[
+          ['CPU', instance.cpu],
+          ['RAM', instance.ram],
+          ['Disk', instance.storage],
+        ]}
+      />
+      <ActionLink href="https://cloud.phala.com/register" external compact>
+        Deploy
+      </ActionLink>
+    </div>
+  )
+}
 
-        <Tabs defaultValue="cvm" className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8">
-            <TabsTrigger value="cvm">Confidential VM</TabsTrigger>
-            <TabsTrigger value="gpu">GPU TEE</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="cvm">
-            <div className="grid md:grid-cols-3 gap-4">
-              {cvmInstances.map((instance) => (
-                <Card
-                  key={instance.name}
-                  className={cn(
-                    'relative',
-                    instance.popular && 'border-primary ring-1 ring-primary'
-                  )}
-                >
-                  {instance.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <Badge>Popular</Badge>
-                    </div>
-                  )}
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg font-mono">
-                      {instance.name}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <div className="text-3xl font-bold">
-                        ${formatPrice(instance.price, isMonthly)}
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        /{isMonthly ? 'month' : 'hour'}
-                      </p>
-                    </div>
-                    <div className="text-sm space-y-1">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">CPU</span>
-                        <span>{instance.cpu}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">RAM</span>
-                        <span>{instance.ram}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Storage</span>
-                        <span>{instance.storage}</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                  <CardFooter>
-                    <Button className="w-full" size="sm" asChild>
-                      <Link href="https://cloud.phala.com/register">Deploy</Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
-              <Card className="inline-block">
-                <CardContent className="py-4 px-6">
-                  <p className="text-sm text-muted-foreground">
-                    Need more resources?{' '}
-                    <Link
-                      href="/contact"
-                      className="text-primary hover:underline"
-                    >
-                      Contact us
-                    </Link>{' '}
-                    for custom enterprise configurations.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              All instances include Intel TDX hardware security, 99.9% uptime
-              SLA, and premium support.
-            </p>
-          </TabsContent>
-
-          <TabsContent value="gpu">
-            <div className="grid md:grid-cols-3 gap-4">
-              {gpuInstances.map((instance) => (
-                <Card
-                  key={instance.name}
-                  className={cn(
-                    'relative',
-                    instance.popular && 'border-primary ring-1 ring-primary'
-                  )}
-                >
-                  {instance.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <Badge>Popular</Badge>
-                    </div>
-                  )}
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg">
-                      NVIDIA {instance.name}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <div className="text-3xl font-bold">
-                        ${formatPrice(instance.priceReserved, isMonthly)}
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        /GPU/{isMonthly ? 'month' : 'hour'} (reserved)
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        On-demand: ${formatPrice(instance.priceOnDemand, isMonthly)}/{isMonthly ? 'mo' : 'hr'}
-                      </p>
-                    </div>
-                    <div className="text-sm space-y-1">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Memory</span>
-                        <span>{instance.memory}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Bandwidth</span>
-                        <span>{instance.bandwidth}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Savings</span>
-                        <span className="text-green-600">{instance.savings}</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                  <CardFooter>
-                    <Button className="w-full" size="sm" asChild>
-                      <Link href={`/gpu-tee/${instance.name.toLowerCase()}`}>
-                        View Details
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              All GPUs include Intel TDX + NVIDIA Confidential Computing with
-              dual remote attestation.
-            </p>
-          </TabsContent>
-        </Tabs>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="container max-w-3xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-3">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-muted-foreground">Common billing questions</p>
+function GpuInstanceCard({
+  instance,
+  billingMode,
+}: {
+  instance: (typeof gpuInstances)[number]
+  billingMode: BillingMode
+}) {
+  return (
+    <div
+      className={cn(
+        'bg-card p-5',
+        instance.featured && 'bg-[#101310] text-white',
+      )}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p
+            className={cn(
+              'font-mono text-[13px]',
+              instance.featured ? 'text-primary' : 'text-foreground',
+            )}
+          >
+            NVIDIA {instance.name}
+          </p>
+          <p
+            className={cn(
+              'mt-2 text-[13px]',
+              instance.featured ? 'text-white/58' : 'text-muted-foreground',
+            )}
+          >
+            reserved from
+          </p>
         </div>
+        <Server
+          className={cn(
+            'size-5',
+            instance.featured ? 'text-primary' : 'text-muted-foreground',
+          )}
+        />
+      </div>
+      <div className="mt-7 flex items-end gap-2">
+        <span
+          className={cn(
+            'text-[32px] leading-none sm:text-[34px]',
+            instance.featured && 'text-primary',
+          )}
+        >
+          ${formatPrice(instance.priceReserved, billingMode)}
+        </span>
+        <span
+          className={cn(
+            'pb-1 text-[13px]',
+            instance.featured ? 'text-white/58' : 'text-muted-foreground',
+          )}
+        >
+          /GPU/{billingMode === 'monthly' ? 'month' : 'hour'}
+        </span>
+      </div>
+      <p
+        className={cn(
+          'mt-2 text-[13px]',
+          instance.featured ? 'text-white/58' : 'text-muted-foreground',
+        )}
+      >
+        On-demand ${formatPrice(instance.priceOnDemand, billingMode)}/
+        {billingMode === 'monthly' ? 'month' : 'hour'}
+      </p>
+      <SpecRows
+        invert={instance.featured}
+        rows={[
+          ['Memory', instance.memory],
+          ['Bandwidth', instance.bandwidth],
+          ['Reserved savings', instance.savings],
+        ]}
+      />
+      <ActionLink
+        href={instance.href}
+        variant={instance.featured ? 'primary' : 'outline'}
+        compact
+      >
+        View details
+      </ActionLink>
+    </div>
+  )
+}
 
-        <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="partial-month">
-            <AccordionTrigger className="text-left">
-              If I only use for 1 week, do I pay 25% of monthly cost?
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">
-              <strong className="text-foreground">Yes!</strong> With per-minute
-              billing, you only pay for exact usage. 1 week (168 hours) out of
-              730 hours = ~23% of monthly compute cost. Storage is also
-              prorated.
-            </AccordionContent>
-          </AccordionItem>
+function SpecRows({
+  rows,
+  invert = false,
+}: {
+  rows: [string, string][]
+  invert?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        'mt-6 grid max-w-full gap-px',
+        invert ? 'bg-white/12' : 'bg-border',
+      )}
+    >
+      {rows.map(([label, value]) => (
+        <div
+          key={label}
+          className={cn(
+            'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2',
+            invert ? 'bg-[#101310]' : 'bg-card',
+          )}
+        >
+          <span
+            className={cn(
+              'font-mono text-[11px]',
+              invert ? 'text-white/44' : 'text-muted-foreground',
+            )}
+          >
+            {label}
+          </span>
+          <span
+            className={cn(
+              'text-right text-[13px]',
+              invert ? 'text-white' : 'text-foreground',
+            )}
+          >
+            {value}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
-          <AccordionItem value="stopped-cvm">
-            <AccordionTrigger className="text-left">
-              What happens when I stop a CVM?
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">
-              <strong className="text-foreground">
-                Compute charges stop immediately.
-              </strong>{' '}
-              Storage charges continue (your data is preserved). Delete the CVM
-              to stop all charges.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="free-credits">
-            <AccordionTrigger className="text-left">
-              Do you offer free credits?
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">
-              Yes!{' '}
-              <strong className="text-foreground">$20 free credits</strong> when
-              you verify your account. Credits work for CVM usage (not GPU),
-              never expire, and are used before your balance.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="payment">
-            <AccordionTrigger className="text-left">
-              What payment methods do you accept?
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">
-              <strong className="text-foreground">Credit Card</strong> (Stripe),{' '}
-              <strong className="text-foreground">Crypto</strong> (Coinbase,
-              ERC20 on Base), and{' '}
-              <strong className="text-foreground">Wire Transfer</strong> for
-              enterprise accounts.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="overdue">
-            <AccordionTrigger className="text-left">
-              What if my balance runs out?
-            </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">
-              We&apos;ll notify you. CVMs keep running for{' '}
-              <strong className="text-foreground">14 days</strong>, then stop.
-              Data is kept for{' '}
-              <strong className="text-foreground">3 months</strong> before
-              deletion.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </section>
-
-      {/* CTA */}
-      <section className="container max-w-3xl mt-24 text-center">
-        <Card className="bg-muted/30 border-0">
-          <CardContent className="py-12">
-            <Zap className="h-10 w-10 text-primary mx-auto mb-4" />
-            <h3 className="text-2xl font-bold mb-2">Ready to get started?</h3>
-            <p className="text-muted-foreground mb-6">
-              Start with $20 free credits. No credit card required.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button size="lg" asChild>
-                <Link href="https://cloud.phala.com/register">
-                  Start Free Trial
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/contact">Contact Sales</Link>
-              </Button>
-            </div>
-            <p className="text-xs text-muted-foreground mt-6">
-              Enterprise? Email{' '}
-              <a
-                href="mailto:cloud@phala.network"
-                className="text-primary hover:underline"
+function PricingFaq() {
+  return (
+    <section className="border-border border-b bg-[#f7f8f3] py-16 md:py-20">
+      <Container>
+        <div className="grid gap-8 lg:grid-cols-[.42fr_1fr]">
+          <div>
+            <p className="exa-kicker font-mono">Billing questions</p>
+            <h2 className="exa-section-title mt-4">Common edge cases.</h2>
+          </div>
+          <div className="grid gap-px border border-border bg-border">
+            {faqItems.map((item, index) => (
+              <div
+                key={item.question}
+                className="grid gap-4 bg-card p-5 md:grid-cols-[56px_1fr]"
               >
-                cloud@phala.network
-              </a>{' '}
-              for volume discounts.
+                <span className="font-mono text-[16px] text-primary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-[20px] leading-tight">{item.question}</h3>
+                  <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
+                    {item.answer}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function PricingCta() {
+  return (
+    <section className="py-16 md:py-20">
+      <Container>
+        <div className="grid overflow-hidden border border-border bg-[#101310] text-white lg:grid-cols-[.75fr_1fr]">
+          <div className="border-white/12 border-b p-6 md:p-8 lg:border-r lg:border-b-0">
+            <Zap className="size-8 text-primary" />
+            <h2 className="exa-section-title mt-5 max-w-[520px] text-white">
+              Start with credits, then reserve what works.
+            </h2>
+          </div>
+          <div className="p-6 md:p-8">
+            <p className="max-w-[560px] text-[16px] leading-7 text-white/66">
+              Verified accounts get $20 in CVM credits. For GPU capacity,
+              enterprise clusters, or volume commitments, talk to the Phala
+              team.
             </p>
-          </CardContent>
-        </Card>
-      </section>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ActionLink href="https://cloud.phala.com/register" external>
+                Start free trial
+              </ActionLink>
+              <ActionLink href="/contact" variant="outline">
+                Contact sales
+              </ActionLink>
+            </div>
+            <p className="mt-6 text-[13px] text-white/48">
+              Enterprise email:{' '}
+              <a href="mailto:cloud@phala.network" className="text-primary">
+                cloud@phala.network
+              </a>
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function ActionLink({
+  href,
+  children,
+  variant = 'primary',
+  external,
+  compact = false,
+}: {
+  href: string
+  children: ReactNode
+  variant?: 'primary' | 'outline' | 'ghost'
+  external?: boolean
+  compact?: boolean
+}) {
+  return (
+    <Link
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 border text-[14px] transition',
+        compact ? 'mt-6 h-10 px-3' : 'h-11 px-4',
+        variant === 'primary' &&
+          'border-primary bg-primary text-primary-foreground hover:opacity-90',
+        variant === 'outline' &&
+          'border-border bg-card text-foreground hover:border-foreground',
+        variant === 'ghost' &&
+          'border-transparent bg-transparent text-foreground hover:border-border',
+      )}
+    >
+      {children}
+      <ArrowRight className="size-4" />
+    </Link>
+  )
+}
+
+function Container({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[1440px] overflow-hidden px-5 sm:px-8 lg:px-12 xl:px-16">
+      {children}
     </div>
   )
 }

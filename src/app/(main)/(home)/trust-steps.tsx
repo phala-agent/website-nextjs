@@ -1,164 +1,86 @@
-'use client'
-import { useCallback, useRef, useState } from 'react'
+import {
+  CommandPanel,
+  ProductVisualStack,
+  ProofPanel,
+} from '@/components/product/marketing'
+import { MotionArt } from '@/components/product/motion-art'
+import deployAnimation from './deploy-animation.json'
 
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { cn } from '@/lib/utils'
-
-type Flow = {
-  title: string
-  className: string
-  time: number
-}
-
-const flows: Flow[] = [
+const steps = [
   {
-    title: 'SaaS + AI',
-    className: 'data-[state=active]:bg-primary',
-    time: 0,
+    title: 'Run privately',
+    description:
+      'Move prompts, datasets, agents, and model services into TEE-backed runtimes.',
   },
   {
-    title: 'Financial + AI',
-    className: 'data-[state=active]:bg-phala-blue-300',
-    time: 13,
+    title: 'Prove runtime state',
+    description:
+      'Expose signed measurements so users and systems can verify what executed.',
   },
   {
-    title: 'Data + Model',
-    className: 'data-[state=active]:bg-phala-purple-300',
-    time: 30,
-  },
-]
-
-type DataItem = {
-  id: number
-  title: string
-  description: string
-}
-
-const DATA: DataItem[] = [
-  {
-    id: 1,
-    title: 'Trust AI',
-    description: 'Users gain confidence in AI systems with verifiable security',
-  },
-  {
-    id: 2,
-    title: 'Unlock Use Cases',
-    description: 'Enable sensitive data processing previously impossible',
-  },
-  {
-    id: 3,
-    title: 'Win the Market',
-    description: 'Trust drives adoption, revenue, and competitive advantage',
+    title: 'Scale AI workloads',
+    description:
+      'Use CVMs, confidential GPU capacity, and model APIs under one privacy model.',
   },
 ]
 
 export default function TrustSteps() {
-  const [flowTitle, setFlowTitle] = useState<string>(flows[0].title)
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  const handleTimeUpdate = useCallback(
-    (event: React.SyntheticEvent<HTMLVideoElement>) => {
-      const video = event.currentTarget
-      const currentTime = video.currentTime
-
-      for (let i = flows.length - 1; i >= 0; i--) {
-        if (currentTime >= flows[i].time) {
-          if (flows[i].title !== flowTitle) {
-            setFlowTitle(flows[i].title)
-          }
-          break
-        }
-      }
-    },
-    [flowTitle],
-  )
-
-  const handleTabChange = useCallback((value: string) => {
-    if (videoRef.current && videoRef.current.readyState >= 2) {
-      const targetFlow = flows.find((flow) => flow.title === value)
-      if (targetFlow) {
-        try {
-          videoRef.current.currentTime = targetFlow.time
-        } catch {
-          // ignore
-        }
-      }
-    }
-  }, [])
-
   return (
-    <div className="py-24">
-      <section className="container">
-        {/* Header - full width */}
-        <div className="px-4 sm:px-8 lg:px-16">
-          <h2 className="font-display font-semibold text-2xl leading-none md:text-3xl xl:text-4xl">
-            When Your Users Trust AI
-          </h2>
-          <p className="mt-4 text-muted-foreground font-display text-lg leading-7 md:text-xl font-medium">
-            Trust creates a powerful cycle that drives business growth and
-            market leadership.
-          </p>
-        </div>
+    <section className="py-20 md:py-28">
+      <div className="container">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1fr] lg:items-start">
+          <div>
+            <h2 className="max-w-2xl text-balance font-display text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+              AI systems need proof, not promises.
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+              Phala turns privacy into something deployable and verifiable:
+              private execution for workloads, signed proof for users.
+            </p>
 
-        {/* Horizontal step cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 px-4 sm:px-8 lg:px-16">
-          {DATA.map((step) => (
-            <div
-              key={step.id}
-              className="rounded-lg border border-border bg-card p-6 xl:p-8"
-            >
-              <p className="font-display text-4xl xl:text-5xl font-bold leading-none text-foreground/80">
-                {step.id}
-              </p>
-              <p className="mt-4 text-lg leading-7 font-semibold font-display xl:text-xl">
-                {step.title}
-              </p>
-              <p className="text-muted-foreground text-base leading-6 xl:text-lg xl:leading-7 mt-2">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Video + Tabs below */}
-        <div className="mt-8 px-4 sm:px-8 lg:px-16">
-          <div className="rounded-lg overflow-hidden aspect-[1174/1080] bg-card">
-            <video
-              ref={videoRef}
-              className="block w-full h-full"
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              loop
-              onTimeUpdate={handleTimeUpdate}
-            >
-              <source src="/home/flow.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <Tabs
-            defaultValue={flows[0].title}
-            className="w-full mt-2"
-            value={flowTitle}
-            onValueChange={handleTabChange}
-          >
-            <TabsList className="w-full xl:h-10">
-              {flows.map((flow) => (
-                <TabsTrigger
-                  key={flow.title}
-                  value={flow.title}
-                  className={cn(
-                    'flex-1 transition xl:text-base data-[state=active]:text-foreground text-muted-foreground',
-                    flow.className,
-                  )}
+            <div className="mt-8 grid gap-4">
+              {steps.map((step, index) => (
+                <div
+                  key={step.title}
+                  className="rounded-[2px] border bg-background p-5"
                 >
-                  {flow.title}
-                </TabsTrigger>
+                  <p className="text-muted-foreground text-xs">0{index + 1}</p>
+                  <h3 className="mt-3 font-display text-lg font-semibold">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {step.description}
+                  </p>
+                </div>
               ))}
-            </TabsList>
-          </Tabs>
+            </div>
+          </div>
+          <ProductVisualStack>
+            <MotionArt
+              animationData={deployAnimation}
+              title="Private execution path"
+              caption="Deploy the workload, seal secrets, expose proof."
+            />
+            <CommandPanel
+              title="After deploy"
+              command={[
+                'phala cvms get my-app',
+                'phala logs --cvm-id my-app',
+                'phala cvms attestation --json',
+              ]}
+              result="Check status, inspect logs, and fetch attestation from the CLI."
+            />
+            <ProofPanel
+              title="What users can verify"
+              items={[
+                { label: 'code', value: 'measured' },
+                { label: 'secrets', value: 'sealed' },
+                { label: 'result', value: 'signed' },
+              ]}
+            />
+          </ProductVisualStack>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }

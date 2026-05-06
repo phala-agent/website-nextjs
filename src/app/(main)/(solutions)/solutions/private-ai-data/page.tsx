@@ -1,19 +1,17 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 
-import SolutionsCTA from '@/components/solutions-cta'
-import { Casestudies3 } from '@/components/solutions/casestudies3'
-import { Codeexample1 } from '@/components/solutions/codeexample1'
-import { Codeexample5 } from '@/components/solutions/codeexample5'
-import { Compliance5 } from '@/components/solutions/compliance5'
-import { Cta4 } from '@/components/solutions/cta4'
-import { Faq14 } from '@/components/solutions/faq14'
-import { Feature206 } from '@/components/solutions/feature206'
-import { Feature280 } from '@/components/solutions/feature280'
-import { Feature282 } from '@/components/solutions/feature282'
-import { Feature284 } from '@/components/solutions/feature284'
-import { Hero219 } from '@/components/solutions/hero219'
+import { ExaSurface } from '@/components/product/exa-typography'
+import { FinalCta } from '@/components/product/solution-blocks'
+import { DATA_COANALYSIS_PROMPT } from '@/lib/skills'
+import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
+import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
+import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { privateAIDataContent } from './content'
+import { CohortDirectory } from './sections/cohorts'
+import { DataDeployModes } from './sections/deploy-modes'
+import { DataHero } from './sections/hero'
+import { DataProof } from './sections/proof'
 
 export const metadata: Metadata = {
   title: privateAIDataContent.seo.title,
@@ -49,10 +47,8 @@ function generateFAQSchema() {
 }
 
 export default function PrivateAIDataPage() {
-  const content = privateAIDataContent
-
   return (
-    <>
+    <ExaSurface>
       <Script
         id="faq-schema"
         type="application/ld+json"
@@ -61,44 +57,47 @@ export default function PrivateAIDataPage() {
         }}
       />
 
-      {/* Hero - hero219 */}
-      <Hero219 {...content.hero} />
+      {/* 1. Hero */}
+      <DataHero />
 
-      {/* Why It Matters - feature206 */}
-      <Feature206 {...content.why} />
+      {/* 2. Use cases — Notion-style cohort directory */}
+      <CohortDirectory />
 
-      {/* Encryption Showcase - feature282 */}
-      <Feature282 />
+      {/* 3. How it works — interactive React Flow card */}
+      <HowItWorksSection
+        title="Walk a compute-to-data run end to end."
+        subtitle="Toggle dstack off to see the central pipeline regain row-level access."
+      >
+        <PrivateAIDataCard />
+      </HowItWorksSection>
 
-      {/* How It Works - feature172 */}
-      <Codeexample5 />
+      {/* 4. Feature list — 4 deploy modes + 2 major features */}
+      <DataDeployModes />
 
-      {/* Use Cases - feature284 */}
-      <Feature284 useCases={content.useCases} />
+      {/* 5. Case study + compliance */}
+      <DataProof />
 
-      {/* Additional Use Cases - feature280 */}
-      <Feature280 />
+      {/* 6. Other AI solutions cross-link */}
+      <ForEnterprises compact excludeHref="/solutions/private-ai-data" />
 
-      {/* Success Stories - casestudies3 */}
-      <Casestudies3
-        featuredCasestudy={content.stories.featured}
-        casestudies={content.stories.additional}
+      {/* 7. Developer CTA */}
+      <FinalCta
+        eyebrow="Run compute-to-data"
+        title="Compute travels. Data stays."
+        description="Sealed datasets at source. Multi-sig approval on-chain. Only the agreed aggregate leaves the CVM, signed."
+        command="phala deploy -c docker-compose.yml -n cohort-analysis --kms phala"
+        agentPrompt={DATA_COANALYSIS_PROMPT}
+        commandLabel="Deploy recipe"
+        docsLabel="View docs"
+        contactLabel="Talk to sales"
+        bullets={[
+          'Owner-side sealing CLI',
+          'Multi-sig DstackApp gate',
+          'Combined CPU + GPU TEE',
+          'Sign-RPC aggregate output',
+          'Any owner revokes globally',
+        ]}
       />
-
-      {/* Dev Experience - codeexample1 */}
-      <Codeexample1 {...content.devExp} />
-
-      {/* Proof & Compliance - compliance5 */}
-      <Compliance5 />
-
-      {/* FAQs - faq14 */}
-      <Faq14 faqItems={content.faqs} />
-
-      {/* Explore Other Solutions */}
-      <SolutionsCTA />
-
-      {/* Final CTA - cta4 */}
-      <Cta4 {...content.cta} />
-    </>
+    </ExaSurface>
   )
 }

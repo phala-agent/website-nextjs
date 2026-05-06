@@ -22,7 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         and: [
           { property: 'Status', status: { equals: 'Published' } },
           { property: 'Tags', multi_select: { does_not_contain: 'Changelog' } },
-          { property: 'Tags', multi_select: { does_not_contain: 'not-listed' } },
+          {
+            property: 'Tags',
+            multi_select: { does_not_contain: 'not-listed' },
+          },
         ],
       },
       sorts: [{ property: 'Published Time', direction: 'descending' }],
@@ -82,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: new URL('/gpu-tee/b200', BASE_URL).toString(),
+      url: new URL('/gpu-tee/b300', BASE_URL).toString(),
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
@@ -115,7 +118,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: new URL('/learn', BASE_URL).toString(),
       lastModified:
-        learnArticles.length > 0 ? new Date(learnArticles[0].publishedTime) : new Date(),
+        learnArticles.length > 0
+          ? new Date(learnArticles[0].publishedTime)
+          : new Date(),
       changeFrequency: 'daily',
       priority: 0.9,
     },
@@ -156,19 +161,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: new URL('/solutions/confidential-training', BASE_URL).toString(),
+      url: new URL('/solutions/private-training', BASE_URL).toString(),
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: new URL('/solutions/ai-agents', BASE_URL).toString(),
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: new URL('/solutions/fine-tuned-models', BASE_URL).toString(),
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -206,12 +205,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // Only include tag pages that have actual posts
-  const tagPages = Array.from(activeTags).map((tag): MetadataRoute.Sitemap[number] => ({
-    url: new URL(`/tags/${encodeURIComponent(tag)}`, BASE_URL).toString(),
-    lastModified: new Date(),
-    changeFrequency: 'daily',
-    priority: 0.7,
-  }))
+  const tagPages = Array.from(activeTags).map(
+    (tag): MetadataRoute.Sitemap[number] => ({
+      url: new URL(`/tags/${encodeURIComponent(tag)}`, BASE_URL).toString(),
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.7,
+    }),
+  )
 
   const postPages = posts.map(
     ({ slug, publishedTime }): MetadataRoute.Sitemap[number] => ({
@@ -240,5 +241,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   )
 
-  return [...staticPages, ...tagPages, ...postPages, ...learnTagPages, ...learnPages]
+  return [
+    ...staticPages,
+    ...tagPages,
+    ...postPages,
+    ...learnTagPages,
+    ...learnPages,
+  ]
 }

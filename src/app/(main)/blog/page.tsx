@@ -1,101 +1,173 @@
+import { ArrowRight, Rss } from 'lucide-react'
 import type { Metadata } from 'next'
-import { BiRss } from 'react-icons/bi'
 
+import { ExaSurface } from '@/components/product/exa-typography'
 import TagSearch from '@/components/TagSearch'
-import { Button } from '@/components/ui/button'
 import { env } from '@/env'
 import { queryDatabase } from '@/lib/notion-client'
 import { retrieveTags } from '@/lib/post'
-import { cn } from '@/lib/utils'
 import Banners from './banner'
 import List from './list'
 
 export const revalidate = 7200
 
-async function getBlogData() {
-  const tags = await retrieveTags()
-  const queryBannerPages = await queryDatabase(
-    {
-      database_id: env.NOTION_POSTS_DATABASE_ID,
-      filter: {
-        or: [
-          {
-            property: 'Tags',
-            multi_select: {
-              contains: 'Weekly report',
-            },
-          },
-          {
-            property: 'Tags',
-            multi_select: {
-              contains: 'Monthly report',
-            },
-          },
-          {
-            property: 'Tags',
-            multi_select: {
-              contains: 'Pinned',
-            },
-          },
-        ],
-      },
-      sorts: [
-        {
-          property: 'Published Time',
-          direction: 'descending',
-        },
-      ],
-      page_size: 5,
-    },
-    { tags: ['blog', 'blog-banners'] },
-  )
+function countTags(pages: Awaited<ReturnType<typeof queryDatabase>>['pages']) {
+  const counts: Record<string, number> = {}
+  for (const page of pages) {
+    for (const tag of page.tags) {
+      if (tag === 'Changelog' || tag === 'Pinned' || tag === 'not-listed') {
+        continue
+      }
+      counts[tag] = (counts[tag] || 0) + 1
+    }
+  }
+  return counts
+}
 
-  const { next_cursor, pages } = await queryDatabase(
-    {
-      database_id: env.NOTION_POSTS_DATABASE_ID,
-      filter: {
-        and: [
-          {
-            property: 'Status',
-            status: {
-              equals: 'Published',
+async function getAllPublishedPostPages() {
+  const pages = []
+  let startCursor: string | null = null
+
+  do {
+    const result = await queryDatabase(
+      {
+        database_id: env.NOTION_POSTS_DATABASE_ID,
+        filter: {
+          and: [
+            {
+              property: 'Status',
+              status: {
+                equals: 'Published',
+              },
             },
-          },
-          {
-            property: 'Post Type',
-            select: {
-              equals: 'Post',
+            {
+              property: 'Post Type',
+              select: {
+                equals: 'Post',
+              },
             },
-          },
-          {
-            property: 'Tags',
-            multi_select: {
-              does_not_contain: 'Changelog',
+            {
+              property: 'Tags',
+              multi_select: {
+                does_not_contain: 'Changelog',
+              },
             },
-          },
-          {
-            property: 'Tags',
-            multi_select: {
-              does_not_contain: 'not-listed',
+            {
+              property: 'Tags',
+              multi_select: {
+                does_not_contain: 'not-listed',
+              },
             },
+          ],
+        },
+        sorts: [
+          {
+            property: 'Published Time',
+            direction: 'descending',
           },
         ],
+        page_size: 100,
+        ...(startCursor ? { start_cursor: startCursor } : {}),
       },
-      sorts: [
+      { tags: ['blog', 'blog-tag-counts'] },
+    )
+
+    pages.push(...result.pages)
+    startCursor = result.next_cursor
+  } while (startCursor)
+
+  return pages
+}
+
+async function getBlogData() {
+  const [tags, queryBannerPages, postsResult, allPublishedPages] =
+    await Promise.all([
+      retrieveTags(),
+      queryDatabase(
         {
-          property: 'Published Time',
-          direction: 'descending',
+          database_id: env.NOTION_POSTS_DATABASE_ID,
+          filter: {
+            or: [
+              {
+                property: 'Tags',
+                multi_select: {
+                  contains: 'Weekly report',
+                },
+              },
+              {
+                property: 'Tags',
+                multi_select: {
+                  contains: 'Monthly report',
+                },
+              },
+              {
+                property: 'Tags',
+                multi_select: {
+                  contains: 'Pinned',
+                },
+              },
+            ],
+          },
+          sorts: [
+            {
+              property: 'Published Time',
+              direction: 'descending',
+            },
+          ],
+          page_size: 5,
         },
-      ],
-      page_size: 18,
-    },
-    { tags: ['blog', 'blog-posts'] },
-  )
+        { tags: ['blog', 'blog-banners'] },
+      ),
+      queryDatabase(
+        {
+          database_id: env.NOTION_POSTS_DATABASE_ID,
+          filter: {
+            and: [
+              {
+                property: 'Status',
+                status: {
+                  equals: 'Published',
+                },
+              },
+              {
+                property: 'Post Type',
+                select: {
+                  equals: 'Post',
+                },
+              },
+              {
+                property: 'Tags',
+                multi_select: {
+                  does_not_contain: 'Changelog',
+                },
+              },
+              {
+                property: 'Tags',
+                multi_select: {
+                  does_not_contain: 'not-listed',
+                },
+              },
+            ],
+          },
+          sorts: [
+            {
+              property: 'Published Time',
+              direction: 'descending',
+            },
+          ],
+          page_size: 18,
+        },
+        { tags: ['blog', 'blog-posts'] },
+      ),
+      getAllPublishedPostPages(),
+    ])
+  const tagCounts = countTags(allPublishedPages)
 
   return {
-    tags,
-    initialPages: pages,
-    initialCursor: next_cursor,
+    tags: tags.filter((tag) => tagCounts[tag] > 0),
+    tagCounts,
+    initialPages: postsResult.pages,
+    initialCursor: postsResult.next_cursor,
     bannerPages: queryBannerPages ? queryBannerPages.pages : [],
   }
 }
@@ -105,51 +177,64 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogPage() {
-  const { tags, initialPages, initialCursor, bannerPages } = await getBlogData()
+  const { tags, tagCounts, initialPages, initialCursor, bannerPages } =
+    await getBlogData()
 
   return (
-    <div className="min-h-screen">
-      <section className="py-12 md:py-32 max-w-7xl mx-auto">
-        <div className="container">
-          <div className="mb-8 md:mb-14 lg:mb-16">
-            <div className="flex items-start justify-between gap-8">
-              <div>
-                <h1 className="mb-4 w-full text-4xl font-bold md:mb-5 md:text-5xl lg:mb-6">
-                  Phala Blog
-                </h1>
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <section className="px-5 pt-8 pb-5 sm:px-8 lg:px-12 lg:pt-10">
+        <div className="mx-auto max-w-[1220px]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[620px]">
+              <div className="exa-kicker mb-4 font-mono uppercase tracking-[.08em]">
+                Blog
               </div>
-              <div>
-                <Button asChild size="lg">
-                  <a href="/atom.xml" target="_blank" rel="noopener">
-                    <BiRss className="w-6 h-6" />
-                    <span>Subscribe</span>
-                  </a>
-                </Button>
-              </div>
+              <h1 className="max-w-[620px] text-balance font-display text-[34px] leading-[1.06] sm:text-[42px] lg:text-[48px]">
+                Notes from the private compute frontier.
+              </h1>
+            </div>
+            <div className="max-w-[460px] lg:pb-1">
+              <p className="text-[17px] leading-7 text-muted-foreground">
+                Product updates, engineering reports, ecosystem news, and
+                writing from the Phala team.
+              </p>
+              <a
+                href="/atom.xml"
+                target="_blank"
+                rel="noopener"
+                className="group mt-4 inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] transition hover:bg-[#c5ff2e] hover:text-[#070908]"
+              >
+                <Rss className="size-4" />
+                RSS feed
+                <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+              </a>
             </div>
           </div>
-          <section className={cn('mt-8')}>
-            <Banners pages={bannerPages} />
-          </section>
-          <List
-            initialPages={initialPages}
-            initialCursor={initialCursor}
-          />
-          <section
-            className={cn(
-              'bg-muted rounded-2xl border',
-              'flex flex-col items-center',
-              'py-12 px-8',
-            )}
-          >
-            <h2 className="text-black font-bold text-2xl">Search by Tag</h2>
-            <TagSearch
-              tags={tags}
-              priorityTags={['Phala Cloud', 'TEE', 'Usecases']}
-            />
-          </section>
         </div>
       </section>
-    </div>
+
+      <section className="px-5 py-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1220px]">
+          <Banners pages={bannerPages} />
+        </div>
+      </section>
+
+      <section className="px-5 py-8 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1220px]">
+          <div className="mb-6 border-border border-b pb-5">
+            <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+              Topics
+            </div>
+            <TagSearch tags={tags} tagCounts={tagCounts} />
+          </div>
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <h2 className="font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
+              Latest posts
+            </h2>
+          </div>
+          <List initialPages={initialPages} initialCursor={initialCursor} />
+        </div>
+      </section>
+    </ExaSurface>
   )
 }

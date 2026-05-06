@@ -1,79 +1,79 @@
-import { ArrowRight } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import { Card } from '@/components/ui/card'
-import { CdnImage } from '@/components/ui/cdn-image'
-import { buildCoverUrl } from '@/lib/image-url'
-import type { ParsedListPage } from '@/lib/notion-client'
 import { format } from 'date-fns'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+
+import { Badge } from '@/components/ui/badge'
+import { CdnImage } from '@/components/ui/cdn-image'
+import type { ParsedListPage } from '@/lib/notion-client'
+import { getLearnArticleCover } from './article-cover'
 
 interface ComparisonsBlog24Props {
   articles: ParsedListPage[]
 }
 
-export default function ComparisonsBlog24({ articles }: ComparisonsBlog24Props) {
+export default function ComparisonsBlog24({
+  articles,
+}: ComparisonsBlog24Props) {
   if (!articles.length) return null
 
   return (
-    <section className="bg-accent py-32">
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center mb-12">
-          <h2 className="mb-3 text-pretty text-3xl font-semibold md:mb-4 md:text-5xl lg:mb-6">
+    <section className="border-border border-b bg-[#070908] px-5 py-12 text-white sm:px-8 lg:px-12 lg:py-14">
+      <div className="mx-auto max-w-[1220px]">
+        <div className="mb-8 grid gap-4 lg:grid-cols-[0.7fr_0.3fr]">
+          <h2 className="font-display text-4xl leading-tight md:text-5xl">
             Compare Technologies
           </h2>
-          <p className="text-muted-foreground md:text-base lg:text-lg">
-            Understand the differences between confidential computing and other security approaches.
+          <p className="text-lg leading-relaxed text-white/68">
+            Understand the differences between confidential computing and other
+            security approaches.
           </p>
         </div>
 
-        <div className="mx-auto max-w-5xl space-y-12">
+        <div className="grid gap-px border border-white/14 bg-white/14">
           {articles.map((article) => (
-            <Card
+            <article
               key={article.id}
-              className="overflow-hidden border-0 bg-transparent shadow-none"
+              className="grid gap-px bg-white/14 md:grid-cols-[260px_minmax(0,1fr)]"
             >
-              <div className="flex flex-col gap-6 sm:flex-row">
-                <div className="shrink-0">
+              <Link
+                href={`/learn/${article.slug}`}
+                className="relative min-h-[180px] overflow-hidden bg-[#f7f8f3]"
+              >
+                <CdnImage
+                  src={getLearnArticleCover(article)}
+                  alt={article.title}
+                  fill
+                  className="object-cover object-center transition duration-300 hover:scale-[1.04]"
+                />
+              </Link>
+              <div className="bg-[#070908] p-5">
+                <div className="mb-4 flex items-center gap-4 text-sm text-white/58">
+                  <Badge variant="secondary" className="rounded-none">
+                    Comparison
+                  </Badge>
+                  {article.publishedDate && (
+                    <span suppressHydrationWarning>
+                      {format(new Date(article.publishedDate), 'MMM dd, yyyy')}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-xl font-bold leading-tight lg:text-2xl">
                   <Link
                     href={`/learn/${article.slug}`}
-                    className="block transition-opacity duration-200 hover:opacity-90"
+                    className="hover:text-[#c5ff2e]"
                   >
-                    <CdnImage
-                      src={buildCoverUrl(article.id, article.lastEditedTime)}
-                      alt={article.title}
-                      width={1744}
-                      height={974}
-                      className="aspect-16/9 w-full rounded-lg object-cover object-center sm:w-[260px]"
-                    />
+                    {article.title}
                   </Link>
-                </div>
-                <div className="flex-1 space-y-3">
-                  <div className="text-muted-foreground flex items-center gap-4 text-sm">
-                    <Badge variant="secondary">Comparison</Badge>
-                    {article.publishedDate && (
-                      <span suppressHydrationWarning>
-                        {format(new Date(article.publishedDate), 'MMM dd, yyyy')}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-xl font-bold leading-tight lg:text-2xl">
-                    <Link
-                      href={`/learn/${article.slug}`}
-                      className="hover:underline"
-                    >
-                      {article.title}
-                    </Link>
-                  </h3>
-                  <Link
-                    href={`/learn/${article.slug}`}
-                    className="text-primary inline-flex items-center hover:underline"
-                  >
-                    Read comparison
-                    <ArrowRight className="ml-2 size-4" />
-                  </Link>
-                </div>
+                </h3>
+                <Link
+                  href={`/learn/${article.slug}`}
+                  className="mt-6 inline-flex items-center font-mono text-xs font-bold uppercase tracking-[.08em] text-[#c5ff2e]"
+                >
+                  Read comparison
+                  <ArrowRight className="ml-2 size-4" />
+                </Link>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </div>

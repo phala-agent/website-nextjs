@@ -36,13 +36,13 @@ const Features = () => {
   return (
     <section className="py-24 mx-auto">
       <div className="container">
-        <div className="grid gap-4 overflow-hidden rounded-lg md:grid-cols-2 md:gap-6">
+        <div className="grid gap-4 overflow-hidden rounded-[2px] md:grid-cols-2 md:gap-6">
           {features.map((feature, index) => {
             const Icon = feature.icon
             return (
               <div
                 key={feature.title}
-                className={`flex flex-col gap-3 p-5 md:p-8 md:gap-6 bg-card rounded-lg`}
+                className={`flex flex-col gap-3 p-5 md:p-8 md:gap-6 bg-card rounded-[2px]`}
               >
                 <Icon className="size-6 shrink-0" />
                 <div>

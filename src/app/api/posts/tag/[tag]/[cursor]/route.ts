@@ -16,8 +16,10 @@ export function generateStaticParams() {
 // Fixed page size - not configurable
 const PAGE_SIZE = 18
 
-// Validate cursor format (Notion cursors are UUIDs)
-const CURSOR_REGEX = /^[a-f0-9-]{36}$/i
+// Notion cursors are opaque. Newer cursors can look like
+// `s:<uuid>:<uuid>`, so validate for path-safe characters instead of UUID
+// shape.
+const CURSOR_REGEX = /^[A-Za-z0-9:_-]{1,256}$/
 
 interface RouteParams {
   params: Promise<{ tag: string; cursor: string }>
