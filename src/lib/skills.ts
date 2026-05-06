@@ -5,9 +5,6 @@
  * Marketing pages embed 2-3 line prompts that point users' AI coding agents
  * (Claude Code, Cursor, Codex) at these raw URLs to scaffold + deploy + verify
  * a Phala Cloud project end-to-end.
- *
- * Once the skills PR is merged, the `main` URLs below resolve. Until then they
- * 404 — switch the branch segment to `feat/phala-cli-task-skills` for staging.
  */
 
 const SKILLS_BASE =
