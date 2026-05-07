@@ -179,11 +179,17 @@ const demo: DemoData = {
           },
         },
 
-        // KMS at top — root of trust
+        // KMS centered above gpu0 (the leader rank). gpu0 spans x=280-490
+        // (center 385); kms w=200 → x=285 puts kms-center at 385. The
+        // gpu0.kms (Top) → kms.bottom edge is now a straight vertical with
+        // no diagonal. Trade-off: the kms→policy edge passes through the
+        // gpu0/gpu2 column. We prioritize the leader↔KMS attestation line
+        // because it's the demo's central visual claim ("compose-hash chains
+        // to KMS"); the kms→policy line is a supporting governance edge.
         {
           id: 'kms',
           type: 'kms',
-          x: 320,
+          x: 285,
           y: 20,
           data: {
             attestedCount: 4,
@@ -255,11 +261,14 @@ const demo: DemoData = {
           },
         },
 
-        // Multi-sig DstackApp policy below the cluster
+        // Policy centered below gpu2, same x-alignment as KMS so the
+        // KMS↔policy edge is a straight vertical at x=385 (gpu0/gpu2
+        // column-center). policy w=210 → x=275 puts center at x=380, close
+        // enough to KMS center (385) for a near-vertical line.
         {
           id: 'policy',
           type: 'policyContract',
-          x: 320,
+          x: 275,
           y: 540,
           data: {
             mode: 'multiSig',
@@ -336,11 +345,46 @@ const demo: DemoData = {
           sourceHandle: 'keys-out',
         },
 
-        // NVLink mesh — encrypted gradient exchange between ranks (NV-CSE)
-        { id: 'e-gpu0-gpu1', source: 'gpu0', target: 'gpu1', color: '#c5ff2e' },
-        { id: 'e-gpu1-gpu3', source: 'gpu1', target: 'gpu3', color: '#c5ff2e' },
-        { id: 'e-gpu2-gpu3', source: 'gpu2', target: 'gpu3', color: '#c5ff2e' },
-        { id: 'e-gpu0-gpu2', source: 'gpu0', target: 'gpu2', color: '#c5ff2e' },
+        // NVLink mesh — encrypted gradient exchange between ranks (NV-CSE).
+        // Horizontal pairs (gpu0↔gpu1, gpu2↔gpu3) use default Right→Left
+        // handles for a straight east line. Vertical pairs (gpu0↔gpu2,
+        // gpu1↔gpu3) need Bottom (receipt-out) → Top (top-in) for a straight
+        // south line — the default Right→Left would create a wraparound.
+        // Horizontal NVLink pairs need EXPLICIT telemetry source — without
+        // it, RF picks the first available source on the node, which may
+        // not be the Right side and produces a misaligned/diagonal line.
+        // Telemetry (Right at top-[44px]) → default target (Left at
+        // top-[44px]) gives a perfectly straight east horizontal.
+        {
+          id: 'e-gpu0-gpu1',
+          source: 'gpu0',
+          target: 'gpu1',
+          color: '#c5ff2e',
+          sourceHandle: 'telemetry',
+        },
+        {
+          id: 'e-gpu1-gpu3',
+          source: 'gpu1',
+          target: 'gpu3',
+          color: '#c5ff2e',
+          sourceHandle: 'receipt-out',
+          targetHandle: 'top-in',
+        },
+        {
+          id: 'e-gpu2-gpu3',
+          source: 'gpu2',
+          target: 'gpu3',
+          color: '#c5ff2e',
+          sourceHandle: 'telemetry',
+        },
+        {
+          id: 'e-gpu0-gpu2',
+          source: 'gpu0',
+          target: 'gpu2',
+          color: '#c5ff2e',
+          sourceHandle: 'receipt-out',
+          targetHandle: 'top-in',
+        },
 
         // Rank 0 → manifest (signed audit artifact out)
         {

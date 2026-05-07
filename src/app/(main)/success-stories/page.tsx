@@ -1,4 +1,3 @@
-import { ArrowUpRight, FileText, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -6,6 +5,7 @@ import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
 import { successStories } from '@/data/success-stories-data'
 import { makeDescription, makeTitle } from '@/lib/seo'
+import ContactForm from '../contact/form'
 
 // Keywords from CSV row 14: confidential AI case studies, private AI success stories, TEE use cases, secure AI usecase, private AI usecases
 export const metadata: Metadata = {
@@ -23,6 +23,8 @@ export const metadata: Metadata = {
 }
 
 export default function SuccessStoriesPage() {
+  const sectors = successStories.map((story) => story.category.replace('\n', ' '))
+
   // SEO: JSON-LD CollectionPage Schema
   const collectionPageJsonLd = {
     '@context': 'https://schema.org',
@@ -62,74 +64,63 @@ export default function SuccessStoriesPage() {
       </script>
 
       <main>
-        <section className="border-border border-b bg-[#f7f8f3] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_420px]">
-            <div className="bg-background p-6 sm:p-8 lg:p-10">
-              <div className="exa-kicker mb-6 font-mono uppercase tracking-[.08em]">
-                Success stories
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_400px]">
+            <div className="relative overflow-hidden bg-background p-6 sm:p-8 lg:p-10">
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(90deg,rgba(197,255,46,.28),rgba(139,159,224,.2),transparent)]" />
+              <div className="relative">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  Success stories
+                </div>
+                <h1 className="font-display max-w-4xl text-[48px] leading-[.96] text-balance sm:text-[64px] lg:text-[78px]">
+                  Private AI proof by industry.
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  Case studies for teams that need private model calls, governed
+                  data paths, and evidence that survives the vendor dashboard.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {['private inference', 'sealed data', 'GPU TEE', 'AI agents'].map(
+                    (item) => (
+                      <span
+                        key={item}
+                        className="border border-border bg-[#f7f8f3] px-3 py-2 font-mono text-[11px] uppercase tracking-[.08em] text-muted-foreground"
+                      >
+                        {item}
+                      </span>
+                    ),
+                  )}
+                </div>
               </div>
-              <h1 className="exa-hero-claim max-w-4xl text-balance">
-                Proof-backed private AI in production.
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                Case studies for teams that need private model calls, governed
-                data paths, and evidence that survives the vendor dashboard.
-              </p>
             </div>
 
-            <div className="grid bg-[#070908] text-white sm:grid-cols-3 lg:grid-cols-1">
-              {[
-                ['05', 'field reports'],
-                ['03', 'regulated sectors'],
-                ['PDF', 'evidence packs'],
-              ].map(([value, label]) => (
-                <div
-                  key={label}
-                  className="border-white/14 border-b p-6 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-r-0"
-                >
-                  <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
-                    {label}
-                  </div>
-                  <div className="font-display mt-4 text-5xl leading-none">
-                    {value}
-                  </div>
+            <div className="grid bg-[#070908] text-white">
+              <div className="border-white/14 border-b p-6">
+                <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
+                  evidence library
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
-          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-2">
-            <div className="flex items-start gap-4 bg-background p-5">
-              <ShieldCheck className="mt-1 size-5 shrink-0 text-primary" />
-              <div>
-                <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground">
-                  What to look for
+                <div className="font-display mt-4 text-5xl leading-none">
+                  05
                 </div>
-                <p className="mt-2 text-lg leading-snug">
-                  Workloads where privacy, compliance, and verifiable execution
-                  are buying criteria.
+                <p className="mt-3 text-sm leading-6 text-white/62">
+                  Industry pages with mockups, use cases, and downloadable
+                  reports.
                 </p>
               </div>
-            </div>
-            <Link
-              href="/contact"
-              className="group flex items-center justify-between gap-6 bg-background p-5 transition hover:bg-primary"
-            >
-              <div className="flex items-start gap-4">
-                <FileText className="mt-1 size-5 shrink-0" />
-                <div>
-                  <div className="font-mono text-xs font-bold uppercase tracking-[.08em] text-muted-foreground group-hover:text-[#070908]/62">
-                    Talk to expert
+              <div className="grid gap-px bg-white/14">
+                {sectors.map((sector, index) => (
+                  <div
+                    key={sector}
+                    className="flex items-center justify-between bg-[#070908] px-5 py-3"
+                  >
+                    <span className="font-mono text-[11px] uppercase tracking-[.08em] text-white/55">
+                      0{index + 1}
+                    </span>
+                    <span className="text-sm">{sector}</span>
                   </div>
-                  <p className="mt-2 text-lg leading-snug">
-                    Get help mapping your private compute path.
-                  </p>
-                </div>
+                ))}
               </div>
-              <ArrowUpRight className="size-5 shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
+            </div>
           </div>
         </section>
 
@@ -150,9 +141,64 @@ export default function SuccessStoriesPage() {
               </p>
             </div>
             <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {successStories.map((story) => (
-                <SuccessStoryCard key={story.id} story={story} />
+              {successStories.map((story, index) => (
+                <SuccessStoryCard
+                  key={story.id}
+                  story={story}
+                  featured={index === 0}
+                  className={index === 0 ? 'lg:col-span-2' : undefined}
+                />
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[320px_1fr] lg:items-stretch">
+            <div className="bg-[#101310] p-3 text-white sm:p-4">
+              <div className="overflow-hidden border border-white/12 bg-black">
+                <video
+                  className="aspect-[9/16] w-full bg-black object-contain"
+                  autoPlay
+                  controls
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                >
+                  <source src="/contact/contact-phala.mp4" type="video/mp4" />
+                  <track
+                    src="/contact/contact-phala.vtt"
+                    kind="subtitles"
+                    srcLang="en"
+                    label="English"
+                    default
+                  />
+                </video>
+              </div>
+              <div className="mt-4 flex items-center justify-between gap-4">
+                <p className="text-[18px] leading-tight">
+                  Founder welcome video
+                </p>
+                <p className="font-mono text-[12px] text-primary">16 sec</p>
+              </div>
+            </div>
+
+            <div className="bg-card">
+              <div className="sm:p-4">
+                <ContactForm />
+              </div>
+              <p className="border-border border-t px-5 py-4 text-[12px] leading-5 text-muted-foreground [overflow-wrap:anywhere] sm:px-4">
+                By submitting, you agree to our{' '}
+                <Link href="/terms" className="underline">
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link href="/privacy" className="underline">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </section>

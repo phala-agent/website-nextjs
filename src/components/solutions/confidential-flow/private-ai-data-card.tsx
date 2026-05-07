@@ -101,27 +101,30 @@ const demo: DemoData = {
     protected: {
       nodes: [
         {
+          // Data sources stacked left, with cvm-1 vertically centered between
+          // them (Portfolio data at y=60, cvm at y=200, transaction data at y=340) so
+          // the two input edges symmetric V into cvm's upper/lower targets.
           id: 'ds-a',
           type: 'dataSource',
           x: 20,
-          y: 50,
+          y: 60,
           data: {
-            label: 'Sealed · Hospital A',
-            dataType: 'EHR Records',
-            recordCount: '820k',
-            tags: ['Sealed', 'HIPAA', 'owner-A'],
+            label: 'Sealed · Portfolio Data',
+            dataType: 'Customer holdings',
+            recordCount: '2.4M rows',
+            tags: ['Sealed', 'SEC', 'owner-A'],
           },
         },
         {
           id: 'ds-b',
           type: 'dataSource',
           x: 20,
-          y: 360,
+          y: 340,
           data: {
-            label: 'Sealed · Hospital B',
-            dataType: 'Imaging',
-            recordCount: '410k',
-            tags: ['Sealed', 'GDPR', 'owner-B'],
+            label: 'Sealed · Transaction Data',
+            dataType: 'Payment stream',
+            recordCount: '18M events',
+            tags: ['Sealed', 'PCI', 'owner-B'],
           },
         },
         {
@@ -131,19 +134,21 @@ const demo: DemoData = {
           y: 200,
           data: {
             id: 'cvm-1',
-            label: 'Analysis CVM',
+            label: 'Quant Trading Model',
             status: 'processing',
-            modelLoaded: 'Cohort Risk Model',
+            modelLoaded: 'Portfolio Risk Model',
             telemetry: { cpu: 50, gpu: 70, mem: 65 },
             attestationVerified: true,
             computeBadge: 'TDX + H100',
           },
         },
         {
+          // Aligned to cvm's vertical center: cvm center y = 200 + 90 = 290.
+          // client h=110 → y = 290 - 55 = 235 puts its center at 290 too.
           id: 'client',
           type: 'client',
-          x: 720,
-          y: 200,
+          x: 540,
+          y: 235,
           data: {
             label: 'Analyst',
             activeRequests: 1,
@@ -151,10 +156,12 @@ const demo: DemoData = {
           },
         },
         {
+          // Centered above cvm-1 horizontally so the kms↑ edge is vertical.
+          // cvm center x = 260 + 105 = 365. kms w=200 → x = 365 - 100 = 265.
           id: 'kms',
           type: 'kms',
-          x: 500,
-          y: 20,
+          x: 265,
+          y: 30,
           data: {
             attestedCount: 1,
             keysDistributed: 2,
@@ -162,31 +169,36 @@ const demo: DemoData = {
           },
         },
         {
+          // Centered below cvm-1: policy w=210 → x = 365 - 105 = 260.
           id: 'policy',
           type: 'policyContract',
-          x: 500,
-          y: 400,
+          x: 260,
+          y: 410,
           data: {
             mode: 'multiSig',
             owners: [
-              { name: 'Hospital A', approved: true },
-              { name: 'Hospital B', approved: true },
+              { name: 'Portfolio Desk', approved: true },
+              { name: 'Payments Team', approved: true },
             ],
           },
         },
       ],
       edges: [
         {
+          // ds-a (top) → cvm-1 target-upper (28% from top of cvm card)
           id: 'e-dsA-cvm',
           source: 'ds-a',
           target: 'cvm-1',
           color: '#8b9fe0',
+          targetHandle: 'target-upper',
         },
         {
+          // ds-b (bottom) → cvm-1 target-lower (72% from top of cvm card)
           id: 'e-dsB-cvm',
           source: 'ds-b',
           target: 'cvm-1',
           color: '#8b9fe0',
+          targetHandle: 'target-lower',
         },
         {
           id: 'e-cvm-kms',
@@ -203,12 +215,17 @@ const demo: DemoData = {
           sourceHandle: 'keys-out',
         },
         {
+          // Analyst sits to the RIGHT of cvm-1 at the same vertical center,
+          // so the cleanest path is cvm Right (telemetry source) → client Left
+          // (default target). The original receipt-out / receipt-in pair was
+          // routing Bottom-of-cvm → 70%-from-top-of-client-RIGHT, which made
+          // a long swooping detour. This replaces that with a straight east
+          // line.
           id: 'e-cvm-client',
           source: 'cvm-1',
           target: 'client',
           color: '#aabbff',
-          sourceHandle: 'receipt-out',
-          targetHandle: 'receipt-in',
+          sourceHandle: 'telemetry',
         },
         {
           id: 'e-dsA-revoke',
@@ -227,9 +244,9 @@ const demo: DemoData = {
           x: 20,
           y: 50,
           data: {
-            label: 'Plaintext · Hospital A',
-            dataType: 'EHR Records',
-            recordCount: '820k',
+            label: 'Plaintext · Portfolio Data',
+            dataType: 'Customer holdings',
+            recordCount: '2.4M rows',
             tags: ['Cleartext'],
           },
         },
@@ -239,9 +256,9 @@ const demo: DemoData = {
           x: 20,
           y: 360,
           data: {
-            label: 'Plaintext · Hospital B',
-            dataType: 'Imaging',
-            recordCount: '410k',
+            label: 'Plaintext · Transaction Data',
+            dataType: 'Payment stream',
+            recordCount: '18M events',
             tags: ['Cleartext'],
           },
         },
@@ -296,6 +313,87 @@ const demo: DemoData = {
   },
 }
 
-export default function PrivateAIDataCard(props: { height?: number }) {
-  return <ConfidentialAICard demo={demo} height={props.height} />
+type Domain = 'finance' | 'healthcare'
+
+function cloneDemoForDomain(domain: Domain): DemoData {
+  const next = structuredClone(demo) as DemoData
+
+  const protectedGraph = next.graph.protected
+  const unprotectedGraph = next.graph.unprotected
+  const protectedNodes = protectedGraph.nodes
+  const unprotectedNodes = unprotectedGraph.nodes
+
+  const dsA = protectedNodes.find((node) => node.id === 'ds-a')
+  const dsB = protectedNodes.find((node) => node.id === 'ds-b')
+  const cvm = protectedNodes.find((node) => node.id === 'cvm-1')
+  const policy = protectedNodes.find((node) => node.id === 'policy')
+  const plainA = unprotectedNodes.find((node) => node.id === 'ds-a')
+  const plainB = unprotectedNodes.find((node) => node.id === 'ds-b')
+
+  if (domain === 'healthcare') {
+    next.title = 'Clinical Compute-to-Data'
+    next.subtitle =
+      'PHI stays at source · clinical AI travels · every key release is gated by attestation'
+
+    if (dsA) {
+      dsA.data = {
+        ...dsA.data,
+        label: 'Sealed · Hospital A',
+        dataType: 'EHR Records',
+        recordCount: '820k',
+        tags: ['Sealed', 'HIPAA', 'owner-A'],
+      }
+    }
+    if (dsB) {
+      dsB.data = {
+        ...dsB.data,
+        label: 'Sealed · Hospital B',
+        dataType: 'Imaging',
+        recordCount: '410k',
+        tags: ['Sealed', 'BAA', 'owner-B'],
+      }
+    }
+    if (cvm) {
+      cvm.data = {
+        ...cvm.data,
+        label: 'Clinical AI Model',
+        modelLoaded: 'Radiology Risk Model',
+      }
+    }
+    if (policy) {
+      policy.data = {
+        ...policy.data,
+        owners: [
+          { name: 'Hospital A', approved: true },
+          { name: 'Hospital B', approved: true },
+        ],
+      }
+    }
+    if (plainA) {
+      plainA.data = {
+        ...plainA.data,
+        label: 'Plaintext · Hospital A',
+        dataType: 'EHR Records',
+        recordCount: '820k',
+      }
+    }
+    if (plainB) {
+      plainB.data = {
+        ...plainB.data,
+        label: 'Plaintext · Hospital B',
+        dataType: 'Imaging',
+        recordCount: '410k',
+      }
+    }
+  }
+
+  return next
+}
+
+export default function PrivateAIDataCard(props: {
+  height?: number
+  domain?: Domain
+}) {
+  const activeDemo = props.domain ? cloneDemoForDomain(props.domain) : demo
+  return <ConfidentialAICard demo={activeDemo} height={props.height} />
 }

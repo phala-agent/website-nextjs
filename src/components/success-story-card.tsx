@@ -12,28 +12,29 @@ interface SuccessStoryCardProps
     Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   story: SuccessStory
   className?: string
+  featured?: boolean
 }
 
 export const SuccessStoryCard = ({
   story,
   className,
+  featured = false,
   ...props
 }: SuccessStoryCardProps) => {
   const category = story.category.replace('\n', ' / ')
-  const visibleStats = story.stats
-    .slice(0, 2)
-    .map((stat) => stat.replace('• ', ''))
 
   return (
     <Link
       href={`/success-stories/${story.slug}`}
       className={cn(
-        'group grid h-full min-h-[380px] grid-rows-[150px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#f4ffd8]',
+        'group grid h-full min-h-[340px] grid-rows-[140px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#f4ffd8]',
+        featured &&
+          'lg:grid-cols-[minmax(0,0.86fr)_minmax(320px,0.64fr)] lg:grid-rows-none',
         className,
       )}
       {...props}
     >
-      <div className={cn('relative overflow-hidden', story.bgColor)}>
+      <div className={cn('relative min-h-[140px] overflow-hidden', story.bgColor)}>
         <Image
           src={story.bgImage}
           alt=""
@@ -47,9 +48,19 @@ export const SuccessStoryCard = ({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-col border-border border-t p-4 sm:p-5">
+      <div
+        className={cn(
+          'flex min-h-0 flex-col border-border border-t p-4 sm:p-5',
+          featured && 'lg:border-l lg:border-t-0',
+        )}
+      >
         <div className="flex items-start justify-between gap-4">
-          <h3 className="max-w-[18rem] text-[22px] leading-[1.08] text-foreground">
+          <h3
+            className={cn(
+              'max-w-[22rem] text-[22px] leading-[1.08] text-foreground',
+              featured && 'lg:text-[30px]',
+            )}
+          >
             {story.title}
           </h3>
           <div className="flex size-9 shrink-0 items-center justify-center border border-border bg-background text-foreground transition group-hover:border-primary group-hover:bg-primary">
@@ -57,19 +68,17 @@ export const SuccessStoryCard = ({
           </div>
         </div>
 
-        <p className="mt-3 line-clamp-3 text-[14px] leading-6 text-muted-foreground">
+        <p
+          className={cn(
+            'mt-3 line-clamp-3 text-[14px] leading-6 text-muted-foreground',
+            featured && 'lg:line-clamp-4',
+          )}
+        >
           {story.description}
         </p>
 
-        <div className="mt-auto grid gap-px border border-border bg-border">
-          {visibleStats.map((stat, index) => (
-            <div
-              key={`${story.id}-stat-${index}`}
-              className="bg-background px-3 py-2 font-mono text-[11px] uppercase leading-snug tracking-[.04em] text-muted-foreground transition group-hover:bg-[#f7f8f3]"
-            >
-              {stat}
-            </div>
-          ))}
+        <div className="mt-auto border-border border-t pt-4 font-mono text-[11px] uppercase tracking-[.08em] text-muted-foreground transition group-hover:text-foreground">
+          Read industry page
         </div>
       </div>
     </Link>

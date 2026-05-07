@@ -1,309 +1,504 @@
 import { ConfidentialAICard, type DemoData } from './_shared'
 
+// Layout (flow coords):
+//
+//                ┌── Agent Computer CVM ─────────────────┐
+//                │                                        │
+//   [User] ─────►│ user-in                                │
+//                │                                        │
+//                │  [Daily]      [Vault]   [Channel]──┬──→ [Email]
+//                │  [Personal]──→ Vault    │      ────┼──→ [Notion]
+//                │  [Trading]                  ───────┼──→ [GitHub]
+//                │                                ────┼──→ [MCP]
+//                │                                ────┼──→ [Other]
+//                └────────────────────────────────────┘
+//
+// Layout principles applied to every edge:
+//   - Subagents → Vault: pick the closest VAULT side per agent.
+//       daily (above)   → vault.target-top    (vertical south)
+//       personal (same row) → vault.target    (horizontal east) ✓ clean
+//       trading (below) → vault.target-bottom (vertical north)
+//   - Subagents → Channel: 3 horizontal east lines (channel is tall, has
+//     3 Y-aligned Left targets). Personal's east path would hit vault, so
+//     personal uses Top→Top arch (over vault) instead.
+//   - Channel → Apps: 5 lines fan from just 2 grouped Right handles
+//     (out-upper for productivity tools, out-lower for external services).
+//   - Apps stacked tight (no gap, touching) for a compact column.
 const demo: DemoData = {
   id: 'ai-agents',
   label: 'AI Agents',
   title: 'Confidential AI Agents on dstack',
   subtitle:
-    'Mutual RA-TLS between agent CVMs · compose-hash IS the scope · signed action log',
+    'Agent computer in a CVM · per-subagent sandboxes · sealed vault · scoped outbound channel',
   accentColor: 'phalaBlue',
   steps: [
     {
-      id: 'attested-launch',
-      title: 'Attested Launch + Sealed Credentials',
-      titleUnprotected: 'Agent Deployed by Provider',
+      // Step 1: only user→computer line lit. User and Computer cards active.
+      id: 'attested-boot',
+      title: 'Attested Boot — TDX Quote Verifies the Whole Computer',
+      titleUnprotected: 'Standard Agent Hosted in the Cloud',
       description:
-        'User deploys Agent A. dstack-vmm boots its CVM; the TDX quote covers the compose-hash, which includes the system prompt, model digest, and tool list (all in the docker-compose). The user previously sealed their OAuth tokens against this exact compose-hash. KMS releases the wrap key only after the quote matches.',
+        'dstack-vmm boots the agent runtime as one TDX CVM. dstack-guest-agent emits a combined TDX quote covering MRTD + RTMR0–3 + GPU Confidential mode. The user fetches the quote via RA-TLS and runs dcap-qvl locally — the trust decision is client-side, anchored in Intel\'s TDX hardware root and DstackKms.sol on-chain. Phala Network is not asked to vouch for itself.',
       descriptionUnprotected:
-        'Standard cloud infra. No independent verification that the binary, prompt, or tool list haven’t been modified.',
+        'A standard cloud process. The provider can read every prompt, swap binaries, or rewrite system prompts mid-run. There is no cryptographic proof of which code actually ran.',
       withConfidentialAI:
-        'A single-character change to the system prompt → different compose-hash → credentials no longer unwrap.',
+        'The trust root is Intel\'s TDX hardware signature, anchored on-chain — any client can verify without trusting Phala or the cloud operator.',
       withoutConfidentialAI:
-        'A compromised host could swap the binary or rewrite the prompt while reporting the original.',
-      activeEdges: ['e-user-agentA', 'e-agentA-kms'],
-      activeEdgesUnprotected: ['e-user-agentA'],
+        'A misconfigured host or compromised hypervisor invalidates everything else; nothing downstream can detect it.',
+      activeEdges: ['e-user-comp'],
+      activeEdgesUnprotected: ['e-user-comp'],
     },
     {
-      id: 'mutual-ratls',
-      title: 'Cross-Agent Mutual RA-TLS',
-      titleUnprotected: 'Agent-to-Agent API Calls',
+      // Step 2: + Daily-Vault edge → Daily Agent and Vault sandboxes light up.
+      // Demonstrates compose-hash binding via the FIRST KMS unwrap.
+      id: 'compose-hash-binding',
+      title: 'Compose-Hash Binds Identity — KMS Releases the First Key',
+      titleUnprotected: 'Permissions Live in App Code + IAM',
       description:
-        'Agent A delegates to Agent B. RA-TLS handshake: each cert embeds a fresh TDX quote. Both sides run dcap-qvl on the peer and check DstackApp.sol for the allowed-delegates whitelist. A compromised host can’t stand in — it can’t produce a valid live quote.',
+        'Every byte of the agent — orchestrator, subagent prompts, tool definitions — is pinned in the docker-compose. dstack hashes it into a compose-hash registered in DstackApp.sol. When Daily Agent calls GetAppKey over RA-TLS, dstack-kms verifies the compose-hash slice and runs HKDF(kms_root_pubkey, app_id, daily_compose_hash, sandbox_id) to derive the per-sandbox wrap key. Modify a single character → different hash → KMS refuses to unwrap.',
       descriptionUnprotected:
-        'Shared API key over standard TLS. Whoever holds the key can impersonate either side.',
+        'Permission boundaries live in app code and operator IAM. Hot-reloading config or patching deployments quietly widens scope; nothing on the wire ties behavior to reviewed code.',
       withConfidentialAI:
-        'Mutual RA-TLS makes impersonation cryptographically impossible. Network identity is no longer load-bearing.',
+        'The compose-hash IS the agent. KMS, vault, and channel all gate on the same cryptographic identity — fail-closed if any byte changes.',
       withoutConfidentialAI:
-        'A compromised agent runtime intercepts subtasks, returns plausible-looking results, never detected.',
+        'Configuration drift, dependency swaps, and silent hot-reloads are normal — and unprovable.',
+      activeEdges: ['e-user-comp', 'e-daily-vault'],
+      activeEdgesUnprotected: ['e-user-comp'],
+    },
+    {
+      // Step 3: + Personal-Vault and Trading-Vault → all 3 subagents lit,
+      // demonstrating per-sandbox HKDF isolation.
+      id: 'per-sandbox-isolation',
+      title: 'Per-Sandbox Isolation — Independent Keys for Every Subagent',
+      titleUnprotected: 'One Process Handles Every Task',
+      description:
+        'Personal and Trading authorize independently against their OWN compose-hash slices. The HKDF input includes a per-sandbox slice id, so each subagent gets a distinct wrap key — Personal cannot unwrap Trading\'s OAuth tokens, even though they share the outer CVM\'s hardware-protected memory boundary. Sandbox isolation is enforced by attested code, not operator IAM.',
+      descriptionUnprotected:
+        'One process handles every task. A bug in trading code leaks personal data; a prompt-injection in email calls the trading API. Tokens sit in shared env vars.',
+      withConfidentialAI:
+        'A breach in one subagent is bounded by its compose-hash slice. The same TDX quote that proves the outer CVM proves the inner partition.',
+      withoutConfidentialAI:
+        'Cross-task contamination is the default. There is no enforced scope between subagents because there are no subagents.',
       activeEdges: [
-        'e-user-agentA',
-        'e-agentA-kms',
-        'e-agentA-agentB',
-        'e-agentB-kms',
+        'e-user-comp',
+        'e-daily-vault',
+        'e-personal-vault',
+        'e-trading-vault',
       ],
-      activeEdgesUnprotected: ['e-user-agentA', 'e-agentA-agentB'],
+      activeEdgesUnprotected: ['e-user-comp'],
     },
     {
-      id: 'compose-is-scope',
-      title: 'Compose-Hash IS the Scope',
-      titleUnprotected: 'Software-Enforced Permissions',
+      // Step 4: + 3 subagent→channel edges → Channel sandbox lights up.
+      id: 'channel-relay',
+      title: 'Channel Sandbox — RA-TLS Relay, Whitelist Enforced In-CVM',
+      titleUnprotected: 'Direct HTTPS from Agent to Internet',
       description:
-        'Tools, credentials, system prompt, model digest — every behavioral knob — lives in the docker-compose. compose-hash is the agent’s on-chain identity. To widen scope, ship a new build, new compose-hash, re-register. No runtime path widens privilege — not even host root.',
+        'Outbound tool calls never leave a subagent directly. They flow into the Channel sandbox over the inner RA-TLS mesh — the same attestation primitive used between subagents and KMS. Channel verifies the caller\'s compose-hash slice against the on-chain whitelist in DstackApp.sol before forwarding. Daily can reach Email + Notion, Personal can reach Notion + GitHub, Trading can reach MCP + Other Agent — and nothing else.',
       descriptionUnprotected:
-        'Permissions are app code + IAM. Operators can patch the policy or hot-reload config.',
+        'Each subagent (or the monolithic process) makes outbound HTTPS calls directly. No central enforcement; the same process holds every key.',
       withConfidentialAI:
-        'Permission is identity. Configuration-as-code-as-attestation.',
+        'Tool-call scope is part of attested code, not operator IAM. Routing decisions are auditable via signed channel logs (Sign-RPC).',
       withoutConfidentialAI:
-        'A compromised dependency or hot-reload bug bypasses the rate limits in the runbook.',
+        'Prompt-injection in any task can reach any API the runtime has ever loaded credentials for.',
       activeEdges: [
-        'e-user-agentA',
-        'e-agentA-kms',
-        'e-agentA-agentB',
-        'e-agentB-kms',
-        'e-kms-policy',
+        'e-user-comp',
+        'e-daily-vault',
+        'e-personal-vault',
+        'e-trading-vault',
+        'e-daily-channel',
+        'e-personal-channel',
+        'e-trading-channel',
       ],
-      activeEdgesUnprotected: ['e-user-agentA', 'e-agentA-agentB'],
+      activeEdgesUnprotected: ['e-user-comp'],
     },
     {
-      id: 'bounded-tool-calls',
-      title: 'Bounded Outbound Tool Calls',
-      titleUnprotected: 'Unbounded Outbound Calls',
+      // Step 5: + 5 channel→app edges → all external apps light up.
+      id: 'bounded-outbound',
+      title: 'Bounded Outbound — 5 Apps from 2 Whitelisted Exits',
+      titleUnprotected: 'Unbounded Outbound to Anywhere',
       description:
-        'Agent calls Gmail. OAuth token leaves the CVM only in the outbound TLS handshake — never sits in plaintext anywhere a host process can read. Gmail is outside the trust boundary, but the agent’s misuse is upper-bounded by the on-chain compose-hash (Gmail.readonly only) and recorded in the action log.',
+        'Channel forwards each request to its whitelisted destination over RA-TLS. The 5 outbound lines emerge from just 2 grouped exits on the channel — productivity tools (Email, Notion, GitHub) and external services (MCP Server, Other Agent). Compose-hash IS the scope: widening permissions to a new tool requires shipping a new build and registering its hash on-chain. No runtime path widens privilege — not even host root.',
       descriptionUnprotected:
-        'OAuth tokens in env vars or secret managers. Any host process can read them.',
+        'Outbound traffic is whatever the agent decides to send. There is no enforced whitelist, no audit trail, no on-chain proof of which APIs were called with which keys.',
       withConfidentialAI:
-        'External services are outside dstack, but agent *behavior* is bounded by attested code.',
+        'The whitelist is a property of the recipe, not the operator. Revocation is on-chain and instant — drop a route, and the next compose-hash slice fails closed globally.',
       withoutConfidentialAI:
-        'A compromised host exposes every API key the agent ever touched.',
+        'Honor-system outbound. "Prove the agent never called X" gets "we promise it didn\'t."',
       activeEdges: [
-        'e-user-agentA',
-        'e-agentA-kms',
-        'e-agentA-agentB',
-        'e-agentB-kms',
-        'e-kms-policy',
-        'e-agentA-tool',
+        'e-user-comp',
+        'e-daily-vault',
+        'e-personal-vault',
+        'e-trading-vault',
+        'e-daily-channel',
+        'e-personal-channel',
+        'e-trading-channel',
+        'e-channel-email',
+        'e-channel-notion',
+        'e-channel-github',
+        'e-channel-mcp',
+        'e-channel-other',
       ],
       activeEdgesUnprotected: [
-        'e-user-agentA',
-        'e-agentA-agentB',
-        'e-agentA-tool',
-      ],
-    },
-    {
-      id: 'signed-action-log',
-      title: 'Signed Action Log',
-      titleUnprotected: 'Standard Logs',
-      description:
-        'Every tool call — recipient, payload hash, ts, peer compose-hash — appended inside the CVM and signed with the per-app key via Sign RPC. Operators see only signed log shards; tampering breaks the chain. (Sign RPC ships today; schema is app-side.)',
-      descriptionUnprotected:
-        'Provider logs with no cryptographic guarantee of completeness or integrity.',
-      withConfidentialAI:
-        'Signed shards turn compliance into a math problem. Auditors verify without trusting Phala or the operator.',
-      withoutConfidentialAI:
-        'Honor-system logging. "Prove the agent never did X" gets "we promise it didn’t."',
-      activeEdges: [
-        'e-user-agentA',
-        'e-agentA-kms',
-        'e-agentA-agentB',
-        'e-agentB-kms',
-        'e-kms-policy',
-        'e-agentA-tool',
-        'e-agentA-log',
-      ],
-      activeEdgesUnprotected: [
-        'e-user-agentA',
-        'e-agentA-agentB',
-        'e-agentA-tool',
+        'e-user-comp',
+        'e-channel-email',
+        'e-channel-notion',
+        'e-channel-github',
+        'e-channel-mcp',
+        'e-channel-other',
       ],
     },
   ],
   graph: {
     protected: {
+      // Computer is FIRST so RF renders it behind inner sandbox cards.
       nodes: [
+        {
+          // Computer outer CVM. y=80, h=600 → spans 80-680.
+          //   header bar 80-110, footer 662-680, body 110-662.
+          // Width 580 → spans 220-800.
+          id: 'computer',
+          type: 'computer',
+          x: 220,
+          y: 80,
+          data: {
+            label: 'Agent Computer',
+            composeHash: '0xa1b2…',
+            footer: 'attested · per-sandbox keys · scoped channel',
+            width: 580,
+            height: 600,
+            handles: [
+              // user-in: Left, topPx=240 → flow-y 320. Aligns with
+              // user.right at user.y=276 + 44 = 320.
+              { id: 'user-in', kind: 'target', side: 'left', topPx: 240 },
+            ],
+          },
+        },
+
+        // Outside-left: user. user.right (top-44) at y=320 → user.y=276.
         {
           id: 'user',
           type: 'client',
           x: 30,
-          y: 280,
+          y: 276,
           data: { label: 'User', activeRequests: 1, verifier: false },
         },
+
+        // Inside computer: 3 subagent sandboxes stacked on the LEFT side.
+        //   daily.y=130    → handle y=174
+        //   personal.y=300 → handle y=344
+        //   trading.y=470  → handle y=514
         {
-          id: 'agent-a',
+          id: 'daily-agent',
           type: 'agent',
-          x: 280,
-          y: 280,
+          x: 250,
+          y: 130,
           data: {
-            agentName: 'Email Agent',
-            credentials: 3,
-            status: 'active',
-          },
-        },
-        {
-          id: 'agent-b',
-          type: 'agent',
-          x: 540,
-          y: 280,
-          data: {
-            agentName: 'Calendar Agent',
+            agentName: 'Daily Agent',
             credentials: 2,
             status: 'active',
+            sandbox: true,
           },
         },
         {
-          id: 'tool',
+          id: 'personal-agent',
+          type: 'agent',
+          x: 250,
+          y: 300,
+          data: {
+            agentName: 'Personal Agent',
+            credentials: 2,
+            status: 'active',
+            sandbox: true,
+          },
+        },
+        {
+          id: 'trading-agent',
+          type: 'agent',
+          x: 250,
+          y: 470,
+          data: {
+            agentName: 'Trading Agent',
+            credentials: 2,
+            status: 'idle',
+            sandbox: true,
+          },
+        },
+
+        // Inside computer: VAULT and CHANNEL stacked vertically (same x).
+        //   Vault   (top)    y=130 → aligns with daily for clean east ✓
+        //   Channel (bottom) y=300 → aligns with personal for clean east ✓
+        // Trading (y=470) reaches both via Top/Bottom routing.
+        {
+          id: 'vault',
+          type: 'vault',
+          x: 440,
+          y: 130,
+          data: {
+            label: 'Vault',
+            keys: 7,
+            dbSize: '34 MB',
+            sandbox: true,
+          },
+        },
+        {
+          id: 'channel',
+          type: 'channel',
+          x: 440,
+          y: 300,
+          data: {
+            label: 'Channel',
+            outbound: '5 services',
+          },
+        },
+
+        // Outside-right: 5 external apps stacked CLOSE (95px step, ClientNode
+        // h=90 → 5px gap between cards — visually grouped as a tight column).
+        // Apps fan from channel's 2 grouped Right handles:
+        //   out-upper (y=309, top-9px on channel) → email + notion + github
+        //     notion (handle y=309) is exactly aligned → straight east ✓
+        //     email (handle y=214) and github (handle y=404) symmetric ±95
+        //   out-lower (y=420, top-120px on channel) → mcp + other-agent
+        //     mcp (handle y=499) diagonal SE 79; other (handle y=594) longer.
+        {
+          id: 'email',
           type: 'client',
-          x: 800,
-          y: 280,
-          data: {
-            label: 'Gmail API',
-            activeRequests: 1,
-            verifier: false,
-          },
+          x: 840,
+          y: 170,
+          data: { label: 'Email API', activeRequests: 1, verifier: false },
         },
         {
-          id: 'kms',
-          type: 'kms',
-          x: 280,
-          y: 30,
-          data: {
-            attestedCount: 2,
-            keysDistributed: 2,
-            label: 'dstack-kms',
-          },
+          id: 'notion',
+          type: 'client',
+          x: 840,
+          y: 265,
+          data: { label: 'Notion API', activeRequests: 1, verifier: false },
         },
         {
-          id: 'policy',
-          type: 'policyContract',
-          x: 540,
-          y: 530,
-          data: { osImages: 1, apps: 2 },
+          id: 'github',
+          type: 'client',
+          x: 840,
+          y: 360,
+          data: { label: 'GitHub API', activeRequests: 1, verifier: false },
         },
         {
-          id: 'log',
-          type: 'signedArtifact',
-          x: 800,
-          y: 530,
-          data: {
-            label: 'Action Log',
-            fields: [
-              { k: 'tool calls', v: '12' },
-              { k: 'last sig', v: '0x9c1a…' },
-              { k: 'tamper', v: 'detected: 0' },
-            ],
-            tags: ['Sign RPC', 'per-call', 'compose-hash'],
-          },
+          id: 'mcp',
+          type: 'client',
+          x: 840,
+          y: 455,
+          data: { label: 'MCP Server', activeRequests: 1, verifier: false },
+        },
+        {
+          id: 'other-agent',
+          type: 'client',
+          x: 840,
+          y: 550,
+          data: { label: 'Other Agent', activeRequests: 1, verifier: false },
         },
       ],
       edges: [
+        // === Boundary: user ↔ computer ===
+        // user.right (320) → computer.user-in (320). Clean east horizontal.
         {
-          id: 'e-user-agentA',
+          id: 'e-user-comp',
           source: 'user',
-          target: 'agent-a',
+          target: 'computer',
           color: '#5c6059',
+          targetHandle: 'user-in',
         },
+
+        // === Inside boundary: subagents → vault (best-distance per agent) ===
+        // Vault is at y=130 (TOP), aligned with daily.
+        //   daily (same row, y=174)  → vault.target (Left)         clean east ✓
+        //   personal (below vault)   → vault.target-bottom (Bottom) short north L
+        //   trading (far below)      → vault.target (Left)         long vertical in 10px gap
         {
-          id: 'e-agentA-agentB',
-          source: 'agent-a',
-          target: 'agent-b',
-          color: '#5c6059',
-        },
-        {
-          id: 'e-agentA-tool',
-          source: 'agent-b',
-          target: 'tool',
-          color: '#5c6059',
-        },
-        {
-          id: 'e-agentA-kms',
-          source: 'agent-a',
-          target: 'kms',
-          color: '#c5ff2e',
-          sourceHandle: 'telemetry',
-        },
-        {
-          id: 'e-agentB-kms',
-          source: 'agent-b',
-          target: 'kms',
-          color: '#c5ff2e',
-          sourceHandle: 'telemetry',
-        },
-        {
-          id: 'e-kms-policy',
-          source: 'kms',
-          target: 'policy',
+          id: 'e-daily-vault',
+          source: 'daily-agent',
+          target: 'vault',
           color: '#aabbff',
-          sourceHandle: 'keys-out',
         },
         {
-          id: 'e-agentA-log',
-          source: 'agent-a',
-          target: 'log',
+          id: 'e-personal-vault',
+          source: 'personal-agent',
+          target: 'vault',
           color: '#aabbff',
           sourceHandle: 'telemetry',
+          targetHandle: 'target-bottom',
+        },
+        {
+          id: 'e-trading-vault',
+          source: 'trading-agent',
+          target: 'vault',
+          color: '#aabbff',
+        },
+
+        // === Inside boundary: subagents → channel (best-distance per agent) ===
+        // Channel is at y=300 (MIDDLE), aligned with personal.
+        //   daily (above channel)   → channel.target-top (Top)     short south L from audit-out
+        //   personal (same row)     → channel.target (Left)        clean east ✓
+        //   trading (below channel) → channel.target-bottom (Bottom) short north L from telemetry
+        {
+          id: 'e-daily-channel',
+          source: 'daily-agent',
+          target: 'channel',
+          color: '#aabbff',
+          sourceHandle: 'audit-out',
+          targetHandle: 'target-top',
+        },
+        {
+          id: 'e-personal-channel',
+          source: 'personal-agent',
+          target: 'channel',
+          color: '#aabbff',
+        },
+        {
+          id: 'e-trading-channel',
+          source: 'trading-agent',
+          target: 'channel',
+          color: '#aabbff',
+          sourceHandle: 'telemetry',
+          targetHandle: 'target-bottom',
+        },
+
+        // === Boundary: channel → 5 external apps (2 grouped exits) ===
+        // out-upper (channel Right top-9 → flow-y 309) feeds productivity tools.
+        {
+          // out-upper (309) → email (214). Diagonal NE 95px.
+          id: 'e-channel-email',
+          source: 'channel',
+          target: 'email',
+          color: '#8b9fe0',
+          sourceHandle: 'out-upper',
+        },
+        {
+          // out-upper (309) → notion (309). Clean east horizontal ✓
+          id: 'e-channel-notion',
+          source: 'channel',
+          target: 'notion',
+          color: '#8b9fe0',
+          sourceHandle: 'out-upper',
+        },
+        {
+          // out-upper (309) → github (404). Diagonal SE 95px.
+          id: 'e-channel-github',
+          source: 'channel',
+          target: 'github',
+          color: '#8b9fe0',
+          sourceHandle: 'out-upper',
+        },
+        // out-lower (channel Right top-120 → flow-y 420) feeds external services.
+        {
+          // out-lower (420) → mcp (499). Diagonal SE 79px.
+          id: 'e-channel-mcp',
+          source: 'channel',
+          target: 'mcp',
+          color: '#8b9fe0',
+          sourceHandle: 'out-lower',
+        },
+        {
+          // out-lower (420) → other-agent (594). Diagonal SE 174px.
+          id: 'e-channel-other',
+          source: 'channel',
+          target: 'other-agent',
+          color: '#8b9fe0',
+          sourceHandle: 'out-lower',
         },
       ],
     },
     unprotected: {
+      // Without confidential AI: no computer CVM, no per-subagent
+      // sandboxes, no vault, no channel — one monolithic agent process
+      // talks to every external service in plaintext.
       nodes: [
         {
           id: 'user',
           type: 'client',
           x: 30,
-          y: 280,
+          y: 320,
           data: { label: 'User', activeRequests: 1, verifier: false },
         },
         {
-          id: 'agent-a',
+          id: 'computer',
           type: 'agent',
           x: 280,
-          y: 280,
+          y: 320,
           data: {
-            agentName: 'Email Agent',
-            credentials: 3,
+            agentName: 'Agent Process',
+            credentials: 6,
             status: 'active',
           },
         },
         {
-          id: 'agent-b',
-          type: 'agent',
-          x: 540,
-          y: 280,
-          data: {
-            agentName: 'Calendar Agent',
-            credentials: 2,
-            status: 'active',
-          },
-        },
-        {
-          id: 'tool',
+          id: 'email',
           type: 'client',
-          x: 800,
-          y: 280,
-          data: {
-            label: 'Gmail API',
-            activeRequests: 1,
-            verifier: false,
-          },
+          x: 600,
+          y: 100,
+          data: { label: 'Email API', activeRequests: 1, verifier: false },
+        },
+        {
+          id: 'notion',
+          type: 'client',
+          x: 600,
+          y: 220,
+          data: { label: 'Notion API', activeRequests: 1, verifier: false },
+        },
+        {
+          id: 'github',
+          type: 'client',
+          x: 600,
+          y: 340,
+          data: { label: 'GitHub API', activeRequests: 1, verifier: false },
+        },
+        {
+          id: 'mcp',
+          type: 'client',
+          x: 600,
+          y: 460,
+          data: { label: 'MCP Server', activeRequests: 1, verifier: false },
+        },
+        {
+          id: 'other-agent',
+          type: 'client',
+          x: 600,
+          y: 580,
+          data: { label: 'Other Agent', activeRequests: 1, verifier: false },
         },
       ],
       edges: [
         {
-          id: 'e-user-agentA',
+          id: 'e-user-comp',
           source: 'user',
-          target: 'agent-a',
+          target: 'computer',
           color: '#5c6059',
         },
         {
-          id: 'e-agentA-agentB',
-          source: 'agent-a',
-          target: 'agent-b',
+          id: 'e-channel-email',
+          source: 'computer',
+          target: 'email',
           color: '#5c6059',
         },
         {
-          id: 'e-agentA-tool',
-          source: 'agent-b',
-          target: 'tool',
+          id: 'e-channel-notion',
+          source: 'computer',
+          target: 'notion',
+          color: '#5c6059',
+        },
+        {
+          id: 'e-channel-github',
+          source: 'computer',
+          target: 'github',
+          color: '#5c6059',
+        },
+        {
+          id: 'e-channel-mcp',
+          source: 'computer',
+          target: 'mcp',
+          color: '#5c6059',
+        },
+        {
+          id: 'e-channel-other',
+          source: 'computer',
+          target: 'other-agent',
           color: '#5c6059',
         },
       ],

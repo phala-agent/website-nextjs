@@ -109,26 +109,37 @@ const demo: DemoData = {
   ],
   graph: {
     protected: {
+      // Layout:
+      //   kms       (top of x=260 spine)
+      //   client → gateway → [m1 (top), m2 (mid), m3 (bottom)]
+      //   policy    (bottom of x=260 spine)
+      //
+      // x=260 vertical spine carries gateway + kms + policy so KMS↔policy and
+      // gateway-telemetry → KMS are clean verticals. m1/m2/m3 stack at x=540
+      // so gateway → mN edges fan east + slight up/level/down.
       nodes: [
         {
           id: 'client',
           type: 'client',
           x: 30,
-          y: 280,
+          y: 230,
           data: { activeRequests: 1, label: 'Client + SDK', verifier: true },
         },
         {
           id: 'gateway',
           type: 'gateway',
           x: 260,
-          y: 280,
+          y: 230,
           data: { raTlsBound: true, attestationVerified: true },
         },
         {
+          // Same flow-Y as KMS (y=30). Combined with the fixed `!top-[70px]`
+          // pin on both KMS.right-in and CVM.kms-side handles, this puts both
+          // handles at flow y = 30 + 70 = 100 → 100% horizontal connection.
           id: 'm1',
           type: 'cvm',
           x: 540,
-          y: 80,
+          y: 30,
           data: {
             id: 'm1',
             label: 'vLLM · Llama 3.1 70B',
@@ -143,7 +154,7 @@ const demo: DemoData = {
           id: 'm2',
           type: 'cvm',
           x: 540,
-          y: 280,
+          y: 230,
           data: {
             id: 'm2',
             label: 'vLLM · DeepSeek V3',
@@ -158,7 +169,7 @@ const demo: DemoData = {
           id: 'm3',
           type: 'cvm',
           x: 540,
-          y: 480,
+          y: 430,
           data: {
             id: 'm3',
             label: 'vLLM · Qwen2.5-Coder',
@@ -170,9 +181,12 @@ const demo: DemoData = {
           },
         },
         {
+          // KMS at the same x as gateway so gateway.telemetry (Top) → kms
+          // (Bottom) is a perfectly straight vertical. KMS w=200, gateway
+          // w=190 — center match: kms.x = 260+(190-200)/2 = 255.
           id: 'kms',
           type: 'kms',
-          x: 260,
+          x: 255,
           y: 30,
           data: {
             attestedCount: 4,
@@ -181,10 +195,12 @@ const demo: DemoData = {
           },
         },
         {
+          // Policy at the same center x as KMS — kms.keys-out drops vertically.
+          // policy w=210, to center on kms's center (355): policy.x = 250.
           id: 'policy',
           type: 'policyContract',
-          x: 260,
-          y: 540,
+          x: 250,
+          y: 480,
           data: { osImages: 1, apps: 4 },
         },
       ],
@@ -221,11 +237,16 @@ const demo: DemoData = {
           sourceHandle: 'telemetry',
         },
         {
+          // m1 sits at the same Y as KMS, immediately to the east. The
+          // shortest path is m1's LEFT edge → KMS's RIGHT edge — a single
+          // horizontal line. (m2 and m3 below kms still use the Top→Bottom
+          // pattern because they're vertically separated.)
           id: 'e-m1-kms',
           source: 'm1',
           target: 'kms',
           color: '#c5ff2e',
-          sourceHandle: 'kms',
+          sourceHandle: 'kms-side',
+          targetHandle: 'right-in',
         },
         {
           id: 'e-m2-kms',
@@ -249,6 +270,11 @@ const demo: DemoData = {
           sourceHandle: 'keys-out',
         },
         {
+          // Signed receipt back from m2 (the "active" model in the demo) to
+          // the client SDK. Use a Right→Right (receipt-in) routing so it
+          // takes the bottom-loop-back path WITHOUT crossing the gateway↔m2
+          // outbound edge — visually distinguishes "request east" from
+          // "receipt returning west".
           id: 'e-m2-receipt',
           source: 'm2',
           target: 'client',

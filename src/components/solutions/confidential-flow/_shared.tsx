@@ -18,6 +18,8 @@ import {
   type Node,
   type Edge,
   getSmoothStepPath,
+  getBezierPath,
+  getStraightPath,
   BaseEdge,
   type EdgeProps,
 } from '@xyflow/react'
@@ -115,8 +117,8 @@ function CVMShell({
   if (!isProtected) return <>{children}</>
   return (
     <div className="relative">
-      <div className="absolute -inset-2 rounded-[2px] border border-dashed border-emerald-500/30 pointer-events-none" />
-      <div className="absolute -top-2.5 left-2 px-1.5 bg-background flex items-center gap-1 text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400/80">
+      <div className="absolute -inset-1.5 rounded-[2px] border border-dashed border-primary/25 pointer-events-none" />
+      <div className="absolute -top-2.5 left-2 px-1.5 bg-background flex items-center gap-1 text-[9px] font-mono uppercase tracking-wider text-primary-700 dark:text-primary/80">
         <svg
           width="9"
           height="9"
@@ -138,24 +140,51 @@ function CVMShell({
   )
 }
 
+// Returns true if this node has an edge attached to the given handle —
+// drives whether each <Handle> component renders a visible dot.
+//   used(data, 'source')        → default Right source
+//   used(data, 'target')        → default Left target
+//   used(data, 'source', 'kms') → named source 'kms'
+function used(
+  data: Record<string, any>,
+  kind: 'source' | 'target',
+  id?: string,
+) {
+  const h = data?._usedHandles
+  if (!h) return true // graph metadata not provided yet → fall back to visible
+  if (!id) return kind === 'source' ? h.sourceDefault : h.targetDefault
+  return h.ids.has(id)
+}
+
 // ===== Custom nodes =====
 function ClientNode({ data }: FlowNodeProps) {
   return (
     <div
-      className={`bg-card border rounded-[2px] p-3 w-[170px] text-foreground ${data.verifier ? 'border-emerald-500/30' : 'border-border'}`}
+      className={`flow-node-card bg-card border rounded-[2px] p-3 w-[170px] h-full text-foreground ${data.verifier ? 'border-primary/30' : 'border-border'}`}
     >
-      <Handle
-        type="source"
-        position={Position.Right}
-        className="!bg-muted-foreground !w-1.5 !h-1.5 !border-0"
-      />
-      <Handle
-        id="receipt-in"
-        type="target"
-        position={Position.Right}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[70%]"
-      />
-      {data.showKmsHandle && (
+      {used(data, 'target') && (
+        <Handle
+          type="target"
+          position={Position.Left}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+        />
+      )}
+      {used(data, 'source') && (
+        <Handle
+          type="source"
+          position={Position.Right}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+        />
+      )}
+      {used(data, 'target', 'receipt-in') && (
+        <Handle
+          id="receipt-in"
+          type="target"
+          position={Position.Right}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[70%]"
+        />
+      )}
+      {used(data, 'source', 'kms') && (
         <Handle
           id="kms"
           type="source"
@@ -163,12 +192,14 @@ function ClientNode({ data }: FlowNodeProps) {
           className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
         />
       )}
-      <Handle
-        id="verify-out"
-        type="source"
-        position={Position.Bottom}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-      />
+      {used(data, 'source', 'verify-out') && (
+        <Handle
+          id="verify-out"
+          type="source"
+          position={Position.Bottom}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+        />
+      )}
       <div className="flex items-center gap-2 mb-1.5">
         <svg
           className="w-3.5 h-3.5 text-muted-foreground"
@@ -194,7 +225,7 @@ function ClientNode({ data }: FlowNodeProps) {
           {['dcap-qvl', 'on-chain', 'verify'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-primary/10 text-primary-700 dark:text-primary font-mono"
             >
               {t}
             </span>
@@ -208,22 +239,56 @@ function ClientNode({ data }: FlowNodeProps) {
 function KMSNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={true}>
-      <div className="bg-card border border-emerald-500/40 rounded-[2px] p-3 w-[200px]">
-        <Handle
-          type="target"
-          position={Position.Bottom}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          id="keys-out"
-          type="source"
-          position={Position.Bottom}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
-        />
+      <div className="flow-node-card bg-card border border-border rounded-[2px] p-3 w-[200px]">
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
+        {used(data, 'target', 'target-left') && (
+          <Handle
+            id="target-left"
+            type="target"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[25%]"
+          />
+        )}
+        {used(data, 'target', 'target-right') && (
+          <Handle
+            id="target-right"
+            type="target"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
+          />
+        )}
+        {/* East-side target — pinned to a fixed pixel offset (NOT 50%) so it
+         * lands at the exact same flow-Y as the matching `kms-side` source on
+         * an east-neighbor CVM. NODE_DIMS heights differ (kms 140 vs cvm 180),
+         * so 50% would resolve to different offsets → Z-bend. 70px ≈ KMS
+         * vertical center. The CVM-side handle uses the SAME 70px so when
+         * both card tops sit at the same flow-Y, the line is 100% horizontal. */}
+        {used(data, 'target', 'right-in') && (
+          <Handle
+            id="right-in"
+            type="target"
+            position={Position.Right}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[70px]"
+          />
+        )}
+        {used(data, 'source', 'keys-out') && (
+          <Handle
+            id="keys-out"
+            type="source"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[50%]"
+          />
+        )}
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-1.5">
             <svg
-              className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"
+              className="w-3.5 h-3.5 text-primary-700 dark:text-primary"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -239,20 +304,20 @@ function KMSNode({ data }: FlowNodeProps) {
               {data.label || 'dstack-kms'}
             </span>
           </div>
-          <span className="text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="text-[9px] font-mono uppercase tracking-wider text-primary-700 dark:text-primary">
             Root of Trust
           </span>
         </div>
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">TDX quotes verified</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-mono">
+            <span className="text-primary-700 dark:text-primary font-mono">
               {data.attestedCount}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">App keys derived</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-mono">
+            <span className="text-primary-700 dark:text-primary font-mono">
               {data.keysDistributed}
             </span>
           </div>
@@ -261,7 +326,7 @@ function KMSNode({ data }: FlowNodeProps) {
           {['dcap-qvl', 'On-chain', 'RA-TLS'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-primary/10 text-primary-700 dark:text-primary font-mono"
             >
               {t}
             </span>
@@ -275,26 +340,32 @@ function KMSNode({ data }: FlowNodeProps) {
 function GatewayNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={true}>
-      <div className="bg-card border border-sky-500/40 rounded-[2px] p-3 w-[190px]">
-        <Handle
-          type="target"
-          position={Position.Left}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          type="source"
-          position={Position.Right}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          id="telemetry"
-          type="source"
-          position={Position.Top}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
+      <div className="flow-node-card bg-card border border-border rounded-[2px] p-3 w-[190px]">
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'source') && (
+          <Handle
+            type="source"
+            position={Position.Right}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'source', 'telemetry') && (
+          <Handle
+            id="telemetry"
+            type="source"
+            position={Position.Top}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
         <div className="flex items-center gap-1.5 mb-2">
           <svg
-            className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -313,19 +384,19 @@ function GatewayNode({ data }: FlowNodeProps) {
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">TDX quote</span>
-            <span className="text-sky-600 dark:text-sky-400 font-mono">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
               {data.attestationVerified ? 'Verified' : 'Pending'}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">RA-TLS</span>
-            <span className="text-sky-600 dark:text-sky-400 font-mono">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
               {data.raTlsBound ? 'Bound' : '—'}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">TLS term.</span>
-            <span className="text-sky-700 dark:text-sky-300 font-mono">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
               Inside CVM
             </span>
           </div>
@@ -334,7 +405,7 @@ function GatewayNode({ data }: FlowNodeProps) {
           {['ACME', 'RA-TLS', 'mTLS'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-300 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-phala-blue-500/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
             >
               {t}
             </span>
@@ -350,7 +421,7 @@ function CVMNode({ data }: FlowNodeProps) {
   return (
     <CVMShell isProtected={protectedNode}>
       <div
-        className={`bg-card border rounded-[2px] p-3 w-[210px] ${protectedNode ? 'border-border' : 'border-red-500/30 bg-red-500/10'}`}
+        className={`flow-node-card bg-card border rounded-[2px] p-3 w-[210px] ${protectedNode ? 'border-border' : 'border-destructive/30 bg-destructive/10'}`}
         style={
           protectedNode
             ? {}
@@ -360,18 +431,38 @@ function CVMNode({ data }: FlowNodeProps) {
               }
         }
       >
-        <Handle
-          type="target"
-          position={Position.Left}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          id="telemetry"
-          type="source"
-          position={Position.Right}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        {protectedNode && (
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'target', 'target-upper') && (
+          <Handle
+            id="target-upper"
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[28%]"
+          />
+        )}
+        {used(data, 'target', 'target-lower') && (
+          <Handle
+            id="target-lower"
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[72%]"
+          />
+        )}
+        {used(data, 'source', 'telemetry') && (
+          <Handle
+            id="telemetry"
+            type="source"
+            position={Position.Right}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {protectedNode && used(data, 'source', 'kms') && (
           <Handle
             id="kms"
             type="source"
@@ -379,22 +470,50 @@ function CVMNode({ data }: FlowNodeProps) {
             className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
           />
         )}
-        <Handle
-          id="receipt-out"
-          type="source"
-          position={Position.Bottom}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
+        {/* West-side source — same fixed 70px offset as KMS's `right-in`
+         * target. With both card tops at the same flow-Y, this guarantees a
+         * 100% horizontal connection (no Z, no wave). 70px places the dot in
+         * the upper-third of the cvm card (180h) — visually offset from the
+         * card's true center, but Y-matched to the KMS handle for a clean
+         * straight line, which is what the user prioritized. */}
+        {protectedNode && used(data, 'source', 'kms-side') && (
+          <Handle
+            id="kms-side"
+            type="source"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[70px]"
+          />
+        )}
+        {used(data, 'source', 'receipt-out') && (
+          <Handle
+            id="receipt-out"
+            type="source"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
+        {/* Top target — for vertical NVLink-style edges where another CVM
+         * sits directly above this one (e.g. gpu0 → gpu2 in the training
+         * card's 2×2 mesh). Pairs with `receipt-out` (Bottom source) for a
+         * clean perfectly-vertical line, no Right→Left wraparound. */}
+        {used(data, 'target', 'top-in') && (
+          <Handle
+            id="top-in"
+            type="target"
+            position={Position.Top}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-1.5">
             <div
-              className={`w-1.5 h-1.5 rounded-full ${data.status === 'processing' ? 'bg-emerald-400 animate-pulse' : 'bg-emerald-400'}`}
+              className={`w-1.5 h-1.5 rounded-full ${data.status === 'processing' ? 'bg-primary animate-pulse' : 'bg-primary'}`}
             />
             <span className="text-sm font-medium text-foreground">
               {data.label || `App CVM ${data.id?.replace('cvm-', '')}`}
             </span>
           </div>
-          <span className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400">
+          <span className="text-[10px] font-mono uppercase text-primary-700 dark:text-primary">
             {data.status}
           </span>
         </div>
@@ -410,7 +529,7 @@ function CVMNode({ data }: FlowNodeProps) {
           <span className="font-mono">{data.computeBadge ?? 'TDX + H100'}</span>
           <span
             className={
-              protectedNode ? '' : 'text-red-700 dark:text-red-400 font-medium'
+              protectedNode ? '' : 'text-destructive font-medium'
             }
           >
             {protectedNode ? 'Attested' : 'Unattested'}
@@ -424,16 +543,18 @@ function CVMNode({ data }: FlowNodeProps) {
 function ModelRegistryNode({ data }: FlowNodeProps) {
   return (
     <div
-      className={`border rounded-[2px] p-3 w-[180px] ${data.encrypted ? 'bg-card border-violet-500/40' : 'bg-red-500/10 border-red-500/30'}`}
+      className={`flow-node-card border rounded-[2px] p-3 w-[180px] ${data.encrypted ? 'bg-card border-phala-blue-400/40' : 'bg-destructive/10 border-destructive/30'}`}
     >
-      <Handle
-        type="source"
-        position={Position.Right}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-      />
+      {used(data, 'source') && (
+        <Handle
+          type="source"
+          position={Position.Right}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+        />
+      )}
       <div className="flex items-center gap-1.5 mb-2">
         <svg
-          className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400"
+          className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -459,7 +580,7 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
         <div className="flex justify-between text-[11px]">
           <span className="text-muted-foreground">Weights</span>
           <span
-            className={`font-mono text-[10px] ${data.encrypted ? 'text-violet-600 dark:text-violet-400' : 'text-red-700 dark:text-red-400 font-medium'}`}
+            className={`font-mono text-[10px] ${data.encrypted ? 'text-phala-blue-500 dark:text-phala-blue-300' : 'text-destructive font-medium'}`}
           >
             {data.encrypted ? 'Sealed (KMS-DEK)' : 'Plaintext'}
           </span>
@@ -470,14 +591,14 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
           {['AES-256', 'KMS-wrapped', 'Versioned'].map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 bg-violet-500/10 text-violet-700 dark:text-violet-300 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
             >
               {t}
             </span>
           ))}
         </div>
       ) : (
-        <div className="text-[10px] text-red-700 dark:text-red-400 mt-2">
+        <div className="text-[10px] text-destructive mt-2">
           Stored unencrypted
         </div>
       )}
@@ -487,12 +608,14 @@ function ModelRegistryNode({ data }: FlowNodeProps) {
 
 function DataSourceNode({ data }: FlowNodeProps) {
   return (
-    <div className="bg-card border border-phala-blue-400/50 rounded-[2px] p-3 w-[180px]">
-      <Handle
-        type="source"
-        position={Position.Right}
-        className="!bg-phala-blue-400 !w-1.5 !h-1.5 !border-0"
-      />
+    <div className="flow-node-card bg-card border border-phala-blue-400/50 rounded-[2px] p-3 w-[180px]">
+      {used(data, 'source') && (
+        <Handle
+          type="source"
+          position={Position.Right}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+        />
+      )}
       <div className="flex items-center gap-1.5 mb-2">
         <svg
           className="w-3.5 h-3.5 text-phala-blue-500"
@@ -540,29 +663,49 @@ function DataSourceNode({ data }: FlowNodeProps) {
 }
 
 function AgentNode({ data }: FlowNodeProps) {
+  const isSandbox = data.sandbox === true
+  const Wrapper = isSandbox ? SandboxShell : (
+    ({ children }: { children: React.ReactNode }) => (
+      <CVMShell isProtected={true}>{children}</CVMShell>
+    )
+  )
   return (
-    <CVMShell isProtected={true}>
-      <div className="bg-card border border-orange-500/40 rounded-[2px] p-3 w-[180px]">
-        <Handle
-          type="target"
-          position={Position.Left}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          type="source"
-          position={Position.Right}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
-        <Handle
-          id="telemetry"
-          type="source"
-          position={Position.Top}
-          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-        />
+    <Wrapper>
+      <div className="flow-node-card bg-card border border-phala-blue-400/40 rounded-[2px] p-3 w-[180px] h-full">
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'source') && (
+          <Handle
+            type="source"
+            position={Position.Right}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'source', 'telemetry') && (
+          <Handle
+            id="telemetry"
+            type="source"
+            position={Position.Top}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
+        {used(data, 'source', 'audit-out') && (
+          <Handle
+            id="audit-out"
+            type="source"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
         <div className="flex items-center gap-1.5 mb-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-primary" />
           <svg
-            className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400"
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -581,29 +724,333 @@ function AgentNode({ data }: FlowNodeProps) {
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">Status</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[10px] uppercase">
+            <span className="text-primary-700 dark:text-primary font-mono text-[10px] uppercase">
               {data.status}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">Credentials</span>
-            <span className="text-orange-600 dark:text-orange-400 font-mono text-[10px]">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono text-[10px]">
               {data.credentials} sealed
             </span>
           </div>
         </div>
         <div className="flex gap-1 mt-2">
-          {['CVM', 'RA-TLS', 'Scoped'].map((t) => (
+          {(isSandbox
+            ? ['Sandbox', 'compose-bound', 'Scoped']
+            : ['CVM', 'RA-TLS', 'Scoped']
+          ).map((t) => (
             <span
               key={t}
-              className="text-[9px] px-1 py-0.5 bg-orange-500/10 text-orange-700 dark:text-orange-300 font-mono"
+              className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
             >
               {t}
             </span>
           ))}
         </div>
       </div>
-    </CVMShell>
+    </Wrapper>
+  )
+}
+
+// Large outer container: the "computer environment" CVM that hosts the
+// agent runtime. Renders as a card-styled frame:
+//   - 1.5px solid primary border on all 4 sides (clearly visible)
+//   - SOLID card-bg header bar at top with "TDX CVM" badge + compose-hash
+//   - SOLID card-bg footer bar at bottom (subtle)
+//   - TRANSPARENT body in between → inner subagent→vault edges still show
+// Handles are configurable per-card via `data.handles`:
+//   { id, kind: 'source'|'target', side: 'left'|'right', topPx: number }[]
+// Place this node FIRST in the nodes array so RF renders it behind the
+// inner sandbox cards.
+function ComputerNode({ data }: FlowNodeProps) {
+  const handles = (data.handles ?? []) as {
+    id: string
+    kind: 'source' | 'target'
+    side: 'left' | 'right'
+    topPx: number
+  }[]
+  return (
+    <div className="relative w-full h-full">
+      {/* Frame with darker tinted body — bg-muted/50 gives the CVM card a
+       * visible "filled" feel while staying translucent enough that inner
+       * sandbox→vault edges remain readable through it. */}
+      <div className="absolute inset-0 rounded-[2px] border-[1.5px] border-primary/50 bg-muted/50 pointer-events-none" />
+      {/* Solid header bar with title + compose-hash — looks like a card chrome */}
+      <div className="absolute top-0 inset-x-0 h-[30px] bg-card border-b border-primary/30 flex items-center px-3 gap-2 rounded-t-[2px]">
+        <svg
+          className="w-3.5 h-3.5 text-primary-700 dark:text-primary"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path
+            d="M12 11v3M6 8V6a6 6 0 0112 0v2M5 11h14v9H5z"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="text-[11px] font-medium text-foreground">
+          {data.label ?? 'Agent Computer'}
+        </span>
+        <span className="text-[9px] font-mono uppercase tracking-wider text-primary-700 dark:text-primary/80 ml-1">
+          TDX CVM
+        </span>
+        <span className="ml-auto text-[9px] font-mono text-muted-foreground">
+          compose {data.composeHash ?? '0xa1b2…'}
+        </span>
+      </div>
+      {/* Subtle solid footer bar */}
+      <div className="absolute bottom-0 inset-x-0 h-[18px] bg-card border-t border-primary/20 flex items-center justify-end px-3 rounded-b-[2px]">
+        <span className="text-[8px] font-mono text-muted-foreground/70">
+          {data.footer ?? 'attested · isolated · per-sandbox keys'}
+        </span>
+      </div>
+      {handles
+        .filter((h) => used(data, h.kind, h.id))
+        .map((h) => (
+          <Handle
+            key={h.id}
+            id={h.id}
+            type={h.kind}
+            position={h.side === 'left' ? Position.Left : Position.Right}
+            style={{ top: `${h.topPx}px` }}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        ))}
+    </div>
+  )
+}
+
+// Sandbox shell — used by AgentNode/VaultNode when data.sandbox === true.
+// Replaces the dashed CVMShell with a tighter solid-thin frame and a
+// "SANDBOX" tag, distinguishing isolated process slices INSIDE a CVM
+// from the CVM itself. The semantic: a sandbox is a compose-hash-bound
+// execution slice within an outer attested boundary, not a standalone
+// attested unit. (Inner sandbox primitives in dstack roughly map to
+// per-service docker isolation under one combined compose-hash.)
+function SandboxShell({ children }: { children: React.ReactNode }) {
+  // w-full h-full so the inner card's h-full / absolute children resolve
+  // against the RF NODE's explicit dimensions (set by NODE_DIMS or the
+  // per-instance data.width/height override). Without this, the inner
+  // card was content-sized and tall containers like ChannelNode rendered
+  // short — leaving Left handles at top-[374px] hanging in empty space
+  // below the visible card.
+  return (
+    <div className="relative w-full h-full">
+      <div className="absolute -top-2 left-2 px-1.5 bg-background flex items-center gap-1 text-[8px] font-mono uppercase tracking-wider text-phala-blue-500 dark:text-phala-blue-300/90 z-10">
+        <svg
+          width="8"
+          height="8"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+        >
+          <path
+            d="M4 4h16v16H4z M4 9h16 M9 4v16"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Sandbox
+      </div>
+      {children}
+    </div>
+  )
+}
+
+// Vault sandbox: holds sealed credentials + DB/files.
+// Handle layout (use whichever side is closest to each subagent):
+//   target-top    Top, left-50%   — for an agent ABOVE the vault (vertical south)
+//   target        Left, top-44    — for an agent on SAME ROW (horizontal east)
+//   target-bottom Bottom, left-50% — for an agent BELOW the vault (vertical north)
+// Each subagent picks the closest side → "best distance" routing.
+function VaultNode({ data }: FlowNodeProps) {
+  const isSandbox = data.sandbox === true
+  const Wrapper = isSandbox ? SandboxShell : (
+    ({ children }: { children: React.ReactNode }) => (
+      <CVMShell isProtected={true}>{children}</CVMShell>
+    )
+  )
+  return (
+    <Wrapper>
+      <div className="flow-node-card bg-card border border-phala-blue-400/50 rounded-[2px] p-3 w-[180px] h-full">
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'target', 'target-top') && (
+          <Handle
+            id="target-top"
+            type="target"
+            position={Position.Top}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[50%]"
+          />
+        )}
+        {used(data, 'target', 'target-bottom') && (
+          <Handle
+            id="target-bottom"
+            type="target"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[50%]"
+          />
+        )}
+        {used(data, 'source') && (
+          <Handle
+            type="source"
+            position={Position.Right}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        <div className="flex items-center gap-1.5 mb-2">
+          <svg
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+            />
+          </svg>
+          <span className="text-sm font-medium text-foreground">
+            {data.label || 'Vault'}
+          </span>
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-muted-foreground">Sealed keys</span>
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
+              {data.keys ?? 7}
+            </span>
+          </div>
+          <div className="flex justify-between text-[11px]">
+            <span className="text-muted-foreground">DB / files</span>
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
+              {data.dbSize ?? '34 MB'}
+            </span>
+          </div>
+        </div>
+        <div className="flex gap-1 mt-2">
+          {['HKDF', 'sealed', 'compose-bound'].map((t) => (
+            <span
+              key={t}
+              className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </Wrapper>
+  )
+}
+
+// Channel sandbox: outbound tool-call relay. Stacked VERTICALLY with
+// Vault — vault on top (y=130), channel below (y=300). Same x as vault,
+// different rows. Each subagent picks its closest channel side:
+//   target          Left,   top-44  — for SAME-ROW agent (personal, clean east)
+//   target-top      Top,    left-50%— for ABOVE agent (daily.audit-out)
+//   target-bottom   Bottom, left-50%— for BELOW agent (trading.telemetry)
+//   out-upper       Right,  top-9   — productivity tools cluster
+//   out-lower       Right,  top-120 — external services cluster
+function ChannelNode({ data }: FlowNodeProps) {
+  return (
+    <SandboxShell>
+      <div className="flow-node-card bg-card border border-phala-blue-400/50 rounded-[2px] p-3 w-[180px] h-full">
+        {used(data, 'target') && (
+          <Handle
+            type="target"
+            position={Position.Left}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+          />
+        )}
+        {used(data, 'target', 'target-top') && (
+          <Handle
+            id="target-top"
+            type="target"
+            position={Position.Top}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[50%]"
+          />
+        )}
+        {used(data, 'target', 'target-bottom') && (
+          <Handle
+            id="target-bottom"
+            type="target"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[50%]"
+          />
+        )}
+        {used(data, 'source', 'out-upper') && (
+          <Handle
+            id="out-upper"
+            type="source"
+            position={Position.Right}
+            style={{ top: '9px' }}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
+        {used(data, 'source', 'out-lower') && (
+          <Handle
+            id="out-lower"
+            type="source"
+            position={Position.Right}
+            style={{ top: '120px' }}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
+        <div className="flex items-center gap-1.5 mb-2">
+          <svg
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M8 7h12m0 0l-4-4m4 4l-4 4M4 17h12m-12 0l4 4m-4-4l4-4"
+            />
+          </svg>
+          <span className="text-sm font-medium text-foreground">
+            {data.label || 'Channel'}
+          </span>
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11px]">
+            <span className="text-muted-foreground">Outbound</span>
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
+              {data.outbound ?? '5 services'}
+            </span>
+          </div>
+          <div className="flex justify-between text-[11px]">
+            <span className="text-muted-foreground">Scope</span>
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
+              compose-hash
+            </span>
+          </div>
+        </div>
+        <div className="flex gap-1 mt-2">
+          {['Sandbox', 'RA-TLS', 'whitelist'].map((t) => (
+            <span
+              key={t}
+              className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </SandboxShell>
   )
 }
 
@@ -611,22 +1058,26 @@ function PolicyContractNode({ data }: FlowNodeProps) {
   const multiSig = data.mode === 'multiSig'
   const owners: { name: string; approved: boolean }[] = data.owners ?? []
   return (
-    <div className="bg-card border border-amber-500/40 rounded-[2px] p-3 w-[210px]">
-      <Handle
-        type="target"
-        position={Position.Top}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-      />
-      <Handle
-        id="auth-out"
-        type="source"
-        position={Position.Top}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
-      />
+    <div className="flow-node-card bg-card border border-phala-blue-400/40 rounded-[2px] p-3 w-[210px]">
+      {used(data, 'target') && (
+        <Handle
+          type="target"
+          position={Position.Top}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+        />
+      )}
+      {used(data, 'source', 'auth-out') && (
+        <Handle
+          id="auth-out"
+          type="source"
+          position={Position.Top}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !left-[75%]"
+        />
+      )}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <svg
-            className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -642,7 +1093,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
             {multiSig ? 'DstackApp.sol' : 'On-chain Policy'}
           </span>
         </div>
-        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">
+        <span className="text-[9px] font-mono uppercase tracking-wider text-phala-blue-500 dark:text-phala-blue-300">
           {multiSig ? 'Multi-sig' : 'Ethereum'}
         </span>
       </div>
@@ -659,7 +1110,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
             >
               <span className="text-muted-foreground font-mono">{o.name}</span>
               <span
-                className={`font-mono text-[10px] ${o.approved ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground/60'}`}
+                className={`font-mono text-[10px] ${o.approved ? 'text-primary-700 dark:text-primary' : 'text-muted-foreground/60'}`}
               >
                 {o.approved ? '✓ approved' : '— pending'}
               </span>
@@ -670,13 +1121,13 @@ function PolicyContractNode({ data }: FlowNodeProps) {
         <div className="space-y-1">
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">DstackKms.sol</span>
-            <span className="text-amber-600 dark:text-amber-400 font-mono">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
               {data.osImages ?? 1}
             </span>
           </div>
           <div className="flex justify-between text-[11px]">
             <span className="text-muted-foreground">DstackApp.sol</span>
-            <span className="text-amber-600 dark:text-amber-400 font-mono">
+            <span className="text-phala-blue-500 dark:text-phala-blue-300 font-mono">
               {data.apps ?? 1}
             </span>
           </div>
@@ -689,7 +1140,7 @@ function PolicyContractNode({ data }: FlowNodeProps) {
         ).map((t) => (
           <span
             key={t}
-            className="text-[9px] px-1 py-0.5 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono"
+            className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
           >
             {t}
           </span>
@@ -701,16 +1152,26 @@ function PolicyContractNode({ data }: FlowNodeProps) {
 
 function SignedArtifactNode({ data }: FlowNodeProps) {
   return (
-    <div className="bg-card border border-amber-500/40 rounded-[2px] p-3 w-[200px]">
-      <Handle
-        type="target"
-        position={Position.Left}
-        className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
-      />
+    <div className="flow-node-card bg-card border border-phala-blue-400/40 rounded-[2px] p-3 w-[200px]">
+      {used(data, 'target') && (
+        <Handle
+          type="target"
+          position={Position.Left}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0 !top-[44px]"
+        />
+      )}
+      {used(data, 'target', 'top-in') && (
+        <Handle
+          id="top-in"
+          type="target"
+          position={Position.Top}
+          className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+        />
+      )}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <svg
-            className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"
+            className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -726,7 +1187,7 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
             {data.label || 'Signed Artifact'}
           </span>
         </div>
-        <span className="text-[9px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">
+        <span className="text-[9px] font-mono uppercase tracking-wider text-phala-blue-500 dark:text-phala-blue-300">
           Signed
         </span>
       </div>
@@ -742,7 +1203,7 @@ function SignedArtifactNode({ data }: FlowNodeProps) {
         {(data.tags ?? ['Sign RPC', 'app-key', 'TDX root']).map((t: string) => (
           <span
             key={t}
-            className="text-[9px] px-1 py-0.5 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-mono"
+            className="text-[9px] px-1 py-0.5 bg-phala-blue-300/10 text-phala-blue-500 dark:text-phala-blue-300 font-mono"
           >
             {t}
           </span>
@@ -762,6 +1223,9 @@ const nodeTypes = {
   agent: AgentNode,
   policyContract: PolicyContractNode,
   signedArtifact: SignedArtifactNode,
+  computer: ComputerNode,
+  vault: VaultNode,
+  channel: ChannelNode,
 }
 
 // ===== Animated edge =====
@@ -778,15 +1242,53 @@ function AnimatedEdge(props: EdgeProps) {
     targetPosition,
     data,
   } = props
-  const [path] = getSmoothStepPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-    borderRadius: 16,
-  })
+  // Edge routing strategy (3 path types):
+  //   1. STRAIGHT  — source/target are visually aligned (same Y for an
+  //      east↔west pair, same X for a north↔south pair). Avoids the
+  //      smoothstep "wave" — even with same-Y handles, smoothstep with
+  //      borderRadius>0 introduces a subtle curve for any sub-pixel diff.
+  //   2. BEZIER    — same-position pairs (Top↔Top, Bottom↔Bottom, etc.)
+  //      OR loop-back routes where smoothstep would double back. Bezier
+  //      arcs cleanly without sharp corners.
+  //   3. SMOOTHSTEP — L-shape for true diagonals. borderRadius=0 keeps
+  //      the corners sharp (no rounded "bumps" that masquerade as waves).
+  const wouldLoopBack =
+    (sourcePosition === Position.Right && targetX < sourceX - 8) ||
+    (sourcePosition === Position.Left && targetX > sourceX + 8) ||
+    (sourcePosition === Position.Top && targetY > sourceY + 8) ||
+    (sourcePosition === Position.Bottom && targetY < sourceY - 8)
+  const isParallelSides = sourcePosition === targetPosition
+  const eastWest =
+    (sourcePosition === Position.Right && targetPosition === Position.Left) ||
+    (sourcePosition === Position.Left && targetPosition === Position.Right)
+  const northSouth =
+    (sourcePosition === Position.Top && targetPosition === Position.Bottom) ||
+    (sourcePosition === Position.Bottom && targetPosition === Position.Top)
+  const yAligned = Math.abs(sourceY - targetY) < 2
+  const xAligned = Math.abs(sourceX - targetX) < 2
+  const isStraight = (eastWest && yAligned) || (northSouth && xAligned)
+
+  const [path] = wouldLoopBack || isParallelSides
+    ? getBezierPath({
+        sourceX,
+        sourceY,
+        sourcePosition,
+        targetX,
+        targetY,
+        targetPosition,
+        curvature: 0.3,
+      })
+    : isStraight
+    ? getStraightPath({ sourceX, sourceY, targetX, targetY })
+    : getSmoothStepPath({
+        sourceX,
+        sourceY,
+        sourcePosition,
+        targetX,
+        targetY,
+        targetPosition,
+        borderRadius: 0,
+      })
   const isNew = !!data?.newInStep
   const particleCount = data?.active ? (isNew ? 5 : 3) : 0
   const color = (data?.color as string) ?? '#aabbff'
@@ -857,7 +1359,14 @@ function FlowInner({
   // Refit on step change once nodes have been measured.
   useEffect(() => {
     if (!nodesInitialized) return
-    const t = setTimeout(() => fitView({ padding: 0.16, duration: 400 }), 50)
+    // maxZoom:1 keeps cards at native pixel size on wide viewports (priority
+    // is keeping cards readable, not maxing canvas usage); the layout uses
+    // tight nodesep/ranksep so wide viewports don't show big empty areas.
+    const t = setTimeout(
+      () =>
+        fitView({ padding: 0.06, duration: 400, maxZoom: 1, minZoom: 0.55 }),
+      50,
+    )
     return () => clearTimeout(t)
   }, [nodesInitialized, currentStep, fitView])
 
@@ -866,7 +1375,7 @@ function FlowInner({
     const el = containerRef.current
     if (!el) return
     const ro = new ResizeObserver(() => {
-      fitView({ padding: 0.16, duration: 0 })
+      fitView({ padding: 0.06, duration: 0, maxZoom: 1, minZoom: 0.55 })
     })
     ro.observe(el)
     return () => ro.disconnect()
@@ -879,19 +1388,33 @@ function FlowInner({
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       fitView
-      fitViewOptions={{ padding: 0.16 }}
+      fitViewOptions={{ padding: 0.06, maxZoom: 1, minZoom: 0.55 }}
       onInit={(instance) => {
         // Fire after one frame so the parent grid column has measured itself.
         requestAnimationFrame(() =>
-          instance.fitView({ padding: 0.16, duration: 0 }),
+          instance.fitView({
+            padding: 0.06,
+            duration: 0,
+            maxZoom: 1,
+            minZoom: 0.55,
+          }),
         )
         // Retry once more — covers cases where node DOM measurement lags.
-        setTimeout(() => instance.fitView({ padding: 0.16, duration: 0 }), 400)
+        setTimeout(
+          () =>
+            instance.fitView({
+              padding: 0.06,
+              duration: 0,
+              maxZoom: 1,
+              minZoom: 0.55,
+            }),
+          400,
+        )
       }}
       panOnDrag
       zoomOnScroll
-      minZoom={0.3}
-      maxZoom={1.5}
+      minZoom={0.55}
+      maxZoom={1}
       nodesDraggable={false}
       nodesConnectable={false}
       elementsSelectable={false}
@@ -942,11 +1465,22 @@ export function ConfidentialAICard({
         activeNodeIds.add(e.target)
       }
     })
+
+    // Build a set of "node:handle" keys that are referenced by some edge in
+    // this graph. Each node component reads `data.usedHandles` and only
+    // renders its connection dots if they appear in this set, so unused
+    // Handle definitions don't leave orphan dots on the cards.
+    // Convention: empty handle id = "" (the type-default Left/Right/etc.).
+    const usedHandles = new Set<string>()
+    graph.edges.forEach((e) => {
+      usedHandles.add(`${e.source}:source:${e.sourceHandle ?? ''}`)
+      usedHandles.add(`${e.target}:target:${e.targetHandle ?? ''}`)
+    })
     // Provide width/height so xyflow can compute fitView bounds before DOM
     // measurement completes (otherwise fitView may run on incomplete bounds
     // and end up showing only one node in the viewport).
     const NODE_DIMS: Record<string, { width: number; height: number }> = {
-      client: { width: 170, height: 110 },
+      client: { width: 170, height: 90 },
       kms: { width: 200, height: 140 },
       gateway: { width: 190, height: 140 },
       cvm: { width: 210, height: 180 },
@@ -955,6 +1489,13 @@ export function ConfidentialAICard({
       agent: { width: 180, height: 130 },
       policyContract: { width: 210, height: 180 },
       signedArtifact: { width: 200, height: 150 },
+      // Outer container — width/height are explicitly set per card via the
+      // node's `data.width`/`data.height`; defaults match a typical agent
+      // computer footprint (3 sandboxes wide, 2 rows tall).
+      computer: { width: 540, height: 420 },
+      vault: { width: 180, height: 130 },
+      // Channel: short single-card so it sits on the same row as vault.
+      channel: { width: 180, height: 130 },
     }
     // Track which edges are NEW in this step (not lit in any prior step) so
     // we can pulse them and the nodes they touch — every step then has a
@@ -980,15 +1521,42 @@ export function ConfidentialAICard({
       }
     })
 
+    // Use the hand-tuned x/y from each card file. The designer already
+    // aligns nodes at consistent Y per row (e.g. all main-flow cards at
+    // y: 280); the Y-misalignment of *handles* is fixed via a fixed pixel
+    // top on every Left/Right Handle component (see ClientNode etc., where
+    // every horizontal handle uses style={{ top: HANDLE_Y_OFFSET }}). That
+    // way regardless of NODE_DIMS height differences, all handles end up
+    // at the same absolute Y.
     const isActive = (id: string) => activeNodeIds.has(id)
     const ns: Node[] = graph.nodes.map((n) => {
-      const dims = NODE_DIMS[n.type] ?? { width: 200, height: 130 }
+      // Per-instance width/height override via n.data (used by `computer`
+      // container nodes whose footprint depends on the card's layout); falls
+      // back to the type-default in NODE_DIMS.
+      const typeDims = NODE_DIMS[n.type] ?? { width: 200, height: 130 }
+      const dims = {
+        width: (n.data?.width as number | undefined) ?? typeDims.width,
+        height: (n.data?.height as number | undefined) ?? typeDims.height,
+      }
       const active = isActive(n.id)
+      // Build the per-node usedHandles map for this node id.
+      const nodeHandles = {
+        // Default-id handles (empty string): "<id>:source:" / "<id>:target:"
+        sourceDefault: usedHandles.has(`${n.id}:source:`),
+        targetDefault: usedHandles.has(`${n.id}:target:`),
+        // Specific handle ids referenced by any edge.
+        ids: new Set<string>(
+          [...usedHandles]
+            .filter((k) => k.startsWith(`${n.id}:`))
+            .map((k) => k.split(':')[2])
+            .filter((id) => id && id.length > 0),
+        ),
+      }
       return {
         id: n.id,
         type: n.type,
         position: { x: n.x, y: n.y },
-        data: n.data,
+        data: { ...n.data, _usedHandles: nodeHandles },
         width: dims.width,
         height: dims.height,
         className: newNodeIds.has(n.id) ? 'exa-active-node' : undefined,
@@ -1003,16 +1571,18 @@ export function ConfidentialAICard({
       id: e.id,
       source: e.source,
       target: e.target,
-      // Skip explicit source/target handles — let React Flow auto-pick the
-      // shortest path. Bespoke "receipt-out"/"receipt-in" handles forced
-      // looping geometry (e.g., the receipt edge snaking around DstackApp.sol).
+      // Pass through sourceHandle/targetHandle so React Flow attaches edges
+      // to the closest (designed) handle pair on each node — without these,
+      // RF defaults to the first handle, which produces the loop-back routing
+      // visible on Gmail API and similar nodes.
+      sourceHandle: e.sourceHandle,
+      targetHandle: e.targetHandle,
       type: 'animated',
       data: {
-        // Unified to the card's accent color — drop per-edge multi-hue
-        // semantics (blue/green/orange/red) which were over-encoding info
-        // already conveyed by the active/inactive state + step description.
-        // Revocation edges keep their dashed style for distinction.
-        color: accent.ring,
+        // Use per-edge color so different relationships read distinctly:
+        //   data flow (phala-blue), key/proof (lime), revocation (destructive),
+        //   etc. — driven by each card's edge definition.
+        color: e.color ?? accent.ring,
         active: activeEdgeIds.has(e.id),
         newInStep: newEdgeIds.has(e.id),
         dashed: e.dashed,
@@ -1030,7 +1600,7 @@ export function ConfidentialAICard({
 
   return (
     <div
-      className="bg-card border border-border rounded-[2px] overflow-hidden flex flex-col"
+      className="flow-node-card bg-card border border-border rounded-[2px] overflow-hidden flex flex-col"
       style={{ height }}
     >
       <div className="px-5 py-4 border-b border-border flex flex-col gap-3 bg-muted/30 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -1181,7 +1751,7 @@ export function ConfidentialAICard({
                 className={
                   isProtected
                     ? 'text-foreground/80'
-                    : 'text-red-700 dark:text-red-300'
+                    : 'text-destructive'
                 }
               >
                 {isProtected

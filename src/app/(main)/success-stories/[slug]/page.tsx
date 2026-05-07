@@ -1,14 +1,37 @@
-import { ArrowLeft, ArrowUpRight, Download, FileText } from 'lucide-react'
+import {
+  Activity,
+  ArrowLeft,
+  ArrowUpRight,
+  BarChart3,
+  Bot,
+  Download,
+  FileText,
+  HeartPulse,
+  KeyRound,
+  Landmark,
+  LockKeyhole,
+  ShieldCheck,
+  Stethoscope,
+} from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
+import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
 import {
   getSuccessStoryBySlug,
   successStories,
 } from '@/data/success-stories-data'
+import ContactForm from '../../contact/form'
+import { AiSaasEnterpriseMockups } from './ai-saas-mockups'
+import {
+  DefiAgentMockup,
+  MinerGpuMarketplaceMockup,
+} from './defi-agent-mockup'
+import { HealthcareDoctorChatMockup } from './healthcare-mockups'
+import { LegalAiMockups } from './legal-mockups'
 
 interface SuccessStoryPageProps {
   params: Promise<{
@@ -52,6 +75,56 @@ export default async function SuccessStoryPage({
 
   const otherStories = successStories.filter((s) => s.slug !== slug).slice(0, 4)
   const category = story.category.replace('\n', ' ')
+
+  if (story.slug === 'decentralized-ai') {
+    return (
+      <DecentralizedAiStory
+        story={story}
+        category={category}
+        otherStories={otherStories}
+      />
+    )
+  }
+
+  if (story.slug === 'financial-services') {
+    return (
+      <FinancialServicesStory
+        story={story}
+        category={category}
+        otherStories={otherStories}
+      />
+    )
+  }
+
+  if (story.slug === 'healthcare-research') {
+    return (
+      <HealthcareResearchStory
+        story={story}
+        category={category}
+        otherStories={otherStories}
+      />
+    )
+  }
+
+  if (story.slug === 'ai-saas-platform') {
+    return (
+      <AiSaasPlatformStory
+        story={story}
+        category={category}
+        otherStories={otherStories}
+      />
+    )
+  }
+
+  if (story.slug === 'legal') {
+    return (
+      <LegalAiStory
+        story={story}
+        category={category}
+        otherStories={otherStories}
+      />
+    )
+  }
 
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -210,6 +283,1307 @@ export default async function SuccessStoryPage({
             </div>
           </div>
         </section>
+
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1180px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
+  )
+}
+
+function SuccessStoryContactSection() {
+  return (
+    <section className="border-border border-y bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+      <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[320px_1fr] lg:items-stretch">
+        <div className="bg-[#101310] p-3 text-white sm:p-4">
+          <div className="overflow-hidden border border-white/12 bg-black">
+            <video
+              className="aspect-[9/16] w-full bg-black object-contain"
+              autoPlay
+              controls
+              loop
+              muted
+              playsInline
+              preload="auto"
+            >
+              <source src="/contact/contact-phala.mp4" type="video/mp4" />
+              <track
+                src="/contact/contact-phala.vtt"
+                kind="subtitles"
+                srcLang="en"
+                label="English"
+                default
+              />
+            </video>
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <p className="text-[18px] leading-tight">Founder welcome video</p>
+            <p className="font-mono text-[12px] text-primary">16 sec</p>
+          </div>
+        </div>
+
+        <div className="bg-card">
+          <div className="sm:p-4">
+            <ContactForm />
+          </div>
+          <p className="border-border border-t px-5 py-4 text-[12px] leading-5 text-muted-foreground [overflow-wrap:anywhere] sm:px-4">
+            By submitting, you agree to our{' '}
+            <Link href="/terms" className="underline">
+              Terms of Service
+            </Link>{' '}
+            and{' '}
+            <Link href="/privacy" className="underline">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function LegalAiStory({
+  story,
+  category,
+  otherStories,
+}: {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+}) {
+  const painPoints = [
+    {
+      icon: LockKeyhole,
+      title: 'Privilege cannot leak',
+      body: 'Legal prompts contain client facts, deal terms, strategy, and privileged work product that cannot become provider-visible data.',
+      tone: 'bg-primary text-[#070908]',
+    },
+    {
+      icon: FileText,
+      title: 'AI output needs review evidence',
+      body: 'Firms need to evaluate model utility and risk while proving what ran, where it ran, and which policy guarded the matter.',
+      tone: 'bg-[#101310] text-white',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Audit trails must stay encrypted',
+      body: 'Compliance teams need usage records, but logs themselves must not reveal privileged document text or litigation strategy.',
+      tone: 'bg-[#d5dbf8] text-[#101310]',
+    },
+  ]
+
+  const useCases = [
+    {
+      title: 'Privileged matter chat',
+      body: 'Let lawyers ask questions over briefs, discovery, contracts, and deposition notes without exposing source text to the AI provider.',
+    },
+    {
+      title: 'Contract drafting and redlines',
+      body: 'Generate clause alternatives and negotiation notes inside a sealed runtime, with policy-bound access to the matter file.',
+    },
+    {
+      title: 'Model evaluation for legal AI',
+      body: 'Compare LLM performance and safety trade-offs while keeping prompts, evaluation data, and audit logs confidential.',
+    },
+  ]
+
+  return (
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
+
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  {category} solution
+                </div>
+                <h1 className="font-display max-w-4xl text-[44px] leading-[.98] text-balance sm:text-[58px] lg:text-[70px]">
+                  Legal AI with privilege intact.
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  Confidential compute lets firms research, draft, summarize,
+                  and evaluate legal AI without turning client records into
+                  provider-visible data.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
+                  >
+                    Talk to expert
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <a
+                    href={story.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 border border-border bg-background px-4 text-sm transition hover:border-foreground"
+                  >
+                    View report
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative min-h-[360px] overflow-hidden bg-[#2d3250] p-5 text-white">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:42px_42px] opacity-35" />
+                <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/20 bg-white/8 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
+                      banner placeholder
+                    </p>
+                    <ShieldCheck className="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-display text-[46px] leading-none text-white">
+                      private legal AI
+                    </p>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
+                      Replace this block with the final legal banner.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
+                    {['privilege', 'matter file', 'redlines', 'audit'].map(
+                      (item) => (
+                        <div key={item} className="bg-[#2d3250] p-3">
+                          {item}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
+            {painPoints.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[12px] opacity-70">
+                      0{index + 1}
+                    </p>
+                    <Icon className="size-6 opacity-80" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-6 opacity-70">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 grid gap-5 lg:grid-cols-[0.58fr_0.42fr] lg:items-center">
+              <div>
+                <p className="exa-kicker font-mono">solution mockup</p>
+                <h2 className="mt-3 font-display text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
+                  Lawyers can use AI without waiving the trust boundary.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground">
+                The matter chat stays inside a no-log legal CVM, while the
+                compliance panel shows how privilege, drafting, and audit
+                evidence fit into one private workflow.
+              </p>
+            </div>
+            <LegalAiMockups />
+          </div>
+        </section>
+
+        <section className="bg-background px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)]">
+            <div className="bg-background p-5 sm:p-6 lg:p-8">
+              <p className="exa-kicker font-mono">use cases from the report</p>
+              <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+                Where legal teams need confidential compute.
+              </h2>
+              <div className="mt-7 grid gap-px border border-border bg-border">
+                {useCases.map((item, index) => (
+                  <div key={item.title} className="bg-background p-5">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
+                      0{index + 1}
+                    </div>
+                    <h3 className="mt-3 text-2xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#f7f8f3] p-5 sm:p-6 lg:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                    report
+                  </p>
+                  <h2 className="mt-2 text-2xl leading-tight">
+                    {story.title}
+                  </h2>
+                </div>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3 font-mono text-[11px] uppercase tracking-[.06em] transition hover:border-foreground"
+                >
+                  <Download className="size-3.5" />
+                  PDF
+                </a>
+              </div>
+              <div className="overflow-hidden border border-border bg-background">
+                <iframe
+                  src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                  className="h-[520px] w-full border-0 bg-background"
+                  title={`${story.title} - ${category} Success Story`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SuccessStoryContactSection />
+
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1180px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
+  )
+}
+
+function AiSaasPlatformStory({
+  story,
+  category,
+  otherStories,
+}: {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+}) {
+  const painPoints = [
+    {
+      icon: LockKeyhole,
+      title: 'Customer data blocks rollout',
+      body: 'Enterprise buyers want AI features, but their contracts, tickets, files, and PII cannot become visible to the SaaS operator or model provider.',
+      tone: 'bg-primary text-[#070908]',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Security reviews need proof',
+      body: 'SOC 2 and procurement teams need attestable runtime evidence, no-log behavior, and a clear trust boundary before approving production AI.',
+      tone: 'bg-[#101310] text-white',
+    },
+    {
+      icon: Bot,
+      title: 'AI must stay product-fast',
+      body: 'Customers expect normal SaaS latency and developer ergonomics, not a bespoke self-hosted model project for every enterprise account.',
+      tone: 'bg-[#d5dbf8] text-[#101310]',
+    },
+  ]
+
+  const useCases = [
+    {
+      title: 'Enterprise support copilots',
+      body: 'Route customer tickets, logs, and account history through private inference so support teams can use AI without exposing tenant data.',
+    },
+    {
+      title: 'Private document analysis',
+      body: 'Let customers summarize contracts, policies, and internal docs while prompts and retrieved context stay inside a measured runtime.',
+    },
+    {
+      title: 'Customer analytics without PII exposure',
+      body: 'Run segmentation, churn, and workflow recommendations with a signed proof path that security teams can inspect.',
+    },
+  ]
+
+  return (
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
+
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  {category} solution
+                </div>
+                <h1 className="font-display max-w-4xl text-[44px] leading-[.98] text-balance sm:text-[58px] lg:text-[70px]">
+                  Enterprise AI SaaS with private inference.
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  Give enterprise customers AI features without exposing their
+                  prompts, documents, or customer data to your cloud operators
+                  or model providers.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
+                  >
+                    Talk to expert
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <a
+                    href={story.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 border border-border bg-background px-4 text-sm transition hover:border-foreground"
+                  >
+                    View report
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative min-h-[360px] overflow-hidden bg-[#d5dbf8] p-5 text-[#101310]">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,19,16,.12)_1px,transparent_1px),linear-gradient(180deg,rgba(16,19,16,.12)_1px,transparent_1px)] bg-[size:42px_42px] opacity-45" />
+                <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-[#101310]/15 bg-white/35 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[.14em] text-[#101310]/60">
+                      banner placeholder
+                    </p>
+                    <Bot className="size-5 text-[#6b80cc]" />
+                  </div>
+                  <div>
+                    <p className="font-display text-[46px] leading-none text-[#101310]">
+                      private SaaS AI
+                    </p>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-[#101310]/65">
+                      Replace this block with the final AI SaaS banner.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-px bg-[#101310]/15 font-mono text-[11px] uppercase tracking-[.08em]">
+                    {['tenant data', 'private LLM', 'no logs', 'receipt'].map(
+                      (item) => (
+                        <div key={item} className="bg-[#f7f8f3] p-3">
+                          {item}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
+            {painPoints.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[12px] opacity-70">
+                      0{index + 1}
+                    </p>
+                    <Icon className="size-6 opacity-80" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-6 opacity-70">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 grid gap-5 lg:grid-cols-[0.58fr_0.42fr] lg:items-center">
+              <div>
+                <p className="exa-kicker font-mono">solution mockup</p>
+                <h2 className="mt-3 font-display text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
+                  Private inference fits behind the SaaS API your customers
+                  already use.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground">
+                Reusing the private inference mockup: application requests go
+                through a measured CVM, model calls stay inside a no-log
+                runtime, and each response can carry a receipt for security
+                review.
+              </p>
+            </div>
+            <AiSaasEnterpriseMockups />
+          </div>
+        </section>
+
+        <section className="bg-background px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)]">
+            <div className="bg-background p-5 sm:p-6 lg:p-8">
+              <p className="exa-kicker font-mono">use cases from the report</p>
+              <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+                Where AI SaaS needs confidential compute.
+              </h2>
+              <div className="mt-7 grid gap-px border border-border bg-border">
+                {useCases.map((item, index) => (
+                  <div key={item.title} className="bg-background p-5">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
+                      0{index + 1}
+                    </div>
+                    <h3 className="mt-3 text-2xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#f7f8f3] p-5 sm:p-6 lg:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                    report
+                  </p>
+                  <h2 className="mt-2 text-2xl leading-tight">
+                    {story.title}
+                  </h2>
+                </div>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3 font-mono text-[11px] uppercase tracking-[.06em] transition hover:border-foreground"
+                >
+                  <Download className="size-3.5" />
+                  PDF
+                </a>
+              </div>
+              <div className="overflow-hidden border border-border bg-background">
+                <iframe
+                  src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                  className="h-[520px] w-full border-0 bg-background"
+                  title={`${story.title} - ${category} Success Story`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SuccessStoryContactSection />
+
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1180px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
+  )
+}
+
+function FinancialServicesStory({
+  story,
+  category,
+  otherStories,
+}: {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+}) {
+  const painPoints = [
+    {
+      icon: LockKeyhole,
+      title: 'Financial data cannot leak',
+      body: 'Portfolios, transaction streams, trading strategies, and M&A analysis carry regulatory liability and competitive value.',
+      tone: 'bg-primary text-[#070908]',
+    },
+    {
+      icon: Landmark,
+      title: 'Cloud AI creates audit gaps',
+      body: 'If a provider, operator, or shared host can inspect the workload, compliance teams cannot treat the model run as private.',
+      tone: 'bg-[#101310] text-white',
+    },
+    {
+      icon: BarChart3,
+      title: 'Risk models need collaboration',
+      body: 'Banks, funds, and payment teams want better models, but raw data sharing concentrates the most sensitive rows in one place.',
+      tone: 'bg-[#d5dbf8] text-[#101310]',
+    },
+  ]
+
+  const useCases = [
+    {
+      title: 'Portfolio analysis with private inference',
+      body: 'Run recommendation, suitability, and exposure analysis while customer holdings stay inside a measured runtime.',
+    },
+    {
+      title: 'Fraud detection on transaction data',
+      body: 'Use richer payment signals without moving cardholder or account data into a standard cloud AI boundary.',
+    },
+    {
+      title: 'Cross-institution risk modeling',
+      body: 'Let multiple data owners co-approve an analysis build, then compute shared risk outputs without exposing source ledgers.',
+    },
+  ]
+
+  return (
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
+
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  {category} solution
+                </div>
+                <h1 className="font-display max-w-4xl text-[44px] leading-[.98] text-balance sm:text-[58px] lg:text-[70px]">
+                  Private financial AI with audit-ready proof.
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  Confidential compute lets financial teams use cloud AI for
+                  analysis, fraud detection, and collaborative risk modeling
+                  while sensitive inputs stay sealed and every run can be
+                  audited.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
+                  >
+                    Talk to expert
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <a
+                    href={story.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 border border-border bg-background px-4 text-sm transition hover:border-foreground"
+                  >
+                    View report
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative min-h-[360px] overflow-hidden bg-[#101310] p-5 text-white">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(197,255,46,.12)_1px,transparent_1px),linear-gradient(180deg,rgba(197,255,46,.12)_1px,transparent_1px)] bg-[size:42px_42px] opacity-45" />
+                <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/18 bg-white/8 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
+                      banner placeholder
+                    </p>
+                    <Landmark className="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-display text-[46px] leading-none text-white">
+                      private finance AI
+                    </p>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
+                      Replace this block with the final financial-services
+                      banner.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
+                    {['portfolio', 'risk model', 'fraud AI', 'receipt'].map(
+                      (item) => (
+                        <div key={item} className="bg-[#101310] p-3">
+                          {item}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
+            {painPoints.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[12px] opacity-70">
+                      0{index + 1}
+                    </p>
+                    <Icon className="size-6 opacity-80" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-6 opacity-70">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 grid gap-5 lg:grid-cols-[0.58fr_0.42fr] lg:items-center">
+              <div>
+                <p className="exa-kicker font-mono">solution mockup</p>
+                <h2 className="mt-3 font-display text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
+                  Compute travels to the financial data. The data does not
+                  travel to the operator.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground">
+                Reusing the private-data solution mockup: each owner seals data
+                locally, the approved analysis runs inside a CVM, KMS releases
+                keys only after attestation, and the output is signed for audit.
+              </p>
+            </div>
+            <div className="overflow-hidden border border-border bg-background">
+              <PrivateAIDataCard height={620} />
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-background px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)]">
+            <div className="bg-background p-5 sm:p-6 lg:p-8">
+              <p className="exa-kicker font-mono">use cases from the report</p>
+              <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+                Where finance needs confidential compute.
+              </h2>
+              <div className="mt-7 grid gap-px border border-border bg-border">
+                {useCases.map((item, index) => (
+                  <div key={item.title} className="bg-background p-5">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
+                      0{index + 1}
+                    </div>
+                    <h3 className="mt-3 text-2xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#f7f8f3] p-5 sm:p-6 lg:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                    report
+                  </p>
+                  <h2 className="mt-2 text-2xl leading-tight">
+                    {story.title}
+                  </h2>
+                </div>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3 font-mono text-[11px] uppercase tracking-[.06em] transition hover:border-foreground"
+                >
+                  <Download className="size-3.5" />
+                  PDF
+                </a>
+              </div>
+              <div className="overflow-hidden border border-border bg-background">
+                <iframe
+                  src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                  className="h-[520px] w-full border-0 bg-background"
+                  title={`${story.title} - ${category} Success Story`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SuccessStoryContactSection />
+
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1180px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
+  )
+}
+
+function HealthcareResearchStory({
+  story,
+  category,
+  otherStories,
+}: {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+}) {
+  const painPoints = [
+    {
+      icon: HeartPulse,
+      title: 'PHI cannot leave the boundary',
+      body: 'Clinical notes, medical images, lab results, and patient histories are useful to AI only if the provider and host cannot read them.',
+      tone: 'bg-primary text-[#070908]',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'HIPAA needs evidence',
+      body: 'Healthcare buyers need more than a vendor policy. They need proof of runtime isolation, no-log behavior, and audit-ready access paths.',
+      tone: 'bg-[#101310] text-white',
+    },
+    {
+      icon: Stethoscope,
+      title: 'Hospitals need collaboration',
+      body: 'Research networks need shared model outputs without pooling raw PHI into a new central blast radius.',
+      tone: 'bg-[#d5dbf8] text-[#101310]',
+    },
+  ]
+
+  const useCases = [
+    {
+      title: 'Doctor-facing clinical assistant',
+      body: 'Let clinicians query notes, imaging summaries, and care context while prompts and responses stay inside a no-log clinical runtime.',
+    },
+    {
+      title: 'Radiology AI in GPU TEE',
+      body: 'Run imaging analysis on protected GPU capacity with attestable model execution and sealed PHI handling.',
+    },
+    {
+      title: 'Multi-hospital cohort analysis',
+      body: 'Analyze shared cohorts across hospitals without each owner exposing raw records to a central operator.',
+    },
+  ]
+
+  return (
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
+
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  {category} solution
+                </div>
+                <h1 className="font-display max-w-4xl text-[44px] leading-[.98] text-balance sm:text-[58px] lg:text-[70px]">
+                  Medical AI with sealed PHI.
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  Confidential compute lets care teams use AI assistants,
+                  imaging models, and research workflows while protected health
+                  information stays sealed and every clinical run can carry
+                  evidence.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
+                  >
+                    Talk to expert
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <a
+                    href={story.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 border border-border bg-background px-4 text-sm transition hover:border-foreground"
+                  >
+                    View report
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative min-h-[360px] overflow-hidden bg-[#6b80cc] p-5 text-white">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.14)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,.14)_1px,transparent_1px)] bg-[size:42px_42px] opacity-45" />
+                <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/25 bg-white/8 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
+                      banner placeholder
+                    </p>
+                    <HeartPulse className="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-display text-[46px] leading-none text-white">
+                      private healthcare AI
+                    </p>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
+                      Replace this block with the final healthcare banner.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
+                    {['PHI', 'doctor chat', 'imaging AI', 'receipt'].map(
+                      (item) => (
+                        <div key={item} className="bg-[#6b80cc] p-3">
+                          {item}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
+            {painPoints.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[12px] opacity-70">
+                      0{index + 1}
+                    </p>
+                    <Icon className="size-6 opacity-80" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-6 opacity-70">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 grid gap-5 lg:grid-cols-[0.58fr_0.42fr] lg:items-center">
+              <div>
+                <p className="exa-kicker font-mono">solution mockup</p>
+                <h2 className="mt-3 font-display text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
+                  A doctor can ask AI without turning the AI provider into a
+                  PHI holder.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground">
+                First, the clinical chat runs through private inference with a
+                no-log build. Then the research workflow moves compute to each
+                hospital dataset instead of moving PHI to a central operator.
+              </p>
+            </div>
+            <HealthcareDoctorChatMockup />
+
+            <div className="mt-8 overflow-hidden border border-border bg-background">
+              <PrivateAIDataCard height={620} domain="healthcare" />
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-background px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)]">
+            <div className="bg-background p-5 sm:p-6 lg:p-8">
+              <p className="exa-kicker font-mono">use cases from the report</p>
+              <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+                Where healthcare needs confidential compute.
+              </h2>
+              <div className="mt-7 grid gap-px border border-border bg-border">
+                {useCases.map((item, index) => (
+                  <div key={item.title} className="bg-background p-5">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
+                      0{index + 1}
+                    </div>
+                    <h3 className="mt-3 text-2xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#f7f8f3] p-5 sm:p-6 lg:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                    report
+                  </p>
+                  <h2 className="mt-2 text-2xl leading-tight">
+                    {story.title}
+                  </h2>
+                </div>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3 font-mono text-[11px] uppercase tracking-[.06em] transition hover:border-foreground"
+                >
+                  <Download className="size-3.5" />
+                  PDF
+                </a>
+              </div>
+              <div className="overflow-hidden border border-border bg-background">
+                <iframe
+                  src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                  className="h-[520px] w-full border-0 bg-background"
+                  title={`${story.title} - ${category} Success Story`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SuccessStoryContactSection />
+
+        {otherStories.length > 0 && (
+          <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+            <div className="mx-auto max-w-[1180px]">
+              <div className="mb-6 flex items-end justify-between gap-6">
+                <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
+                  Other reports
+                </h2>
+                <div className="hidden h-px flex-1 bg-border sm:block" />
+              </div>
+              <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+                {otherStories.map((otherStory) => (
+                  <SuccessStoryCard key={otherStory.id} story={otherStory} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+    </ExaSurface>
+  )
+}
+
+function DecentralizedAiStory({
+  story,
+  category,
+  otherStories,
+}: {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+}) {
+  const painPoints = [
+    {
+      icon: Activity,
+      title: 'Idle GPU supply is hard to trust',
+      body: 'Decentralized AI needs many independent GPU operators, but training and inference buyers need proof that the claimed hardware and runtime actually ran.',
+      tone: 'bg-primary text-[#070908]',
+    },
+    {
+      icon: Bot,
+      title: 'AI workloads need private execution',
+      body: 'Models, prompts, datasets, and inference requests cannot become visible to the host just because compute is distributed across an open network.',
+      tone: 'bg-[#101310] text-white',
+    },
+    {
+      icon: KeyRound,
+      title: 'Agents handle money and policy',
+      body: 'Payment and trading agents need wallet access, but users need verifiable limits, revocation, and receipts for every autonomous action.',
+      tone: 'bg-[#d5dbf8] text-[#101310]',
+    },
+  ]
+
+  const useCases = [
+    {
+      title: 'Incentivized GPU training and inference',
+      body: 'Use decentralized incentives to bring idle GPU capacity online, then use TEE attestation to prove the selected node ran the right model, image, and runtime.',
+    },
+    {
+      title: 'AI agents with payment and trading',
+      body: 'Let agents pay for inference, execute trades, or manage strategy under wallet policy, while each action is bound to a measured runtime and signed receipt.',
+    },
+  ]
+
+  return (
+    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main>
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <Link
+              href="/success-stories"
+              className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              Success stories
+            </Link>
+
+            <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
+              <div className="bg-background p-6 sm:p-8 lg:p-10">
+                <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
+                  {category} solution
+                </div>
+                <h1 className="font-display max-w-4xl text-[44px] leading-[.98] text-balance sm:text-[58px] lg:text-[70px]">
+                  decentralized GPU and Vrifiable AI Economy
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  dAGI needs two things to work in production: a way to turn
+                  idle GPU supply into trusted training and inference, and AI
+                  agents that can pay, trade, and act with receipts.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
+                  >
+                    Talk to expert
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <a
+                    href={story.pdfPath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center justify-center gap-2 border border-border bg-background px-4 text-sm transition hover:border-foreground"
+                  >
+                    View report
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="relative min-h-[360px] overflow-hidden bg-[#6b80cc] p-5 text-white">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,.12)_1px,transparent_1px)] bg-[size:42px_42px] opacity-40" />
+                <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/25 bg-white/8 p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
+                      banner placeholder
+                    </p>
+                    <Activity className="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-display text-[46px] leading-none text-white">
+                      dAGI stack
+                    </p>
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
+                      Replace this block with the final industry banner.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
+                    {['GPU market', 'training', 'inference', 'agents'].map((item) => (
+                      <div key={item} className="bg-[#6b80cc] p-3">
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-background px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border md:grid-cols-3">
+            {painPoints.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.title}
+                  className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[12px] opacity-70">
+                      0{index + 1}
+                    </p>
+                    <Icon className="size-6 opacity-80" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <p className="mt-3 text-sm leading-6 opacity-70">
+                    {item.body}
+                  </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 grid gap-5 lg:grid-cols-[0.58fr_0.42fr] lg:items-center">
+              <div>
+                <p className="exa-kicker font-mono">solution mockup</p>
+                <h2 className="mt-3 font-display text-[34px] leading-[1.02] sm:text-[44px] lg:text-[52px]">
+                  GPU work and agent actions share one proof path.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground">
+                The decentralized AI stack needs compute markets and autonomous
+                agents to meet in the same trust model: measured GPU runtime,
+                sealed model execution, policy-bound payment, and signed
+                receipts.
+              </p>
+            </div>
+            <DefiAgentMockup />
+            <MinerGpuMarketplaceMockup />
+          </div>
+        </section>
+
+        <section className="bg-background px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,0.7fr)]">
+            <div className="bg-background p-5 sm:p-6 lg:p-8">
+              <p className="exa-kicker font-mono">use cases from the report</p>
+              <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[40px]">
+                Two places decentralized AI needs confidential compute.
+              </h2>
+              <div className="mt-7 grid gap-px border border-border bg-border">
+                {useCases.map((item, index) => (
+                  <div key={item.title} className="bg-background p-5">
+                    <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
+                      0{index + 1}
+                    </div>
+                    <h3 className="mt-3 text-2xl leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-[#f7f8f3] p-5 sm:p-6 lg:p-8">
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+                    report
+                  </p>
+                  <h2 className="mt-2 text-2xl leading-tight">
+                    {story.title}
+                  </h2>
+                </div>
+                <a
+                  href={story.pdfPath}
+                  download
+                  className="inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-background px-3 font-mono text-[11px] uppercase tracking-[.06em] transition hover:border-foreground"
+                >
+                  <Download className="size-3.5" />
+                  PDF
+                </a>
+              </div>
+              <div className="overflow-hidden border border-border bg-background">
+                <iframe
+                  src={`${story.pdfPath}#page=1&view=Fit&zoom=page-fit&pagemode=none&toolbar=0&navpanes=0`}
+                  className="h-[520px] w-full border-0 bg-background"
+                  title={`${story.title} - ${category} Success Story`}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SuccessStoryContactSection />
 
         {otherStories.length > 0 && (
           <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">

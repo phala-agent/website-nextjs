@@ -167,8 +167,8 @@ export function ExaFontStyles() {
           box-shadow: 0 0 0 0 rgba(197, 255, 46, 0);
         }
         50% {
-          box-shadow: 0 0 0 6px rgba(197, 255, 46, 0.35),
-            0 0 24px rgba(197, 255, 46, 0.45);
+          box-shadow: 0 0 0 4px rgba(197, 255, 46, 0.35),
+            0 0 18px rgba(197, 255, 46, 0.35);
         }
       }
 
@@ -198,7 +198,11 @@ export function ExaFontStyles() {
         100% { stroke-dashoffset: 0; opacity: 1; }
       }
 
-      .exa-surface .exa-active-node {
+      /* Apply the active-node glow to the inner card itself, NOT the React
+       * Flow wrapper — the wrapper is sized by NODE_DIMS (often larger than
+       * the card content), which made the glow look like a separate frame
+       * around empty space. Targeting .flow-node-card keeps the ring tight. */
+      .exa-surface .exa-active-node .flow-node-card {
         animation: exa-node-glow 2.4s ease-in-out infinite;
       }
 
@@ -235,7 +239,7 @@ export function ExaFontStyles() {
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .exa-surface .exa-active-node,
+        .exa-surface .exa-active-node .flow-node-card,
         .exa-surface .exa-status-dot,
         .exa-surface .exa-cell-rise,
         .exa-surface .exa-meter,

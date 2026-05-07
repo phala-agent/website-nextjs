@@ -328,6 +328,24 @@ All items resolved or determined to be by-design.
 **Card-height scale** (6 steps):
 - 300, 380, 460, 540, 620, 720 px
 
+## Confidential-flow line convention
+
+For the "How it works" diagrams on solution pages (`<DemoEdge>` in
+`components/solutions/confidential-flow/`):
+
+| Style | Use | Example |
+|---|---|---|
+| **Solid + lime** (`#c5ff2e`) | Proof / attestation / verified telemetry | KMS quote verification, Sign-RPC receipt |
+| **Solid + phala-blue-300** (`#aabbff`) | Sealed channel / derived key flow | App key derivation, sealed token release |
+| **Solid + phala-blue-400** (`#8b9fe0`) | Data flow / message body | Hospital A → CVM input, prompt → CVM |
+| **Solid + muted gray** (`#5c6059`) | Plain request / control flow (non-secret) | User → Agent request, Agent → tool call |
+| **Dashed + destructive** (`#dc2626`) | Revocation / breach / "what could go wrong" | Hospital A revokes compose-hash |
+| **Dashed + lime** | Conditional proof path / optional verification | (Reserved — not currently used) |
+
+Rule of thumb:
+- **Solid** = always-on path that exists in the protected runtime
+- **Dashed** = exceptional path: revocation, fallback, or unprotected baseline
+
 ## How to use this doc
 
 When adding or refactoring a section, before merging:
