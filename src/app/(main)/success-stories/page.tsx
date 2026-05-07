@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { ListingVideoAnime } from '@/components/ascii-anime/listing-video'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
 import { successStories } from '@/data/success-stories-data'
@@ -23,8 +24,6 @@ export const metadata: Metadata = {
 }
 
 export default function SuccessStoriesPage() {
-  const sectors = successStories.map((story) => story.category.replace('\n', ' '))
-
   // SEO: JSON-LD CollectionPage Schema
   const collectionPageJsonLd = {
     '@context': 'https://schema.org',
@@ -94,31 +93,13 @@ export default function SuccessStoriesPage() {
               </div>
             </div>
 
-            <div className="grid bg-[#070908] text-white">
-              <div className="border-white/14 border-b p-6">
-                <div className="font-mono text-xs uppercase tracking-[.08em] text-primary">
-                  evidence library
-                </div>
-                <div className="font-display mt-4 text-5xl leading-none">
-                  05
-                </div>
-                <p className="mt-3 text-sm leading-6 text-white/62">
-                  Industry pages with mockups, use cases, and downloadable
-                  reports.
-                </p>
-              </div>
-              <div className="grid gap-px bg-white/14">
-                {sectors.map((sector, index) => (
-                  <div
-                    key={sector}
-                    className="flex items-center justify-between bg-[#070908] px-5 py-3"
-                  >
-                    <span className="font-mono text-[11px] uppercase tracking-[.08em] text-white/55">
-                      0{index + 1}
-                    </span>
-                    <span className="text-sm">{sector}</span>
-                  </div>
-                ))}
+            {/* Right hero panel: forest-green ground for the
+             * christmas-tree anime. Matches the colored-panel pattern
+             * used by every story page (no copy, just the visual). */}
+            <div className="relative overflow-hidden bg-[#061410] p-5 text-primary">
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.10)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,.10)_1px,transparent_1px)] bg-[size:42px_42px] opacity-30" />
+              <div className="relative flex h-full min-h-[320px] flex-col items-center justify-center border border-primary/25 bg-white/5 p-5">
+                <ListingVideoAnime />
               </div>
             </div>
           </div>
@@ -155,7 +136,7 @@ export default function SuccessStoriesPage() {
 
         <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
           <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[320px_1fr] lg:items-stretch">
-            <div className="bg-[#101310] p-3 text-white sm:p-4">
+            <div className="hidden bg-[#101310] p-3 text-white sm:p-4 lg:block">
               <div className="overflow-hidden border border-white/12 bg-black">
                 <video
                   className="aspect-[9/16] w-full bg-black object-contain"

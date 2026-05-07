@@ -23,7 +23,7 @@ const ContactPage = () => {
 
       <section className="px-0 py-8 sm:px-8 lg:px-12 lg:py-12">
         <div className="mx-auto grid max-w-[1180px] gap-6 lg:grid-cols-[320px_1fr] lg:items-start">
-          <div className="mx-auto w-full max-w-[320px] px-5 sm:px-0 lg:max-w-none">
+          <div className="mx-auto hidden w-full max-w-[320px] px-5 sm:px-0 lg:block lg:max-w-none">
             <div className="border border-border bg-[#101310] p-3 text-white sm:p-4">
               <div className="overflow-hidden border border-white/12 bg-black">
                 <video

@@ -17,6 +17,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { CandleCloudXrayAnime } from '@/components/ascii-anime/candle-cloud-xray'
+import { DnaSpinAnime } from '@/components/ascii-anime/dna-spin'
+import { NodeMeshAnime } from '@/components/ascii-anime/node-mesh'
+import { ScaleBalanceAnime } from '@/components/ascii-anime/scale-balance'
+import { TableScanAnime } from '@/components/ascii-anime/table-scan'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
 import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
@@ -310,7 +315,7 @@ function SuccessStoryContactSection() {
   return (
     <section className="border-border border-y bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
       <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[320px_1fr] lg:items-stretch">
-        <div className="bg-[#101310] p-3 text-white sm:p-4">
+        <div className="hidden bg-[#101310] p-3 text-white sm:p-4 lg:block">
           <div className="overflow-hidden border border-white/12 bg-black">
             <video
               className="aspect-[9/16] w-full bg-black object-contain"
@@ -454,17 +459,12 @@ function LegalAiStory({
                 <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/20 bg-white/8 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
-                      banner placeholder
+                      privilege intact
                     </p>
                     <ShieldCheck className="size-5 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-display text-[46px] leading-none text-white">
-                      private legal AI
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
-                      Replace this block with the final legal banner.
-                    </p>
+                  <div className="flex flex-1 items-center justify-center py-3 text-primary/90">
+                    <ScaleBalanceAnime />
                   </div>
                   <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
                     {['privilege', 'matter file', 'redlines', 'audit'].map(
@@ -702,17 +702,12 @@ function AiSaasPlatformStory({
                 <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-[#101310]/15 bg-white/35 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[.14em] text-[#101310]/60">
-                      banner placeholder
+                      tenant audit
                     </p>
                     <Bot className="size-5 text-[#6b80cc]" />
                   </div>
-                  <div>
-                    <p className="font-display text-[46px] leading-none text-[#101310]">
-                      private SaaS AI
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-[#101310]/65">
-                      Replace this block with the final AI SaaS banner.
-                    </p>
+                  <div className="flex flex-1 items-center justify-center py-3 text-[#101310]/85">
+                    <TableScanAnime />
                   </div>
                   <div className="grid grid-cols-2 gap-px bg-[#101310]/15 font-mono text-[11px] uppercase tracking-[.08em]">
                     {['tenant data', 'private LLM', 'no logs', 'receipt'].map(
@@ -953,18 +948,12 @@ function FinancialServicesStory({
                 <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/18 bg-white/8 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
-                      banner placeholder
+                      sealed analysis
                     </p>
                     <Landmark className="size-5 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-display text-[46px] leading-none text-white">
-                      private finance AI
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
-                      Replace this block with the final financial-services
-                      banner.
-                    </p>
+                  <div className="flex flex-1 items-center justify-center py-3 text-primary/90">
+                    <CandleCloudXrayAnime />
                   </div>
                   <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
                     {['portfolio', 'risk model', 'fraud AI', 'receipt'].map(
@@ -1206,17 +1195,12 @@ function HealthcareResearchStory({
                 <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/25 bg-white/8 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
-                      banner placeholder
+                      sealed PHI
                     </p>
                     <HeartPulse className="size-5 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-display text-[46px] leading-none text-white">
-                      private healthcare AI
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
-                      Replace this block with the final healthcare banner.
-                    </p>
+                  <div className="flex flex-1 items-center justify-center py-3 text-primary">
+                    <DnaSpinAnime />
                   </div>
                   <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
                     {['PHI', 'doctor chat', 'imaging AI', 'receipt'].map(
@@ -1455,17 +1439,12 @@ function DecentralizedAiStory({
                 <div className="relative flex h-full min-h-[320px] flex-col justify-between border border-white/25 bg-white/8 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[.14em] text-white/72">
-                      banner placeholder
+                      verifiable mesh
                     </p>
                     <Activity className="size-5 text-primary" />
                   </div>
-                  <div>
-                    <p className="font-display text-[46px] leading-none text-white">
-                      dAGI stack
-                    </p>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-white/72">
-                      Replace this block with the final industry banner.
-                    </p>
+                  <div className="flex flex-1 items-center justify-center py-3 text-primary">
+                    <NodeMeshAnime />
                   </div>
                   <div className="grid grid-cols-2 gap-px bg-white/18 font-mono text-[11px] uppercase tracking-[.08em]">
                     {['GPU market', 'training', 'inference', 'agents'].map((item) => (

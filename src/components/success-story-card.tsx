@@ -21,8 +21,6 @@ export const SuccessStoryCard = ({
   featured = false,
   ...props
 }: SuccessStoryCardProps) => {
-  const category = story.category.replace('\n', ' / ')
-
   return (
     <Link
       href={`/success-stories/${story.slug}`}
@@ -42,10 +40,7 @@ export const SuccessStoryCard = ({
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover object-center transition duration-500 group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070908]/30 via-transparent to-transparent" />
-        <div className="absolute left-4 top-4 bg-[#070908]/86 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[.08em] text-primary">
-          {category}
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070908]/18 via-transparent to-transparent" />
       </div>
 
       <div

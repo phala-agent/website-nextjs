@@ -38,9 +38,9 @@ export default function Form() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-px bg-border">
-      <div className="bg-card p-5 sm:p-6">
+      <div className="bg-card p-4 sm:p-5">
         <p className="exa-kicker font-mono">Start here</p>
-        <h2 className="mt-3 text-[28px] leading-[1.04] [overflow-wrap:anywhere] sm:text-[40px]">
+        <h2 className="mt-2 text-[24px] leading-[1.04] [overflow-wrap:anywhere] sm:text-[32px]">
           Tell us what you are building.
         </h2>
       </div>
@@ -58,13 +58,13 @@ export default function Form() {
 
       <div className="grid gap-px bg-border md:grid-cols-2">
         <Field label="Company" name="company" autoComplete="organization" />
-        <label className="grid gap-3 bg-card p-5">
+        <label className="grid gap-2 bg-card p-4">
           <span className="font-mono text-[11px] text-muted-foreground">
             Interest
           </span>
           <select
             name="interest"
-            className="h-11 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
+            className="h-10 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
             defaultValue=""
           >
             <option value="" disabled>
@@ -79,26 +79,26 @@ export default function Form() {
         </label>
       </div>
 
-      <label className="grid gap-3 bg-card p-5">
+      <label className="grid gap-2 bg-card p-4">
         <span className="font-mono text-[11px] text-muted-foreground">
           Context
         </span>
         <textarea
           name="message"
           required
-          rows={7}
+          rows={4}
           placeholder="What needs to stay private? What needs to be proven?"
-          className="w-full resize-y border border-border bg-background px-3 py-3 text-[15px] leading-6 outline-none transition placeholder:text-muted-foreground focus:border-foreground"
+          className="w-full resize-y border border-border bg-background px-3 py-2 text-[15px] leading-6 outline-none transition placeholder:text-muted-foreground focus:border-foreground"
         />
       </label>
 
-      <div className="flex flex-col gap-3 bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[13px] leading-5 text-muted-foreground">
           We usually reply from {CONTACT_EMAIL}.
         </p>
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
+          className="inline-flex h-10 items-center justify-center gap-2 border border-primary bg-primary px-4 text-[15px] text-primary-foreground transition hover:bg-primary/90"
         >
           Send request
           <ArrowRight className="size-4" />
@@ -106,7 +106,7 @@ export default function Form() {
       </div>
 
       {status ? (
-        <p className="bg-card px-5 pb-5 text-[13px] text-muted-foreground">
+        <p className="bg-card px-4 pb-4 text-[13px] text-muted-foreground">
           {status}
         </p>
       ) : null}
@@ -128,7 +128,7 @@ function Field({
   required?: boolean
 }) {
   return (
-    <label className="grid gap-3 bg-card p-5">
+    <label className="grid gap-2 bg-card p-4">
       <span className="font-mono text-[11px] text-muted-foreground">
         {label}
       </span>
@@ -137,7 +137,7 @@ function Field({
         type={type}
         autoComplete={autoComplete}
         required={required}
-        className="h-11 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
+        className="h-10 w-full border border-border bg-background px-3 text-[15px] outline-none transition focus:border-foreground"
       />
     </label>
   )
