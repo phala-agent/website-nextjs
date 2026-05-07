@@ -230,7 +230,7 @@ const solutionsMenu: MegaMenuConfig = {
       ],
     },
     {
-      title: 'Success Stories',
+      title: 'By use case',
       items: [
         {
           title: 'Financial Services',
@@ -263,8 +263,8 @@ const solutionsMenu: MegaMenuConfig = {
           icon: Scale,
         },
         {
-          title: 'All stories',
-          description: 'Browse the full case-study library.',
+          title: 'All use cases',
+          description: 'Browse the full industry library.',
           href: '/success-stories',
           icon: Award,
         },
@@ -408,7 +408,7 @@ const resourcesMenu: MegaMenuConfig = {
           icon: BookOpen,
         },
         {
-          title: 'Success Stories',
+          title: 'By use case',
           description: 'How teams use Phala in production.',
           href: '/success-stories',
           icon: Award,

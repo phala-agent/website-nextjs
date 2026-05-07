@@ -67,7 +67,7 @@ const navigation = [
   {
     title: 'Proof',
     links: [
-      { name: 'Success Stories', href: '/success-stories' },
+      { name: 'By use case', href: '/success-stories' },
       {
         name: 'Financial Services',
         href: '/success-stories/financial-services',
