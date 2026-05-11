@@ -1,3 +1,5 @@
+'use client'
+
 import { format } from 'date-fns'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
@@ -5,6 +7,7 @@ import Link from 'next/link'
 
 import TagLink from '@/components/tag-link'
 import { CdnImage } from '@/components/ui/cdn-image'
+import { useLocalizedHref } from '@/i18n/client'
 import { buildCoverUrl } from '@/lib/image-url'
 import type { ParsedListPage } from '@/lib/notion-client'
 
@@ -15,11 +18,13 @@ export default function PostCard({
   page: ParsedListPage
   basePath?: string
 }) {
+  const hrefFor = useLocalizedHref()
+
   if (!page) {
     return null
   }
   const tagBasePath = basePath === '/learn' ? '/learn/tags' : '/tags'
-  const postHref = `${basePath}/${page.slug}`
+  const postHref = hrefFor(`${basePath}/${page.slug}`)
 
   return (
     <article className="group relative flex h-full flex-col bg-background transition">
@@ -52,7 +57,7 @@ export default function PostCard({
           <div className="pointer-events-auto relative z-20 flex flex-wrap items-center gap-2">
             {page.tags.slice(0, 3).map((tag, i) => (
               <div key={`${page.id}-${tag}-${i}`}>
-                <TagLink href={`${tagBasePath}/${encodeURIComponent(tag)}`}>
+                <TagLink href={hrefFor(`${tagBasePath}/${encodeURIComponent(tag)}`)}>
                   {tag}
                 </TagLink>
               </div>

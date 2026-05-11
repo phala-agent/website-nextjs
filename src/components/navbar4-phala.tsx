@@ -45,6 +45,8 @@ import { useState } from 'react'
 import { CvmIcon } from '@/components/icons/cvm'
 import { GpuTeeIcon } from '@/components/icons/gpu-tee'
 import { Button } from '@/components/ui/button'
+import { localeEntries, localizeHref, type Locale } from '@/i18n/config'
+import { useLocale, useLocalizedHref, useSourceT, useT } from '@/i18n/client'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -538,6 +540,8 @@ const navigationMenuItems = [
   aboutMenu,
 ] as const
 
+const localeCookieName = 'phala_locale'
+
 const menuShellClass =
   'w-[min(960px,calc(100vw-40px))] border border-border bg-background p-0 shadow-none'
 const groupTitleClass =
@@ -546,9 +550,12 @@ const linkCardClass =
   'group block min-h-[46px] border border-transparent px-0 py-1.5 text-left transition hover:border-transparent hover:bg-transparent'
 
 function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
+  const localizedHref = useLocalizedHref()
+  const translateSource = useSourceT()
+
   return (
     <NavigationMenuLink
-      href={item.href}
+      href={localizedHref(item.href)}
       target={isExternalLink(item.href) ? '_blank' : undefined}
       rel={isExternalLink(item.href) ? 'noopener noreferrer' : undefined}
       className={cn(
@@ -559,13 +566,13 @@ function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
         <p
           className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-phala-blue-500"
         >
-          {item.eyebrow}
+          {translateSource(item.eyebrow)}
         </p>
         <h3 className="mt-5 max-w-[250px] text-[24px] leading-[1.04] text-foreground">
-          {item.title}
+          {translateSource(item.title)}
         </h3>
         <p className="mt-4 max-w-[260px] text-[13px] leading-5 text-[#5c6059]">
-          {item.copy}
+          {translateSource(item.copy)}
         </p>
       </div>
       <div className="mt-6">
@@ -575,7 +582,7 @@ function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
           </div>
         ) : null}
         <div className="inline-flex h-9 items-center gap-2 border border-[#070908] bg-[#070908] px-3 text-[13px] text-white transition">
-          {item.cta}
+          {translateSource(item.cta)}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </div>
       </div>
@@ -584,25 +591,28 @@ function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
 }
 
 function MenuLinkCard({ item }: { item: MenuLinkItem }) {
+  const localizedHref = useLocalizedHref()
+  const translateSource = useSourceT()
+
   if (item.children) {
     return (
       <div className="group border border-transparent px-0 py-1.5 transition hover:border-transparent hover:bg-transparent">
         <NavigationMenuLink
-          href={item.href}
+          href={localizedHref(item.href)}
           target={isExternalLink(item.href) ? '_blank' : undefined}
           rel={isExternalLink(item.href) ? 'noopener noreferrer' : undefined}
           className="block p-0 text-left hover:bg-transparent focus:bg-transparent"
         >
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[14px] leading-5 text-foreground">
-              <span>{item.title}</span>
+              <span>{translateSource(item.title)}</span>
               {isExternalLink(item.href) ? (
                 <ExternalLink className="size-3 text-muted-foreground group-hover:text-[#070908]" />
               ) : null}
             </div>
             {item.description ? (
               <p className="mt-1 max-w-[220px] text-[12px] leading-4 text-muted-foreground group-hover:text-[#070908]/70">
-                {item.description}
+                {translateSource(item.description)}
               </p>
             ) : null}
           </div>
@@ -611,10 +621,10 @@ function MenuLinkCard({ item }: { item: MenuLinkItem }) {
           {item.children.map((child) => (
             <NavigationMenuLink
               key={child.href}
-              href={child.href}
+              href={localizedHref(child.href)}
               className="inline-flex w-auto flex-row border border-border bg-background px-2 py-1 font-mono text-[11px] leading-none text-muted-foreground transition hover:border-[#070908] hover:bg-[#070908] hover:text-white"
             >
-              {child.title}
+              {translateSource(child.title)}
             </NavigationMenuLink>
           ))}
         </div>
@@ -624,21 +634,21 @@ function MenuLinkCard({ item }: { item: MenuLinkItem }) {
 
   return (
     <NavigationMenuLink
-      href={item.href}
+      href={localizedHref(item.href)}
       target={isExternalLink(item.href) ? '_blank' : undefined}
       rel={isExternalLink(item.href) ? 'noopener noreferrer' : undefined}
       className={linkCardClass}
     >
       <div className="min-w-0">
         <div className="flex items-center gap-1.5 text-[14px] leading-5 text-foreground">
-          <span>{item.title}</span>
+          <span>{translateSource(item.title)}</span>
           {isExternalLink(item.href) ? (
             <ExternalLink className="size-3 text-muted-foreground group-hover:text-[#070908]" />
           ) : null}
         </div>
         {item.description ? (
           <p className="mt-1 max-w-[220px] text-[12px] leading-4 text-muted-foreground group-hover:text-[#070908]/70">
-            {item.description}
+            {translateSource(item.description)}
           </p>
         ) : null}
       </div>
@@ -647,9 +657,11 @@ function MenuLinkCard({ item }: { item: MenuLinkItem }) {
 }
 
 function MenuGroupBlock({ group }: { group: MenuGroup }) {
+  const translateSource = useSourceT()
+
   return (
     <div className="grid content-start gap-2">
-      <p className={groupTitleClass}>{group.title}</p>
+      <p className={groupTitleClass}>{translateSource(group.title)}</p>
       <div className="grid gap-1">
         {group.items.map((item) => (
           <MenuLinkCard key={`${group.title}-${item.title}`} item={item} />
@@ -684,19 +696,24 @@ function MobileMenuLink({
   item: MenuLinkItem
   onNavigate: () => void
 }) {
+  const localizedHref = useLocalizedHref()
+  const translateSource = useSourceT()
+
   return (
     <a
-      href={item.href}
+      href={localizedHref(item.href)}
       target={isExternalLink(item.href) ? '_blank' : undefined}
       rel={isExternalLink(item.href) ? 'noopener noreferrer' : undefined}
       onClick={onNavigate}
       className="group grid grid-cols-[1fr_auto] gap-3 border-border border-b px-4 py-3.5 transition last:border-b-0 active:bg-[#eef3ff]"
     >
       <div className="min-w-0">
-        <p className="text-[16px] leading-5 text-foreground">{item.title}</p>
+        <p className="text-[16px] leading-5 text-foreground">
+          {translateSource(item.title)}
+        </p>
         {item.description ? (
           <p className="mt-1 line-clamp-2 text-[13px] leading-[1.45] text-muted-foreground">
-            {item.description}
+            {translateSource(item.description)}
           </p>
         ) : null}
       </div>
@@ -716,14 +733,18 @@ function MobileRootMenu({
   onOpenSubmenu: (key: MegaMenuConfig['key']) => void
   onNavigate: () => void
 }) {
+  const localizedHref = useLocalizedHref()
+  const translate = useT()
+  const translateSource = useSourceT()
+
   return (
     <div className="grid gap-4 pb-8">
       <div className="border border-border bg-[#f7f8f3] p-4">
         <p className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted-foreground">
-          Menu
+          {translate('chrome.nav.menu', 'Menu')}
         </p>
         <h2 className="mt-2 text-[30px] leading-none text-foreground">
-          Explore Phala
+          {translate('chrome.nav.explore', 'Explore Phala')}
         </h2>
       </div>
 
@@ -737,10 +758,10 @@ function MobileRootMenu({
           >
             <span className="min-w-0">
               <span className="block text-[18px] leading-5 text-foreground">
-                {item.label}
+                {translate(`chrome.nav.${item.key}`, item.label)}
               </span>
               <span className="mt-1 line-clamp-1 block text-[13px] leading-5 text-muted-foreground">
-                {item.featured.title}
+                {translateSource(item.featured.title)}
               </span>
             </span>
             <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition group-active:translate-x-0.5" />
@@ -750,13 +771,13 @@ function MobileRootMenu({
 
       <div className="grid grid-cols-3 gap-px border border-border bg-border">
         {[
-          { title: 'Pricing', href: '/pricing' },
-          { title: 'Contact', href: '/contact' },
-          { title: 'Sign in', href: 'https://cloud.phala.com/login' },
+          { title: translate('chrome.nav.pricing', 'Pricing'), href: '/pricing' },
+          { title: translate('chrome.nav.contact', 'Contact'), href: '/contact' },
+          { title: translate('chrome.nav.signIn', 'Sign in'), href: 'https://cloud.phala.com/login' },
         ].map((item) => (
           <a
             key={item.title}
-            href={item.href}
+            href={localizedHref(item.href)}
             onClick={onNavigate}
             className="flex min-h-12 items-center justify-center bg-background px-2 text-center text-[14px] leading-4 text-foreground active:bg-[#eef3ff]"
           >
@@ -765,9 +786,14 @@ function MobileRootMenu({
         ))}
       </div>
 
+      <LanguageSwitcher compact />
+
       <Button className="h-12 w-full text-[16px]" asChild>
-        <a href="https://cloud.phala.com/register" onClick={onNavigate}>
-          Start building
+        <a
+          href={localizedHref('https://cloud.phala.com/register')}
+          onClick={onNavigate}
+        >
+          {translate('chrome.nav.startBuilding', 'Start building')}
         </a>
       </Button>
     </div>
@@ -781,11 +807,13 @@ function MobileMenuGroup({
   group: MenuGroup
   onNavigate: () => void
 }) {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden border border-border bg-background">
       <div className="border-border border-b bg-[#f7f8f3] px-4 py-3">
         <p className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted-foreground">
-          {group.title}
+          {translateSource(group.title)}
         </p>
       </div>
       <div>
@@ -810,6 +838,10 @@ function MobileMenuPanel({
   onBack: () => void
   onNavigate: () => void
 }) {
+  const localizedHref = useLocalizedHref()
+  const translate = useT()
+  const translateSource = useSourceT()
+
   return (
     <div className="grid w-full min-w-0 max-w-full gap-4 overflow-x-hidden pb-8">
       <button
@@ -818,27 +850,27 @@ function MobileMenuPanel({
         className="inline-flex h-9 w-fit items-center gap-2 font-mono text-[12px] uppercase tracking-[.10em] text-muted-foreground"
       >
         <ArrowLeft className="size-4" />
-        Menu
+        {translate('chrome.nav.menu', 'Menu')}
       </button>
 
       <div className="border border-border bg-[#f7f8f3] p-4">
         <p className="font-mono text-[11px] uppercase tracking-[.12em] text-muted-foreground">
-          {menu.featured.title}
+          {translateSource(menu.featured.title)}
         </p>
         <h2 className="mt-2 text-[30px] leading-none text-foreground">
-          {menu.label}
+          {translate(`chrome.nav.${menu.key}`, menu.label)}
         </h2>
         <p className="mt-2 max-w-[34ch] text-[14px] leading-5 text-muted-foreground">
-          {menu.featured.copy}
+          {translateSource(menu.featured.copy)}
         </p>
         <a
-          href={menu.featured.href}
+          href={localizedHref(menu.featured.href)}
           target={isExternalLink(menu.featured.href) ? '_blank' : undefined}
           rel={isExternalLink(menu.featured.href) ? 'noopener noreferrer' : undefined}
           onClick={onNavigate}
           className="mt-4 inline-flex h-10 items-center justify-center gap-2 border border-[#070908] bg-[#070908] px-4 text-[14px] text-white"
         >
-          {menu.featured.cta}
+          {translateSource(menu.featured.cta)}
           <ArrowRight className="size-4" />
         </a>
       </div>
@@ -857,24 +889,34 @@ function MobileMenuPanel({
 }
 
 function HiddenNavigation() {
+  const localizedHref = useLocalizedHref()
+  const translate = useT()
+  const translateSource = useSourceT()
+
   return (
     <nav className="sr-only" aria-label="Main navigation">
       <ul>
         {navigationMenuItems.map((menu) => (
           <li key={menu.key}>
-            <a href={menu.featured.href}>{menu.label}</a>
+            <a href={localizedHref(menu.featured.href)}>
+              {translate(`chrome.nav.${menu.key}`, menu.label)}
+            </a>
             <ul>
               {menu.groups.flatMap((group, groupIndex) =>
                 group.items.map((item, itemIndex) => (
                   <li
                     key={`${menu.key}-${group.title}-${groupIndex}-${item.title}-${itemIndex}`}
                   >
-                    <a href={item.href}>{item.title}</a>
+                    <a href={localizedHref(item.href)}>
+                      {translateSource(item.title)}
+                    </a>
                     {item.children ? (
                       <ul>
                         {item.children.map((child) => (
                           <li key={child.href}>
-                            <a href={child.href}>{child.title}</a>
+                            <a href={localizedHref(child.href)}>
+                              {translateSource(child.title)}
+                            </a>
                           </li>
                         ))}
                       </ul>
@@ -886,23 +928,71 @@ function HiddenNavigation() {
           </li>
         ))}
         <li>
-          <a href="/pricing">Pricing</a>
+          <a href={localizedHref('/pricing')}>
+            {translate('chrome.nav.pricing', 'Pricing')}
+          </a>
         </li>
         <li>
-          <a href="/contact">Contact</a>
+          <a href={localizedHref('/contact')}>
+            {translate('chrome.nav.contact', 'Contact')}
+          </a>
         </li>
         <li>
-          <a href="https://cloud.phala.com/login">Sign in</a>
+          <a href="https://cloud.phala.com/login">
+            {translate('chrome.nav.signIn', 'Sign in')}
+          </a>
         </li>
         <li>
-          <a href="https://cloud.phala.com/register">Start building</a>
+          <a href="https://cloud.phala.com/register">
+            {translate('chrome.nav.startBuilding', 'Start building')}
+          </a>
         </li>
       </ul>
     </nav>
   )
 }
 
+function switchLocale(nextLocale: Locale) {
+  const currentPath =
+    `${window.location.pathname}${window.location.search}${window.location.hash}` ||
+    '/'
+  document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=31536000; samesite=lax`
+  window.location.href = localizeHref(currentPath, nextLocale)
+}
+
+function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+  const locale = useLocale()
+
+  return (
+    <label
+      className={cn(
+        'inline-flex items-center border border-border bg-background text-foreground transition hover:border-foreground/30',
+        compact ? 'h-10 w-full' : 'h-9',
+      )}
+    >
+      <span className="sr-only">Language</span>
+      <select
+        value={locale}
+        onChange={(event) => switchLocale(event.target.value as Locale)}
+        className={cn(
+          'h-full w-full appearance-none bg-transparent font-mono text-[12px] uppercase tracking-[0.12em] outline-none',
+          compact ? 'px-3' : 'px-2.5',
+        )}
+        aria-label="Language"
+      >
+        {localeEntries.map((entry) => (
+          <option key={entry.code} value={entry.code}>
+            {entry.prefix || 'en'}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 const PhalaNavbar4 = () => {
+  const localizedHref = useLocalizedHref()
+  const translate = useT()
   const [open, setOpen] = useState(false)
   const [submenu, setSubmenu] = useState<MegaMenuConfig['key'] | null>(null)
 
@@ -915,7 +1005,7 @@ const PhalaNavbar4 = () => {
       <div className="mx-auto max-w-[1920px] px-5 sm:px-8">
         <NavigationMenu className="min-w-full [&>div:last-child]:left-auto">
           <div className="flex min-h-[72px] w-full items-center justify-between gap-3 py-2">
-            <a href="/" className="flex items-center gap-2">
+            <a href={localizedHref('/')} className="flex items-center gap-2">
               <img
                 src="/home/logo.svg"
                 className="h-9 w-auto"
@@ -926,7 +1016,9 @@ const PhalaNavbar4 = () => {
             <NavigationMenuList className="hidden gap-1 lg:flex">
               {navigationMenuItems.map((item) => (
                 <NavigationMenuItem key={item.key}>
-                  <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
+                  <NavigationMenuTrigger>
+                    {translate(`chrome.nav.${item.key}`, item.label)}
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent className={menuShellClass}>
                     <MegaMenuPanel menu={item} />
                   </NavigationMenuContent>
@@ -934,34 +1026,43 @@ const PhalaNavbar4 = () => {
               ))}
               <NavigationMenuItem>
                 <NavigationMenuLink
-                  href="/pricing"
+                  href={localizedHref('/pricing')}
                   className="group inline-flex h-9 w-max items-center justify-center rounded-[4px] bg-transparent px-3 py-2 text-[15px] font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus:bg-muted focus:text-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-muted data-[state=open]:bg-muted"
                 >
-                  Pricing
+                  {translate('chrome.nav.pricing', 'Pricing')}
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
 
             <div className="flex items-center gap-2">
+              <div className="hidden md:block">
+                <LanguageSwitcher />
+              </div>
               <Button
                 variant="ghost"
                 className="hidden h-9 px-4 text-[15px] md:inline-flex"
                 asChild
               >
-                <a href="/contact">Contact</a>
+                <a href={localizedHref('/contact')}>
+                  {translate('chrome.nav.contact', 'Contact')}
+                </a>
               </Button>
               <Button
                 variant="ghost"
                 className="hidden h-9 bg-[#101310] px-4 text-[15px] text-white hover:bg-[#101310]/90 hover:text-white md:inline-flex"
                 asChild
               >
-                <a href="https://cloud.phala.com/login">Sign in</a>
+                <a href="https://cloud.phala.com/login">
+                  {translate('chrome.nav.signIn', 'Sign in')}
+                </a>
               </Button>
               <Button
                 className="hidden h-9 px-5 text-[15px] md:inline-flex"
                 asChild
               >
-                <a href="https://cloud.phala.com/register">Start building</a>
+                <a href="https://cloud.phala.com/register">
+                  {translate('chrome.nav.startBuilding', 'Start building')}
+                </a>
               </Button>
               <Button
                 variant="outline"

@@ -1,6 +1,7 @@
 import { CvmCubeAnime } from '@/components/ascii-anime/cvm-cube'
 import { DualAttestationAnime } from '@/components/ascii-anime/dual-attestation'
 import { GpuCcAnime } from '@/components/ascii-anime/gpu-cc'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 
 import { GpuContainer, GpuSection } from './shared'
 
@@ -25,19 +26,23 @@ export const PROOF_PATH_FEATURES = [
   },
 ] as const
 
-export function GpuProofPathSection() {
+export async function GpuProofPathSection() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <GpuSection dark className="py-16 md:py-20">
       <GpuContainer>
         <div className="mb-14 max-w-3xl">
-          <p className="gpu-label text-white/45">GPU TEE proof path</p>
+          <p className="gpu-label text-white/45">
+            {translateSource('GPU TEE proof path')}
+          </p>
           <h2 className="gpu-section-title mt-5 text-balance text-white">
-            What Phala handles for the CVM path.
+            {translateSource('What Phala handles for the CVM path.')}
           </h2>
           <p className="mt-6 max-w-2xl text-[17px] leading-7 text-white/60">
-            GPU isolation is only useful when the entire path — runtime, GPU
-            mode, and evidence collection — is verifiable end-to-end. Phala
-            delivers all three together.
+            {translateSource(
+              'GPU isolation is only useful when the entire path — runtime, GPU mode, and evidence collection — is verifiable end-to-end. Phala delivers all three together.',
+            )}
           </p>
         </div>
 
@@ -55,10 +60,10 @@ export function GpuProofPathSection() {
                 <div className={reverse ? 'lg:order-1' : ''}>
                   <p className="gpu-label text-white/45">{label}</p>
                   <h3 className="mt-5 text-[28px] font-medium leading-[1.1] text-white md:text-[34px]">
-                    {title}
+                    {translateSource(title)}
                   </h3>
                   <p className="mt-5 text-[16px] leading-7 text-white/65">
-                    {body}
+                    {translateSource(body)}
                   </p>
                 </div>
               </div>

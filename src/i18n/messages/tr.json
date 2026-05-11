@@ -1,0 +1,410 @@
+{
+  "chrome": {
+    "nav": {
+      "products": "Ürünler",
+      "solutions": "Çözümler",
+      "developers": "Geliştiriciler",
+      "resources": "Kaynaklar",
+      "about": "Hakkımızda",
+      "pricing": "Fiyatlandırma",
+      "contact": "İletişim",
+      "signIn": "Giriş yap",
+      "startBuilding": "Hemen başlayın",
+      "menu": "Menü",
+      "explore": "Phala'yı keşfedin"
+    },
+    "footer": {
+      "tagline": "Özel yürütme. Doğrulanabilir sonuçlar.",
+      "newsletter": "Bülten",
+      "emailPlaceholder": "E-posta adresiniz",
+      "subscribe": "Abone ol",
+      "privacy": "Gizlilik",
+      "terms": "Şartlar",
+      "copyright": "Hashforest Technology. Tüm hakları saklıdır."
+    }
+  },
+  "contact": {
+    "eyebrow": "İletişim",
+    "title": "Phala ile konuşun.",
+    "formEyebrow": "Buradan başlayın",
+    "formTitle": "Ne inşa ettiğinizi bize anlatın.",
+    "name": "Adınız",
+    "email": "İş e-postası",
+    "company": "Şirket",
+    "interest": "İlgi alanı",
+    "selectOne": "Birini seçin",
+    "interestPrivateAI": "Özel AI",
+    "interestGpu": "GPU TEE kapasitesi",
+    "interestDstack": "dstack",
+    "interestSecurity": "Güvenlik / uyumluluk",
+    "interestOther": "Diğer",
+    "context": "Bağlam",
+    "placeholder": "Ne gizli kalmalı? Nelerin kanıtlanması gerekiyor?",
+    "reply": "Genellikle {email} adresinden yanıt veririz.",
+    "send": "Talep gönder",
+    "opening": "E-posta istemciniz açılıyor...",
+    "subject": "Phala iletişim talebi",
+    "termsPrefix": "Göndererek, şunları kabul etmiş olursunuz:",
+    "and": "ve",
+    "terms": "Hizmet Şartları",
+    "privacy": "Gizlilik Politikası",
+    "videoTitle": "Kurucu karşılama videosu",
+    "videoDuration": "16 sn"
+  },
+  "landing": {
+    "hero": {
+      "title": "Güvenilir AI",
+      "subtitle": "Özel yürütme. Doğrulanabilir sonuçlar.",
+      "body": "Ajanları, özel LLM modellerini ve GPU işlerini donanım destekli TEE’ler içinde çalıştırın. Sırları gizli tutun ve neyin çalıştığını kanıtlayın.",
+      "startBuilding": "Hemen başlayın",
+      "talkToSales": "Satışla görüşün"
+    },
+    "logoBand": {
+      "titlePrefix": "Güvenenler",
+      "titleSuffix": "kullanıcılar",
+      "copy": "Dünya genelindeki sektör liderleri ve geliştiriciler tarafından güveniliyor."
+    },
+    "featureShowcases": [
+      {
+        "eyebrow": "Gizli VM",
+        "title": "Gizli AI bulutu",
+        "description": "Mevcut Docker Compose iş yüklerinizi CPU veya GPU gizli makinelerine taşıyın. Dağıtım yolunu tanıdık tutun; çalışma zamanını doğrulanabilir hale getirin.",
+        "secondaryCta": "Detay sayfasını inceleyin"
+      },
+      {
+        "eyebrow": "Attestation",
+        "title": "Her sonuç kanıt taşıyabilir",
+        "description": "Kullanıcılardan bir bulut vaadine güvenmelerini istemek yerine, Phala çalışma zamanı ölçümleri üretir ve yazılım bunları doğrulayabilir.",
+        "secondaryCta": "Attestation dokümantasyonunu okuyun"
+      }
+    ],
+    "products": {
+      "eyebrow": "Ürünler",
+      "title": "AI gizliliği için tam hizmet: ajan sandbox, LLM ve GPU.",
+      "modeLabel": "kanıt yolu",
+      "cards": [
+        {
+          "title": "Ajan sandbox",
+          "description": "Ajan backend’lerini mühürlenmiş anahtarlar, özel bellek ve doğrulanabilir yürütme ile gizli bir VM’de çalıştırın.",
+          "cta": "Sandbox dağıt"
+        },
+        {
+          "title": "GPU pazaryeri",
+          "description": "TEE destekli çalışma zamanı kanıtı ve herkese açık attestation’larla H100, H200 ve B300 GPU kapasitesi başlatın.",
+          "cta": "GPU pazaryerini aç"
+        }
+      ],
+      "models": {
+        "eyebrow": "Gizli modeller",
+        "title": "Gerçek model seçimiyle özel LLM modelleri.",
+        "copy": "OpenAI uyumlu LLM uç noktaları, özel prompt’lar ve doğrulanabilir çalışma zamanı durumu.",
+        "cta": "LLM modellerini keşfedin"
+      }
+    },
+    "platform": {
+      "title": "AI iş yükleri için hepsi bir arada gizli hesaplama platformu.",
+      "cards": [
+        {
+          "title": "Kolay",
+          "subtitle": "Dakikalar içinde geliştirin"
+        },
+        {
+          "title": "Açık",
+          "subtitle": "Her şeyi denetleyin"
+        },
+        {
+          "title": "Özel",
+          "subtitle": "Donanım düzeyi güvenlik"
+        }
+      ]
+    },
+    "scale": {
+      "title": "Ölçekte kanıtlanmış",
+      "copy": "Kurumsal güvenlik ve düzenleyici gereksinimler için tasarlandı."
+    },
+    "success": {
+      "title": "Gerçek dünya başarı hikayeleri",
+      "copy": "Önde gelen şirketlerin, tam veri gizliliği ve mevzuata uyum korurken, olağanüstü dijital deneyimler oluşturmak için Phala’nın gizli AI’ını nasıl kullandığını keşfedin."
+    },
+    "compliance": {
+      "title": "Kurumsal düzeyde uyumluluk ve güvenlik",
+      "copy": "Gizli AI’ı güvenle devreye alın. Phala, SOC 2 Type I sertifikalı ve HIPAA uyumlu; ISO 27001 sertifikasyonu sürmekte ve tasarım gereği gizlilik kontrolleri GDPR ile uyumlu.",
+      "cta": "Trust Center’ı ziyaret edin"
+    },
+    "faq": {
+      "eyebrow": "SSS",
+      "title": "Sık sorulan sorular ve yanıtlar",
+      "copy": "Platformumuz ve ihtiyaçlarınıza nasıl hizmet edebileceği hakkında tüm temel ayrıntıları öğrenin."
+    },
+    "finalCta": {
+      "eyebrow": "Hemen başlayın",
+      "title": "Kanıtlayabildiğiniz AI geliştirin.",
+      "copy": "Özel iş yüklerini dağıtın, yürütmeyi doğrulayın ve modellerden GPU işlerine kadar ölçekleyin.",
+      "startBuilding": "Hemen başlayın",
+      "openDashboard": "Panoyu aç",
+      "talkToSales": "Satışla görüşün",
+      "commandResult": "CLI’yi yükleyin, ardından doğrulanabilir çalışma zamanı durumu ile özel iş yükleri dağıtın."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Fiyatlandırma",
+      "title": "Özel AI hesaplama için kullanım bazlı fiyatlandırma."
+    },
+    "lanes": {
+      "cvm": {
+        "title": "CVM’ler başlangıç fiyatı",
+        "description": "Docker iş yükleri, API’ler, ajanlar ve kanıt üreten hizmetler için TDX destekli uygulama sunucuları.",
+        "cta": "CVM dağıt"
+      },
+      "gpu": {
+        "title": "Rezerve H100 başlangıç fiyatı",
+        "description": "Özel çıkarım, eğitim ve korumalı toplu işler için TEE’ye hazır GPU kapasitesi.",
+        "cta": "GPU’ları karşılaştır"
+      },
+      "storage": {
+        "title": "CVM diski",
+        "description": "Kalıcı depolama, compute çalışsın ya da durdurulmuş olsun, CVM var olduğu sürece faturalandırılır.",
+        "cta": "Depolama hakkında bilgi alın"
+      }
+    },
+    "billing": {
+      "hourly": "Saatlik",
+      "monthly": "Aylık",
+      "eyebrow": "Faturalandırma modeli",
+      "title": "Compute durur. Depolama siz silene kadar kalır.",
+      "copy": "Fiyatlandırma, çalışma zamanını kalıcılıktan ayırır. Bu da kısa testleri, demoları ve tek seferlik AI işlerini disk maliyetlerini gizlemeden daha ucuz hale getirir.",
+      "running": "Çalışıyor",
+      "stopped": "Durduruldu",
+      "compute": "Compute",
+      "storage": "Depolama 100 GB",
+      "total": "Toplam"
+    },
+    "inventory": {
+      "eyebrow": "Örnek envanteri",
+      "title": "Fiyatlandırma hattını seçin.",
+      "note": "Kurumsal kümeler, rezerve GPU yuvaları ve özel ağ gereksinimleri satış üzerinden fiyatlandırılır. Listelenen tüm fiyatlar kullanım tahminidir ve kapasite erişilebilirliğine göre değişebilir."
+    },
+    "faq": {
+      "eyebrow": "Faturalandırma soruları",
+      "title": "Sık görülen durumlar.",
+      "items": [
+        {
+          "question": "Bir CVM’i bir hafta kullanırsam, tam bir ay mı öderim?",
+          "answer": "Hayır. Compute kullanım bazlıdır. Bir hafta, kullanılan aktif dakikalar üzerinden faturalandırılır; depolama ise disk var oldukça orantılanır."
+        },
+        {
+          "question": "Bir CVM’i durdurduğumda ne olur?",
+          "answer": "Compute ücretleri anında durur. Diski korumak için depolama ücretleri devam eder. İkisini de durdurmak için CVM’i silin."
+        },
+        {
+          "question": "Ücretsiz krediler GPU TEE için geçerli mi?",
+          "answer": "$20 tutarındaki ücretsiz krediler, hesap doğrulamasından sonra CVM kullanımına uygulanır. GPU kapasitesi ayrı fiyatlandırılır çünkü envanter rezerve edilir ve erişilebilirliğe bağlıdır."
+        },
+        {
+          "question": "Hangi ödeme yöntemleri destekleniyor?",
+          "answer": "Stripe üzerinden kredi kartı, Coinbase Commerce üzerinden kripto ve kurumsal hesaplar için havale."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Kredilerle başlayın, sonra işe yarayan kapasiteyi ayırtın.",
+      "copy": "Doğrulanmış hesaplar 20 $ CVM kredisi alır. GPU kapasitesi, kurumsal kümeler veya hacim taahhütleri için Phala ekibiyle görüşün.",
+      "startTrial": "Ücretsiz denemeyi başlat",
+      "contactSales": "Satışla iletişime geç",
+      "enterpriseEmail": "Kurumsal e-posta:"
+    }
+  },
+  "successStories": {
+    "metaName": "Başarı Hikayeleri - Gizli AI Vaka Çalışmaları",
+    "metaDescription": "Phala gizli AI ve TEE teknolojisini özel, güvenli AI dağıtımları için kullanan şirketlerin gerçek dünya başarı hikayeleri.",
+    "eyebrow": "Başarı hikayeleri",
+    "heroTitle": "Sektöre göre özel AI kanıtı.",
+    "heroCopy": "Özel model çağrılarına, denetimli veri yollarına ve tedarikçi panosunun ötesinde de geçerli kanıta ihtiyaç duyan ekipler için vaka çalışmaları.",
+    "heroTags": [
+      "özel çıkarım",
+      "mühürlü veri",
+      "GPU TEE",
+      "AI ajanları"
+    ],
+    "reportsEyebrow": "Raporlar",
+    "reportsTitle": "Üretim kanıtı kütüphanesi.",
+    "reportsCopy": "Sektöre, güven sınırına ve kanıt desenine göre özel AI dağıtımlarını inceleyin.",
+    "cardCta": "Sektör sayfasını oku",
+    "talkToExpert": "Uzmanla görüşün",
+    "otherReports": "Diğer raporlar",
+    "items": {
+      "financial-services": {
+        "category": "Finans\nHizmetleri",
+        "title": "Özel Finans AI’ı",
+        "stats": [
+          "• Risk Yönetimi AI’ı",
+          "• 2 Milyar $+ Yönetilen Varlık"
+        ],
+        "description": "Phala, hassas işlem verilerini AI ile işlerken tam mevzuat uyumluluğu sağlamamıza yardımcı oldu. Uyumluluk maliyetlerini %40 azalttık ve model doğruluğunu artırdık."
+      },
+      "healthcare-research": {
+        "category": "Sağlık\nAraştırması",
+        "title": "Mühürlü PHI ile tıbbi AI",
+        "stats": [
+          "• 5 Hastane Ağı",
+          "• 100 Binden Fazla Hasta Kaydı"
+        ],
+        "description": "Hasta verileri üzerinde gizlilikten ödün vermeden çok taraflı iş birliği. HIPAA uyumunu korurken ilaç keşfini %60 hızlandırdı."
+      },
+      "ai-saas-platform": {
+        "category": "AI SaaS\nPlatformu",
+        "title": "Kurumsal AI SaaS",
+        "stats": [
+          "• B2B AI Platformu",
+          "• 50+ Kurumsal Müşteri"
+        ],
+        "description": "Phala’nın gizli AI’ı, doğrulanabilir veri koruması isteyen Fortune 500 müşterilerini kazanmamıza yardımcı oldu. Kurumsal satışları %300 artırdı."
+      },
+      "decentralized-ai": {
+        "category": "Merkeziyetsiz\nAI",
+        "title": "Merkeziyetsiz GPU ve AI Ekonomisi",
+        "stats": [
+          "• Otonom Ajanlar",
+          "• 50 Milyon $+ TVL"
+        ],
+        "description": "Doğrulanabilir yürütme ile otonom işlem ajanları kurduk. Kullanıcılar AI’mıza güveniyor çünkü her kararı zincir üzerinde doğrulayabiliyorlar."
+      },
+      "legal": {
+        "category": "Hukuk\nAI",
+        "title": "Ayrıcalığı korunan hukuk AI’ı",
+        "stats": [
+          "• 12 LLM Modeli Değerlendirildi",
+          "• Güvenlik-Yarar Dengesinin Analizi"
+        ],
+        "description": "12 Büyük Dil Modeli genelinde Hukuk AI’ında güvenlik-yarar dengesi üzerine kapsamlı değerlendirme. Hukuk pratiği için doğruluk ve risk azaltmayı dengeleyen model performansı analizi."
+      }
+    }
+  },
+  "content": {
+    "showLess": "Daha az göster",
+    "showAll": "Tümünü göster ({count})",
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Özel hesaplama sınırından notlar.",
+      "copy": "Ürün güncellemeleri, mühendislik raporları, ekosistem haberleri ve Phala ekibinden yazılar.",
+      "rss": "RSS akışı",
+      "topics": "Konular",
+      "latest": "En son yazılar",
+      "tag": "Etiket",
+      "tagPosts": "{count} yazı bu konu altında listelendi.",
+      "emptyTag": "Bu etiket için yazı bulunamadı.",
+      "loadMore": "Daha fazla yükle",
+      "loading": "Yükleniyor",
+      "loadError": "Daha fazla yazı yüklenemedi. Tekrar deneyin."
+    },
+    "learn": {
+      "eyebrow": "Öğrenin",
+      "title": "Geliştiriciler için açıklanan özel compute.",
+      "copy": "Sırların gizli kaldığı ve kanıtların incelenebilir olduğu AI sistemleri yayınlamak için rehberler, karşılaştırmalar ve saha notları.",
+      "topics": "Konular",
+      "latest": "En son makaleler",
+      "tag": "Öğrenme etiketi",
+      "tagArticles": "{count} makale bu konu altında listelendi.",
+      "emptyTag": "Bu etiket için makale bulunamadı.",
+      "loadMore": "Daha fazla yükle",
+      "loading": "Yükleniyor",
+      "loadError": "Daha fazla makale yüklenemedi. Tekrar deneyin."
+    },
+    "post": {
+      "onThisPage": "Bu sayfada",
+      "readTime": "5 dakikalık okuma",
+      "copyTitle": "Makale içeriğini AI için markdown formatında kopyalayın",
+      "copyForAi": "AI için kopyala",
+      "copied": "Kopyalandı",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "recentPosts": "Son Yazılar",
+      "relatedPosts": "İlgili Yazılar",
+      "recentArticles": "Son Makaleler",
+      "relatedArticles": "İlgili Makaleler"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Confidential AI Cloud · Private Inference on GPU TEE | Phala",
+      "description": "Phala Cloud delivers confidential AI on TEE-protected GPUs — private LLM inference, sealed agents, and verifiable compute on Intel TDX + NVIDIA H100/H200."
+    },
+    "confidentialVm": {
+      "title": "Confidential VM — Attested TDX Cloud Compute",
+      "description": "Deploy attested confidential VMs on Intel TDX. Run any workload in a TEE-protected enclave with hardware attestation, sealed memory, and multi-cloud portability."
+    },
+    "gpuTee": {
+      "title": "GPU TEE Cloud — H100/H200/B300 Confidential AI",
+      "description": "Deploy NVIDIA H100, H200, and B300 GPUs with TEE protection. Hardware-attested confidential AI training and inference on Intel TDX + NVIDIA Confidential Computing."
+    },
+    "gpuTeeH100": {
+      "title": "H100 GPU TEE — Confidential AI on 80GB HBM3",
+      "description": "NVIDIA H100 in a TEE: 80GB HBM3, Intel TDX + NVIDIA Confidential Computing. Hardware-attested H100 GPUs for private LLM inference and training at enterprise scale."
+    },
+    "gpuTeeH200": {
+      "title": "H200 GPU TEE — 141GB HBM3e Confidential AI",
+      "description": "NVIDIA H200 in a TEE: 141GB HBM3e, 4.8 TB/s bandwidth, Intel TDX + NVIDIA Confidential Computing. The most powerful confidential AI GPU available today."
+    },
+    "gpuTeeB300": {
+      "title": "B300 Blackwell Ultra TEE — Confidential AI",
+      "description": "NVIDIA B300 Blackwell Ultra in a TEE: 288GB HBM3e, frontier-scale confidential GPU capacity, Intel TDX + NVIDIA Confidential Computing for private AI at scale."
+    },
+    "dstack": {
+      "title": "dstack — Open-Source TEE Runtime for Confidential AI",
+      "description": "Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, verifiable compute. Build private AI without trusting Phala or the cloud."
+    },
+    "confidentialAiModels": {
+      "title": "Confidential AI Models — Private LLM API on TEE",
+      "description": "OpenAI-compatible API with hardware-backed privacy. Run private LLM inference on TEE GPUs with runtime attestation — faster than operating on-prem AI models."
+    },
+    "solutions": {
+      "title": "Confidential AI Solutions — TEE-Powered Private AI",
+      "description": "Phala confidential AI solutions: private inference, sealed AI agents, compute-to-data, and private training on TEE-protected GPUs with on-chain attestation."
+    },
+    "solutionsAiAgents": {
+      "title": "Private AI Agents — Sealed Autonomous AI on TEE",
+      "description": "Sealed AI agents on TDX + GPU TEE: mutual RA-TLS between CVMs, compose-hash-bounded scope, signed action logs. Deploy autonomous agents you can verify."
+    },
+    "solutionsPrivateAiData": {
+      "title": "Private AI Data — Compute-to-Data on TEE GPUs",
+      "description": "Sealed datasets at source, compose-hash gated unwrap, signed aggregates. Multi-owner co-approval on-chain. Run AI on private data without exposing it."
+    },
+    "solutionsPrivateAiInference": {
+      "title": "Private AI Inference — Confidential LLM Serving",
+      "description": "Two-hop RA-TLS into attested model CVMs. OpenAI-compatible API on TDX + H100/H200/B300 GPU TEE with signed receipts and on-chain no-log compose-hash."
+    },
+    "solutionsPrivateTraining": {
+      "title": "Private Training — Fine-Tune on Sealed Data",
+      "description": "Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig gate, signed manifest binding code · data · model on TDX GPU TEE."
+    },
+    "pricing": {
+      "title": "Phala Cloud Pricing — Pay-As-You-Go GPU TEE",
+      "description": "Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage."
+    },
+    "about": {
+      "title": "About Phala — Building Verifiable Private AI",
+      "description": "Meet the team building Phala Cloud, dstack, and GPU TEE. We're building verifiable private AI infrastructure so people can trust AI by default, not by promise."
+    },
+    "contact": {
+      "title": "Contact Phala — Talk to Confidential AI Experts",
+      "description": "Talk to Phala's confidential AI experts about private inference, GPU TEE, attested deployments, or enterprise integrations. We respond within one business day."
+    },
+    "trust": {
+      "title": "Trust Center — SOC 2 + HIPAA Confidential AI",
+      "description": "Phala's security compliance, controls, and subprocessors. Download HIPAA + SOC 2 Type I reports. Review data processing practices for confidential AI."
+    },
+    "partnerships": {
+      "title": "Partners — NVIDIA, Intel, OpenRouter on Phala",
+      "description": "Phala partners with NVIDIA, Intel, OpenRouter, OPPO, Z.AI and 50+ teams across AI, blockchain, security, and decentralized computing."
+    },
+    "startupProgram": {
+      "title": "Startup Program — Free GPU TEE Credits",
+      "description": "Phala's startup program: free cloud credits, engineering support, and GPU TEE access for early-stage teams building private, verifiable AI."
+    },
+    "successStories": {
+      "title": "Success Stories — Confidential AI Case Studies",
+      "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    }
+  }
+}

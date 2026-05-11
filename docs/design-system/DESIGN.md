@@ -101,6 +101,34 @@ Default text accent on light surfaces for everything that isn't the lime. The "e
 - **Tracking:** Uppercase metadata: `tracking-wider` / `tracking-[.08em]` for kicker labels
 - **Role:** Eyebrows above titles, status pills (`live`, `sealed`, `verified`), filename/path display, ASCII anime, terminal mockups, "Sign-RPC" log rows.
 
+### Internationalization — per-locale font cascade
+- **Strategy:** ABC fonts stay first in every cascade so Latin runs (URLs, brand names, numerals) keep their v3 voice. CJK locales get a Noto Serif fallback injected AFTER the ABC fonts; the browser only reaches it for glyphs ABC doesn't carry.
+- **Loaded via:** `next/font/google` in `src/lib/fonts.ts` with `preload: false`. Each Noto Serif subset is fetched only when its `:lang()` selector activates in `theme/typography.css`. Latin-only locales pay zero extra bytes.
+- **Latin Extended A** (covered by ABC Diatype + Arizona Flare, no extra font):
+  - `en` · `fr` · `de` · `nl` · `tr` (every diacritic in `é à ç ô ï ä ö ü ß ş ı ğ`)
+- **CJK locales** (one Noto Serif family each):
+
+  | Locale(s) | CJK fallback | CSS variable |
+  |---|---|---|
+  | `zh-CN` · `zh-TW` (covers both glyph sets) | **Noto Serif SC** | `--font-noto-serif-sc` |
+  | `ja` | **Noto Serif JP** | `--font-noto-serif-jp` |
+  | `ko` | **Noto Serif KR** | `--font-noto-serif-kr` |
+
+- **Per-locale override** (in `src/app/theme/typography.css`):
+  ```css
+  :lang(zh) {
+    --v3-heading: "ABCArizonaFlare", var(--font-noto-serif-sc), Georgia, serif;
+    --v3-body: "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
+    /* …mirror for --v3-ui and --v3-mono */
+  }
+  /* :lang(ja) and :lang(ko) follow the same pattern with their respective vars. */
+  ```
+- **Why Serif (not Sans) for CJK:** chosen by product to mirror Arizona Flare's editorial weight in headlines. Modern Chinese / Japanese / Korean serif (宋体 / 明朝 / 명조) reads as the "formal published" register, which matches the v3 schematic-but-editorial voice better than a geometric sans would.
+- **Adding a new locale:**
+  1. Add the message file in `src/i18n/messages/<locale>.json`.
+  2. If the locale is Latin Extended A, no font work is needed.
+  3. Otherwise: import the appropriate Noto Serif from `next/font/google` in `src/lib/fonts.ts`, append its `.variable` to `fontVariables`, and add a matching `:lang(<code>)` block in `theme/typography.css` mirroring the existing CJK pattern.
+
 ### Type scale
 
 | Role | Size | Line height | Family | Use |

@@ -2,8 +2,13 @@ import Link from 'next/link'
 
 import { CopyInstallButton } from '../../art-direction-demo/demo-interactions'
 import { ComputeGenomeHeroLoader } from './compute-genome-hero-loader'
+import { getLandingI18n } from './i18n'
+import { cn } from '@/lib/utils'
 
-export function HeroSection() {
+export async function HeroSection() {
+  const { href, locale, t: translate } = await getLandingI18n()
+  const isGerman = locale === 'de'
+
   return (
     <section className="relative min-h-[720px] overflow-hidden border-border border-b bg-[#f7f8f3]">
       <ComputeGenomeHeroLoader backgroundColor="#f7f8f3" />
@@ -12,18 +17,25 @@ export function HeroSection() {
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[720px] max-w-[1440px] items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12 xl:px-16">
         <div className="pointer-events-auto w-[calc(100vw-40px)] min-w-0 max-w-[680px] sm:w-full">
           <h1 className="demo-heading max-w-[340px] text-base-1000 sm:max-w-[760px]">
-            <span className="block text-[50px] leading-[.88] sm:text-[82px] lg:text-[108px]">
-              Trusted AI
+            <span
+              className={cn(
+                'block text-[50px] leading-[.88] sm:text-[82px] lg:text-[108px]',
+                isGerman && 'text-[44px] sm:text-[70px] lg:text-[92px]',
+              )}
+            >
+              {translate('hero.title', 'Trusted AI')}
             </span>
           </h1>
 
           <p className="mt-7 max-w-[330px] text-[21px] leading-[1.14] text-base-900 sm:max-w-[620px] sm:text-[31px]">
-            Private execution. Verifiable results.
+            {translate('hero.subtitle', 'Private execution. Verifiable results.')}
           </p>
 
           <p className="mt-6 max-w-[330px] text-[14px] leading-7 text-base-800 sm:max-w-[560px] sm:text-[15px]">
-            Run agents, private LLM models, and GPU jobs inside hardware-backed
-            TEEs. Keep secrets private, and prove what ran.
+            {translate(
+              'hero.body',
+              'Run agents, private LLM models, and GPU jobs inside hardware-backed TEEs. Keep secrets private, and prove what ran.',
+            )}
           </p>
 
           <div className="mt-10 flex max-w-[330px] flex-wrap gap-2 sm:max-w-none">
@@ -32,13 +44,13 @@ export function HeroSection() {
               href="https://cloud.phala.com/register"
               className="inline-flex h-11 items-center rounded-[4px] bg-base-1000 px-4 text-[15px] font-medium text-base-50 transition hover:opacity-90"
             >
-              Start building
+              {translate('hero.startBuilding', 'Start building')}
             </a>
             <Link
-              href="/contact"
+              href={href('/contact')}
               className="inline-flex h-11 items-center rounded-[4px] border border-base-1000/15 bg-white/70 px-4 text-[15px] font-medium text-base-1000 transition hover:bg-white"
             >
-              Talk to sales
+              {translate('hero.talkToSales', 'Talk to sales')}
             </Link>
           </div>
         </div>

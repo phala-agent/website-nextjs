@@ -1,0 +1,54 @@
+{
+  "chrome": {
+    "nav": {
+      "products": "Products",
+      "solutions": "Solutions",
+      "developers": "Developers",
+      "resources": "Resources",
+      "about": "About Us",
+      "pricing": "Pricing",
+      "contact": "Contact",
+      "signIn": "Sign in",
+      "startBuilding": "Start building",
+      "menu": "Menu",
+      "explore": "Explore Phala"
+    },
+    "footer": {
+      "tagline": "Private execution. Verifiable results.",
+      "newsletter": "Newsletter",
+      "emailPlaceholder": "Your email",
+      "subscribe": "Subscribe",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "copyright": "Hashforest Technology. All rights reserved."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to Phala.",
+    "formEyebrow": "Start here",
+    "formTitle": "Tell us what you are building.",
+    "name": "Your name",
+    "email": "Work email",
+    "company": "Company",
+    "interest": "Interest",
+    "selectOne": "Select one",
+    "interestPrivateAI": "Private AI",
+    "interestGpu": "GPU TEE capacity",
+    "interestDstack": "dstack",
+    "interestSecurity": "Security / compliance",
+    "interestOther": "Other",
+    "context": "Context",
+    "placeholder": "What needs to stay private? What needs to be proven?",
+    "reply": "We usually reply from {email}.",
+    "send": "Send request",
+    "opening": "Opening your email client...",
+    "subject": "Phala contact request",
+    "termsPrefix": "By submitting, you agree to our",
+    "and": "and",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "videoTitle": "Founder welcome video",
+    "videoDuration": "16 sec"
+  }
+}

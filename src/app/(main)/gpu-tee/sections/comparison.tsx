@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { CvmIcon } from '@/components/icons/cvm'
 import { GpuTeeIcon } from '@/components/icons/gpu-tee'
+import { useSourceT } from '@/i18n/client'
 import { gpuSkus } from './data'
 import { ChipImage, GpuContainer, GpuSection } from './shared'
 
@@ -117,20 +118,23 @@ function ComparisonLayout({
   copyKey: keyof typeof comparisonCopy
 }) {
   const copy = comparisonCopy[copyKey]
+  const translateSource = useSourceT()
 
   return (
     <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,.82fr)] lg:gap-14">
       <ComparisonChartCard skuIds={skuIds} />
       <div>
-        <p className="gpu-label text-[#686b63]">{copy.label}</p>
+        <p className="gpu-label text-[#686b63]">
+          {translateSource(copy.label)}
+        </p>
         <h2 className="mt-4 max-w-[720px] text-balance font-display text-[36px] leading-[.98] text-[#2d3250] sm:text-[48px]">
-          {copy.title}
+          {translateSource(copy.title)}
         </h2>
         <p className="mt-6 max-w-[680px] text-[20px] leading-[1.25] text-[#2d3250]">
-          {copy.intro}
+          {translateSource(copy.intro)}
         </p>
         <p className="mt-5 max-w-[680px] text-[18px] leading-[1.32] text-[#2d3250]">
-          {copy.second}
+          {translateSource(copy.second)}
         </p>
       </div>
     </div>
@@ -138,6 +142,7 @@ function ComparisonLayout({
 }
 
 function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
+  const translateSource = useSourceT()
   const skus = skuIds
     .map((id) => gpuSkus.find((sku) => sku.id === id))
     .filter(Boolean) as GpuSku[]
@@ -180,7 +185,7 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
       `}</style>
       <div className="flex items-start justify-between gap-6">
         <h3 className="gpu-display max-w-md text-[22px] leading-tight text-[#2d3250]">
-          Performance metrics for private AI GPU planning
+          {translateSource('Performance metrics for private AI GPU planning')}
         </h3>
         <div className="hidden gap-3 sm:flex">
           {skus.map((sku) => (
@@ -214,7 +219,7 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
             >
               <div>
                 <p className="text-center font-mono text-[12px] text-[#5c6059]">
-                  {metric.caption}
+                  {translateSource(metric.caption)}
                 </p>
                 <div
                   className="mt-4 grid h-[224px] items-end gap-2 border-[#bfc8f0] border-b"
@@ -275,7 +280,7 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
                 </div>
               </div>
               <p className="mt-3 text-center text-[15px] leading-tight text-[#5c6059]">
-                {metric.label}
+                {translateSource(metric.label)}
               </p>
             </div>
           )
@@ -309,17 +314,21 @@ function ComparisonChartCard({ skuIds }: { skuIds: GpuSkuId[] }) {
 }
 
 function MarketplaceGpuMockup() {
+  const translateSource = useSourceT()
+
   return (
     <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[.62fr_1.38fr]">
       <div className="bg-[#f7f8f3] p-6 md:p-8">
-        <p className="gpu-label text-[#686b63]">GPU cloud mockup</p>
+        <p className="gpu-label text-[#686b63]">
+          {translateSource('GPU cloud mockup')}
+        </p>
         <h3 className="gpu-section-title mt-4 max-w-lg text-[#202320]">
-          Capacity lanes with proof state.
+          {translateSource('Capacity lanes with proof state.')}
         </h3>
         <p className="mt-5 max-w-lg text-[17px] leading-7 text-[#5c6059]">
-          The marketplace view should make the buying motion obvious: trial,
-          reserve, then scale into a dedicated cluster with TEE readiness
-          attached.
+          {translateSource(
+            'The marketplace view should make the buying motion obvious: trial, reserve, then scale into a dedicated cluster with TEE readiness attached.',
+          )}
         </p>
       </div>
 
@@ -374,11 +383,13 @@ function MarketplaceGpuMockup() {
               <div key={item} className="bg-[#101310] p-4 text-white">
                 <div className="flex items-center justify-between">
                   <p className="font-mono text-[12px] text-[#c5ff2e]">
-                    verified
+                    {translateSource('verified')}
                   </p>
                   {Icon && <Icon className="size-5 text-white/55" />}
                 </div>
-                <p className="mt-2 text-[17px] leading-tight">{item}</p>
+                <p className="mt-2 text-[17px] leading-tight">
+                  {translateSource(item)}
+                </p>
               </div>
             )
           })}

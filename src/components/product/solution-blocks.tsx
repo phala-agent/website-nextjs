@@ -9,6 +9,7 @@ import {
   InlineAgentPromptButton,
   InlineCommandButton,
 } from '@/components/product/marketing'
+import { useLocalizedHref, useSourceT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 
 // Shared sharp blocks that replace the V2 marketing components on the
@@ -48,30 +49,39 @@ export function FinalCta({
   contactLabel = 'Talk to sales',
   bullets,
 }: FinalCtaProps) {
+  const translateSource = useSourceT()
+  const localizedHref = useLocalizedHref()
+
   return (
     <section className="overflow-hidden border-border border-y bg-[#090b0a] py-12 text-white md:py-16">
       <div className="container max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.6fr)] lg:gap-20">
           <div>
             <p className="font-mono text-[12px] uppercase tracking-[.18em] text-primary">
-              {eyebrow}
+              {translateSource(eyebrow)}
             </p>
             <h2 className="exa-section-title mt-5 max-w-3xl text-white">
-              {title}
+              {translateSource(title)}
             </h2>
             <p className="mt-6 max-w-2xl text-base text-white/70 md:text-lg">
-              {description}
+              {translateSource(description)}
             </p>
 
             <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
               <InlineCommandButton
                 command={command}
-                label={commandLabel ?? command.split(' ').slice(0, 2).join(' ')}
+                label={
+                  commandLabel
+                    ? translateSource(commandLabel)
+                    : command.split(' ').slice(0, 2).join(' ')
+                }
               />
               {agentPrompt ? (
                 <InlineAgentPromptButton
                   prompt={agentPrompt}
-                  label={agentPromptLabel ?? 'Vibe-code with Claude / Cursor / Codex'}
+                  label={translateSource(
+                    agentPromptLabel ?? 'Vibe-code with Claude / Cursor / Codex',
+                  )}
                   className="border-white/15 bg-white/[0.04] text-white hover:border-white/40 hover:bg-white/10"
                 />
               ) : null}
@@ -81,14 +91,14 @@ export function FinalCta({
                 rel="noopener noreferrer"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-white/15 bg-white/[0.04] px-4 text-[15px] text-white transition hover:bg-white/10"
               >
-                {docsLabel}
+                {translateSource(docsLabel)}
                 <ExternalLink className="size-4" />
               </a>
               <a
-                href={contactHref}
+                href={localizedHref(contactHref)}
                 className="inline-flex h-11 items-center justify-center rounded-[4px] px-3 text-[15px] text-white/80 transition hover:text-white"
               >
-                {contactLabel}
+                {translateSource(contactLabel)}
               </a>
             </div>
           </div>
@@ -103,7 +113,7 @@ export function FinalCta({
                   <span className="font-mono text-[11px] text-primary mt-[3px]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="leading-snug">{b}</span>
+                  <span className="leading-snug">{translateSource(b)}</span>
                 </li>
               ))}
             </ul>
@@ -133,20 +143,22 @@ export function TrustPanel({
   description,
   items,
 }: TrustPanelProps) {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden border-border border-y bg-[#090b0a] py-12 text-white md:py-16">
       <div className="container max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-20">
           <div>
             <p className="font-mono text-[12px] uppercase tracking-[.18em] text-primary">
-              {eyebrow}
+              {translateSource(eyebrow)}
             </p>
             <h2 className="exa-section-title mt-5 max-w-2xl text-white">
-              {title}
+              {translateSource(title)}
             </h2>
             {description ? (
               <p className="mt-6 max-w-xl text-base text-white/70 md:text-lg">
-                {description}
+                {translateSource(description)}
               </p>
             ) : null}
             <div className="mt-8 h-px w-full bg-primary/40">
@@ -161,16 +173,16 @@ export function TrustPanel({
               >
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                    {item.label}
+                    {translateSource(item.label)}
                   </p>
                   {item.hint ? (
                     <p className="mt-1 text-[13px] text-white/55">
-                      {item.hint}
+                      {translateSource(item.hint)}
                     </p>
                   ) : null}
                 </div>
                 <p className="text-right text-[15px] text-white">
-                  {item.value}
+                  {translateSource(item.value)}
                 </p>
               </div>
             ))}
@@ -200,10 +212,14 @@ export function ComplianceStrip({
 }: {
   items?: ComplianceItem[]
 }) {
+  const translateSource = useSourceT()
+
   return (
     <section className="border-border border-y bg-background py-12">
       <div className="container max-w-7xl">
-        <p className="exa-kicker mb-5">Enterprise grade · audit ready</p>
+        <p className="exa-kicker mb-5">
+          {translateSource('Enterprise grade · audit ready')}
+        </p>
         <div className="grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
           {items.map((item) => (
             <div
@@ -211,10 +227,12 @@ export function ComplianceStrip({
               className="flex flex-col gap-1 bg-card p-4 transition hover:bg-muted/50"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                {item.label}
+                {translateSource(item.label)}
               </p>
               {item.status ? (
-                <p className="text-[13px] text-foreground">{item.status}</p>
+                <p className="text-[13px] text-foreground">
+                  {translateSource(item.status)}
+                </p>
               ) : null}
             </div>
           ))}

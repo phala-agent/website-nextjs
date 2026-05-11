@@ -6,7 +6,7 @@ import { FinalCta } from '@/components/product/solution-blocks'
 import { AGENT_DEPLOY_PROMPT } from '@/lib/skills'
 import AIAgentsCard from '@/components/solutions/confidential-flow/ai-agents-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
 import { AgentsActionLog } from './sections/action-log'
 import { AgentsArchitecture } from './sections/architecture'
 import { AgentsFleet } from './sections/metrics'
@@ -14,18 +14,24 @@ import { AgentsFrameworks } from './sections/frameworks'
 import { AgentsHero } from './sections/hero'
 import { AgentsUseCases } from './sections/use-cases'
 
-export const metadata: Metadata = {
-  title: makeTitle('Private AI Agents - Autonomous Agents with TEE'),
-  description: makeDescription(
-    'Mutual RA-TLS between agent CVMs · sealed credentials · compose-hash IS the scope · Sign-RPC action log. Deploy verifiable AI agents on TDX + GPU TEE.',
-  ),
-  keywords: [
-    'private AI agents',
-    'payment AI agents',
-    'autonomous agents',
-    'TEE agents',
-    'private LangChain',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('solutionsAiAgents', {
+    title: 'Private AI Agents — Sealed Autonomous AI on TEE',
+    description:
+      'Sealed AI agents on TDX + GPU TEE: mutual RA-TLS between CVMs, compose-hash-bounded scope, signed action logs. Deploy autonomous agents you can verify.',
+    keywords: [
+      'private AI agents',
+      'sealed AI agents',
+      'autonomous agents',
+      'TEE agents',
+      'agent CVM',
+      'compose-hash agents',
+      'verifiable AI agents',
+      'payment AI agents',
+      'private LangChain',
+      'attested AI agent',
+    ],
+  })
 }
 
 export default function AIAgentsPage() {

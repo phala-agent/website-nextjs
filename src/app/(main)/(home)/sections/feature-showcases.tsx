@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { TypingAnimation } from '@/components/magicui/terminal'
 import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { featureShowcases } from './data'
+import { getLandingI18n } from './i18n'
 
 const TERMINAL_TYPE_DURATION = 14
 const TERMINAL_LINE_GAP = 140
@@ -18,7 +19,9 @@ function typedLineDelay(lines: string[], index: number) {
     )
 }
 
-export function FeatureShowcases() {
+export async function FeatureShowcases() {
+  const { href, t: translate } = await getLandingI18n()
+
   return (
     <section className="bg-background">
       {featureShowcases.map((feature, index) => (
@@ -31,19 +34,25 @@ export function FeatureShowcases() {
 
             <div>
               <p className="mb-4 text-[13px] font-medium text-muted-foreground">
-                {feature.eyebrow}
+                {translate(`featureShowcases.${index}.eyebrow`, feature.eyebrow)}
               </p>
               <h2 className="demo-heading demo-section-title max-w-2xl">
-                {feature.title}
+                {translate(`featureShowcases.${index}.title`, feature.title)}
               </h2>
               <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted-foreground">
-                {feature.description}
+                {translate(
+                  `featureShowcases.${index}.description`,
+                  feature.description,
+                )}
               </p>
               <FeatureCtaPanel
                 command={feature.cta}
                 dark={feature.dark}
-                secondaryHref={feature.secondaryHref}
-                secondaryLabel={feature.secondaryCta}
+                secondaryHref={href(feature.secondaryHref)}
+                secondaryLabel={translate(
+                  `featureShowcases.${index}.secondaryCta`,
+                  feature.secondaryCta,
+                )}
               />
             </div>
           </div>

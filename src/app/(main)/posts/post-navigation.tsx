@@ -10,11 +10,16 @@ interface PostNavigationProps {
     nextPages: ParsedListPage[]
   }>
   basePath?: string
+  labels?: {
+    previous: string
+    next: string
+  }
 }
 
 function PostNavigation({
   navigation,
   basePath = '/posts',
+  labels = { previous: 'Previous', next: 'Next' },
 }: PostNavigationProps) {
   const { beforePages, nextPages } = use(navigation)
 
@@ -32,7 +37,7 @@ function PostNavigation({
         >
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
             <ArrowLeft size={16} />
-            <span>Previous</span>
+            <span>{labels.previous}</span>
           </div>
 
           <div className="line-clamp-2 font-[var(--exa-ui)] text-[18px] leading-[1.35]">
@@ -49,7 +54,7 @@ function PostNavigation({
           className="space-y-4 bg-background p-5 text-right transition hover:bg-primary md:p-6"
         >
           <div className="flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-            <span>Next</span>
+            <span>{labels.next}</span>
             <ArrowRight size={16} />
           </div>
 

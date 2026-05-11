@@ -24,6 +24,7 @@ import {
   type EdgeProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
+import { useSourceT } from '@/i18n/client'
 
 // ===== Types =====
 export interface DemoNode {
@@ -1438,6 +1439,7 @@ export function ConfidentialAICard({
   demo: DemoData
   height?: number
 }) {
+  const translateSource = useSourceT()
   const flowContainerRef = useRef<HTMLDivElement>(null)
   const [isProtected, setIsProtected] = useState(true)
   const [currentStep, setCurrentStep] = useState(0)
@@ -1611,11 +1613,11 @@ export function ConfidentialAICard({
               style={{ background: accent.ring }}
             />
             <h2 className="font-display text-[15px] font-semibold text-foreground truncate">
-              {demo.title}
+              {translateSource(demo.title)}
             </h2>
           </div>
           <p className="text-[12px] text-muted-foreground truncate">
-            {demo.subtitle}
+            {translateSource(demo.subtitle)}
           </p>
         </div>
         <button
@@ -1657,7 +1659,9 @@ export function ConfidentialAICard({
               dstack TEE
             </div>
             <div className="text-[10px] text-muted-foreground">
-              {isProtected ? 'Protection active · click to compare' : 'Disabled · click to re-enable'}
+              {isProtected
+                ? translateSource('Protection active · click to compare')
+                : translateSource('Disabled · click to re-enable')}
             </div>
           </div>
           <div
@@ -1683,22 +1687,23 @@ export function ConfidentialAICard({
               className="size-1.5 rounded-full"
               style={{ background: accent.ring }}
             />
-            active edge
+            {translateSource('active edge')}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-muted-foreground/40" />
-            inactive
+            {translateSource('inactive')}
           </span>
           <span className="flex items-center gap-1.5">
             <span
               className="inline-block h-px w-3 border-t border-dashed"
               style={{ borderColor: accent.ring }}
             />
-            new in step
+            {translateSource('new in step')}
           </span>
         </div>
         <span>
-          step {currentStep + 1} of {demo.steps.length} · scroll-aware
+          {translateSource('step')} {currentStep + 1} {translateSource('of')}{' '}
+          {demo.steps.length} · {translateSource('scroll-aware')}
         </span>
       </div>
 
@@ -1721,18 +1726,18 @@ export function ConfidentialAICard({
                 </span>
               </div>
               <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-                Step {currentStep + 1} / {demo.steps.length}
+                {translateSource('Step')} {currentStep + 1} / {demo.steps.length}
               </span>
             </div>
             <h3 className="font-display text-[20px] font-semibold text-foreground leading-tight">
               {!isProtected && step.titleUnprotected
-                ? step.titleUnprotected
-                : step.title}
+                ? translateSource(step.titleUnprotected)
+                : translateSource(step.title)}
             </h3>
             <p className="text-[14px] text-muted-foreground mt-3 leading-7">
               {!isProtected && step.descriptionUnprotected
-                ? step.descriptionUnprotected
-                : step.description}
+                ? translateSource(step.descriptionUnprotected)
+                : translateSource(step.description)}
             </p>
             <div
               className="mt-4 px-3.5 py-2.5 rounded-[4px] border text-[13px] leading-6"
@@ -1745,7 +1750,9 @@ export function ConfidentialAICard({
               }}
             >
               <span className="font-semibold">
-                {isProtected ? 'With dstack: ' : '⚠ Without dstack: '}
+                {isProtected
+                  ? translateSource('With dstack: ')
+                  : translateSource('Without dstack: ')}
               </span>
               <span
                 className={
@@ -1755,8 +1762,8 @@ export function ConfidentialAICard({
                 }
               >
                 {isProtected
-                  ? step.withConfidentialAI
-                  : step.withoutConfidentialAI}
+                  ? translateSource(step.withConfidentialAI)
+                  : translateSource(step.withoutConfidentialAI)}
               </span>
             </div>
           </div>
@@ -1767,7 +1774,7 @@ export function ConfidentialAICard({
               disabled={currentStep === 0}
               className="px-2.5 py-1 rounded-[4px] border border-border text-[11px] text-muted-foreground hover:bg-muted transition disabled:opacity-30"
             >
-              Reset
+              {translateSource('Reset')}
             </button>
             <div className="flex-1 flex items-center justify-center gap-1">
               {demo.steps.map((s, i) => (
@@ -1799,7 +1806,7 @@ export function ConfidentialAICard({
               disabled={currentStep === 0}
               className="px-3 py-1 rounded-[4px] border border-border text-[11px] text-foreground hover:bg-muted transition disabled:opacity-30"
             >
-              Prev
+              {translateSource('Prev')}
             </button>
             <button
               onClick={next}
@@ -1807,7 +1814,7 @@ export function ConfidentialAICard({
               className="px-3 py-1 rounded-[4px] text-[11px] font-semibold transition disabled:opacity-30"
               style={{ background: accent.ring, color: '#ffffff' }}
             >
-              Next
+              {translateSource('Next')}
             </button>
           </div>
         </div>

@@ -1,24 +1,33 @@
 import { faqs } from './data'
+import { getLandingI18n } from './i18n'
 
-export function FAQSection() {
+export async function FAQSection() {
+  const { t: translate } = await getLandingI18n()
+  const items = faqs.map(([question, answer], index) => [
+    translate(`faq.items.${index}.question`, question),
+    translate(`faq.items.${index}.answer`, answer),
+  ])
+
   return (
     <section className="border-border border-b bg-background py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-8 text-center">
           <p className="mx-auto mb-4 w-fit rounded-[4px] bg-primary px-2.5 py-1 text-[13px] font-medium">
-            FAQ
+            {translate('faq.eyebrow', 'FAQ')}
           </p>
           <h2 className="demo-heading demo-section-title">
-            Common Questions & Answers
+            {translate('faq.title', 'Common Questions & Answers')}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-7 text-muted-foreground">
-            Find out all the essential details about our platform and how it can
-            serve your needs.
+            {translate(
+              'faq.copy',
+              'Find out all the essential details about our platform and how it can serve your needs.',
+            )}
           </p>
         </div>
 
         <div className="grid gap-3 md:grid-cols-2">
-          {faqs.map(([question, answer], index) => (
+          {items.map(([question, answer], index) => (
             <div
               className="flex gap-4 border border-border bg-card p-4"
               key={question}

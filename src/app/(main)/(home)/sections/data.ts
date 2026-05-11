@@ -4,11 +4,12 @@ import type { Metadata } from 'next'
 import { partnersData } from '@/app/(main)/partnerships/partners-data'
 import type { Model } from '@/lib/ai-models'
 
-export const metadata: Metadata = {
-  title: 'Phala: The New Cloud for Confidential AI',
-  description:
-    'Phala is the new cloud for confidential AI helping build AI people can trust. Run private inference, agents, and training inside TEE-backed infrastructure.',
-}
+// Empty page-level metadata so the (main)/layout.tsx defaults take over:
+//   title:       "Phala: The New Cloud for Confidential AI"
+//   description: "Phala is the new cloud for confidential AI helping build AI people can trust."
+// (Previously a placeholder "Phala Landing Demo" leaked into Google's index
+// because the layout's `'%s | Phala'` template wraps any page-level title.)
+export const metadata: Metadata = {}
 
 export const dynamic = 'force-dynamic'
 
@@ -343,24 +344,29 @@ export function extractOpenRouterUsage(
       x?: string
       ys?: Record<string, number>
     }>
-    const series = rawRows
+    const rawSeries = rawRows
       .map((row) => ({
         date: row.x?.slice(0, 10) ?? '',
         total: Object.values(row.ys ?? {}).reduce(
           (sum, value) => sum + Number(value ?? 0),
           0,
         ),
+        ys: row.ys ?? {},
       }))
       .filter((row) => row.date && row.total > 0)
+
+    // OpenRouter's last data point is today's partial running total — drop any
+    // row dated today (UTC) so the headline reflects the last *complete* 24h.
+    const todayUtc = new Date().toISOString().slice(0, 10)
+    const completeSeries = rawSeries.filter((row) => row.date < todayUtc)
+    const series = completeSeries.length ? completeSeries : rawSeries
     const latest = series.at(-1)
 
     return {
       latestDate: latest?.date ?? null,
       latestTokens: latest?.total ?? null,
-      modelCount: rawRows.at(-1)?.ys
-        ? Object.keys(rawRows.at(-1)?.ys ?? {}).length
-        : 0,
-      series: series.slice(-18),
+      modelCount: latest ? Object.keys(latest.ys).length : 0,
+      series: series.slice(-18).map(({ date, total }) => ({ date, total })),
       source: openRouterProviderUrl,
     }
   } catch {

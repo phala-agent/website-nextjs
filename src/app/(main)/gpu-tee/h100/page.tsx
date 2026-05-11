@@ -1,21 +1,26 @@
 import type { Metadata } from 'next'
 
-import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
+import { productSchema } from '@/lib/seo'
 
 import { GpuSkuPage } from '../sections/sku-page'
 
-export const metadata: Metadata = {
-  title: makeTitle('NVIDIA H100 GPU TEE - Confidential AI Computing'),
-  description: makeDescription(
-    'Deploy NVIDIA H100 Tensor Core GPUs with TEE protection. 80GB HBM3 memory, Intel TDX + NVIDIA Confidential Computing. Enterprise-grade confidential AI training and inference.',
-  ),
-  keywords: [
-    'H100 GPU TEE',
-    'NVIDIA H100 confidential computing',
-    'H100 private AI',
-    'H100 secure inference',
-    'confidential H100',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('gpuTeeH100', {
+    title: 'H100 GPU TEE — Confidential AI on 80GB HBM3',
+    description:
+      'NVIDIA H100 in a TEE: 80GB HBM3, Intel TDX + NVIDIA Confidential Computing. Hardware-attested H100 GPUs for private LLM inference and training at enterprise scale.',
+    keywords: [
+      'H100 GPU TEE',
+      'NVIDIA H100 confidential computing',
+      'H100 private AI',
+      'H100 secure inference',
+      'confidential H100',
+      'attested H100',
+      'H100 TDX',
+      'H100 confidential cloud',
+    ],
+  })
 }
 
 export default function H100Page() {

@@ -10,6 +10,8 @@ import {
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
+import { useSourceT } from '@/i18n/client'
+
 const solutionRows = [
   {
     title: 'Private AI inference',
@@ -638,6 +640,7 @@ const ForEnterprises = ({
    *  cross-link grid doesn't repeat the page you're already on. */
   excludeHref?: string
 }) => {
+  const translateSource = useSourceT()
   const visibleRows = excludeHref
     ? solutionRows.filter((row) => row.href !== excludeHref)
     : solutionRows
@@ -657,7 +660,7 @@ const ForEnterprises = ({
         >
           <div>
             <p className="mb-5 text-sm font-medium text-muted-foreground">
-              AI solution paths
+              {translateSource('AI solution paths')}
             </p>
             <h2
               className={
@@ -666,12 +669,13 @@ const ForEnterprises = ({
                   : 'font-display max-w-3xl text-[34px] leading-[1.02] md:text-[44px] lg:text-[50px]'
               }
             >
-              Use private models where AI touches secrets.
+              {translateSource('Use private models where AI touches secrets.')}
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            The private model endpoint is the first entry point. The same
-            privacy primitive extends to agents, data workflows, and training.
+            {translateSource(
+              'The private model endpoint is the first entry point. The same privacy primitive extends to agents, data workflows, and training.',
+            )}
           </p>
         </div>
 
@@ -698,21 +702,21 @@ const ForEnterprises = ({
                     <div className="mb-8 flex items-start justify-between gap-4">
                       <Icon className="size-10 shrink-0 text-primary-700 dark:text-primary" />
                       <span className="font-mono text-xs text-muted-foreground">
-                        {solution.tag}
+                        {translateSource(solution.tag)}
                       </span>
                     </div>
                     <h3 className="font-display text-[34px] leading-[0.98] md:text-[40px] lg:text-[44px]">
-                      {solution.title}
+                      {translateSource(solution.title)}
                     </h3>
                     <p className="mt-4 max-w-md text-[15px] leading-6 text-muted-foreground">
-                      {solution.text}
+                      {translateSource(solution.text)}
                     </p>
                   </div>
                   <Link
                     href={solution.href}
                     className="mt-7 inline-flex w-fit items-center gap-2 border border-black bg-black px-5 py-3 text-sm font-semibold text-white"
                   >
-                    Open solution
+                    {translateSource('Open solution')}
                     <ArrowRight className="size-4" />
                   </Link>
                 </div>

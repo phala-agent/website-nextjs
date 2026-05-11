@@ -3,6 +3,7 @@ import Script from 'next/script'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
+import { makeMetadata } from '@/lib/metadata'
 import { DATA_COANALYSIS_PROMPT } from '@/lib/skills'
 import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
@@ -13,21 +14,25 @@ import { DataDeployModes } from './sections/deploy-modes'
 import { DataHero } from './sections/hero'
 import { DataProof } from './sections/proof'
 
-export const metadata: Metadata = {
-  title: privateAIDataContent.seo.title,
-  description: privateAIDataContent.seo.description,
-  keywords: privateAIDataContent.seo.keywords,
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('solutionsPrivateAiData', {
     title: privateAIDataContent.seo.title,
     description: privateAIDataContent.seo.description,
-    type: 'website',
-    url: 'https://phala.com/solutions/private-ai-data',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: privateAIDataContent.seo.title,
-    description: privateAIDataContent.seo.description,
-  },
+    keywords: privateAIDataContent.seo.keywords,
+    extra: {
+      openGraph: {
+        title: privateAIDataContent.seo.title,
+        description: privateAIDataContent.seo.description,
+        type: 'website',
+        url: 'https://phala.com/solutions/private-ai-data',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: privateAIDataContent.seo.title,
+        description: privateAIDataContent.seo.description,
+      },
+    },
+  })
 }
 
 function generateFAQSchema() {

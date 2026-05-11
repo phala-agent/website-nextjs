@@ -1,19 +1,20 @@
 import type { Metadata } from 'next'
-import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
+import { productSchema } from '@/lib/seo'
 
-// Keywords from CSV row 7: CVM, confidential VM, private cloud compute, Intel TDX, AMD SEV
-export const metadata: Metadata = {
-  title: makeTitle('Confidential VM - Private Cloud Computing with TEE'),
-  description: makeDescription(
-    'Deploy confidential virtual machines with Intel TDX and AMD SEV. Hardware-secured cloud computing with memory encryption and remote attestation.',
-  ),
-  keywords: [
-    'CVM',
-    'confidential VM',
-    'private cloud compute',
-    'Intel TDX',
-    'AMD SEV',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('confidentialVm', {
+    title: 'Confidential VM - Private Cloud Computing with TEE',
+    description:
+      'Deploy confidential virtual machines with Intel TDX and AMD SEV. Hardware-secured cloud computing with memory encryption and remote attestation.',
+    keywords: [
+      'CVM',
+      'confidential VM',
+      'private cloud compute',
+      'Intel TDX',
+      'AMD SEV',
+    ],
+  })
 }
 
 export default function ConfidentialVMLayout({

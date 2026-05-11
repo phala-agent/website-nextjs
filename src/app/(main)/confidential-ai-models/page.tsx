@@ -3,7 +3,8 @@ import type { CSSProperties } from 'react'
 
 import FinalCTA from '@/components/final-cta'
 import { fetchAiModels } from '@/lib/ai-models'
-import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
+import { productSchema } from '@/lib/seo'
 import { INFERENCE_CALL_PROMPT } from '@/lib/skills'
 import Benefits from './benefits'
 import Faq from './faq'
@@ -14,19 +15,23 @@ import ModelsList from './models-list'
 
 export const revalidate = 7200
 
-// Keywords from CSV row 6: confidential AI inferernce, private AI models, security LLM, on prem AI, compliance AI
-export const metadata: Metadata = {
-  title: makeTitle('Confidential AI Models - Private LLM Inference'),
-  description: makeDescription(
-    'Run private LLM inference with OpenAI-compatible APIs, hardware-backed privacy, runtime attestation, and a faster path than operating on-prem model infrastructure.',
-  ),
-  keywords: [
-    'confidential AI inferernce',
-    'private AI models',
-    'security LLM',
-    'on prem AI',
-    'compliance AI',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('confidentialAiModels', {
+    title: 'Confidential AI Models — Private LLM API on TEE',
+    description:
+      'OpenAI-compatible API with hardware-backed privacy. Run private LLM inference on TEE GPUs with runtime attestation — faster than operating on-prem AI models.',
+    keywords: [
+      'confidential AI inference',
+      'private AI models',
+      'private LLM API',
+      'OpenAI compatible private',
+      'attested AI models',
+      'on-prem AI alternative',
+      'compliance AI',
+      'confidential LLM inference',
+      'enterprise private LLM',
+    ],
+  })
 }
 
 const aiModelPageStyle = {

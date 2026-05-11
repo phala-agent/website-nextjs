@@ -4,6 +4,8 @@ import type { Metadata } from 'next'
 import { ExaSurface } from '@/components/product/exa-typography'
 import TagSearch from '@/components/TagSearch'
 import { env } from '@/env'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { makeMetadata } from '@/lib/metadata'
 import { queryDatabase } from '@/lib/notion-client'
 import { retrieveTags } from '@/lib/post'
 import Banners from './banner'
@@ -172,11 +174,19 @@ async function getBlogData() {
   }
 }
 
-export const metadata: Metadata = {
-  title: 'Blog',
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('blog', {
+    title: 'Blog',
+    description:
+      'Confidential AI engineering notes, TEE deep dives, and product updates from the Phala team.',
+  })
 }
 
 export default async function BlogPage() {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `content.blog.${key}`, fallback)
   const { tags, tagCounts, initialPages, initialCursor, bannerPages } =
     await getBlogData()
 
@@ -187,16 +197,18 @@ export default async function BlogPage() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[620px]">
               <div className="exa-kicker mb-4 font-mono uppercase tracking-[.08em]">
-                Blog
+                {translate('eyebrow', 'Blog')}
               </div>
               <h1 className="max-w-[620px] text-balance font-display text-[34px] leading-[1.06] sm:text-[42px] lg:text-[48px]">
-                Notes from the private compute frontier.
+                {translate('title', 'Notes from the private compute frontier.')}
               </h1>
             </div>
             <div className="max-w-[460px] lg:pb-1">
               <p className="text-[17px] leading-7 text-muted-foreground">
-                Product updates, engineering reports, ecosystem news, and
-                writing from the Phala team.
+                {translate(
+                  'copy',
+                  'Product updates, engineering reports, ecosystem news, and writing from the Phala team.',
+                )}
               </p>
               <a
                 href="/atom.xml"
@@ -205,7 +217,7 @@ export default async function BlogPage() {
                 className="group mt-4 inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] transition hover:bg-primary hover:text-[#070908]"
               >
                 <Rss className="size-4" />
-                RSS feed
+                {translate('rss', 'RSS feed')}
                 <ArrowRight className="size-4 transition group-hover:translate-x-1" />
               </a>
             </div>
@@ -223,13 +235,13 @@ export default async function BlogPage() {
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-6 border-border border-b pb-5">
             <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
-              Topics
+              {translate('topics', 'Topics')}
             </div>
             <TagSearch tags={tags} tagCounts={tagCounts} />
           </div>
           <div className="mb-8 flex items-end justify-between gap-6">
             <h2 className="font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
-              Latest posts
+              {translate('latest', 'Latest posts')}
             </h2>
           </div>
           <List initialPages={initialPages} initialCursor={initialCursor} />

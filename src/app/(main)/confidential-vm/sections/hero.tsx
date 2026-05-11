@@ -5,6 +5,7 @@ import { Check, ExternalLink } from 'lucide-react'
 
 import cvmHeroAnimation from '../cvm-hero-animation.json'
 import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { useSourceT } from '@/i18n/client'
 import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 import { DSTACK_CLOUD_URL } from './data'
 
@@ -111,6 +112,8 @@ function HeroVisual() {
 }
 
 export function HeroSection() {
+  const t = useSourceT()
+
   return (
     <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-6 pb-10 md:pt-8 md:pb-12">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -119,16 +122,17 @@ export function HeroSection() {
           <div className="flex min-w-0 flex-col">
             <p className="cvm-kicker mb-5">Confidential VM</p>
             <h1 className="max-w-4xl text-balance text-[38px] leading-[.98] text-foreground sm:text-[58px] lg:text-[64px]">
-              Better Security.
+              {t('Better Security.')}
               <br />
-              Less complexity.
+              {t('Less complexity.')}
             </h1>
             <p className="mt-5 max-w-2xl text-balance text-[20px] leading-[1.18] text-foreground sm:text-[24px]">
-              Run Docker in a confidential VM.
+              {t('Run Docker in a confidential VM.')}
             </p>
             <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground md:text-lg">
-              Deploy existing containers into hardware-backed TEEs. Keep AI
-              secrets private, and prove what ran.
+              {t(
+                'Deploy existing containers into hardware-backed TEEs. Keep AI secrets private, and prove what ran.',
+              )}
             </p>
             <div className="mt-7 lg:mt-auto lg:pt-8">
               <PlatformStrip />

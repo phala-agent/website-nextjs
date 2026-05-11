@@ -70,6 +70,16 @@ export function CvmFontStyles() {
         letter-spacing: 0;
       }
 
+      :lang(zh) .cvm-exa h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.02;
+      }
+
+      :lang(zh) .cvm-exa .cvm-section-title {
+        font-size: clamp(28px, 2.35vw, 38px);
+        line-height: 1.12;
+      }
+
       .cvm-exa .cvm-panel {
         border: 1px solid hsl(var(--border));
         background: hsl(var(--background));

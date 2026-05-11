@@ -29,6 +29,9 @@ import {
   getSuccessStoryBySlug,
   successStories,
 } from '@/data/success-stories-data'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { localizeSuccessStory } from '@/i18n/success-stories'
 import ContactForm from '../../contact/form'
 import { AiSaasEnterpriseMockups } from './ai-saas-mockups'
 import {
@@ -42,6 +45,14 @@ interface SuccessStoryPageProps {
   params: Promise<{
     slug: string
   }>
+}
+
+interface SuccessStoryDetailProps {
+  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
+  category: string
+  otherStories: typeof successStories
+  hrefFor: (href: string) => string
+  translate: (key: string, fallback: string) => string
 }
 
 export const dynamicParams = false
@@ -78,55 +89,74 @@ export default async function SuccessStoryPage({
     notFound()
   }
 
-  const otherStories = successStories.filter((s) => s.slug !== slug).slice(0, 4)
-  const category = story.category.replace('\n', ' ')
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `successStories.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
+  const localizedStory = localizeSuccessStory(locale, messages, story)
+  const otherStories = successStories
+    .filter((s) => s.slug !== slug)
+    .slice(0, 4)
+    .map((s) => localizeSuccessStory(locale, messages, s))
+  const category = localizedStory.category.replace('\n', ' ')
 
-  if (story.slug === 'decentralized-ai') {
+  if (localizedStory.slug === 'decentralized-ai') {
     return (
       <DecentralizedAiStory
-        story={story}
+        story={localizedStory}
         category={category}
         otherStories={otherStories}
+        hrefFor={hrefFor}
+        translate={translate}
       />
     )
   }
 
-  if (story.slug === 'financial-services') {
+  if (localizedStory.slug === 'financial-services') {
     return (
       <FinancialServicesStory
-        story={story}
+        story={localizedStory}
         category={category}
         otherStories={otherStories}
+        hrefFor={hrefFor}
+        translate={translate}
       />
     )
   }
 
-  if (story.slug === 'healthcare-research') {
+  if (localizedStory.slug === 'healthcare-research') {
     return (
       <HealthcareResearchStory
-        story={story}
+        story={localizedStory}
         category={category}
         otherStories={otherStories}
+        hrefFor={hrefFor}
+        translate={translate}
       />
     )
   }
 
-  if (story.slug === 'ai-saas-platform') {
+  if (localizedStory.slug === 'ai-saas-platform') {
     return (
       <AiSaasPlatformStory
-        story={story}
+        story={localizedStory}
         category={category}
         otherStories={otherStories}
+        hrefFor={hrefFor}
+        translate={translate}
       />
     )
   }
 
-  if (story.slug === 'legal') {
+  if (localizedStory.slug === 'legal') {
     return (
       <LegalAiStory
-        story={story}
+        story={localizedStory}
         category={category}
         otherStories={otherStories}
+        hrefFor={hrefFor}
+        translate={translate}
       />
     )
   }
@@ -137,11 +167,11 @@ export default async function SuccessStoryPage({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -150,15 +180,15 @@ export default async function SuccessStoryPage({
                   {category} case study
                 </div>
                 <h1 className="exa-hero-claim max-w-4xl text-balance">
-                  {story.title}
+                  {localizedStory.title}
                 </h1>
                 <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                  {story.description}
+                  {localizedStory.description}
                 </p>
               </div>
 
               <div className="grid bg-[#070908] text-white">
-                {story.stats.map((stat, index) => (
+                {localizedStory.stats.map((stat, index) => (
                   <div
                     key={`${story.id}-stat-${index}`}
                     className="border-white/14 border-b p-6 last:border-b-0"
@@ -194,10 +224,10 @@ export default async function SuccessStoryPage({
                       PDF
                     </a>
                     <Link
-                      href="/contact"
+                      href={hrefFor('/contact')}
                       className="inline-flex h-11 items-center justify-center gap-2 border border-primary bg-primary px-4 text-sm text-[#070908] transition hover:bg-primary/85"
                     >
-                      Talk to expert
+                      {translate('talkToExpert', 'Talk to expert')}
                       <ArrowUpRight className="size-4" />
                     </Link>
                   </div>
@@ -279,10 +309,10 @@ export default async function SuccessStoryPage({
 
             <div className="mx-auto mt-4 flex max-w-[980px] justify-end">
               <Link
-                href="/contact"
+                href={hrefFor('/contact')}
                 className="group inline-flex h-11 items-center justify-center gap-2 border border-foreground bg-foreground px-4 text-sm text-background transition hover:border-primary hover:bg-primary hover:text-[#070908]"
               >
-                Talk to expert
+                {translate('talkToExpert', 'Talk to expert')}
                 <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
@@ -294,7 +324,7 @@ export default async function SuccessStoryPage({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>
@@ -311,7 +341,13 @@ export default async function SuccessStoryPage({
   )
 }
 
-function SuccessStoryContactSection() {
+async function SuccessStoryContactSection() {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const tc = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `contact.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
+
   return (
     <section className="border-border border-y bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
       <div className="mx-auto grid max-w-[1180px] gap-px border border-border bg-border lg:grid-cols-[320px_1fr] lg:items-stretch">
@@ -337,8 +373,12 @@ function SuccessStoryContactSection() {
             </video>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[18px] leading-tight">Founder welcome video</p>
-            <p className="font-mono text-[12px] text-primary">16 sec</p>
+            <p className="text-[18px] leading-tight">
+              {tc('videoTitle', 'Founder welcome video')}
+            </p>
+            <p className="font-mono text-[12px] text-primary">
+              {tc('videoDuration', '16 sec')}
+            </p>
           </div>
         </div>
 
@@ -347,13 +387,13 @@ function SuccessStoryContactSection() {
             <ContactForm />
           </div>
           <p className="border-border border-t px-5 py-4 text-[12px] leading-5 text-muted-foreground [overflow-wrap:anywhere] sm:px-4">
-            By submitting, you agree to our{' '}
-            <Link href="/terms" className="underline">
-              Terms of Service
+            {tc('termsPrefix', 'By submitting, you agree to our')}{' '}
+            <Link href={hrefFor('/terms')} className="underline">
+              {tc('terms', 'Terms of Service')}
             </Link>{' '}
-            and{' '}
-            <Link href="/privacy" className="underline">
-              Privacy Policy
+            {tc('and', 'and')}{' '}
+            <Link href={hrefFor('/privacy')} className="underline">
+              {tc('privacy', 'Privacy Policy')}
             </Link>
             .
           </p>
@@ -367,11 +407,9 @@ function LegalAiStory({
   story,
   category,
   otherStories,
-}: {
-  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
-  category: string
-  otherStories: typeof successStories
-}) {
+  hrefFor,
+  translate,
+}: SuccessStoryDetailProps) {
   const painPoints = [
     {
       icon: LockKeyhole,
@@ -414,11 +452,11 @@ function LegalAiStory({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
@@ -436,10 +474,10 @@ function LegalAiStory({
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={hrefFor('/contact')}
                     className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
                   >
-                    Talk to expert
+                    {translate('talkToExpert', 'Talk to expert')}
                     <ArrowUpRight className="size-4" />
                   </Link>
                   <a
@@ -487,7 +525,7 @@ function LegalAiStory({
               const Icon = item.icon
               return (
                 <div
-                  key={item.title}
+                  key={translate("inline.title", item.title)}
                   className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -497,9 +535,9 @@ function LegalAiStory({
                     <Icon className="size-6 opacity-80" />
                   </div>
                   <div>
-                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <h2 className="text-2xl leading-tight">{translate("inline.title", item.title)}</h2>
                     <p className="mt-3 text-sm leading-6 opacity-70">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 </div>
@@ -536,15 +574,15 @@ function LegalAiStory({
               </h2>
               <div className="mt-7 grid gap-px border border-border bg-border">
                 {useCases.map((item, index) => (
-                  <div key={item.title} className="bg-background p-5">
+                  <div key={translate("inline.title", item.title)} className="bg-background p-5">
                     <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
                       0{index + 1}
                     </div>
                     <h3 className="mt-3 text-2xl leading-tight">
-                      {item.title}
+                      {translate("inline.title", item.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 ))}
@@ -589,7 +627,7 @@ function LegalAiStory({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>
@@ -610,11 +648,9 @@ function AiSaasPlatformStory({
   story,
   category,
   otherStories,
-}: {
-  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
-  category: string
-  otherStories: typeof successStories
-}) {
+  hrefFor,
+  translate,
+}: SuccessStoryDetailProps) {
   const painPoints = [
     {
       icon: LockKeyhole,
@@ -657,11 +693,11 @@ function AiSaasPlatformStory({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
@@ -679,10 +715,10 @@ function AiSaasPlatformStory({
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={hrefFor('/contact')}
                     className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
                   >
-                    Talk to expert
+                    {translate('talkToExpert', 'Talk to expert')}
                     <ArrowUpRight className="size-4" />
                   </Link>
                   <a
@@ -730,7 +766,7 @@ function AiSaasPlatformStory({
               const Icon = item.icon
               return (
                 <div
-                  key={item.title}
+                  key={translate("inline.title", item.title)}
                   className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -740,9 +776,9 @@ function AiSaasPlatformStory({
                     <Icon className="size-6 opacity-80" />
                   </div>
                   <div>
-                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <h2 className="text-2xl leading-tight">{translate("inline.title", item.title)}</h2>
                     <p className="mt-3 text-sm leading-6 opacity-70">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 </div>
@@ -781,15 +817,15 @@ function AiSaasPlatformStory({
               </h2>
               <div className="mt-7 grid gap-px border border-border bg-border">
                 {useCases.map((item, index) => (
-                  <div key={item.title} className="bg-background p-5">
+                  <div key={translate("inline.title", item.title)} className="bg-background p-5">
                     <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
                       0{index + 1}
                     </div>
                     <h3 className="mt-3 text-2xl leading-tight">
-                      {item.title}
+                      {translate("inline.title", item.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 ))}
@@ -834,7 +870,7 @@ function AiSaasPlatformStory({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>
@@ -855,11 +891,9 @@ function FinancialServicesStory({
   story,
   category,
   otherStories,
-}: {
-  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
-  category: string
-  otherStories: typeof successStories
-}) {
+  hrefFor,
+  translate,
+}: SuccessStoryDetailProps) {
   const painPoints = [
     {
       icon: LockKeyhole,
@@ -902,11 +936,11 @@ function FinancialServicesStory({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
@@ -925,10 +959,10 @@ function FinancialServicesStory({
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={hrefFor('/contact')}
                     className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
                   >
-                    Talk to expert
+                    {translate('talkToExpert', 'Talk to expert')}
                     <ArrowUpRight className="size-4" />
                   </Link>
                   <a
@@ -976,7 +1010,7 @@ function FinancialServicesStory({
               const Icon = item.icon
               return (
                 <div
-                  key={item.title}
+                  key={translate("inline.title", item.title)}
                   className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -986,9 +1020,9 @@ function FinancialServicesStory({
                     <Icon className="size-6 opacity-80" />
                   </div>
                   <div>
-                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <h2 className="text-2xl leading-tight">{translate("inline.title", item.title)}</h2>
                     <p className="mt-3 text-sm leading-6 opacity-70">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 </div>
@@ -1028,15 +1062,15 @@ function FinancialServicesStory({
               </h2>
               <div className="mt-7 grid gap-px border border-border bg-border">
                 {useCases.map((item, index) => (
-                  <div key={item.title} className="bg-background p-5">
+                  <div key={translate("inline.title", item.title)} className="bg-background p-5">
                     <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
                       0{index + 1}
                     </div>
                     <h3 className="mt-3 text-2xl leading-tight">
-                      {item.title}
+                      {translate("inline.title", item.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 ))}
@@ -1081,7 +1115,7 @@ function FinancialServicesStory({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>
@@ -1102,11 +1136,9 @@ function HealthcareResearchStory({
   story,
   category,
   otherStories,
-}: {
-  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
-  category: string
-  otherStories: typeof successStories
-}) {
+  hrefFor,
+  translate,
+}: SuccessStoryDetailProps) {
   const painPoints = [
     {
       icon: HeartPulse,
@@ -1149,11 +1181,11 @@ function HealthcareResearchStory({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
@@ -1172,10 +1204,10 @@ function HealthcareResearchStory({
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={hrefFor('/contact')}
                     className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
                   >
-                    Talk to expert
+                    {translate('talkToExpert', 'Talk to expert')}
                     <ArrowUpRight className="size-4" />
                   </Link>
                   <a
@@ -1223,7 +1255,7 @@ function HealthcareResearchStory({
               const Icon = item.icon
               return (
                 <div
-                  key={item.title}
+                  key={translate("inline.title", item.title)}
                   className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -1233,9 +1265,9 @@ function HealthcareResearchStory({
                     <Icon className="size-6 opacity-80" />
                   </div>
                   <div>
-                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <h2 className="text-2xl leading-tight">{translate("inline.title", item.title)}</h2>
                     <p className="mt-3 text-sm leading-6 opacity-70">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 </div>
@@ -1277,15 +1309,15 @@ function HealthcareResearchStory({
               </h2>
               <div className="mt-7 grid gap-px border border-border bg-border">
                 {useCases.map((item, index) => (
-                  <div key={item.title} className="bg-background p-5">
+                  <div key={translate("inline.title", item.title)} className="bg-background p-5">
                     <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
                       0{index + 1}
                     </div>
                     <h3 className="mt-3 text-2xl leading-tight">
-                      {item.title}
+                      {translate("inline.title", item.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 ))}
@@ -1330,7 +1362,7 @@ function HealthcareResearchStory({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>
@@ -1351,11 +1383,9 @@ function DecentralizedAiStory({
   story,
   category,
   otherStories,
-}: {
-  story: NonNullable<ReturnType<typeof getSuccessStoryBySlug>>
-  category: string
-  otherStories: typeof successStories
-}) {
+  hrefFor,
+  translate,
+}: SuccessStoryDetailProps) {
   const painPoints = [
     {
       icon: Activity,
@@ -1394,11 +1424,11 @@ function DecentralizedAiStory({
         <section className="border-border border-b bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
           <div className="mx-auto max-w-[1180px]">
             <Link
-              href="/success-stories"
+              href={hrefFor('/success-stories')}
               className="mb-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
-              Success stories
+              {translate('eyebrow', 'Success stories')}
             </Link>
 
             <div className="grid gap-px border border-border bg-border lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:items-stretch">
@@ -1416,10 +1446,10 @@ function DecentralizedAiStory({
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={hrefFor('/contact')}
                     className="inline-flex h-11 items-center justify-center gap-2 bg-foreground px-4 text-sm text-background transition hover:bg-primary hover:text-[#070908]"
                   >
-                    Talk to expert
+                    {translate('talkToExpert', 'Talk to expert')}
                     <ArrowUpRight className="size-4" />
                   </Link>
                   <a
@@ -1465,7 +1495,7 @@ function DecentralizedAiStory({
               const Icon = item.icon
               return (
                 <div
-                  key={item.title}
+                  key={translate("inline.title", item.title)}
                   className={`${item.tone} flex min-h-56 flex-col justify-between p-5 sm:p-6`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -1475,9 +1505,9 @@ function DecentralizedAiStory({
                     <Icon className="size-6 opacity-80" />
                   </div>
                   <div>
-                    <h2 className="text-2xl leading-tight">{item.title}</h2>
+                    <h2 className="text-2xl leading-tight">{translate("inline.title", item.title)}</h2>
                     <p className="mt-3 text-sm leading-6 opacity-70">
-                    {item.body}
+                    {translate("inline.body", item.body)}
                   </p>
                   </div>
                 </div>
@@ -1516,15 +1546,15 @@ function DecentralizedAiStory({
               </h2>
               <div className="mt-7 grid gap-px border border-border bg-border">
                 {useCases.map((item, index) => (
-                  <div key={item.title} className="bg-background p-5">
+                  <div key={translate("inline.title", item.title)} className="bg-background p-5">
                     <div className="font-mono text-xs uppercase tracking-[.08em] text-[#6b80cc]">
                       0{index + 1}
                     </div>
                     <h3 className="mt-3 text-2xl leading-tight">
-                      {item.title}
+                      {translate("inline.title", item.title)}
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {item.body}
+                      {translate("inline.body", item.body)}
                     </p>
                   </div>
                 ))}
@@ -1569,7 +1599,7 @@ function DecentralizedAiStory({
             <div className="mx-auto max-w-[1180px]">
               <div className="mb-6 flex items-end justify-between gap-6">
                 <h2 className="font-mono text-sm uppercase tracking-[.08em] text-muted-foreground">
-                  Other reports
+                  {translate('otherReports', 'Other reports')}
                 </h2>
                 <div className="hidden h-px flex-1 bg-border sm:block" />
               </div>

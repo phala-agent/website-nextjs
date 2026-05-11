@@ -2,7 +2,15 @@
 
 import { layoutWithLines, prepareWithSegments } from '@chenglou/pretext'
 import Image from 'next/image'
-import { type CSSProperties, useEffect, useLayoutEffect, useRef } from 'react'
+import {
+  type CSSProperties,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from 'react'
+
+import { useLocale, useSourceT } from '@/i18n/client'
 
 const CHAIN_CHIPS = [
   '/dna-chips/intel-xeon.png',
@@ -377,6 +385,18 @@ function manifestToEntries(lines: ManifestLines): CanvasManifestEntry[] {
   })
 }
 
+function translateManifestLines(
+  lines: ManifestLines,
+  translateSource: (fallback: string) => string,
+): ManifestLines {
+  return lines.map((line) =>
+    line.map((token) => ({
+      ...token,
+      text: translateSource(token.text),
+    })),
+  )
+}
+
 function charBaseFor(
   manifestLines: ManifestLines,
   lineIndex: number,
@@ -411,18 +431,27 @@ export function DnaManifestSnake({
   minHeightClass?: string
   copyClassName?: string
 }) {
+  const locale = useLocale()
+  const translateSource = useSourceT()
+  const isCjkLocale = locale === 'zh-CN'
   const defaultMinHeightClass = showCards
     ? 'min-h-[620px] md:min-h-[720px]'
     : compact
       ? 'min-h-[540px]'
       : 'min-h-[720px]'
-  const manifestLines =
-    customManifestLines ??
-    (variant === 'tee'
-      ? TEE_MANIFEST
-      : compact
-        ? AI_PRIVACY_COMPACT_MANIFEST
-        : AI_PRIVACY_MANIFEST)
+  const manifestLines = useMemo(
+    () =>
+      translateManifestLines(
+        customManifestLines ??
+          (variant === 'tee'
+            ? TEE_MANIFEST
+            : compact
+              ? AI_PRIVACY_COMPACT_MANIFEST
+              : AI_PRIVACY_MANIFEST),
+        translateSource,
+      ),
+    [compact, customManifestLines, translateSource, variant],
+  )
   const panelRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const fallbackText = manifestToEntries(manifestLines)
@@ -529,7 +558,8 @@ export function DnaManifestSnake({
         clamp(width / (showCards ? 1120 : 560), 0.82, 1.18) *
         clamp(height / (showCards ? 660 : 680), 0.86, 1.14) *
         (compact ? 0.9 : 1) *
-        (isMobileManifest ? 0.84 : 1)
+        (isMobileManifest ? 0.84 : 1) *
+        (isCjkLocale ? 0.84 : 1)
 
       entries.forEach((entry, entryIndex) => {
         const columnIndex = useColumns && entryIndex >= splitIndex ? 1 : 0
@@ -906,6 +936,7 @@ export function DnaManifestSnake({
   }, [
     compact,
     copyClassName,
+    isCjkLocale,
     manifestLines,
     showCards,
     snakeHome.x,
@@ -943,9 +974,11 @@ export function DnaManifestSnake({
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mt-4 text-[#111412] text-lg leading-6">
-                  {title}
+                  {translateSource(title)}
                 </h3>
-                <p className="mt-3 text-[#5c6059] text-sm leading-6">{body}</p>
+                <p className="mt-3 text-[#5c6059] text-sm leading-6">
+                  {translateSource(body)}
+                </p>
               </div>
             ))}
           </div>

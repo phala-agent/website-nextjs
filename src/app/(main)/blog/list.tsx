@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 import PostCard from '@/components/post-card'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/i18n/client'
 import type { ParsedListPage } from '@/lib/notion-client'
 import { cn } from '@/lib/utils'
 
@@ -14,6 +15,7 @@ interface Props {
 }
 
 export default function List({ initialPages, initialCursor }: Props) {
+  const translate = useT()
   const [pages, setPages] = useState(initialPages)
   const [cursor, setCursor] = useState(initialCursor)
   const [isPending, setIsPending] = useState(false)
@@ -34,7 +36,7 @@ export default function List({ initialPages, initialCursor }: Props) {
       setCursor(result.nextCursor || null)
     } catch (error) {
       console.error('Failed to load more posts:', error)
-      setError('Could not load more posts. Try again.')
+      setError(translate('content.blog.loadError', 'Could not load more posts. Try again.'))
     } finally {
       setIsPending(false)
     }
@@ -62,7 +64,9 @@ export default function List({ initialPages, initialCursor }: Props) {
               <RefreshCcw
                 className={cn('h-5 w-5', isPending ? 'animate-spin' : '')}
               />
-              {isPending ? 'Loading' : 'Load more'}
+              {isPending
+                ? translate('content.blog.loading', 'Loading')
+                : translate('content.blog.loadMore', 'Load more')}
             </Button>
             {error && (
               <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">

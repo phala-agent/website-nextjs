@@ -1,0 +1,410 @@
+{
+  "chrome": {
+    "nav": {
+      "products": "产品",
+      "solutions": "解决方案",
+      "developers": "开发者",
+      "resources": "资源",
+      "about": "关于我们",
+      "pricing": "定价",
+      "contact": "联系",
+      "signIn": "登录",
+      "startBuilding": "开始构建",
+      "menu": "菜单",
+      "explore": "探索 Phala"
+    },
+    "footer": {
+      "tagline": "私密执行，可验证结果。",
+      "newsletter": "简报订阅",
+      "emailPlaceholder": "你的邮箱",
+      "subscribe": "订阅",
+      "privacy": "隐私",
+      "terms": "条款",
+      "copyright": "Hashforest Technology。保留所有权利。"
+    }
+  },
+  "contact": {
+    "eyebrow": "联系",
+    "title": "与 Phala 对话。",
+    "formEyebrow": "从这里开始",
+    "formTitle": "告诉我们你正在构建什么。",
+    "name": "姓名",
+    "email": "工作邮箱",
+    "company": "公司",
+    "interest": "关注方向",
+    "selectOne": "请选择一项",
+    "interestPrivateAI": "隐私 AI",
+    "interestGpu": "GPU TEE 容量",
+    "interestDstack": "dstack",
+    "interestSecurity": "安全 / 合规",
+    "interestOther": "其他",
+    "context": "背景",
+    "placeholder": "哪些内容需要保持私密？哪些内容需要被证明？",
+    "reply": "我们通常会从 {email} 回复。",
+    "send": "发送请求",
+    "opening": "正在打开你的邮件客户端...",
+    "subject": "Phala 联系请求",
+    "termsPrefix": "提交即表示你同意我们的",
+    "and": "和",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "videoTitle": "创始人欢迎视频",
+    "videoDuration": "16 秒"
+  },
+  "landing": {
+    "hero": {
+      "title": "可信 AI",
+      "subtitle": "私密执行，可验证结果。",
+      "body": "在硬件背书的 TEE 中运行 agent、隐私 LLM 模型和 GPU 任务。保持密钥私密，并证明实际运行内容。",
+      "startBuilding": "开始构建",
+      "talkToSales": "联系销售"
+    },
+    "logoBand": {
+      "titlePrefix": "受到",
+      "titleSuffix": "用户信赖",
+      "copy": "深受全球行业领袖和开发者信赖。"
+    },
+    "featureShowcases": [
+      {
+        "eyebrow": "CVM",
+        "title": "机密 AI 云",
+        "description": "将现有 Docker Compose 工作负载迁移到 CPU 或 GPU 机密机器。保留熟悉的部署路径，让运行时可验证。",
+        "secondaryCta": "查看详情页"
+      },
+      {
+        "eyebrow": "证明",
+        "title": "每个结果都可附带证明",
+        "description": "Phala 不要求用户相信云端声明，而是输出可由软件验证的运行时度量。",
+        "secondaryCta": "阅读证明文档"
+      }
+    ],
+    "products": {
+      "eyebrow": "产品",
+      "title": "面向 AI 隐私的一站式服务：agent 沙箱、LLM 和 GPU。",
+      "modeLabel": "证明路径",
+      "cards": [
+        {
+          "title": "Agent 沙箱",
+          "description": "在机密 VM 中运行 agent 后端，配备密封密钥、隐私内存和可验证执行。",
+          "cta": "部署沙箱"
+        },
+        {
+          "title": "GPU 市场",
+          "description": "启动 H100、H200 和 B300 GPU 容量，提供 TEE 保护的运行时证明和公开认证。",
+          "cta": "打开 GPU 市场"
+        }
+      ],
+      "models": {
+        "eyebrow": "机密模型",
+        "title": "具有真实模型选择能力的隐私 LLM 模型。",
+        "copy": "兼容 OpenAI 的 LLM 端点、隐私提示词和可验证运行时状态。",
+        "cta": "探索 LLM 模型"
+      }
+    },
+    "platform": {
+      "title": "面向 AI 工作负载的一体化机密计算平台。",
+      "cards": [
+        {
+          "title": "简单",
+          "subtitle": "几分钟即可构建"
+        },
+        {
+          "title": "开放",
+          "subtitle": "一切可审计"
+        },
+        {
+          "title": "私密",
+          "subtitle": "硬件级安全"
+        }
+      ]
+    },
+    "scale": {
+      "title": "经大规模验证",
+      "copy": "为企业安全与合规要求而打造。"
+    },
+    "success": {
+      "title": "真实世界成功案例",
+      "copy": "了解领先企业如何借助 Phala 的机密 AI 构建卓越数字体验，同时保持完整的数据隐私和合规性。"
+    },
+    "compliance": {
+      "title": "企业级合规与安全",
+      "copy": "自信部署机密 AI。Phala 已通过 SOC 2 Type I 认证并符合 HIPAA，要点是 ISO 27001 认证进行中，同时采用与 GDPR 对齐的隐私设计控制。",
+      "cta": "访问信任中心"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "常见问题与解答",
+      "copy": "了解关于我们平台以及它如何满足你需求的全部关键细节。"
+    },
+    "finalCta": {
+      "eyebrow": "开始构建",
+      "title": "构建你可以证明的 AI。",
+      "copy": "部署私密工作负载，验证执行，并从模型扩展到 GPU 任务。",
+      "startBuilding": "开始构建",
+      "openDashboard": "打开控制台",
+      "talkToSales": "联系销售",
+      "commandResult": "安装 CLI，然后部署具有可验证运行时状态的私密工作负载。"
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "定价",
+      "title": "隐私 AI 计算的按量计费定价。"
+    },
+    "lanes": {
+      "cvm": {
+        "title": "CVM 起价",
+        "description": "适用于 Docker 工作负载、API、agent 和生成证明服务的 TDX 保护应用服务器。",
+        "cta": "部署 CVM"
+      },
+      "gpu": {
+        "title": "保留型 H100 起价",
+        "description": "适用于隐私推理、训练和受保护批处理任务的 TEE 就绪 GPU 容量。",
+        "cta": "比较 GPU"
+      },
+      "storage": {
+        "title": "CVM 磁盘",
+        "description": "只要 CVM 存在，无论计算是否运行，持久化存储都会计费。",
+        "cta": "咨询存储"
+      }
+    },
+    "billing": {
+      "hourly": "按小时",
+      "monthly": "按月",
+      "eyebrow": "计费模型",
+      "title": "计算停止，存储保留，直到你删除它。",
+      "copy": "定价将运行时与持久化分开。这让短期测试、演示和一次性 AI 任务更便宜，同时不隐藏磁盘成本。",
+      "running": "运行中",
+      "stopped": "已停止",
+      "compute": "计算",
+      "storage": "存储 100 GB",
+      "total": "总计"
+    },
+    "inventory": {
+      "eyebrow": "实例库存",
+      "title": "选择定价档位。",
+      "note": "企业集群、保留 GPU 配额和自定义网络需求通过销售报价。所有列出的价格均为使用量估算，并可能随容量可用性变化。"
+    },
+    "faq": {
+      "eyebrow": "计费问题",
+      "title": "常见边界情况。",
+      "items": [
+        {
+          "question": "如果我使用 CVM 一周，是否需要支付整月费用？",
+          "answer": "不需要。计算按使用量计费。一周只按实际使用的分钟数计费，磁盘存在期间存储费用按比例计费。"
+        },
+        {
+          "question": "当我停止 CVM 时会发生什么？",
+          "answer": "计算费用会立即停止。存储费用会继续，以便保留磁盘。删除 CVM 即可同时停止两者。"
+        },
+        {
+          "question": "免费额度是否适用于 GPU TEE？",
+          "answer": "账户验证后，$20 免费额度适用于 CVM 使用。GPU 容量单独定价，因为库存是保留式且受可用性限制。"
+        },
+        {
+          "question": "支持哪些支付方式？",
+          "answer": "支持通过 Stripe 的信用卡、通过 Coinbase Commerce 的加密货币，以及面向企业账户的电汇。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "先用额度开始，再预留最适合的资源。",
+      "copy": "已验证账户可获得 $20 的 CVM 额度。对于 GPU 容量、企业集群或批量承诺，请联系 Phala 团队。",
+      "startTrial": "开始免费试用",
+      "contactSales": "联系销售",
+      "enterpriseEmail": "企业邮箱："
+    }
+  },
+  "successStories": {
+    "metaName": "成功案例 - 机密 AI 案例研究",
+    "metaDescription": "Phala 机密 AI 与 TEE 技术在私密、安全 AI 部署中的真实世界成功案例。",
+    "eyebrow": "成功案例",
+    "heroTitle": "行业级隐私 AI 证明。",
+    "heroCopy": "为需要私密模型调用、受治理数据路径以及可留存到供应商仪表盘之外证据的团队提供案例研究。",
+    "heroTags": [
+      "隐私推理",
+      "密封数据",
+      "GPU TEE",
+      "AI agent"
+    ],
+    "reportsEyebrow": "报告",
+    "reportsTitle": "生产环境证据库。",
+    "reportsCopy": "按行业、信任边界和证明模式浏览隐私 AI 部署。",
+    "cardCta": "阅读行业页面",
+    "talkToExpert": "联系专家",
+    "otherReports": "其他报告",
+    "items": {
+      "financial-services": {
+        "category": "金融\n服务",
+        "title": "隐私金融 AI",
+        "stats": [
+          "• 风险管理 AI",
+          "• 管理资产超 $2B"
+        ],
+        "description": "Phala 使我们能够在保持完全合规的前提下，用 AI 处理敏感交易数据。我们将合规成本降低了 40%，同时提升了模型准确率。"
+      },
+      "healthcare-research": {
+        "category": "医疗健康\n研究",
+        "title": "密封 PHI 的医疗 AI",
+        "stats": [
+          "• 5 家医院网络",
+          "• 10 万+ 患者记录"
+        ],
+        "description": "在不损害隐私的前提下实现患者数据的多方协作。在保持 HIPAA 合规的同时，将药物发现效率提升了 60%。"
+      },
+      "ai-saas-platform": {
+        "category": "AI SaaS\n平台",
+        "title": "企业级 AI SaaS",
+        "stats": [
+          "• B2B AI 平台",
+          "• 50+ 企业客户"
+        ],
+        "description": "Phala 的机密 AI 帮助我们拿下了要求可验证数据保护的 Fortune 500 客户。企业销售额增长了 300%。"
+      },
+      "decentralized-ai": {
+        "category": "去中心化\nAI",
+        "title": "去中心化 GPU 与 AI 经济",
+        "stats": [
+          "• 自主 agent",
+          "• TVL 超 $50M"
+        ],
+        "description": "构建了可验证执行的自主交易 agent。用户信任我们的 AI，因为他们可以在链上验证每一个决策。"
+      },
+      "legal": {
+        "category": "法律\nAI",
+        "title": "保留特权的法律 AI",
+        "stats": [
+          "• 评估了 12 个 LLM 模型",
+          "• 安全-效用权衡分析"
+        ],
+        "description": "对 12 个大语言模型的法律 AI 安全-效用权衡进行了全面评估。分析了模型性能在准确性与风险缓解之间的平衡，以适用于法律实践。"
+      }
+    }
+  },
+  "content": {
+    "showLess": "收起",
+    "showAll": "显示全部 ({count})",
+    "blog": {
+      "eyebrow": "博客",
+      "title": "来自隐私计算前沿的笔记。",
+      "copy": "产品更新、工程报告、生态新闻，以及来自 Phala 团队的写作。",
+      "rss": "RSS 订阅",
+      "topics": "主题",
+      "latest": "最新文章",
+      "tag": "标签",
+      "tagPosts": "该主题下共有 {count} 篇文章。",
+      "emptyTag": "未找到该标签的文章。",
+      "loadMore": "加载更多",
+      "loading": "加载中",
+      "loadError": "无法加载更多文章。请重试。"
+    },
+    "learn": {
+      "eyebrow": "学习",
+      "title": "为构建者讲解隐私计算。",
+      "copy": "用于在 secrets 保持私密且证明可审计的前提下交付 AI 系统的指南、对比和现场笔记。",
+      "topics": "主题",
+      "latest": "最新文章",
+      "tag": "学习标签",
+      "tagArticles": "该主题下共有 {count} 篇文章。",
+      "emptyTag": "未找到相关文章。",
+      "loadMore": "加载更多",
+      "loading": "加载中",
+      "loadError": "无法加载更多文章。请重试。"
+    },
+    "post": {
+      "onThisPage": "本页内容",
+      "readTime": "阅读时长 5 分钟",
+      "copyTitle": "以 markdown 格式复制文章内容供 AI 使用",
+      "copyForAi": "复制给 AI",
+      "copied": "已复制",
+      "previous": "上一篇",
+      "next": "下一篇",
+      "recentPosts": "最新文章",
+      "relatedPosts": "相关文章",
+      "recentArticles": "最新文章",
+      "relatedArticles": "相关文章"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Confidential AI Cloud · Private Inference on GPU TEE | Phala",
+      "description": "Phala Cloud delivers confidential AI on TEE-protected GPUs — private LLM inference, sealed agents, and verifiable compute on Intel TDX + NVIDIA H100/H200."
+    },
+    "confidentialVm": {
+      "title": "Confidential VM — Attested TDX Cloud Compute",
+      "description": "Deploy attested confidential VMs on Intel TDX. Run any workload in a TEE-protected enclave with hardware attestation, sealed memory, and multi-cloud portability."
+    },
+    "gpuTee": {
+      "title": "GPU TEE Cloud — H100/H200/B300 Confidential AI",
+      "description": "Deploy NVIDIA H100, H200, and B300 GPUs with TEE protection. Hardware-attested confidential AI training and inference on Intel TDX + NVIDIA Confidential Computing."
+    },
+    "gpuTeeH100": {
+      "title": "H100 GPU TEE — Confidential AI on 80GB HBM3",
+      "description": "NVIDIA H100 in a TEE: 80GB HBM3, Intel TDX + NVIDIA Confidential Computing. Hardware-attested H100 GPUs for private LLM inference and training at enterprise scale."
+    },
+    "gpuTeeH200": {
+      "title": "H200 GPU TEE — 141GB HBM3e Confidential AI",
+      "description": "NVIDIA H200 in a TEE: 141GB HBM3e, 4.8 TB/s bandwidth, Intel TDX + NVIDIA Confidential Computing. The most powerful confidential AI GPU available today."
+    },
+    "gpuTeeB300": {
+      "title": "B300 Blackwell Ultra TEE — Confidential AI",
+      "description": "NVIDIA B300 Blackwell Ultra in a TEE: 288GB HBM3e, frontier-scale confidential GPU capacity, Intel TDX + NVIDIA Confidential Computing for private AI at scale."
+    },
+    "dstack": {
+      "title": "dstack — Open-Source TEE Runtime for Confidential AI",
+      "description": "Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, verifiable compute. Build private AI without trusting Phala or the cloud."
+    },
+    "confidentialAiModels": {
+      "title": "Confidential AI Models — Private LLM API on TEE",
+      "description": "OpenAI-compatible API with hardware-backed privacy. Run private LLM inference on TEE GPUs with runtime attestation — faster than operating on-prem AI models."
+    },
+    "solutions": {
+      "title": "Confidential AI Solutions — TEE-Powered Private AI",
+      "description": "Phala confidential AI solutions: private inference, sealed AI agents, compute-to-data, and private training on TEE-protected GPUs with on-chain attestation."
+    },
+    "solutionsAiAgents": {
+      "title": "Private AI Agents — Sealed Autonomous AI on TEE",
+      "description": "Sealed AI agents on TDX + GPU TEE: mutual RA-TLS between CVMs, compose-hash-bounded scope, signed action logs. Deploy autonomous agents you can verify."
+    },
+    "solutionsPrivateAiData": {
+      "title": "Private AI Data — Compute-to-Data on TEE GPUs",
+      "description": "Sealed datasets at source, compose-hash gated unwrap, signed aggregates. Multi-owner co-approval on-chain. Run AI on private data without exposing it."
+    },
+    "solutionsPrivateAiInference": {
+      "title": "Private AI Inference — Confidential LLM Serving",
+      "description": "Two-hop RA-TLS into attested model CVMs. OpenAI-compatible API on TDX + H100/H200/B300 GPU TEE with signed receipts and on-chain no-log compose-hash."
+    },
+    "solutionsPrivateTraining": {
+      "title": "Private Training — Fine-Tune on Sealed Data",
+      "description": "Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig gate, signed manifest binding code · data · model on TDX GPU TEE."
+    },
+    "pricing": {
+      "title": "Phala Cloud Pricing — Pay-As-You-Go GPU TEE",
+      "description": "Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage."
+    },
+    "about": {
+      "title": "About Phala — Building Verifiable Private AI",
+      "description": "Meet the team building Phala Cloud, dstack, and GPU TEE. We're building verifiable private AI infrastructure so people can trust AI by default, not by promise."
+    },
+    "contact": {
+      "title": "Contact Phala — Talk to Confidential AI Experts",
+      "description": "Talk to Phala's confidential AI experts about private inference, GPU TEE, attested deployments, or enterprise integrations. We respond within one business day."
+    },
+    "trust": {
+      "title": "Trust Center — SOC 2 + HIPAA Confidential AI",
+      "description": "Phala's security compliance, controls, and subprocessors. Download HIPAA + SOC 2 Type I reports. Review data processing practices for confidential AI."
+    },
+    "partnerships": {
+      "title": "Partners — NVIDIA, Intel, OpenRouter on Phala",
+      "description": "Phala partners with NVIDIA, Intel, OpenRouter, OPPO, Z.AI and 50+ teams across AI, blockchain, security, and decentralized computing."
+    },
+    "startupProgram": {
+      "title": "Startup Program — Free GPU TEE Credits",
+      "description": "Phala's startup program: free cloud credits, engineering support, and GPU TEE access for early-stage teams building private, verifiable AI."
+    },
+    "successStories": {
+      "title": "Success Stories — Confidential AI Case Studies",
+      "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    }
+  }
+}

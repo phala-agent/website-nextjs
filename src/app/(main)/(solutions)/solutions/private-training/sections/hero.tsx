@@ -13,6 +13,7 @@ import type { CSSProperties } from 'react'
 import { ExternalLink } from 'lucide-react'
 
 import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { useLocalizedHref, useSourceT } from '@/i18n/client'
 import { TRAINING_RUN_PROMPT } from '@/lib/skills'
 
 // Side-profile brain (24 × 14). Pixel-art lateral view facing left.
@@ -143,6 +144,8 @@ const BOXES: BoxSpec[] = (() => {
 })()
 
 function BrainAssembly() {
+  const translateSource = useSourceT()
+
   return (
     <div className="relative w-full max-w-[600px] shrink-0 overflow-hidden border border-border bg-[#fbfcf8] shadow-none">
       {/* Header bar */}
@@ -153,7 +156,7 @@ function BrainAssembly() {
           <span className="size-2 rounded-full bg-green-400" />
         </div>
         <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          6 parties · 1 sealed model
+          {translateSource('6 parties · 1 sealed model')}
         </span>
       </div>
 
@@ -271,35 +274,41 @@ function PartyChip({ i, className = '' }: { i: number; className?: string }) {
 }
 
 export function PrivateTrainingHero() {
+  const translateSource = useSourceT()
+  const localizedHref = useLocalizedHref()
+
   return (
     <section className="overflow-hidden border-border border-b bg-[#f7f8f3] pt-8 pb-10 md:pt-10 md:pb-14">
       <div className="container max-w-[1440px]">
         <div className="mx-auto flex max-w-[1180px] flex-col items-stretch gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="min-w-0">
-            <p className="exa-kicker mb-4">Private Training</p>
+            <p className="exa-kicker mb-4">
+              {translateSource('Private Training')}
+            </p>
             <h1 className="font-display max-w-2xl text-balance leading-[1.05] tracking-tight text-foreground text-[34px] sm:text-[44px] lg:text-[52px]">
-              Train on data that never leaves the silo.
+              {translateSource('Train on data that never leaves the silo.')}
             </h1>
             <p className="mt-4 max-w-lg text-balance text-[16px] leading-[1.4] text-muted-foreground sm:text-[18px]">
-              SFT · DPO · RLHF · PEFT · continued pre-training. Your stack,
-              sealed end-to-end. Signed manifest out, no logs by construction.
+              {translateSource(
+                'SFT · DPO · RLHF · PEFT · continued pre-training. Your stack, sealed end-to-end. Signed manifest out, no logs by construction.',
+              )}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <InlineAgentPromptButton prompt={TRAINING_RUN_PROMPT} />
               <a
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[15px] text-foreground transition hover:bg-muted"
                 href="https://docs.phala.com/phala-cloud/confidential-ai/overview"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Read training docs
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+                {translateSource('Read training docs')}
                 <ExternalLink className="size-4" />
               </a>
               <a
                 className="inline-flex h-11 items-center justify-center rounded-[4px] px-3 text-[15px] text-foreground transition hover:bg-muted"
-                href="/contact"
+                href={localizedHref('/contact')}
               >
-                Talk to experts
+                {translateSource('Talk to experts')}
               </a>
             </div>
           </div>

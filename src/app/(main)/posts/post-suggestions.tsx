@@ -9,12 +9,17 @@ interface PostSuggestionsProps {
   pages: Promise<ParsedListPage[]>
   type: 'recent' | 'related'
   basePath?: string
+  titles?: {
+    recent: string
+    related: string
+  }
 }
 
 export default function PostSuggestions({
   pages,
   type,
   basePath = '/posts',
+  titles,
 }: PostSuggestionsProps) {
   const pagesData = use(pages)
 
@@ -26,7 +31,9 @@ export default function PostSuggestions({
   const isLearn = basePath === '/learn'
   const contentType = isLearn ? 'Articles' : 'Posts'
   const title =
-    type === 'recent' ? `Recent ${contentType}` : `Related ${contentType}`
+    type === 'recent'
+      ? (titles?.recent ?? `Recent ${contentType}`)
+      : (titles?.related ?? `Related ${contentType}`)
   const Icon = icon
 
   return (

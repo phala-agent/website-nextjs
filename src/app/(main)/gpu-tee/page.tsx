@@ -1,21 +1,28 @@
 import type { Metadata } from 'next'
 
-import { makeDescription, makeTitle, productSchema } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
+import { productSchema } from '@/lib/seo'
 
 import { GpuTeeContent } from './sections/content'
 
-export const metadata: Metadata = {
-  title: makeTitle('GPU TEE - Confidential GPU Computing for Private AI'),
-  description: makeDescription(
-    'Deploy NVIDIA H100, H200, and B300 GPUs with TEE protection. Hardware-secured confidential AI training and inference with Intel TDX + NVIDIA Confidential Computing.',
-  ),
-  keywords: [
-    'GPU TEE',
-    'confidential AI GPU',
-    'private GPU computing',
-    'Nvidia confidential compute',
-    'H200 TEE',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('gpuTee', {
+    title: 'GPU TEE Cloud — H100/H200/B300 Confidential AI',
+    description:
+      'Deploy NVIDIA H100, H200, and B300 GPUs with TEE protection. Hardware-attested confidential AI training and inference on Intel TDX + NVIDIA Confidential Computing.',
+    keywords: [
+      'GPU TEE',
+      'NVIDIA confidential GPU',
+      'H100 TEE',
+      'H200 TEE',
+      'B300 TEE',
+      'Blackwell confidential compute',
+      'attested GPU cloud',
+      'private GPU compute',
+      'confidential AI GPU',
+      'TEE-protected GPU',
+    ],
+  })
 }
 
 export default function GpuTeePage() {

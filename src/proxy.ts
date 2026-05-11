@@ -1,0 +1,105 @@
+import { type NextRequest, NextResponse } from 'next/server'
+
+import {
+  defaultLocale,
+  getLocaleFromPathname,
+  getLocalePrefix,
+  localizeHref,
+  normalizeLocale,
+  stripLocalePrefix,
+  type Locale,
+} from '@/i18n/config'
+
+const localeCookieName = 'phala_locale'
+
+function getPreferredLocale(request: NextRequest): Locale {
+  const cookieLocale = normalizeLocale(request.cookies.get(localeCookieName)?.value)
+
+  if (cookieLocale) {
+    return cookieLocale
+  }
+
+  const acceptedLanguages = request.headers
+    .get('accept-language')
+    ?.split(',')
+    .map((entry) => entry.trim().split(';')[0])
+
+  for (const language of acceptedLanguages ?? []) {
+    const locale = normalizeLocale(language)
+
+    if (locale) {
+      return locale
+    }
+  }
+
+  return defaultLocale
+}
+
+function withLocaleHeaders(request: NextRequest, locale: Locale): Headers {
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-phala-locale', locale)
+  requestHeaders.set('x-phala-locale-prefix', getLocalePrefix(locale))
+  return requestHeaders
+}
+
+function setLocaleCookie(response: NextResponse, locale: Locale): NextResponse {
+  response.cookies.set(localeCookieName, locale, {
+    path: '/',
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax',
+  })
+
+  return response
+}
+
+function isDstackHost(request: NextRequest): boolean {
+  const host = request.headers.get('host') ?? ''
+  return host.endsWith('dstack.org')
+}
+
+export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname
+  const pathLocale = getLocaleFromPathname(pathname)
+  const locale = pathLocale ?? getPreferredLocale(request)
+  const requestHeaders = withLocaleHeaders(request, locale)
+
+  if (pathLocale) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = stripLocalePrefix(pathname)
+
+    return setLocaleCookie(
+      NextResponse.rewrite(destination, {
+        request: {
+          headers: requestHeaders,
+        },
+      }),
+      pathLocale,
+    )
+  }
+
+  if (
+    !isDstackHost(request) &&
+    request.method === 'GET' &&
+    locale !== defaultLocale
+  ) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = localizeHref(pathname, locale)
+
+    return setLocaleCookie(NextResponse.redirect(destination), locale)
+  }
+
+  return setLocaleCookie(
+    NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    }),
+    locale,
+  )
+}
+
+export const config = {
+  matcher: [
+    '/((?!api|_next|favicon.ico|icon.png|opengraph-image.png|twitter-image.png|sitemap.xml|robots.txt|rss.xml|atom.xml|.*\\..*).*)',
+  ],
+}

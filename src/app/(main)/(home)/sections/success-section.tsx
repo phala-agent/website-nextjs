@@ -1,19 +1,23 @@
 import Link from 'next/link'
 
 import { successStories } from '@/data/success-stories-data'
+import { getLandingI18n } from './i18n'
 
-export function SuccessSection() {
+export async function SuccessSection() {
+  const { href, t: translate } = await getLandingI18n()
+
   return (
     <section className="border-border border-b bg-card py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-8 max-w-4xl">
           <h2 className="demo-heading demo-section-title">
-            Real-World Success Stories
+            {translate('success.title', 'Real-World Success Stories')}
           </h2>
           <p className="mt-4 text-[16px] leading-7 text-muted-foreground">
-            Discover how leading companies are leveraging Phala's confidential
-            AI to build exceptional digital experiences, while maintaining
-            complete data privacy and regulatory compliance.
+            {translate(
+              'success.copy',
+              "Discover how leading companies are leveraging Phala's confidential AI to build exceptional digital experiences, while maintaining complete data privacy and regulatory compliance.",
+            )}
           </p>
         </div>
 
@@ -21,7 +25,7 @@ export function SuccessSection() {
           {successStories.slice(0, 4).map((story) => (
             <Link
               key={story.id}
-              href={`/success-stories/${story.slug}`}
+              href={href(`/success-stories/${story.slug}`)}
               className="group block overflow-hidden border border-border bg-background transition-colors hover:border-foreground/30"
             >
               <div className="relative h-40 overflow-hidden border-border border-b bg-muted md:h-44">

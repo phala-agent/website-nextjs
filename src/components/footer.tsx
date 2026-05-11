@@ -17,6 +17,7 @@ import {
 import { Logo, LogoImageDesktop, LogoImageMobile } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useLocalizedHref, useSourceT, useT } from '@/i18n/client'
 import { subscribe } from '@/lib/actions/subscribe'
 import {
   type SubscribeFormData,
@@ -130,6 +131,9 @@ const socialLinks = [
 ]
 
 const SiteFooter: React.FC = () => {
+  const localizedHref = useLocalizedHref()
+  const translate = useT()
+  const translateSource = useSourceT()
   const initialState: SubscribeState = { message: '', isError: false }
   const [state, formAction, isPending] = useActionState(subscribe, initialState)
   const [showMessages, setShowMessages] = useState(true)
@@ -172,12 +176,15 @@ const SiteFooter: React.FC = () => {
             </Logo>
 
             <p className="max-w-[280px] text-[15px] leading-6 text-foreground/70">
-              Private execution. Verifiable results.
+              {translate(
+                'chrome.footer.tagline',
+                'Private execution. Verifiable results.',
+              )}
             </p>
 
             <div className="mt-auto w-full pt-8">
               <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-phala-blue-500">
-                Newsletter
+                {translate('chrome.footer.newsletter', 'Newsletter')}
               </p>
 
               {/* Newsletter subscription */}
@@ -186,7 +193,7 @@ const SiteFooter: React.FC = () => {
                   <Input
                     type="email"
                     autoComplete="email"
-                    placeholder="Your email"
+                    placeholder={translate('chrome.footer.emailPlaceholder', 'Your email')}
                     disabled={isPending}
                     className="border-phala-blue-300 bg-white/70"
                     {...register('email', {
@@ -201,7 +208,7 @@ const SiteFooter: React.FC = () => {
                     {isPending ? (
                       <AiOutlineLoading3Quarters className="h-4 w-4 animate-spin" />
                     ) : (
-                      'Subscribe'
+                      translate('chrome.footer.subscribe', 'Subscribe')
                     )}
                   </Button>
                 </div>
@@ -236,7 +243,7 @@ const SiteFooter: React.FC = () => {
               {navigation.map((section) => (
                 <div key={section.title} className="min-w-[140px]">
                   <h2 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-phala-blue-500">
-                    {section.title}
+                    {translateSource(section.title)}
                   </h2>
                   <ul className="space-y-1 text-[14px] leading-5">
                     {section.links.map((link) => {
@@ -250,14 +257,14 @@ const SiteFooter: React.FC = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              {link.name}
+                              {translateSource(link.name)}
                             </a>
                           ) : (
                             <Link
-                              href={link.href}
+                              href={localizedHref(link.href)}
                               className="inline-block py-0.5 text-foreground/72 transition-colors duration-200 hover:text-phala-blue-900 active:text-primary"
                             >
-                              {link.name}
+                              {translateSource(link.name)}
                             </Link>
                           )}
                         </li>
@@ -289,7 +296,7 @@ const SiteFooter: React.FC = () => {
             {socialLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={localizedHref(link.href)}
                 aria-label={`Visit our ${link.name} page`}
                 className="border border-transparent p-2 text-foreground/65 transition duration-200 hover:border-phala-blue-300 hover:bg-white/55 hover:text-phala-blue-900 active:bg-phala-blue-200"
                 rel="noopener noreferrer"
@@ -305,20 +312,23 @@ const SiteFooter: React.FC = () => {
           suppressHydrationWarning
           className="mt-5 text-[13px] text-foreground/62 max-sm:text-center sm:pl-1"
         >
-          © {new Date().getFullYear()} Hashforest Technology. All rights
-          reserved.{' '}
+          © {new Date().getFullYear()}{' '}
+          {translate(
+            'chrome.footer.copyright',
+            'Hashforest Technology. All rights reserved.',
+          )}{' '}
           <Link
-            href="/privacy"
+            href={localizedHref('/privacy')}
             className="text-foreground underline underline-offset-4 transition-colors hover:text-phala-blue-900"
           >
-            Privacy
+            {translate('chrome.footer.privacy', 'Privacy')}
           </Link>
           {' • '}
           <Link
-            href="/terms"
+            href={localizedHref('/terms')}
             className="text-foreground underline underline-offset-4 transition-colors hover:text-phala-blue-900"
           >
-            Terms
+            {translate('chrome.footer.terms', 'Terms')}
           </Link>
         </p>
       </div>

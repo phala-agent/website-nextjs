@@ -5,6 +5,7 @@ import { ExternalLink } from 'lucide-react'
 
 import { BENEFITS, DSTACK_CLOUD_URL, HERO_DEPLOY_COMMAND } from './data'
 import { CopyCommandButton } from './shared'
+import { useSourceT } from '@/i18n/client'
 
 type IntegrationItem = {
   src: string
@@ -79,14 +80,16 @@ const COMPATIBLE_APPS: IntegrationItem[] = [
 ]
 
 function CompatibilityWall() {
+  const translateSource = useSourceT()
+
   return (
     <div className="border border-border bg-background">
       <div className="flex items-baseline justify-between border-border border-b px-4 py-3">
         <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
-          Works with the apps and infra you already run
+          {translateSource('Works with the apps and infra you already run')}
         </p>
         <p className="font-mono text-[10px] text-muted-foreground">
-          {COMPATIBLE_APPS.length} integrations
+          {COMPATIBLE_APPS.length} {translateSource('integrations')}
         </p>
       </div>
       <div className="grid gap-px bg-border grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -114,6 +117,8 @@ function CompatibilityWall() {
 }
 
 export function BenefitsSection() {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden py-12 md:py-16">
       <div className="container max-w-7xl">
@@ -121,12 +126,12 @@ export function BenefitsSection() {
             heading + description align with the cards' left/right gutters. */}
         <div className="mb-8 grid gap-8 border-border border-b pb-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
           <h2 className="cvm-section-title max-w-2xl text-foreground">
-            What Phala handles for the CVM path.
+            {translateSource('What Phala handles for the CVM path.')}
           </h2>
           <p className="max-w-xl text-muted-foreground text-lg leading-7">
-            The point is not to make teams assemble TEE primitives by hand.
-            Phala turns private runtime, proof, deployment, and operations into
-            one product surface.
+            {translateSource(
+              'The point is not to make teams assemble TEE primitives by hand. Phala turns private runtime, proof, deployment, and operations into one product surface.',
+            )}
           </p>
         </div>
         <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
@@ -145,9 +150,11 @@ export function BenefitsSection() {
           </div>
           <div className="grid w-full gap-px border border-border bg-border lg:grid-rows-2">
             <CvmPathCard
-              mode="Quick Win Confidential VM"
+              mode={translateSource('Quick Win Confidential VM')}
               title="Phala Cloud"
-              description="Managed CVM capacity, deployment workflow, endpoints, logs, updates, and attestation surfaced through one cloud dashboard."
+              description={translateSource(
+                'Managed CVM capacity, deployment workflow, endpoints, logs, updates, and attestation surfaced through one cloud dashboard.',
+              )}
               dark={false}
               action={
                 <>
@@ -161,16 +168,18 @@ export function BenefitsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Cloud CLI docs
+                    {translateSource('Cloud CLI docs')}
                     <ExternalLink className="size-4" />
                   </a>
                 </>
               }
             />
             <CvmPathCard
-              mode="Control Plane"
+              mode={translateSource('Control Plane')}
               title="Self-hosted dstack-cloud"
-              description="Run the control plane on AWS, GCP, or bring-your-own hardware when the boundary, rack, or region must stay under your operation."
+              description={translateSource(
+                'Run the control plane on AWS, GCP, or bring-your-own hardware when the boundary, rack, or region must stay under your operation.',
+              )}
               dark
               action={
                 <>
@@ -180,7 +189,7 @@ export function BenefitsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    self hosted
+                    {translateSource('self hosted')}
                     <ExternalLink className="size-4" />
                   </a>
                   <a
@@ -189,7 +198,7 @@ export function BenefitsSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    phala cloud
+                    {translateSource('phala cloud')}
                     <ExternalLink className="size-4" />
                   </a>
                 </>
@@ -304,11 +313,17 @@ const BenefitCard = ({
   description: string
   icon: ComponentType<{ className?: string }>
 }) => {
+  const translateSource = useSourceT()
+
   return (
     <div className="group flex flex-col gap-3 bg-background p-4 transition-colors hover:bg-muted/50">
       <Icon className="size-5 stroke-1 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-primary-700 dark:group-hover:text-primary" />
-      <h3 className="text-foreground text-base leading-5">{title}</h3>
-      <p className="text-muted-foreground text-xs leading-5">{description}</p>
+      <h3 className="text-foreground text-base leading-5">
+        {translateSource(title)}
+      </h3>
+      <p className="text-muted-foreground text-xs leading-5">
+        {translateSource(description)}
+      </p>
     </div>
   )
 }

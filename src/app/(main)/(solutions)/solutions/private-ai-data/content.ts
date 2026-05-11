@@ -2,15 +2,19 @@ import type { SolutionContent } from '@/types/solutions'
 
 export const privateAIDataContent: SolutionContent = {
   seo: {
-    title: 'Private AI Data: Compute-to-Data on Phala',
+    title: 'Private AI Data — Compute-to-Data on TEE GPUs',
     description:
-      'Monetize and analyze sensitive data with TEEs and remote attestation—without exposing the raw data.',
+      'Sealed datasets at source, compose-hash gated unwrap, signed aggregates. Multi-owner co-approval on-chain. Run AI on private data without exposing it.',
     keywords: [
       'private AI data processing',
       'confidential data analytics',
-      'encrypte AI data',
+      'compute to data',
+      'sealed datasets',
       'GDPR AI',
-      'on-prem AI',
+      'HIPAA AI',
+      'multi-party AI',
+      'data clean room TEE',
+      'encrypted AI data',
     ],
   },
 

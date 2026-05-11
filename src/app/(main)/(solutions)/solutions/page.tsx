@@ -9,7 +9,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { ExaSurface } from '@/components/product/exa-typography'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
 
 const solutions = [
   {
@@ -46,11 +46,22 @@ const solutions = [
   },
 ]
 
-export const metadata: Metadata = {
-  title: makeTitle('Confidential AI Solutions'),
-  description: makeDescription(
-    'Explore Phala confidential AI solutions for private inference, AI agents, compute-to-data, and private training.',
-  ),
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('solutions', {
+    title: 'Confidential AI Solutions — TEE-Powered Private AI',
+    description:
+      'Phala confidential AI solutions: private inference, sealed AI agents, compute-to-data, and private training on TEE-protected GPUs with on-chain attestation.',
+    keywords: [
+      'confidential AI solutions',
+      'TEE solutions',
+      'private AI solutions',
+      'AI agent platform',
+      'private model training',
+      'compute to data',
+      'sealed AI agents',
+      'TEE-powered AI',
+    ],
+  })
 }
 
 export default function SolutionsPage() {

@@ -6,25 +6,29 @@ import { FinalCta } from '@/components/product/solution-blocks'
 import { TRAINING_RUN_PROMPT } from '@/lib/skills'
 import PrivateTrainingCard from '@/components/solutions/confidential-flow/private-training-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
 import { PrivateTrainingDeployModes } from './sections/deploy-modes'
 import { PrivateTrainingHero } from './sections/hero'
 import { PrivateTrainingProof } from './sections/proof'
 import { PrivateTrainingUseCases } from './sections/use-cases'
 
-export const metadata: Metadata = {
-  title: makeTitle('Private Training - Fine-Tune & Co-Train on Sealed Data'),
-  description: makeDescription(
-    'Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig DstackApp gate, signed manifest binding code · data · model. TDX + H100/H200/Blackwell.',
-  ),
-  keywords: [
-    'private training',
-    'private fine tune',
-    'confidential training',
-    'multi-party training',
-    'sealed model weights',
-    'HIPAA AI training',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('solutionsPrivateTraining', {
+    title: 'Private Training — Fine-Tune on Sealed Data',
+    description:
+      'Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig gate, signed manifest binding code · data · model on TDX GPU TEE.',
+    keywords: [
+      'private training',
+      'private fine tune',
+      'confidential training',
+      'multi-party training',
+      'sealed model weights',
+      'cross-silo AI',
+      'federated TEE training',
+      'GDPR AI training',
+      'HIPAA AI training',
+    ],
+  })
 }
 
 export default function PrivateTrainingPage() {

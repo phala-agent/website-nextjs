@@ -3,6 +3,8 @@ import { Suspense } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { buildCoverUrl, buildOptimizedImageUrl } from '@/lib/image-url'
 import {
   getLearnArticleBySlug,
@@ -43,6 +45,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LearnArticlePage({ params }: Props) {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `content.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
   const { slug } = await params
   const page = await getLearnArticleBySlug(slug)
 
@@ -94,13 +101,20 @@ export default async function LearnArticlePage({ params }: Props) {
         url={baseUrl}
         page={page}
         basePath="/learn"
-        breadcrumbLabel="Learn"
+        breadcrumbLabel={translate('learn.eyebrow', 'Learn')}
       />
 
       <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div className="mx-auto max-w-[960px]">
           <Suspense fallback={<PostNavigationSkeleton />}>
-            <PostNavigation navigation={navigation} basePath="/learn" />
+            <PostNavigation
+              navigation={navigation}
+              basePath={hrefFor('/learn')}
+              labels={{
+                previous: translate('post.previous', 'Previous'),
+                next: translate('post.next', 'Next'),
+              }}
+            />
           </Suspense>
         </div>
       </section>
@@ -111,7 +125,11 @@ export default async function LearnArticlePage({ params }: Props) {
             <PostSuggestions
               pages={recentPages}
               type="recent"
-              basePath="/learn"
+              basePath={hrefFor('/learn')}
+              titles={{
+                recent: translate('post.recentArticles', 'Recent Articles'),
+                related: translate('post.relatedArticles', 'Related Articles'),
+              }}
             />
           </Suspense>
 
@@ -121,7 +139,11 @@ export default async function LearnArticlePage({ params }: Props) {
             <PostSuggestions
               pages={similarPages}
               type="related"
-              basePath="/learn"
+              basePath={hrefFor('/learn')}
+              titles={{
+                recent: translate('post.recentArticles', 'Recent Articles'),
+                related: translate('post.relatedArticles', 'Related Articles'),
+              }}
             />
           </Suspense>
         </div>

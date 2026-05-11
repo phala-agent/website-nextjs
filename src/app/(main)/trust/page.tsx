@@ -3,29 +3,34 @@ import { Suspense } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { makeMetadata } from '@/lib/metadata'
 import { VERIFY_ATTESTATION_PROMPT } from '@/lib/skills'
 import TrustTabs from './trust-tabs'
 
-export const metadata: Metadata = {
-  title: 'Trust Center',
-  description:
-    "Explore Phala's security compliance certifications, controls, and data processing practices. Download HIPAA and SOC 2 Type I reports, review our security controls, and understand our subprocessor relationships.",
-  keywords: [
-    'security compliance',
-    'HIPAA compliance',
-    'SOC 2 Type I',
-    'data protection',
-    'security controls',
-    'subprocessors',
-    'trust center',
-    'confidential computing security',
-  ],
-  openGraph: {
-    title: 'Trust Center | Phala',
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('trust', {
+    title: 'Trust Center — SOC 2 + HIPAA Confidential AI',
     description:
-      'Transparency is at the core of our security commitment. Explore our compliance certifications, security controls, and data processing practices.',
-    type: 'website',
-  },
+      "Phala's security compliance, controls, and subprocessors. Download HIPAA + SOC 2 Type I reports. Review data processing practices for confidential AI.",
+    keywords: [
+      'security compliance',
+      'HIPAA compliance',
+      'SOC 2 Type I',
+      'data protection',
+      'security controls',
+      'subprocessors',
+      'trust center',
+      'confidential computing security',
+    ],
+    extra: {
+      openGraph: {
+        title: 'Trust Center | Phala',
+        description:
+          'Transparency is at the core of our security commitment. Explore our compliance certifications, security controls, and data processing practices.',
+        type: 'website',
+      },
+    },
+  })
 }
 
 export default function TrustPage() {

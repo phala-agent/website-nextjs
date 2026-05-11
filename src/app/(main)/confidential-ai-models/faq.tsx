@@ -1,3 +1,5 @@
+import { getRequestLocale, getSourceT } from '@/i18n/server'
+
 const faqs = [
   {
     question: 'How is this different from a normal LLM API?',
@@ -32,22 +34,25 @@ const faqs = [
   },
 ]
 
-export default function Faq() {
+export default async function Faq() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <section className="w-full border-t border-black/10 py-14 md:py-18">
       <div className="container mx-auto">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
             <p className="mb-4 text-sm font-medium text-muted-foreground">
-              Questions
+              {translateSource('Questions')}
             </p>
             <h2 className="font-display max-w-3xl text-[34px] leading-[1.02] text-foreground md:text-[44px] lg:text-[50px]">
-              What teams ask before they switch.
+              {translateSource('What teams ask before they switch.')}
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            Private LLMs are not just another endpoint. They are a deployment
-            choice between SaaS convenience and self-operated AI infrastructure.
+            {translateSource(
+              'Private LLMs are not just another endpoint. They are a deployment choice between SaaS convenience and self-operated AI infrastructure.',
+            )}
           </p>
         </div>
         <div className="mx-auto mt-8 grid gap-px border border-black/10 bg-black/10 md:grid-cols-2">
@@ -58,10 +63,10 @@ export default function Faq() {
               </span>
               <div>
                 <h3 className="text-lg font-semibold leading-7">
-                  {faq.question}
+                  {translateSource(faq.question)}
                 </h3>
                 <p className="mt-3 text-base leading-6 text-muted-foreground">
-                  {faq.answer}
+                  {translateSource(faq.answer)}
                 </p>
               </div>
             </div>

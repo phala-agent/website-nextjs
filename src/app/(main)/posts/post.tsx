@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { renderBlocks } from '@/components/notion-render/Block'
 import TagLink from '@/components/tag-link'
 import { CdnImage } from '@/components/ui/cdn-image'
+import { useLocalizedHref, useT } from '@/i18n/client'
 import { buildCoverUrl } from '@/lib/image-url'
 import type { ParsedPage } from '@/lib/notion-client'
 import { cn } from '@/lib/utils'
@@ -63,6 +64,8 @@ export default function Post({
   basePath = '/blog',
   breadcrumbLabel = 'Blog',
 }: Props) {
+  const hrefFor = useLocalizedHref()
+  const translate = useT()
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [isCopyingForAI, setIsCopyingForAI] = useState(false)
 
@@ -137,6 +140,8 @@ ${page.markdown}`
 
   // Get cover image URL
   const coverImageUrl = buildCoverUrl(page.id, page.lastEditedTime)
+  const localizedBasePath = hrefFor(basePath)
+  const tagBasePath = basePath === '/learn' ? '/learn/tags' : '/tags'
 
   // Render table of contents
   const renderTableOfContents = () => {
@@ -145,7 +150,7 @@ ${page.markdown}`
     return (
       <div className="border border-border bg-background p-4">
         <span className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-          On this page
+          {translate('content.post.onThisPage', 'On this page')}
         </span>
         <nav className="mt-4">
           <ul className="space-y-3">
@@ -174,7 +179,7 @@ ${page.markdown}`
         <div className="mx-auto grid w-full max-w-[1180px] gap-8 lg:grid-cols-[minmax(0,820px)_240px] lg:gap-20">
           <div>
             <a
-              href={basePath}
+              href={localizedBasePath}
               className="mb-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />
@@ -187,7 +192,7 @@ ${page.markdown}`
                 .map((tag) => (
                   <TagLink
                     key={`hero-tag-${tag}`}
-                    href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
+                    href={hrefFor(`${tagBasePath}/${encodeURIComponent(tag)}`)}
                   >
                     {tag}
                   </TagLink>
@@ -207,24 +212,28 @@ ${page.markdown}`
                 </span>
               )}
               <span className="inline-flex items-center gap-2">
-                <Clock className="size-4" />5 min read
+                <Clock className="size-4" />
+                {translate('content.post.readTime', '5 min read')}
               </span>
               <button
                 type="button"
                 onClick={copyForAI}
                 disabled={isCopyingForAI}
-                title="Copy article content in markdown format for AI"
+                title={translate(
+                  'content.post.copyTitle',
+                  'Copy article content in markdown format for AI',
+                )}
                 className="inline-flex h-9 items-center gap-2 border border-border bg-background px-3 text-[14px] text-foreground transition hover:bg-primary disabled:opacity-60"
               >
                 {isCopyingForAI ? (
                   <>
                     <Check className="size-3.5" />
-                    Copied
+                    {translate('content.post.copied', 'Copied')}
                   </>
                 ) : (
                   <>
                     <Copy className="size-3.5" />
-                    Copy for AI
+                    {translate('content.post.copyForAi', 'Copy for AI')}
                   </>
                 )}
               </button>
@@ -252,7 +261,7 @@ ${page.markdown}`
               .map((tag) => (
                 <TagLink
                   key={`tag-${tag}`}
-                  href={`${basePath === '/learn' ? '/learn/tags' : '/tags'}/${encodeURIComponent(tag)}`}
+                  href={hrefFor(`${tagBasePath}/${encodeURIComponent(tag)}`)}
                 >
                   {tag}
                 </TagLink>

@@ -8,6 +8,7 @@ import { TypingAnimation } from '@/components/magicui/terminal'
 import { CvmIcon } from '@/components/icons/cvm'
 import { InlineAgentPromptButton } from '@/components/product/marketing'
 import { TerminalMockup } from '@/components/product/terminal-mockup'
+import { useSourceT } from '@/i18n/client'
 import { CLI_QUICKSTART_PROMPT } from '@/lib/skills'
 import { DEPLOYMENT_STEPS } from './data'
 
@@ -122,6 +123,8 @@ function BuilderTerminalMockup() {
 }
 
 export function DeploymentSection() {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden border-border border-y bg-card py-10 md:py-14">
       <div className="container max-w-7xl">
@@ -131,16 +134,18 @@ export function DeploymentSection() {
           </div>
           <div className="relative z-10 grid gap-6 border-border border-b pb-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
             <div className="max-w-2xl">
-              <p className="cvm-kicker mb-5">Easy to use</p>
+              <p className="cvm-kicker mb-5">
+                {translateSource('Easy to use')}
+              </p>
               <h2 className="cvm-section-title text-foreground">
-                Vibe-code a CVM
+                {translateSource('Vibe-code a CVM')}
               </h2>
             </div>
             <div className="max-w-xl">
               <p className="text-muted-foreground text-lg leading-7">
-                A developer or coding agent can generate a compose file, deploy
-                it to a CVM, seal secrets, and fetch attestation without
-                learning TEE provisioning.
+                {translateSource(
+                  'A developer or coding agent can generate a compose file, deploy it to a CVM, seal secrets, and fetch attestation without learning TEE provisioning.',
+                )}
               </p>
               <div className="mt-5">
                 <InlineAgentPromptButton prompt={CLI_QUICKSTART_PROMPT} />
@@ -168,13 +173,13 @@ export function DeploymentSection() {
                     {Icon && <Icon className="size-5 text-foreground/55" />}
                   </div>
                   <h3 className="mt-6 text-xl leading-[1.12] md:text-2xl">
-                    {step.title}
+                    {translateSource(step.title)}
                   </h3>
                   <p className="mt-3 text-muted-foreground text-sm leading-6">
-                    {step.description}
+                    {translateSource(step.description)}
                   </p>
                   <p className="mt-4 inline-flex items-center gap-2 text-sm">
-                    Read docs
+                    {translateSource('Read docs')}
                     <ExternalLink className="size-3 transition group-hover:translate-x-0.5" />
                   </p>
                 </a>

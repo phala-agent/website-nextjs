@@ -8,6 +8,9 @@ import { ExaSurface } from '@/components/product/exa-typography'
 import TagSearch from '@/components/TagSearch'
 import { CdnImage } from '@/components/ui/cdn-image'
 import { env } from '@/env'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { makeMetadata } from '@/lib/metadata'
 import type { ParsedListPage } from '@/lib/notion-client'
 import { queryDatabase } from '@/lib/notion-client'
 import { getLearnArticleCover } from './sections/article-cover'
@@ -117,7 +120,13 @@ function ArticleDate({ article }: { article: ParsedListPage }) {
   )
 }
 
-function FeaturedLearn({ articles }: { articles: ParsedListPage[] }) {
+function FeaturedLearn({
+  articles,
+  hrefFor,
+}: {
+  articles: ParsedListPage[]
+  hrefFor: (href: string) => string
+}) {
   if (!articles.length) return null
 
   const [major, ...secondary] = articles.slice(0, 3)
@@ -125,7 +134,7 @@ function FeaturedLearn({ articles }: { articles: ParsedListPage[] }) {
   return (
     <section className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,.65fr)]">
       <Link
-        href={`/learn/${major.slug}`}
+        href={hrefFor(`/learn/${major.slug}`)}
         className="group block space-y-4"
         aria-label={`Read ${major.title}`}
       >
@@ -155,7 +164,7 @@ function FeaturedLearn({ articles }: { articles: ParsedListPage[] }) {
         {secondary.map((article) => (
           <Link
             key={article.id}
-            href={`/learn/${article.slug}`}
+            href={hrefFor(`/learn/${article.slug}`)}
             className="group block space-y-3"
             aria-label={`Read ${article.title}`}
           >
@@ -183,13 +192,20 @@ function FeaturedLearn({ articles }: { articles: ParsedListPage[] }) {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Learn Confidential Computing - Phala Network',
-  description:
-    'Master confidential computing from basics to advanced. Learn what TEE is, how to build secure AI, explore real-world use cases, and dive into advanced topics.',
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('learn', {
+    title: 'Learn Confidential Computing - Phala Network',
+    description:
+      'Master confidential computing from basics to advanced. Learn what TEE is, how to build secure AI, explore real-world use cases, and dive into advanced topics.',
+  })
 }
 
 export default async function LearnPage() {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `content.learn.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
   const data = await getLearnData()
 
   return (
@@ -199,15 +215,17 @@ export default async function LearnPage() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[620px]">
               <div className="exa-kicker mb-4 font-mono uppercase tracking-[.08em]">
-                Learn
+                {translate('eyebrow', 'Learn')}
               </div>
               <h1 className="max-w-[620px] text-balance font-display text-[34px] leading-[1.06] sm:text-[42px] lg:text-[48px]">
-                Private compute, explained for builders.
+                {translate('title', 'Private compute, explained for builders.')}
               </h1>
             </div>
             <p className="max-w-[460px] text-[17px] leading-7 text-muted-foreground lg:pb-1">
-              Guides, comparisons, and field notes for shipping AI systems where
-              secrets stay private and proofs stay inspectable.
+              {translate(
+                'copy',
+                'Guides, comparisons, and field notes for shipping AI systems where secrets stay private and proofs stay inspectable.',
+              )}
             </p>
           </div>
         </div>
@@ -215,7 +233,7 @@ export default async function LearnPage() {
 
       <section className="px-5 py-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1180px]">
-          <FeaturedLearn articles={data.featuredArticles} />
+          <FeaturedLearn articles={data.featuredArticles} hrefFor={hrefFor} />
         </div>
       </section>
 
@@ -223,7 +241,7 @@ export default async function LearnPage() {
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-6 border-border border-b pb-5">
             <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
-              Topics
+              {translate('topics', 'Topics')}
             </div>
             <TagSearch
               tags={data.tags}
@@ -234,7 +252,7 @@ export default async function LearnPage() {
 
           <div className="mb-8 flex items-end justify-between gap-6">
             <h2 className="font-mono text-sm font-bold uppercase tracking-[.08em] text-muted-foreground">
-              Latest articles
+              {translate('latest', 'Latest articles')}
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">

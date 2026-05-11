@@ -13,6 +13,7 @@ import { CvmIcon } from '@/components/icons/cvm'
 import { GatewayIcon } from '@/components/icons/gateway'
 import { KmsIcon } from '@/components/icons/kms'
 import { RaTlsIcon } from '@/components/icons/ra-tls'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { DESIGN_DOCS } from './data'
 import { PageContainer } from './shared'
 
@@ -74,21 +75,25 @@ const steps: ReadonlyArray<readonly [string, string, StepIcon]> = [
   ],
 ] as const
 
-export function ArchitectureSection() {
+export async function ArchitectureSection() {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
+
   return (
     <section className="border-border border-b bg-[#fbfcf8] py-14 md:py-20">
       <PageContainer>
         <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[1.35fr_repeat(3,minmax(0,.72fr))]">
           <div className="bg-white p-5 md:p-6 lg:min-h-44">
             <p className="font-mono text-[11px] uppercase tracking-[.06em] text-muted-foreground">
-              Runtime path
+              {translateSource('Runtime path')}
             </p>
             <h2 className="dstack-heading mt-5 max-w-xl text-[34px] leading-[.98] text-foreground md:text-[44px]">
-              Architecture guarantees
+              {translateSource('Architecture guarantees')}
             </h2>
             <p className="mt-5 max-w-2xl text-[19px] leading-[1.2] text-[#101310]">
-              dstack turns TEE hardware into a verifiable runtime path before
-              peers, keys, or traffic are trusted.
+              {translateSource(
+                'dstack turns TEE hardware into a verifiable runtime path before peers, keys, or traffic are trusted.',
+              )}
             </p>
           </div>
           {guarantees.map((item, index) => {
@@ -105,7 +110,7 @@ export function ArchitectureSection() {
                   <Icon className="size-6 opacity-80" />
                 </div>
                 <h3 className="dstack-heading text-[28px] leading-[1.02]">
-                  {item.title}
+                  {translateSource(item.title)}
                 </h3>
               </div>
             )
@@ -128,10 +133,10 @@ export function ArchitectureSection() {
                   <Icon className="size-4 text-[#686b63]" />
                 </div>
                 <p className="mt-3 text-[16px] leading-tight text-[#101310]">
-                  {title}
+                  {translateSource(title)}
                 </p>
                 <p className="mt-3 text-[13px] leading-5 text-[#686b63]">
-                  {copy}
+                  {translateSource(copy)}
                 </p>
               </div>
             ))}
@@ -144,7 +149,7 @@ export function ArchitectureSection() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Read design docs
+          {translateSource('Read design docs')}
           <ArrowRight className="size-4 transition group-hover:translate-x-1" />
         </a>
       </PageContainer>

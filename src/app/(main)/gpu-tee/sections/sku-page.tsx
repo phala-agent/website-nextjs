@@ -12,6 +12,7 @@ import {
 import Link from 'next/link'
 
 import { InlineAgentPromptButton } from '@/components/product/marketing'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import { SkuPerformanceComparisonSection } from './comparison'
 import { gpuSkus, instanceTypes, skuBuyerRows, skuProfiles } from './data'
@@ -71,7 +72,7 @@ const skuCopy: Record<
   },
 }
 
-export function GpuSkuPage({ skuId }: { skuId: GpuSku['id'] }) {
+export async function GpuSkuPage({ skuId }: { skuId: GpuSku['id'] }) {
   const sku = gpuSkus.find((item) => item.id === skuId)
 
   if (!sku) {
@@ -79,22 +80,25 @@ export function GpuSkuPage({ skuId }: { skuId: GpuSku['id'] }) {
   }
 
   const copy = skuCopy[sku.id]
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
   const otherSkus = gpuSkus.filter((item) => item.id !== sku.id)
 
   return (
     <GpuPageShell>
       <SkuHero
         sku={sku}
-        title={copy.title}
-        subtitle={copy.subtitle}
-        seoLine={copy.seoLine}
+        title={translateSource(copy.title)}
+        subtitle={translateSource(copy.subtitle)}
+        seoLine={translateSource(copy.seoLine)}
+        translateSource={translateSource}
       />
-      <SkuDetailSection sku={sku} />
-      <SkuTechnicalSection sku={sku} />
+      <SkuDetailSection sku={sku} translateSource={translateSource} />
+      <SkuTechnicalSection sku={sku} translateSource={translateSource} />
       <SkuPerformanceComparisonSection skuId={sku.id} />
-      <SkuInstanceSection sku={sku} />
-      <SkuProofSection sku={sku} />
-      <RelatedSkuSection skus={otherSkus} />
+      <SkuInstanceSection sku={sku} translateSource={translateSource} />
+      <SkuProofSection sku={sku} translateSource={translateSource} />
+      <RelatedSkuSection skus={otherSkus} translateSource={translateSource} />
     </GpuPageShell>
   )
 }
@@ -104,11 +108,13 @@ function SkuHero({
   title,
   subtitle,
   seoLine,
+  translateSource,
 }: {
   sku: GpuSku
   title: string
   subtitle: string
   seoLine: string
+  translateSource: (fallback: string) => string
 }) {
   return (
     <GpuSection className="pt-8 pb-12 md:pt-10 md:pb-16">
@@ -129,11 +135,11 @@ function SkuHero({
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <ActionLink href={cloudHref} external>
-                Trial now
+                {translateSource('Trial now')}
               </ActionLink>
               <InlineAgentPromptButton prompt={GPU_VLLM_PROMPT} />
               <ActionLink href="/contact" variant="outline">
-                Quote price
+                {translateSource('Quote price')}
               </ActionLink>
             </div>
           </div>
@@ -142,9 +148,11 @@ function SkuHero({
             <div className="gpu-grid flex min-h-[460px] flex-col justify-between bg-[#f7f8f3] p-5">
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <p className="gpu-label text-[#686b63]">Capacity cell</p>
+                  <p className="gpu-label text-[#686b63]">
+                    {translateSource('Capacity cell')}
+                  </p>
                   <span className="bg-primary px-3 py-2 font-mono text-[12px] text-[#070908]">
-                    {sku.availability}
+                    {translateSource(sku.availability)}
                   </span>
                 </div>
                 <GpuChipProofRail
@@ -157,16 +165,30 @@ function SkuHero({
                     id: `${sku.id}-${index}`,
                     src: sku.chip,
                     alt: `${sku.name} chip`,
-                    label,
+                    label: translateSource(label),
                   }))}
-                  copy={`${sku.shortName} moves through the same verifiable GPU proof path.`}
+                  copy={translateSource(
+                    'This GPU moves through the same verifiable GPU proof path.',
+                  )}
                 />
               </div>
               <div className="grid gap-px bg-[#d8d6cc] sm:grid-cols-4">
-                <SpecCell label="Memory" value={sku.memory} />
-                <SpecCell label="Bandwidth" value={sku.bandwidth} />
-                <SpecCell label="Region" value={sku.region} />
-                <SpecCell label="Scale" value={sku.cluster} />
+                <SpecCell
+                  label={translateSource('Memory')}
+                  value={translateSource(sku.memory)}
+                />
+                <SpecCell
+                  label={translateSource('Bandwidth')}
+                  value={translateSource(sku.bandwidth)}
+                />
+                <SpecCell
+                  label={translateSource('Region')}
+                  value={translateSource(sku.region)}
+                />
+                <SpecCell
+                  label={translateSource('Scale')}
+                  value={translateSource(sku.cluster)}
+                />
               </div>
             </div>
           </div>
@@ -176,21 +198,31 @@ function SkuHero({
   )
 }
 
-function SkuDetailSection({ sku }: { sku: GpuSku }) {
+function SkuDetailSection({
+  sku,
+  translateSource,
+}: {
+  sku: GpuSku
+  translateSource: (fallback: string) => string
+}) {
   return (
     <GpuSection className="bg-[#f7f8f3]">
       <GpuContainer>
         <SectionHeading
-          label={`${sku.shortName} buyer details`}
-          title="More than a GPU quote."
-          copy="GPU sellers usually stop at price and availability. This page makes the extra TEE requirements visible: runtime boundary, confidential GPU mode, attestation, and operations."
+          label={translateSource('GPU buyer details')}
+          title={translateSource('More than a GPU quote.')}
+          copy={translateSource(
+            'GPU sellers usually stop at price and availability. This page makes the extra TEE requirements visible: runtime boundary, confidential GPU mode, attestation, and operations.',
+          )}
         />
 
         <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
           <div className="bg-white p-6">
-            <p className="gpu-label text-[#686b63]">Best fit</p>
+            <p className="gpu-label text-[#686b63]">
+              {translateSource('Best fit')}
+            </p>
             <h3 className="mt-6 text-[26px] leading-[1.08] text-[#202320]">
-              {sku.shortName} workload shape
+              {translateSource('GPU workload shape')}
             </h3>
             <div className="mt-8 grid gap-px bg-[#d8d6cc]">
               {sku.bestFor.map((item, index) => (
@@ -201,19 +233,32 @@ function SkuDetailSection({ sku }: { sku: GpuSku }) {
                   <span className="font-mono text-[12px] text-[#686b63]">
                     0{index + 1}
                   </span>
-                  <span className="text-[18px] text-[#101310]">{item}</span>
+                  <span className="text-[18px] text-[#101310]">
+                    {translateSource(item)}
+                  </span>
                 </div>
               ))}
             </div>
             <div className="mt-8 grid gap-px bg-[#d8d6cc] sm:grid-cols-3">
-              <SpecCell label="Access" value={sku.access} />
-              <SpecCell label="Commitment" value={sku.commitment} />
-              <SpecCell label="Enterprise" value={sku.enterprise} />
+              <SpecCell
+                label={translateSource('Access')}
+                value={translateSource(sku.access)}
+              />
+              <SpecCell
+                label={translateSource('Commitment')}
+                value={translateSource(sku.commitment)}
+              />
+              <SpecCell
+                label={translateSource('Enterprise')}
+                value={translateSource(sku.enterprise)}
+              />
             </div>
           </div>
 
           <div className="bg-[#070908] p-6 text-white">
-            <p className="gpu-label text-white/45">TEE readiness checklist</p>
+            <p className="gpu-label text-white/45">
+              {translateSource('TEE readiness checklist')}
+            </p>
             <div className="mt-8 grid gap-px bg-white/15 md:grid-cols-2">
               {skuBuyerRows.map(([title, copy], index) => {
                 const Icon = ROW_ICONS[title]
@@ -229,10 +274,10 @@ function SkuDetailSection({ sku }: { sku: GpuSku }) {
                       {Icon && <Icon className="size-5 text-white/55" />}
                     </div>
                     <p className="mt-5 text-[20px] leading-tight text-white">
-                      {title}
+                      {translateSource(title)}
                     </p>
                     <p className="mt-auto pt-6 text-[15px] leading-6 text-white/62">
-                      {copy}
+                      {translateSource(copy)}
                     </p>
                   </div>
                 )
@@ -245,7 +290,13 @@ function SkuDetailSection({ sku }: { sku: GpuSku }) {
   )
 }
 
-function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
+function SkuTechnicalSection({
+  sku,
+  translateSource,
+}: {
+  sku: GpuSku
+  translateSource: (fallback: string) => string
+}) {
   const profile = skuProfiles[sku.id]
 
   return (
@@ -254,20 +305,20 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
         <div className="grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]">
           <div className="bg-[#d5dbf8] p-6 md:p-8">
             <p className="gpu-label text-[#686b63]">
-              {sku.shortName} technical profile
+              {translateSource('GPU technical profile')}
             </p>
             <h2 className="gpu-section-title mt-5 max-w-xl text-[#202320]">
-              {profile.headline}
+              {translateSource(profile.headline)}
             </h2>
             <p className="mt-6 max-w-xl text-[18px] leading-7 text-[#5c6059]">
-              {profile.copy}
+              {translateSource(profile.copy)}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ActionLink href="#pricing" variant="dark">
-                See buying paths
+                {translateSource('See buying paths')}
               </ActionLink>
               <ActionLink href="/contact" variant="outline">
-                Ask for cluster fit
+                {translateSource('Ask for cluster fit')}
               </ActionLink>
             </div>
           </div>
@@ -278,13 +329,15 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
               return (
                 <div key={label} className="min-h-48 bg-white p-6">
                   <div className="flex items-center justify-between">
-                    <p className="gpu-label text-[#686b63]">{label}</p>
+                    <p className="gpu-label text-[#686b63]">
+                      {translateSource(label)}
+                    </p>
                     {Icon && (
                       <Icon className="size-5 text-[#686b63]" />
                     )}
                   </div>
                   <p className="mt-8 text-[22px] leading-[1.14] text-[#202320]">
-                    {value}
+                    {translateSource(value)}
                   </p>
                 </div>
               )
@@ -296,14 +349,22 @@ function SkuTechnicalSection({ sku }: { sku: GpuSku }) {
   )
 }
 
-function SkuInstanceSection({ sku }: { sku: GpuSku }) {
+function SkuInstanceSection({
+  sku,
+  translateSource,
+}: {
+  sku: GpuSku
+  translateSource: (fallback: string) => string
+}) {
   return (
     <GpuSection id="pricing" className="bg-[#f7f8f3]">
       <GpuContainer>
         <SectionHeading
-          label={`${sku.shortName} buying paths`}
-          title="Pick the buying path for the job."
-          copy="Trial a single machine, quote a reserved slot, or move into a dedicated cluster when the workload becomes production infrastructure."
+          label={translateSource('GPU buying paths')}
+          title={translateSource('Pick the buying path for the job.')}
+          copy={translateSource(
+            'Trial a single machine, quote a reserved slot, or move into a dedicated cluster when the workload becomes production infrastructure.',
+          )}
         />
         <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-3">
           {instanceTypes.map((item, index) => (
@@ -312,15 +373,15 @@ function SkuInstanceSection({ sku }: { sku: GpuSku }) {
               className="flex min-h-[300px] flex-col bg-white p-6"
             >
               <p className="font-mono text-[12px] text-[#686b63]">
-                0{index + 1} / {item.label}
+                0{index + 1} / {translateSource(item.label)}
               </p>
               <h3 className="gpu-display mt-7 text-[26px] leading-[1.08] text-[#202320]">
                 {item.label === 'On-demand'
-                  ? `${sku.shortName} for 24 hours.`
-                  : item.title}
+                  ? translateSource('Trial a confidential GPU in 24 hours.')
+                  : translateSource(item.title)}
               </h3>
               <p className="mt-5 text-[16px] leading-6 text-[#5c6059]">
-                {item.copy}
+                {translateSource(item.copy)}
               </p>
               <div className="mt-auto pt-8">
                 <ActionLink
@@ -328,7 +389,7 @@ function SkuInstanceSection({ sku }: { sku: GpuSku }) {
                   external={item.label !== 'Enterprise'}
                   variant={index === 1 ? 'dark' : 'primary'}
                 >
-                  {item.cta}
+                  {translateSource(item.cta)}
                 </ActionLink>
               </div>
             </div>
@@ -339,14 +400,24 @@ function SkuInstanceSection({ sku }: { sku: GpuSku }) {
   )
 }
 
-function SkuProofSection({ sku }: { sku: GpuSku }) {
+function SkuProofSection({
+  sku,
+  translateSource,
+}: {
+  sku: GpuSku
+  translateSource: (fallback: string) => string
+}) {
   return (
     <GpuSection dark>
       <GpuContainer>
         <SectionHeading
-          label="Proof path"
-          title={`${sku.shortName} is useful because it is verifiable.`}
-          copy={`The GPU is not sold as raw hardware. ${sku.shortName} is delivered through a confidential VM path with GPU confidential computing and dual attestation built in.`}
+          label={translateSource('Proof path')}
+          title={translateSource(
+            'This GPU is useful because it is verifiable.',
+          )}
+          copy={translateSource(
+            'The GPU is not sold as raw hardware. It is delivered through a confidential VM path with GPU confidential computing and dual attestation built in.',
+          )}
           invert
         />
 
@@ -364,10 +435,10 @@ function SkuProofSection({ sku }: { sku: GpuSku }) {
                 <div className={reverse ? 'lg:order-1' : ''}>
                   <p className="gpu-label text-white/45">{label}</p>
                   <h3 className="mt-5 text-[28px] font-medium leading-[1.1] text-white md:text-[34px]">
-                    {title}
+                    {translateSource(title)}
                   </h3>
                   <p className="mt-5 text-[16px] leading-7 text-white/65">
-                    {body}
+                    {translateSource(body)}
                   </p>
                 </div>
               </div>
@@ -379,14 +450,22 @@ function SkuProofSection({ sku }: { sku: GpuSku }) {
   )
 }
 
-function RelatedSkuSection({ skus }: { skus: GpuSku[] }) {
+function RelatedSkuSection({
+  skus,
+  translateSource,
+}: {
+  skus: GpuSku[]
+  translateSource: (fallback: string) => string
+}) {
   return (
     <GpuSection>
       <GpuContainer>
         <SectionHeading
-          label="Other confidential GPUs"
-          title="Compare the next capacity path."
-          copy="Use the same marketplace model across H100, H200, and B300: capacity, price, region, and proof state stay visible."
+          label={translateSource('Other confidential GPUs')}
+          title={translateSource('Compare the next capacity path.')}
+          copy={translateSource(
+            'Use the same marketplace model across H100, H200, and B300: capacity, price, region, and proof state stay visible.',
+          )}
         />
         <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:grid-cols-2">
           {skus.map((sku) => (
@@ -397,7 +476,9 @@ function RelatedSkuSection({ skus }: { skus: GpuSku[] }) {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="gpu-label text-[#686b63]">{sku.availability}</p>
+                  <p className="gpu-label text-[#686b63]">
+                    {translateSource(sku.availability)}
+                  </p>
                   <h3 className="gpu-display mt-5 text-[26px] leading-[1.08] text-[#202320]">
                     {sku.name}
                   </h3>
@@ -409,12 +490,12 @@ function RelatedSkuSection({ skus }: { skus: GpuSku[] }) {
                 />
               </div>
               <p className="mt-6 text-[16px] leading-6 text-[#5c6059]">
-                {sku.note}
+                {translateSource(sku.note)}
               </p>
               <div className="mt-6 flex items-center justify-between border-[#d8d6cc] border-t pt-5">
                 <span className="text-[18px]">{sku.onDemand}/GPU/hr</span>
                 <span className="font-mono text-[12px] text-[#7aaa00]">
-                  view details
+                  {translateSource('view details')}
                 </span>
               </div>
             </Link>

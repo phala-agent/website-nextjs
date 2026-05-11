@@ -8,16 +8,22 @@
 
 import { Check } from 'lucide-react'
 
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { cn } from '@/lib/utils'
 
-export function DataDeployModes() {
+export async function DataDeployModes() {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
+
   return (
     <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
       <div className="container max-w-7xl">
         {/* Tier 1: 4 modes — single headline, mockups in the middle, descriptions on outside */}
         <div className="mb-16">
           <h2 className="exa-section-title mb-12 max-w-3xl text-foreground">
-            Run multi-party studies anywhere your data lives.
+            {translateSource(
+              'Run multi-party studies anywhere your data lives.',
+            )}
           </h2>
 
           <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(240px,300px)_minmax(240px,300px)_minmax(0,0.85fr)]">
@@ -26,6 +32,7 @@ export function DataDeployModes() {
               title="CLI · sealing"
               body="Each owner runs the local sealing script (HKDF-derived wrap-key bound to the analysis compose-hash). Plaintext never leaves the silo; only ciphertext + a recipe-bound envelope is published."
               align="right"
+              translateSource={translateSource}
             />
             <ModeChip tag="CLI" mockup={<CliMockup />} />
             <ModeChip tag="OWNER UI" mockup={<OwnerUiMockup />} />
@@ -33,6 +40,7 @@ export function DataDeployModes() {
               title="Approval console"
               body="Owners review the public compose-hash, then sign the multi-sig that owns DstackApp. Threshold-of-N before any key is released."
               align="left"
+              translateSource={translateSource}
             />
 
             {/* Row 2 */}
@@ -40,6 +48,7 @@ export function DataDeployModes() {
               title="REST + Sign-RPC"
               body="Submit the analysis compose, fetch the signed aggregate. Every response carries a Sign-RPC envelope chained to TDX root + on-chain DstackApp."
               align="right"
+              translateSource={translateSource}
             />
             <ModeChip tag="API" mockup={<ApiMockup />} />
             <ModeChip tag="SDK" mockup={<SdkMockup />} />
@@ -47,6 +56,7 @@ export function DataDeployModes() {
               title="Python in the CVM"
               body="Inside the analysis CVM, unwrap_dataset() asks dstack-guest-agent for per-owner keys. Joins, embeddings, and model passes — all in TDX-encrypted memory."
               align="left"
+              translateSource={translateSource}
             />
           </div>
         </div>
@@ -57,11 +67,13 @@ export function DataDeployModes() {
             mockup={<SealedDatasetMockup />}
             title="Sealed at source, key derived only on quote-match"
             body="Each owner's wrap key is HKDF(kms_root, app_id, compose_hash, owner_id). Change the recipe and the key changes — old ciphertext is permanently locked out. The wrap key itself only re-derives inside an attested CVM whose compose-hash matches."
+            translateSource={translateSource}
           />
           <MajorFeature
             mockup={<MultiSigMockup />}
             title="Quorum-gated unwrap, on-chain"
             body="DstackApp.sol holds the compose-hash. KMS only releases per-owner keys when every required owner has signed off through the multi-sig. Any single owner can revoke globally with one on-chain transaction — no coordination needed."
+            translateSource={translateSource}
           />
         </div>
       </div>
@@ -73,10 +85,12 @@ function FeatureBlurb({
   title,
   body,
   align,
+  translateSource,
 }: {
   title: string
   body: string
   align: 'left' | 'right'
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div
@@ -86,9 +100,11 @@ function FeatureBlurb({
       )}
     >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
-        {title}
+        {translateSource(title)}
       </p>
-      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">{body}</p>
+      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">
+        {translateSource(body)}
+      </p>
     </div>
   )
 }
@@ -222,10 +238,12 @@ function MajorFeature({
   mockup,
   title,
   body,
+  translateSource,
 }: {
   mockup: React.ReactNode
   title: string
   body: string
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div>
@@ -233,10 +251,10 @@ function MajorFeature({
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[26px] font-medium leading-tight text-foreground md:text-[30px]">
-        {title}
+        {translateSource(title)}
       </h3>
       <p className="mt-3 max-w-md text-[15px] leading-7 text-muted-foreground">
-        {body}
+        {translateSource(body)}
       </p>
     </div>
   )

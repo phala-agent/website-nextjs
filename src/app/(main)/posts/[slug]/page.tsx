@@ -3,6 +3,8 @@ import { Suspense } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { buildCoverUrl, buildOptimizedImageUrl } from '@/lib/image-url'
 import {
   getNavigationPosts,
@@ -40,6 +42,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `content.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
   const { slug } = await params
   const page = await getPostBySlug(slug)
 
@@ -92,7 +99,14 @@ export default async function PostPage({ params }: Props) {
       <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div className="mx-auto max-w-[960px]">
           <Suspense fallback={<PostNavigationSkeleton />}>
-            <PostNavigation navigation={navigation} />
+            <PostNavigation
+              navigation={navigation}
+              basePath={hrefFor('/posts')}
+              labels={{
+                previous: translate('post.previous', 'Previous'),
+                next: translate('post.next', 'Next'),
+              }}
+            />
           </Suspense>
         </div>
       </section>
@@ -100,11 +114,27 @@ export default async function PostPage({ params }: Props) {
       <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div className="mx-auto grid max-w-[960px] grid-cols-1 gap-6 md:grid-cols-2">
           <Suspense fallback={<PostsSectionSkeleton title="Recent Posts" />}>
-            <PostSuggestions pages={recentPages} type="recent" />
+            <PostSuggestions
+              pages={recentPages}
+              type="recent"
+              basePath={hrefFor('/posts')}
+              titles={{
+                recent: translate('post.recentPosts', 'Recent Posts'),
+                related: translate('post.relatedPosts', 'Related Posts'),
+              }}
+            />
           </Suspense>
 
           <Suspense fallback={<PostsSectionSkeleton title="Related Posts" />}>
-            <PostSuggestions pages={similarPages} type="related" />
+            <PostSuggestions
+              pages={similarPages}
+              type="related"
+              basePath={hrefFor('/posts')}
+              titles={{
+                recent: translate('post.recentPosts', 'Recent Posts'),
+                related: translate('post.relatedPosts', 'Related Posts'),
+              }}
+            />
           </Suspense>
         </div>
       </section>

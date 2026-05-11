@@ -12,9 +12,12 @@ import {
 } from '@/app/(main)/(home)/sections/data'
 import { ComposeHashIcon } from '@/components/icons/compose-hash'
 import { RaTlsIcon } from '@/components/icons/ra-tls'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { cn } from '@/lib/utils'
 
 export async function InferenceDeployModes() {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
   const usage = await getOpenRouterUsage()
   return (
     <section className="overflow-hidden border-border border-b bg-background py-16 md:py-24">
@@ -22,7 +25,9 @@ export async function InferenceDeployModes() {
         {/* Tier 1: 4 request modes */}
         <div className="mb-16">
           <h2 className="exa-section-title mb-12 max-w-3xl text-foreground">
-            Same SDK. Same endpoints. Confidential by default.
+            {translateSource(
+              'Same SDK. Same endpoints. Confidential by default.',
+            )}
           </h2>
 
           <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(240px,300px)_minmax(240px,300px)_minmax(0,0.85fr)]">
@@ -31,6 +36,7 @@ export async function InferenceDeployModes() {
               title="cURL · drop-in"
               body="Hit api.redpill.ai/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl."
               align="right"
+              translateSource={translateSource}
             />
             <ModeChip
               tag="cURL"
@@ -46,6 +52,7 @@ export async function InferenceDeployModes() {
               title="OpenAI Python SDK"
               body="`base_url=&quot;https://api.redpill.ai/v1&quot;` and you’re done. Existing code keeps working; receipts attach to the response object."
               align="left"
+              translateSource={translateSource}
             />
 
             {/* Row 2 — core operating guarantees */}
@@ -53,6 +60,7 @@ export async function InferenceDeployModes() {
               title="One unified verifier"
               body="Whether the model runs on Intel TDX + H100 or AMD SEV + B300, the receipt format is identical. One verification path covers your whole TEE-LLM fleet — even when you mix providers."
               align="right"
+              translateSource={translateSource}
             />
             <ModeChip
               tag="UNIFIED PROOF"
@@ -68,6 +76,7 @@ export async function InferenceDeployModes() {
               title="No premium for privacy"
               body="Confidential routes through Phala on OpenRouter price the same as the open route. Privacy is no longer a procurement line item — just a header you opted into."
               align="left"
+              translateSource={translateSource}
             />
           </div>
         </div>
@@ -78,11 +87,13 @@ export async function InferenceDeployModes() {
             mockup={<TwoHopMockup />}
             title="Two-hop RA-TLS, all the way to the model"
             body="The first TLS hop terminates inside the dstack-gateway CVM (whose certificate carries its TDX quote). The second terminates inside the model CVM. There is no plaintext intermediary — just two confidential VMs whose X.509 certificates ARE their attestations."
+            translateSource={translateSource}
           />
           <MajorFeature
             mockup={<ReceiptMockup />}
             title="Signed receipt + on-chain compose-hash, every response"
             body="Every response carries x-phala-receipt-sig + x-phala-compose-hash. The signature chains to the TDX root and the on-chain DstackApp.sol entry — verify offline that the build that ran is the build that was registered."
+            translateSource={translateSource}
           />
         </div>
       </div>
@@ -93,10 +104,12 @@ function FeatureBlurb({
   title,
   body,
   align,
+  translateSource,
 }: {
   title: string
   body: string
   align: 'left' | 'right'
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div
@@ -106,9 +119,11 @@ function FeatureBlurb({
       )}
     >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
-        {title}
+        {translateSource(title)}
       </p>
-      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">{body}</p>
+      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">
+        {translateSource(body)}
+      </p>
     </div>
   )
 }
@@ -264,10 +279,12 @@ function MajorFeature({
   mockup,
   title,
   body,
+  translateSource,
 }: {
   mockup: React.ReactNode
   title: string
   body: string
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div>
@@ -275,10 +292,10 @@ function MajorFeature({
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[26px] font-medium leading-tight text-foreground md:text-[30px]">
-        {title}
+        {translateSource(title)}
       </h3>
       <p className="mt-3 max-w-md text-[15px] leading-7 text-muted-foreground">
-        {body}
+        {translateSource(body)}
       </p>
     </div>
   )

@@ -6,13 +6,22 @@ import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { ModelCatalogGrid } from '@/components/product/model-card'
 import { getModelProviderIcon, type Model } from '@/lib/ai-models'
 import { fallbackModelRows, products } from './data'
+import { getLandingI18n } from './i18n'
 
-export function ProductSection({
+export async function ProductSection({
   models = fallbackModelRows,
 }: {
   models?: Model[]
 }) {
+  const { href, t: translate } = await getLandingI18n()
   const modelRows = models.length > 0 ? models.slice(0, 12) : fallbackModelRows
+  const productRows = products.map((product, index) => ({
+    ...product,
+    title: translate(`products.cards.${index}.title`, product.title),
+    description: translate(`products.cards.${index}.description`, product.description),
+    cta: translate(`products.cards.${index}.cta`, product.cta),
+    href: href(product.href),
+  }))
 
   return (
     <section
@@ -22,20 +31,26 @@ export function ProductSection({
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-8 max-w-3xl">
           <p className="mb-4 text-[13px] font-medium text-muted-foreground">
-            Products
+            {translate('products.eyebrow', 'Products')}
           </p>
           <h2 className="demo-heading demo-section-title">
-            Full service for AI privacy: agent sandbox, LLM, and GPU.
+            {translate(
+              'products.title',
+              'Full service for AI privacy: agent sandbox, LLM, and GPU.',
+            )}
           </h2>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          {products.map((product) => (
+          {productRows.map((product) => (
             <div
               className="group border border-border bg-card p-4 transition hover:border-primary"
               key={product.title}
             >
-              <ProductArt label={product.label} />
+              <ProductArt
+                label={product.label}
+                modeLabel={translate('products.modeLabel', 'proof path')}
+              />
               <div className="mb-6 text-[13px]">
                 <span className="text-muted-foreground">{product.label}</span>
               </div>
@@ -61,13 +76,26 @@ export function ProductSection({
           ))}
         </div>
 
-        <ModelListPanel models={modelRows} />
+        <ModelListPanel
+          ctaHref={href('/confidential-ai-models')}
+          ctaLabel={translate('products.models.cta', 'Explore LLM models')}
+          eyebrow={translate('products.models.eyebrow', 'Confidential models')}
+          models={modelRows}
+          title={translate(
+            'products.models.title',
+            'Private LLM models with real model choice.',
+          )}
+          copy={translate(
+            'products.models.copy',
+            'OpenAI-compatible LLM endpoints, private prompts, and verifiable runtime state.',
+          )}
+        />
       </div>
     </section>
   )
 }
 
-function ProductArt({ label }: { label: string }) {
+function ProductArt({ label, modeLabel }: { label: string; modeLabel: string }) {
   const mode =
     label === 'Confidential AI models'
       ? 'models'
@@ -163,7 +191,7 @@ function ProductArt({ label }: { label: string }) {
         </div>
       )}
       <div className="absolute left-3 top-3 bg-base-1000 px-2 py-1 text-[11px] font-medium text-base-50">
-        proof path
+        {modeLabel}
       </div>
       <div className="absolute right-3 bottom-3 bg-primary px-2 py-1 text-[12px] font-medium text-primary-foreground">
         {mode}
@@ -172,25 +200,38 @@ function ProductArt({ label }: { label: string }) {
   )
 }
 
-function ModelListPanel({ models }: { models: Model[] }) {
+function ModelListPanel({
+  copy,
+  ctaHref,
+  ctaLabel,
+  eyebrow,
+  models,
+  title,
+}: {
+  copy: string
+  ctaHref: string
+  ctaLabel: string
+  eyebrow: string
+  models: Model[]
+  title: string
+}) {
   return (
     <div className="mt-4 border border-border bg-card">
       <div className="border-border p-4 lg:border-r">
         <p className="mb-8 text-[13px] text-muted-foreground">
-          Confidential models
+          {eyebrow}
         </p>
         <h3 className="text-[26px] font-medium leading-[1.08]">
-          Private LLM models with real model choice.
+          {title}
         </h3>
         <p className="mt-4 text-[15px] leading-6 text-muted-foreground">
-          OpenAI-compatible LLM endpoints, private prompts, and verifiable
-          runtime state.
+          {copy}
         </p>
         <Link
           className="mt-6 inline-flex h-11 items-center rounded-[4px] bg-foreground px-3 text-[14px] font-medium text-background"
-          href="/confidential-ai-models"
+          href={ctaHref}
         >
-          Explore LLM models
+          {ctaLabel}
         </Link>
         <div className="mt-8 overflow-hidden border border-border bg-background py-3">
           <div className="model-stream flex w-[200%] gap-3 px-3">

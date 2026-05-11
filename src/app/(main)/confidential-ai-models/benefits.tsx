@@ -6,6 +6,7 @@ import {
   DnaManifestSnake,
   type ManifestLines,
 } from '@/components/product/dna-manifest-snake'
+import { useSourceT } from '@/i18n/client'
 
 const traditionalAI = [
   'Prompts, tools, keys, and memory can become provider-visible state',
@@ -189,6 +190,7 @@ function ProviderMark({ type }: { type: 'openai' | 'cloud' }) {
 }
 
 function MethodGraph() {
+  const translateSource = useSourceT()
   const [mode, setMode] = useState<GraphMode>('privateLlm')
   const active = graphModes[mode]
   const secure = mode === 'privateLlm'
@@ -198,10 +200,10 @@ function MethodGraph() {
       <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8b84]">
-            {active.eyebrow}
+            {translateSource(active.eyebrow)}
           </p>
           <h3 className="mt-2 text-3xl font-semibold leading-none tracking-[-0.01em]">
-            {active.title}
+            {translateSource(active.title)}
           </h3>
         </div>
         <div className="relative grid grid-cols-2 gap-1 border border-[#d8d6cc] bg-white p-1">
@@ -223,7 +225,7 @@ function MethodGraph() {
                 mode === key ? 'text-white' : 'text-[#5c6059]'
               }`}
             >
-              {label}
+              {translateSource(label)}
             </button>
           ))}
         </div>
@@ -243,7 +245,7 @@ function MethodGraph() {
                   !secure && index > 0 ? 'bg-[#8b8b84]/40' : 'bg-primary'
                 }`}
               />
-              {item}
+              {translateSource(item)}
             </div>
           ))}
         </div>
@@ -331,7 +333,7 @@ function MethodGraph() {
             </span>
           </div>
           <div className="absolute top-[14%] left-[60%] z-20 text-sm font-medium">
-            {active.status}
+            {translateSource(active.status)}
           </div>
 
           {(['left', 'right'] as const).map((side) => (
@@ -381,8 +383,12 @@ function MethodGraph() {
           >
             <div className="grid h-full grid-cols-[1fr_92px] items-center gap-3 px-5">
               <div>
-                <p className="text-[15px] font-semibold">{active.heroTitle}</p>
-                <p className="mt-1 text-xs text-[#5c6059]">{active.heroSub}</p>
+                <p className="text-[15px] font-semibold">
+                  {translateSource(active.heroTitle)}
+                </p>
+                <p className="mt-1 text-xs text-[#5c6059]">
+                  {translateSource(active.heroSub)}
+                </p>
               </div>
               <div className="relative h-16">
                 <div
@@ -427,9 +433,11 @@ function MethodGraph() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold">{title}</p>
+                  <p className="truncate text-[13px] font-semibold">
+                    {translateSource(String(title))}
+                  </p>
                   <p className="mt-1 truncate text-[11px] text-[#5c6059]">
-                    {subtitle}
+                    {translateSource(String(subtitle))}
                   </p>
                 </div>
                 <span
@@ -470,13 +478,15 @@ function PrivacyMotion() {
 }
 
 const Benefits = () => {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden bg-[#070908] py-14 text-white md:py-18">
       <div className="container">
         <div className="mb-8 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
             <h2 className="font-display max-w-3xl text-[34px] leading-[1.02] text-white md:text-[44px] lg:text-[50px]">
-              AI calls carry more than prompt.
+              {translateSource('AI calls carry more than prompt.')}
             </h2>
           </div>
         </div>

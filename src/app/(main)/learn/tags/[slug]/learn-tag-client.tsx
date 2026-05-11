@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react'
 
 import PostCard from '@/components/post-card'
 import { Button } from '@/components/ui/button'
+import { useT } from '@/i18n/client'
 import { getLearnArticles } from '@/lib/actions/learn'
 import type { ParsedListPage } from '@/lib/notion-client'
 import { cn } from '@/lib/utils'
@@ -20,6 +21,7 @@ export default function LearnTagClient({
   initialPages,
   nextCursor,
 }: Props) {
+  const translate = useT()
   const [pages, setPages] = useState(initialPages)
   const [cursor, setCursor] = useState(nextCursor)
   const [isPending, startTransition] = useTransition()
@@ -36,7 +38,9 @@ export default function LearnTagClient({
         })
       } catch (error) {
         console.error('Failed to load more articles:', error)
-        setError('Could not load more articles. Try again.')
+        setError(
+          translate('content.learn.loadError', 'Could not load more articles. Try again.'),
+        )
       }
     })
   }
@@ -52,7 +56,7 @@ export default function LearnTagClient({
       ) : (
         <div className="border border-border bg-background p-8">
           <p className="text-center text-muted-foreground">
-            No articles found for this tag.
+            {translate('content.learn.emptyTag', 'No articles found for this tag.')}
           </p>
         </div>
       )}
@@ -71,7 +75,9 @@ export default function LearnTagClient({
               <RefreshCcw
                 className={cn('h-5 w-5', isPending ? 'animate-spin' : '')}
               />
-              {isPending ? 'Loading' : 'Load more'}
+              {isPending
+                ? translate('content.learn.loading', 'Loading')
+                : translate('content.learn.loadMore', 'Load more')}
             </Button>
             {error && (
               <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">

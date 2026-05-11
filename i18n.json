@@ -1,0 +1,28 @@
+{
+  "$schema": "https://lingo.dev/schema/i18n.json",
+  "version": "1.15",
+  "locale": {
+    "source": "en",
+    "targets": ["zh-CN", "fr", "de", "nl", "tr"]
+  },
+  "buckets": {
+    "json": {
+      "include": ["src/i18n/messages/[locale].json"],
+      "lockedPatterns": [
+        "^https?://",
+        "^/",
+        "^#",
+        "^mailto:",
+        "^tel:",
+        "^[a-zA-Z_][a-zA-Z0-9_]*=.*",
+        "^(bun|npm|pnpm|yarn|npx|docker|git|curl|phala)\\b"
+      ]
+    }
+  },
+  "provider": {
+    "id": "openai",
+    "model": "gpt-5.4-mini",
+    "prompt": "Translate Phala website UI copy from {SOURCE_LOCALE} to {TARGET_LOCALE}. The output language must match {TARGET_LOCALE}; for zh-CN use Simplified Chinese, not Spanish. Keep product names and protocol names unchanged: Phala, Phala Cloud, dstack, TEE, TDX, GPU TEE, CVM, OpenClaw, OpenRouter, NVIDIA, Intel, AMD, NEAR, Uniswap, Flashbots, Crossmint, Z.ai, Venice. Keep URLs, code, env vars, CLI commands, JSON keys, markdown links, and placeholders unchanged. Use concise, technical, natural marketing copy for developers and enterprise buyers."
+  },
+  "formatter": "biome"
+}

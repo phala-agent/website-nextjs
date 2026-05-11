@@ -2,6 +2,8 @@
 // and multi-party training. Same numbered-card idiom as data + inference
 // pages.
 
+import { getRequestLocale, getSourceT } from '@/i18n/server'
+
 const CASES = [
   {
     n: '01',
@@ -35,21 +37,26 @@ const CASES = [
   },
 ]
 
-export function PrivateTrainingProof() {
+export async function PrivateTrainingProof() {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
+
   return (
     <section className="overflow-hidden border-border border-y bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
         <div className="mb-10 grid gap-6 border-border border-b pb-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(360px,0.55fr)] lg:items-center">
           <div>
-            <p className="exa-kicker mb-3">in production today</p>
+            <p className="exa-kicker mb-3">
+              {translateSource('in production today')}
+            </p>
             <h2 className="exa-section-title max-w-2xl text-foreground">
-              Sealed training, in production.
+              {translateSource('Sealed training, in production.')}
             </h2>
           </div>
           <p className="max-w-xl text-muted-foreground text-[15px] leading-7">
-            Recipe-bound fine-tunes that ship a sealed model. Cross-silo
-            training where the manifest, not the model file, is the regulator
-            artifact.
+            {translateSource(
+              'Recipe-bound fine-tunes that ship a sealed model. Cross-silo training where the manifest, not the model file, is the regulator artifact.',
+            )}
           </p>
         </div>
 
@@ -64,19 +71,19 @@ export function PrivateTrainingProof() {
                   {c.n}
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-phala-blue-500">
-                  {c.domain}
+                  {translateSource(c.domain)}
                 </span>
               </div>
 
               <h3 className="mt-4 font-display text-[22px] font-medium leading-tight text-foreground md:text-[26px]">
-                {c.name}
+                {translateSource(c.name)}
               </h3>
               <p className="mt-1 font-mono text-[12px] text-muted-foreground">
-                {c.org}
+                {translateSource(c.org)}
               </p>
 
               <p className="mt-6 text-[14px] leading-7 text-muted-foreground">
-                “{c.quote}”
+                “{translateSource(c.quote)}”
               </p>
 
               <div className="mt-auto pt-6">
@@ -85,7 +92,7 @@ export function PrivateTrainingProof() {
                     {c.metric}
                   </p>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-amber-700">
-                    {c.sub}
+                    {translateSource(c.sub)}
                   </p>
                 </div>
               </div>
@@ -106,9 +113,11 @@ export function PrivateTrainingProof() {
               className="border-l border-border/70 pl-3 first:border-l-0 first:pl-0"
             >
               <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">
-                {row.k}
+                {translateSource(row.k)}
               </p>
-              <p className="mt-1 text-muted-foreground">{row.v}</p>
+              <p className="mt-1 text-muted-foreground">
+                {translateSource(row.v)}
+              </p>
             </div>
           ))}
         </div>

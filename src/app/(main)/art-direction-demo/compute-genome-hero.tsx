@@ -572,7 +572,11 @@ function ComputeGenomeFallback() {
   const fallbackChips = chipAssets.slice(0, 9)
 
   return (
-    <div className="absolute inset-0 z-[2] overflow-hidden">
+    <div
+      className="absolute inset-0 z-[2] overflow-hidden"
+      data-lingo-skip
+      translate="no"
+    >
       <div className="absolute inset-y-[-12%] right-[-74%] w-[92%] opacity-55 sm:right-[-8%] sm:w-[68%] sm:opacity-100">
         <div className="absolute inset-0 rounded-[50%] border-[18px] border-[#c5ff2e]/35  [clip-path:polygon(8%_0,100%_0,100%_100%,22%_100%)]" />
         <div className="absolute left-[10%] top-[6%] h-[88%] w-[70%] rotate-[17deg] rounded-[50%] border-[28px] border-[#101310]/85 shadow-none" />
@@ -622,6 +626,9 @@ export function ComputeGenomeHero({
   return (
     <div
       className="absolute inset-0 z-0 overflow-hidden"
+      data-compute-genome-hero
+      data-lingo-skip
+      translate="no"
       style={{ '--compute-bg': backgroundColor } as CSSProperties}
     >
       <div className="absolute inset-0 bg-[var(--compute-bg)]" />

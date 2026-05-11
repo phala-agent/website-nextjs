@@ -13,6 +13,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
+import { useLocalizedHref, useT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 
 import {
@@ -55,14 +56,22 @@ function PricingHero({
   billingMode: BillingMode
   setBillingMode: (mode: BillingMode) => void
 }) {
+  const hrefFor = useLocalizedHref()
+  const translate = useT()
+
   return (
     <section className="border-border border-b bg-[#f7f8f3] pt-12 pb-16 md:pt-16 md:pb-20">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center">
           <div>
-            <p className="exa-kicker font-mono">Pricing</p>
+            <p className="exa-kicker font-mono">
+              {translate('pricing.hero.eyebrow', 'Pricing')}
+            </p>
             <h1 className="exa-hero-claim mt-6 max-w-[780px] text-balance">
-              Usage pricing for private AI compute.
+              {translate(
+                'pricing.hero.title',
+                'Usage pricing for private AI compute.',
+              )}
             </h1>
           </div>
 
@@ -73,31 +82,40 @@ function PricingHero({
         <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
           <PriceFamily
             eyebrow="Confidential VM"
-            title="CVMs from"
+            title={translate('pricing.lanes.cvm.title', 'CVMs from')}
             price={formatPrice(0.069, billingMode)}
             cadence={billingMode === 'monthly' ? '/month' : '/hour'}
-            description="TDX-backed app servers for Docker workloads, APIs, agents, and proof-generating services."
+            description={translate(
+              'pricing.lanes.cvm.description',
+              'TDX-backed app servers for Docker workloads, APIs, agents, and proof-generating services.',
+            )}
             href="https://cloud.phala.com/register"
-            cta="Deploy CVM"
+            cta={translate('pricing.lanes.cvm.cta', 'Deploy CVM')}
             featured
           />
           <PriceFamily
             eyebrow="GPU TEE"
-            title="Reserved H100 from"
+            title={translate('pricing.lanes.gpu.title', 'Reserved H100 from')}
             price={formatPrice(2.38, billingMode)}
             cadence={billingMode === 'monthly' ? '/GPU/month' : '/GPU/hour'}
-            description="TEE-ready GPU capacity for private inference, training, and protected batch jobs."
-            href="/gpu-tee"
-            cta="Compare GPUs"
+            description={translate(
+              'pricing.lanes.gpu.description',
+              'TEE-ready GPU capacity for private inference, training, and protected batch jobs.',
+            )}
+            href={hrefFor('/gpu-tee')}
+            cta={translate('pricing.lanes.gpu.cta', 'Compare GPUs')}
           />
           <PriceFamily
             eyebrow="Storage"
-            title="CVM disk"
+            title={translate('pricing.lanes.storage.title', 'CVM disk')}
             price={billingMode === 'monthly' ? '0.10' : '0.000139'}
             cadence={billingMode === 'monthly' ? '/GB/month' : '/GB/hour'}
-            description="Persistent storage is billed while the CVM exists, whether compute is running or stopped."
-            href="/contact"
-            cta="Ask about storage"
+            description={translate(
+              'pricing.lanes.storage.description',
+              'Persistent storage is billed while the CVM exists, whether compute is running or stopped.',
+            )}
+            href={hrefFor('/contact')}
+            cta={translate('pricing.lanes.storage.cta', 'Ask about storage')}
           />
         </div>
       </Container>
@@ -112,6 +130,8 @@ function BillingToggle({
   value: BillingMode
   onChange: (value: BillingMode) => void
 }) {
+  const translate = useT()
+
   return (
     <div className="grid w-full max-w-[360px] grid-cols-2 gap-px border border-border bg-border">
       {(['hourly', 'monthly'] as const).map((mode) => (
@@ -125,7 +145,9 @@ function BillingToggle({
               'bg-primary text-primary-foreground hover:bg-primary',
           )}
         >
-          {mode === 'hourly' ? 'Hourly' : 'Monthly'}
+          {mode === 'hourly'
+            ? translate('pricing.billing.hourly', 'Hourly')
+            : translate('pricing.billing.monthly', 'Monthly')}
         </button>
       ))}
     </div>
@@ -219,6 +241,7 @@ function PriceFamily({
 }
 
 function BillingModel({ billingMode }: { billingMode: BillingMode }) {
+  const translate = useT()
   const runningCompute =
     billingMode === 'monthly' ? formatPrice(0.139, billingMode) : '0.139'
   const runningStorage = billingMode === 'monthly' ? '10.00' : '0.014'
@@ -230,47 +253,56 @@ function BillingModel({ billingMode }: { billingMode: BillingMode }) {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[.75fr_1fr] lg:items-start">
           <div>
-            <p className="font-mono text-[13px] text-white/48">Billing model</p>
+            <p className="font-mono text-[13px] text-white/48">
+              {translate('pricing.billing.eyebrow', 'Billing model')}
+            </p>
             <h2 className="exa-section-title mt-4 max-w-[560px] text-white">
-              Compute stops. Storage stays until you delete it.
+              {translate(
+                'pricing.billing.title',
+                'Compute stops. Storage stays until you delete it.',
+              )}
             </h2>
             <p className="mt-6 max-w-[560px] text-[16px] leading-7 text-white/66">
-              Pricing separates runtime from persistence. That makes short
-              tests, demos, and one-off AI jobs cheaper without hiding disk
-              costs.
+              {translate(
+                'pricing.billing.copy',
+                'Pricing separates runtime from persistence. That makes short tests, demos, and one-off AI jobs cheaper without hiding disk costs.',
+              )}
             </p>
           </div>
 
           <div className="grid max-w-full gap-px border border-white/12 bg-white/12 md:grid-cols-2">
             <UsageState
               icon={<Cpu className="size-5 text-primary" />}
-              title="Running"
+              title={translate('pricing.billing.running', 'Running')}
               rows={[
                 [
-                  'Compute',
+                  translate('pricing.billing.compute', 'Compute'),
                   `$${runningCompute}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
                 ],
                 [
-                  'Storage 100 GB',
+                  translate('pricing.billing.storage', 'Storage 100 GB'),
                   `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
                 ],
                 [
-                  'Total',
+                  translate('pricing.billing.total', 'Total'),
                   `~$${runningTotal}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
                 ],
               ]}
             />
             <UsageState
               icon={<CirclePause className="size-5 text-white/62" />}
-              title="Stopped"
+              title={translate('pricing.billing.stopped', 'Stopped')}
               rows={[
-                ['Compute', `$0.00/${billingMode === 'monthly' ? 'mo' : 'hr'}`],
                 [
-                  'Storage 100 GB',
+                  translate('pricing.billing.compute', 'Compute'),
+                  `$0.00/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
+                ],
+                [
+                  translate('pricing.billing.storage', 'Storage 100 GB'),
                   `$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
                 ],
                 [
-                  'Total',
+                  translate('pricing.billing.total', 'Total'),
                   `~$${runningStorage}/${billingMode === 'monthly' ? 'mo' : 'hr'}`,
                 ],
               ]}
@@ -328,13 +360,19 @@ function InstanceMatrix({
   productTab: ProductTab
   setProductTab: (value: ProductTab) => void
 }) {
+  const translate = useT()
+
   return (
     <section className="border-border border-b py-16 md:py-20">
       <Container>
         <div className="grid gap-6 lg:grid-cols-[.5fr_1fr] lg:items-center">
           <div>
-            <p className="exa-kicker font-mono">Instance inventory</p>
-            <h2 className="exa-section-title mt-4">Choose the pricing lane.</h2>
+            <p className="exa-kicker font-mono">
+              {translate('pricing.inventory.eyebrow', 'Instance inventory')}
+            </p>
+            <h2 className="exa-section-title mt-4">
+              {translate('pricing.inventory.title', 'Choose the pricing lane.')}
+            </h2>
           </div>
           <div className="grid max-w-full grid-cols-2 gap-px border border-border bg-border lg:min-w-[420px] lg:justify-self-end">
             <TabButton
@@ -375,9 +413,10 @@ function InstanceMatrix({
         )}
 
         <div className="mt-5 border border-border bg-card p-4 text-[14px] leading-6 text-muted-foreground">
-          Enterprise clusters, reserved GPU slots, and custom network
-          requirements are quoted through sales. All listed prices are usage
-          estimates and can change with capacity availability.
+          {translate(
+            'pricing.inventory.note',
+            'Enterprise clusters, reserved GPU slots, and custom network requirements are quoted through sales. All listed prices are usage estimates and can change with capacity availability.',
+          )}
         </div>
       </Container>
     </section>
@@ -584,16 +623,26 @@ function SpecRows({
 }
 
 function PricingFaq() {
+  const translate = useT()
+  const items = faqItems.map((item, index) => ({
+    question: translate(`pricing.faq.items.${index}.question`, item.question),
+    answer: translate(`pricing.faq.items.${index}.answer`, item.answer),
+  }))
+
   return (
     <section className="border-border border-b bg-[#f7f8f3] py-16 md:py-20">
       <Container>
         <div className="grid gap-8 lg:grid-cols-[.42fr_1fr]">
           <div>
-            <p className="exa-kicker font-mono">Billing questions</p>
-            <h2 className="exa-section-title mt-4">Common edge cases.</h2>
+            <p className="exa-kicker font-mono">
+              {translate('pricing.faq.eyebrow', 'Billing questions')}
+            </p>
+            <h2 className="exa-section-title mt-4">
+              {translate('pricing.faq.title', 'Common edge cases.')}
+            </h2>
           </div>
           <div className="grid gap-px border border-border bg-border">
-            {faqItems.map((item, index) => (
+            {items.map((item, index) => (
               <div
                 key={item.question}
                 className="grid gap-4 bg-card p-5 md:grid-cols-[56px_1fr]"
@@ -617,6 +666,8 @@ function PricingFaq() {
 }
 
 function PricingCta() {
+  const translate = useT()
+
   return (
     <section className="py-16 md:py-20">
       <Container>
@@ -624,25 +675,29 @@ function PricingCta() {
           <div className="border-white/12 border-b p-6 md:p-8 lg:border-r lg:border-b-0">
             <Zap className="size-8 text-primary" />
             <h2 className="exa-section-title mt-5 max-w-[520px] text-white">
-              Start with credits, then reserve what works.
+              {translate(
+                'pricing.cta.title',
+                'Start with credits, then reserve what works.',
+              )}
             </h2>
           </div>
           <div className="p-6 md:p-8">
             <p className="max-w-[560px] text-[16px] leading-7 text-white/66">
-              Verified accounts get $20 in CVM credits. For GPU capacity,
-              enterprise clusters, or volume commitments, talk to the Phala
-              team.
+              {translate(
+                'pricing.cta.copy',
+                'Verified accounts get $20 in CVM credits. For GPU capacity, enterprise clusters, or volume commitments, talk to the Phala team.',
+              )}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ActionLink href="https://cloud.phala.com/register" external>
-                Start free trial
+                {translate('pricing.cta.startTrial', 'Start free trial')}
               </ActionLink>
               <ActionLink href="/contact" variant="outline">
-                Contact sales
+                {translate('pricing.cta.contactSales', 'Contact sales')}
               </ActionLink>
             </div>
             <p className="mt-6 text-[13px] text-white/48">
-              Enterprise email:{' '}
+              {translate('pricing.cta.enterpriseEmail', 'Enterprise email:')}{' '}
               <a href="mailto:cloud@phala.network" className="text-primary">
                 cloud@phala.network
               </a>
@@ -667,9 +722,12 @@ function ActionLink({
   external?: boolean
   compact?: boolean
 }) {
+  const hrefFor = useLocalizedHref()
+  const resolvedHref = external ? href : hrefFor(href)
+
   return (
     <Link
-      href={href}
+      href={resolvedHref}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       className={cn(

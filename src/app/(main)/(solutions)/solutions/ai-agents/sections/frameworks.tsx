@@ -11,13 +11,17 @@ import { BrainCog, Code2, type LucideIcon, MousePointer2, Wallet } from 'lucide-
 import Image from 'next/image'
 
 import { TerminalMockup } from '@/components/product/terminal-mockup'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 
-export function AgentsFrameworks() {
+export async function AgentsFrameworks() {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
+
   return (
     <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
         <h2 className="exa-section-title mb-10 max-w-3xl text-foreground">
-          Run any agent framework. Sealed by construction.
+          {translateSource('Run any agent framework. Sealed by construction.')}
         </h2>
 
         <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(240px,300px)_minmax(240px,300px)_minmax(0,0.85fr)]">
@@ -27,6 +31,7 @@ export function AgentsFrameworks() {
             Icon={Code2}
             body="Claude Code, Codex, and verifiable CI agents like Vijil run in a CVM where the repo, secrets, and tool tokens stay sealed against the registered compose-hash. Every diff signed before merge."
             align="right"
+            translateSource={translateSource}
           />
           <ModeChip tag="CODING" Icon={Code2} mockup={<CodingChip />} />
           <ModeChip
@@ -39,6 +44,7 @@ export function AgentsFrameworks() {
             Icon={MousePointer2}
             body="OpenClaw, Hermes, and Pi take over the browser, GUI, and OS — bounded by an attested compose-hash and KMS-gated credentials. Sessions, calendars, inbox stay sealed in the CVM."
             align="left"
+            translateSource={translateSource}
           />
 
           {/* Row 2 — Tool/Memory + Wallet/On-chain */}
@@ -47,6 +53,7 @@ export function AgentsFrameworks() {
             Icon={BrainCog}
             body="MCP servers (BlueNexus) attest to clients before they accept a connection — mutual RA-TLS. Long-term memory backends (Xtrace) seal shards per app-id; revoking the build evicts memory cleanly."
             align="right"
+            translateSource={translateSource}
           />
           <ModeChip tag="MCP · MEMORY" Icon={BrainCog} mockup={<ToolChip />} />
           <ModeChip
@@ -59,6 +66,7 @@ export function AgentsFrameworks() {
             Icon={Wallet}
             body="Agent Wallet (ERC-8004 + Coinbase x402) and Ironclaw (NEAR security) bind spending scope to the compose-hash. Multi-sig DstackApp gates every signing key; revoke compose-hash → kill access."
             align="left"
+            translateSource={translateSource}
           />
         </div>
       </div>
@@ -71,11 +79,13 @@ function FeatureBlurb({
   Icon,
   body,
   align,
+  translateSource,
 }: {
   title: string
   Icon: LucideIcon
   body: string
   align: 'left' | 'right'
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div
@@ -87,9 +97,11 @@ function FeatureBlurb({
         className={`mb-3 size-6 text-foreground/65 ${align === 'right' ? 'lg:ml-auto' : ''}`}
       />
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
-        {title}
+        {translateSource(title)}
       </p>
-      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">{body}</p>
+      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">
+        {translateSource(body)}
+      </p>
     </div>
   )
 }

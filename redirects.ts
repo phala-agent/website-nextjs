@@ -22,12 +22,7 @@ const redirects: NonNullable<NextConfig['redirects']> = async () => {
     },
     {
       source: '/cn',
-      destination: '/',
-      statusCode: 301,
-    },
-    {
-      source: '/zh',
-      destination: '/',
+      destination: '/zh',
       statusCode: 301,
     },
     {
@@ -37,12 +32,7 @@ const redirects: NonNullable<NextConfig['redirects']> = async () => {
     },
     {
       source: '/cn/:path*',
-      destination: '/:path*',
-      statusCode: 301,
-    },
-    {
-      source: '/zh/:path*',
-      destination: '/:path*',
+      destination: '/zh/:path*',
       statusCode: 301,
     },
     // the /phat-contract page.

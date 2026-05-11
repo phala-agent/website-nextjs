@@ -1,0 +1,410 @@
+{
+  "chrome": {
+    "nav": {
+      "products": "Producten",
+      "solutions": "Oplossingen",
+      "developers": "Ontwikkelaars",
+      "resources": "Bronnen",
+      "about": "Over ons",
+      "pricing": "Prijzen",
+      "contact": "Contact",
+      "signIn": "Inloggen",
+      "startBuilding": "Begin met bouwen",
+      "menu": "Menu",
+      "explore": "Ontdek Phala"
+    },
+    "footer": {
+      "tagline": "Private uitvoering. Verifieerbare resultaten.",
+      "newsletter": "Nieuwsbrief",
+      "emailPlaceholder": "Jouw e-mailadres",
+      "subscribe": "Abonneren",
+      "privacy": "Privacy",
+      "terms": "Voorwaarden",
+      "copyright": "Hashforest Technology. Alle rechten voorbehouden."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Spreek met Phala.",
+    "formEyebrow": "Begin hier",
+    "formTitle": "Vertel ons wat je bouwt.",
+    "name": "Je naam",
+    "email": "Zakelijk e-mailadres",
+    "company": "Bedrijf",
+    "interest": "Interesse",
+    "selectOne": "Kies er een",
+    "interestPrivateAI": "Private AI",
+    "interestGpu": "GPU TEE-capaciteit",
+    "interestDstack": "dstack",
+    "interestSecurity": "Beveiliging / compliance",
+    "interestOther": "Overig",
+    "context": "Context",
+    "placeholder": "Wat moet privé blijven? Wat moet bewezen worden?",
+    "reply": "We reageren meestal vanaf {email}.",
+    "send": "Aanvraag verzenden",
+    "opening": "E-mailclient openen...",
+    "subject": "Phala-contactaanvraag",
+    "termsPrefix": "Door te verzenden ga je akkoord met onze",
+    "and": "en",
+    "terms": "Servicevoorwaarden",
+    "privacy": "Privacybeleid",
+    "videoTitle": "Welkomstvideo van de oprichter",
+    "videoDuration": "16 sec"
+  },
+  "landing": {
+    "hero": {
+      "title": "Trusted AI",
+      "subtitle": "Private uitvoering. Verifieerbare resultaten.",
+      "body": "Run agents, private LLM-modellen en GPU-taken binnen hardware-ondersteunde TEE's. Houd geheimen privé en bewijs wat er is uitgevoerd.",
+      "startBuilding": "Begin met bouwen",
+      "talkToSales": "Spreek met sales"
+    },
+    "logoBand": {
+      "titlePrefix": "Vertrouwd door",
+      "titleSuffix": "gebruikers",
+      "copy": "Vertrouwd door marktleiders en ontwikkelaars wereldwijd."
+    },
+    "featureShowcases": [
+      {
+        "eyebrow": "Confidential VM",
+        "title": "Confidential AI-cloud",
+        "description": "Migreer bestaande Docker Compose-workloads naar CPU- of GPU-confidential machines. Houd het deploy-pad vertrouwd; maak de runtime verifieerbaar.",
+        "secondaryCta": "Bekijk detailpagina"
+      },
+      {
+        "eyebrow": "Attestation",
+        "title": "Elk resultaat kan bewijs bevatten",
+        "description": "In plaats van gebruikers een cloudclaim te laten vertrouwen, genereert Phala runtime-metingen die software kan verifiëren.",
+        "secondaryCta": "Lees attestation-docs"
+      }
+    ],
+    "products": {
+      "eyebrow": "Producten",
+      "title": "Complete service voor AI-privacy: agent sandbox, LLM en GPU.",
+      "modeLabel": "proof path",
+      "cards": [
+        {
+          "title": "Agent sandbox",
+          "description": "Run agent-backends in een confidential VM met verzegelde sleutels, privégeheugen en verifieerbare uitvoering.",
+          "cta": "Deploy sandbox"
+        },
+        {
+          "title": "GPU-marktplaats",
+          "description": "Start H100-, H200- en B300-GPU-capaciteit met TEE-ondersteunde runtime-bewijzen en publieke attestaties.",
+          "cta": "Open GPU-marktplaats"
+        }
+      ],
+      "models": {
+        "eyebrow": "Confidential models",
+        "title": "Private LLM-modellen met echte modelkeuze.",
+        "copy": "OpenAI-compatibele LLM-endpoints, private prompts en verifieerbare runtime-status.",
+        "cta": "Verken LLM-modellen"
+      }
+    },
+    "platform": {
+      "title": "Alles-in-één confidential compute-platform voor AI-workloads.",
+      "cards": [
+        {
+          "title": "Makkelijk",
+          "subtitle": "Bouw in minuten"
+        },
+        {
+          "title": "Open",
+          "subtitle": "Audit alles"
+        },
+        {
+          "title": "Privé",
+          "subtitle": "Beveiliging op hardwareniveau"
+        }
+      ]
+    },
+    "scale": {
+      "title": "Bewezen op schaal",
+      "copy": "Gebouwd voor enterprise-beveiliging en compliance-eisen."
+    },
+    "success": {
+      "title": "Succesverhalen uit de praktijk",
+      "copy": "Ontdek hoe toonaangevende bedrijven Phala's confidential AI inzetten om uitzonderlijke digitale ervaringen te bouwen, met volledige dataprivacy en naleving van regelgeving."
+    },
+    "compliance": {
+      "title": "Enterprise-waardige compliance & beveiliging",
+      "copy": "Deploy confidential AI met vertrouwen. Phala is SOC 2 Type I-gecertificeerd en HIPAA-compliant, met ISO 27001-certificering in uitvoering en privacy-by-design-controles die zijn afgestemd op GDPR.",
+      "cta": "Bezoek Trust Center"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Veelgestelde vragen en antwoorden",
+      "copy": "Vind alle essentiële details over ons platform en hoe het aan jouw behoeften kan voldoen."
+    },
+    "finalCta": {
+      "eyebrow": "Begin met bouwen",
+      "title": "Bouw AI die je kunt bewijzen.",
+      "copy": "Deploy private workloads, verifieer uitvoering en schaal van modellen naar GPU-jobs.",
+      "startBuilding": "Begin met bouwen",
+      "openDashboard": "Dashboard openen",
+      "talkToSales": "Spreek met sales",
+      "commandResult": "Installeer de CLI en deploy daarna private workloads met verifieerbare runtime-status."
+    }
+  },
+  "pricing": {
+    "hero": {
+      "eyebrow": "Prijzen",
+      "title": "Gebruiksprijzen voor private AI-compute."
+    },
+    "lanes": {
+      "cvm": {
+        "title": "CVM's vanaf",
+        "description": "TDX-ondersteunde app-servers voor Docker-workloads, API's, agents en services die bewijs genereren.",
+        "cta": "Deploy CVM"
+      },
+      "gpu": {
+        "title": "Gereserveerde H100 vanaf",
+        "description": "TEE-ready GPU-capaciteit voor private inferentie, training en beschermde batchjobs.",
+        "cta": "Vergelijk GPU's"
+      },
+      "storage": {
+        "title": "CVM-schijf",
+        "description": "Persistente opslag wordt gefactureerd zolang de CVM bestaat, of compute nu draait of gestopt is.",
+        "cta": "Vraag naar opslag"
+      }
+    },
+    "billing": {
+      "hourly": "Per uur",
+      "monthly": "Maandelijks",
+      "eyebrow": "Factureringsmodel",
+      "title": "Compute stopt. Opslag blijft tot je verwijdert.",
+      "copy": "Prijzen scheiden runtime van persistentie. Daardoor zijn korte tests, demo's en eenmalige AI-jobs goedkoper zonder schijfruimte te verbergen.",
+      "running": "Actief",
+      "stopped": "Gestopt",
+      "compute": "Compute",
+      "storage": "Opslag 100 GB",
+      "total": "Totaal"
+    },
+    "inventory": {
+      "eyebrow": "Instantie-overzicht",
+      "title": "Kies de prijslijn.",
+      "note": "Enterprise-clusters, gereserveerde GPU-slots en aangepaste netwerkvereisten worden via sales geoffreerd. Alle vermelde prijzen zijn gebruiksschattingen en kunnen wijzigen afhankelijk van capaciteit."
+    },
+    "faq": {
+      "eyebrow": "Facturatievragen",
+      "title": "Veelvoorkomende randgevallen.",
+      "items": [
+        {
+          "question": "Als ik een CVM een week gebruik, betaal ik dan de volledige maand?",
+          "answer": "Nee. Compute wordt op basis van gebruik gefactureerd. Eén week wordt afgerekend op de actieve minuten, en opslag wordt naar rato berekend zolang de schijf bestaat."
+        },
+        {
+          "question": "Wat gebeurt er als ik een CVM stop?",
+          "answer": "Compute-kosten stoppen direct. Opslagkosten lopen door zodat de schijf behouden blijft. Verwijder de CVM om beide te stoppen."
+        },
+        {
+          "question": "Zijn gratis credits van toepassing op GPU TEE?",
+          "answer": "$20 gratis credits zijn van toepassing op CVM-gebruik na accountverificatie. GPU-capaciteit wordt apart geprijsd omdat capaciteit gereserveerd is en afhankelijk van beschikbaarheid."
+        },
+        {
+          "question": "Welke betaalmethoden worden ondersteund?",
+          "answer": "Creditcard via Stripe, crypto via Coinbase Commerce en bankoverschrijving voor enterprise-accounts."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Begin met credits en reserveer daarna wat werkt.",
+      "copy": "Geverifieerde accounts krijgen $20 aan CVM-credits. Voor GPU-capaciteit, enterprise-clusters of volumeverplichtingen kun je contact opnemen met het Phala-team.",
+      "startTrial": "Start gratis proefperiode",
+      "contactSales": "Neem contact op met sales",
+      "enterpriseEmail": "Enterprise e-mail:"
+    }
+  },
+  "successStories": {
+    "metaName": "Succesverhalen - Casestudy's voor Confidential AI",
+    "metaDescription": "Succesverhalen uit de praktijk van bedrijven die Phala confidential AI en TEE-technologie gebruiken voor private, veilige AI-deployments.",
+    "eyebrow": "Succesverhalen",
+    "heroTitle": "Private AI-bewijs per sector.",
+    "heroCopy": "Casestudy's voor teams die private modelcalls, beheerde datastromen en bewijs nodig hebben dat buiten het vendor-dashboard blijft bestaan.",
+    "heroTags": [
+      "private inferentie",
+      "verzegelde data",
+      "GPU TEE",
+      "AI-agents"
+    ],
+    "reportsEyebrow": "Rapporten",
+    "reportsTitle": "Productiebewijs-bibliotheek.",
+    "reportsCopy": "Bekijk private AI-deployments per sector, vertrouwensgrens en bewijs-patroon.",
+    "cardCta": "Lees sectorpagina",
+    "talkToExpert": "Spreek met een expert",
+    "otherReports": "Andere rapporten",
+    "items": {
+      "financial-services": {
+        "category": "Financiële\nDiensten",
+        "title": "Private financiële AI",
+        "stats": [
+          "• AI voor risicobeheer",
+          "• $2B+ beheerd vermogen"
+        ],
+        "description": "Phala stelde ons in staat gevoelige handelsdata met AI te verwerken met volledige naleving van regelgeving. We hebben de compliancekosten met 40% verlaagd en tegelijk de modelnauwkeurigheid verbeterd."
+      },
+      "healthcare-research": {
+        "category": "Zorg\nOnderzoek",
+        "title": "Medische AI met verzegelde PHI",
+        "stats": [
+          "• 5 ziekenhuisnetwerk",
+          "• 100K+ patiëntendossiers"
+        ],
+        "description": "Samenwerking tussen meerdere partijen op patiëntdata zonder inbreuk op privacy. Versnelde geneesmiddelenontwikkeling met 60% terwijl HIPAA-compliance behouden bleef."
+      },
+      "ai-saas-platform": {
+        "category": "AI SaaS\nPlatform",
+        "title": "Enterprise AI SaaS",
+        "stats": [
+          "• B2B AI-platform",
+          "• 50+ enterprise-klanten"
+        ],
+        "description": "Phala's confidential AI hielp ons Fortune 500-klanten binnen te halen die verifieerbare databeveiliging eisten. Enterprise-omzet gestegen met 300%."
+      },
+      "decentralized-ai": {
+        "category": "Gedecentraliseerde\nAI",
+        "title": "Gedecentraliseerde GPU- en AI-economie",
+        "stats": [
+          "• Autonome agents",
+          "• $50M+ TVL"
+        ],
+        "description": "We bouwden autonome trading agents met verifieerbare uitvoering. Gebruikers vertrouwen onze AI omdat ze elke beslissing on-chain kunnen verifiëren."
+      },
+      "legal": {
+        "category": "Juridische\nAI",
+        "title": "Juridische AI met privilege intact",
+        "stats": [
+          "• 12 LLM-modellen geëvalueerd",
+          "• Analyse van veiligheids- en bruikbaarheidsafwegingen"
+        ],
+        "description": "Uitgebreide evaluatie van veiligheids- en bruikbaarheidsafwegingen in Legal AI over 12 Large Language Models. Analyse van modelprestaties met balans tussen nauwkeurigheid en risicobeperking voor juridische praktijk."
+      }
+    }
+  },
+  "content": {
+    "showLess": "Minder tonen",
+    "showAll": "Alles tonen ({count})",
+    "blog": {
+      "eyebrow": "Blog",
+      "title": "Notities van de frontier van private compute.",
+      "copy": "Productupdates, engineeringrapporten, ecosysteemnieuws en schrijven van het Phala-team.",
+      "rss": "RSS-feed",
+      "topics": "Onderwerpen",
+      "latest": "Nieuwste berichten",
+      "tag": "Tag",
+      "tagPosts": "{count} berichten onder dit onderwerp.",
+      "emptyTag": "Geen berichten gevonden voor deze tag.",
+      "loadMore": "Meer laden",
+      "loading": "Laden",
+      "loadError": "Kon geen extra berichten laden. Probeer het opnieuw."
+    },
+    "learn": {
+      "eyebrow": "Leren",
+      "title": "Private compute, uitgelegd voor builders.",
+      "copy": "Handleidingen, vergelijkingen en veldnotities voor het shippen van AI-systemen waar geheimen privé blijven en bewijzen inspecteerbaar zijn.",
+      "topics": "Onderwerpen",
+      "latest": "Nieuwste artikelen",
+      "tag": "Leer-tag",
+      "tagArticles": "{count} artikelen onder dit onderwerp.",
+      "emptyTag": "Geen artikelen gevonden voor deze tag.",
+      "loadMore": "Meer laden",
+      "loading": "Laden",
+      "loadError": "Kon geen extra artikelen laden. Probeer het opnieuw."
+    },
+    "post": {
+      "onThisPage": "Op deze pagina",
+      "readTime": "5 min lezen",
+      "copyTitle": "Kopieer artikelinhoud in markdown-formaat voor AI",
+      "copyForAi": "Kopie voor AI",
+      "copied": "Gekopieerd",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "recentPosts": "Recente berichten",
+      "relatedPosts": "Gerelateerde berichten",
+      "recentArticles": "Recente artikelen",
+      "relatedArticles": "Gerelateerde artikelen"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Confidential AI Cloud · Private Inference on GPU TEE | Phala",
+      "description": "Phala Cloud delivers confidential AI on TEE-protected GPUs — private LLM inference, sealed agents, and verifiable compute on Intel TDX + NVIDIA H100/H200."
+    },
+    "confidentialVm": {
+      "title": "Confidential VM — Attested TDX Cloud Compute",
+      "description": "Deploy attested confidential VMs on Intel TDX. Run any workload in a TEE-protected enclave with hardware attestation, sealed memory, and multi-cloud portability."
+    },
+    "gpuTee": {
+      "title": "GPU TEE Cloud — H100/H200/B300 Confidential AI",
+      "description": "Deploy NVIDIA H100, H200, and B300 GPUs with TEE protection. Hardware-attested confidential AI training and inference on Intel TDX + NVIDIA Confidential Computing."
+    },
+    "gpuTeeH100": {
+      "title": "H100 GPU TEE — Confidential AI on 80GB HBM3",
+      "description": "NVIDIA H100 in a TEE: 80GB HBM3, Intel TDX + NVIDIA Confidential Computing. Hardware-attested H100 GPUs for private LLM inference and training at enterprise scale."
+    },
+    "gpuTeeH200": {
+      "title": "H200 GPU TEE — 141GB HBM3e Confidential AI",
+      "description": "NVIDIA H200 in a TEE: 141GB HBM3e, 4.8 TB/s bandwidth, Intel TDX + NVIDIA Confidential Computing. The most powerful confidential AI GPU available today."
+    },
+    "gpuTeeB300": {
+      "title": "B300 Blackwell Ultra TEE — Confidential AI",
+      "description": "NVIDIA B300 Blackwell Ultra in a TEE: 288GB HBM3e, frontier-scale confidential GPU capacity, Intel TDX + NVIDIA Confidential Computing for private AI at scale."
+    },
+    "dstack": {
+      "title": "dstack — Open-Source TEE Runtime for Confidential AI",
+      "description": "Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, verifiable compute. Build private AI without trusting Phala or the cloud."
+    },
+    "confidentialAiModels": {
+      "title": "Confidential AI Models — Private LLM API on TEE",
+      "description": "OpenAI-compatible API with hardware-backed privacy. Run private LLM inference on TEE GPUs with runtime attestation — faster than operating on-prem AI models."
+    },
+    "solutions": {
+      "title": "Confidential AI Solutions — TEE-Powered Private AI",
+      "description": "Phala confidential AI solutions: private inference, sealed AI agents, compute-to-data, and private training on TEE-protected GPUs with on-chain attestation."
+    },
+    "solutionsAiAgents": {
+      "title": "Private AI Agents — Sealed Autonomous AI on TEE",
+      "description": "Sealed AI agents on TDX + GPU TEE: mutual RA-TLS between CVMs, compose-hash-bounded scope, signed action logs. Deploy autonomous agents you can verify."
+    },
+    "solutionsPrivateAiData": {
+      "title": "Private AI Data — Compute-to-Data on TEE GPUs",
+      "description": "Sealed datasets at source, compose-hash gated unwrap, signed aggregates. Multi-owner co-approval on-chain. Run AI on private data without exposing it."
+    },
+    "solutionsPrivateAiInference": {
+      "title": "Private AI Inference — Confidential LLM Serving",
+      "description": "Two-hop RA-TLS into attested model CVMs. OpenAI-compatible API on TDX + H100/H200/B300 GPU TEE with signed receipts and on-chain no-log compose-hash."
+    },
+    "solutionsPrivateTraining": {
+      "title": "Private Training — Fine-Tune on Sealed Data",
+      "description": "Fine-tune on private data or co-train across silos. Sealed datasets per-owner HKDF, multi-sig gate, signed manifest binding code · data · model on TDX GPU TEE."
+    },
+    "pricing": {
+      "title": "Phala Cloud Pricing — Pay-As-You-Go GPU TEE",
+      "description": "Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage."
+    },
+    "about": {
+      "title": "About Phala — Building Verifiable Private AI",
+      "description": "Meet the team building Phala Cloud, dstack, and GPU TEE. We're building verifiable private AI infrastructure so people can trust AI by default, not by promise."
+    },
+    "contact": {
+      "title": "Contact Phala — Talk to Confidential AI Experts",
+      "description": "Talk to Phala's confidential AI experts about private inference, GPU TEE, attested deployments, or enterprise integrations. We respond within one business day."
+    },
+    "trust": {
+      "title": "Trust Center — SOC 2 + HIPAA Confidential AI",
+      "description": "Phala's security compliance, controls, and subprocessors. Download HIPAA + SOC 2 Type I reports. Review data processing practices for confidential AI."
+    },
+    "partnerships": {
+      "title": "Partners — NVIDIA, Intel, OpenRouter on Phala",
+      "description": "Phala partners with NVIDIA, Intel, OpenRouter, OPPO, Z.AI and 50+ teams across AI, blockchain, security, and decentralized computing."
+    },
+    "startupProgram": {
+      "title": "Startup Program — Free GPU TEE Credits",
+      "description": "Phala's startup program: free cloud credits, engineering support, and GPU TEE access for early-stage teams building private, verifiable AI."
+    },
+    "successStories": {
+      "title": "Success Stories — Confidential AI Case Studies",
+      "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    }
+  }
+}

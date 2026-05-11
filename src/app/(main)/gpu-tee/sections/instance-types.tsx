@@ -1,4 +1,5 @@
 import { instanceTypes } from './data'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import {
   ActionLink,
   cloudHref,
@@ -7,14 +8,18 @@ import {
   SectionHeading,
 } from './shared'
 
-export function InstanceTypesSection() {
+export async function InstanceTypesSection() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <GpuSection>
       <GpuContainer>
         <SectionHeading
-          label="Buying paths"
-          title="Start small. Reserve when it works."
-          copy="The marketplace is structured around how AI builders actually buy GPUs: test quickly, reserve capacity when a workload proves out, then move to enterprise deals when the cluster becomes production-critical."
+          label={translateSource('Buying paths')}
+          title={translateSource('Start small. Reserve when it works.')}
+          copy={translateSource(
+            'The marketplace is structured around how AI builders actually buy GPUs: test quickly, reserve capacity when a workload proves out, then move to enterprise deals when the cluster becomes production-critical.',
+          )}
         />
 
         <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] lg:grid-cols-3">
@@ -25,13 +30,13 @@ export function InstanceTypesSection() {
             >
               <div>
                 <p className="font-mono text-[12px] text-[#686b63]">
-                  0{index + 1} / {item.label}
+                  0{index + 1} / {translateSource(item.label)}
                 </p>
                 <h3 className="gpu-display mt-6 text-[26px] leading-[1.08] text-[#202320]">
-                  {item.title}
+                  {translateSource(item.title)}
                 </h3>
                 <p className="mt-5 text-[16px] leading-6 text-[#5c6059]">
-                  {item.copy}
+                  {translateSource(item.copy)}
                 </p>
               </div>
               <div className="mt-8">
@@ -40,7 +45,7 @@ export function InstanceTypesSection() {
                   external={item.label !== 'Enterprise'}
                   variant={index === 1 ? 'dark' : 'primary'}
                 >
-                  {item.cta}
+                  {translateSource(item.cta)}
                 </ActionLink>
               </div>
             </div>

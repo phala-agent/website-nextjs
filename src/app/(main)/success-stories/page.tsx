@@ -5,32 +5,52 @@ import { ListingVideoAnime } from '@/components/ascii-anime/listing-video'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { SuccessStoryCard } from '@/components/success-story-card'
 import { successStories } from '@/data/success-stories-data'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { localizeSuccessStory } from '@/i18n/success-stories'
+import { makeMetadata } from '@/lib/metadata'
 import ContactForm from '../contact/form'
 
-// Keywords from CSV row 14: confidential AI case studies, private AI success stories, TEE use cases, secure AI usecase, private AI usecases
-export const metadata: Metadata = {
-  title: makeTitle('Success Stories - Confidential AI Case Studies'),
-  description: makeDescription(
-    'Discover how leading companies leverage confidential AI and TEE technology. Real-world private AI success stories across healthcare, finance, and enterprise sectors.',
-  ),
-  keywords: [
-    'confidential AI case studies',
-    'private AI success stories',
-    'TEE use cases',
-    'secure AI usecase',
-    'private AI usecases',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('successStories', {
+    title: 'Success Stories — Confidential AI Case Studies',
+    description:
+      'Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports.',
+    keywords: [
+      'confidential AI case studies',
+      'private AI success stories',
+      'TEE use cases',
+      'private AI usecases',
+      'finance confidential AI',
+      'healthcare confidential AI',
+      'legal AI privilege',
+      'AI SaaS TEE',
+      'decentralized AI proof',
+    ],
+  })
 }
 
-export default function SuccessStoriesPage() {
+export default async function SuccessStoriesPage() {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translate = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `successStories.${key}`, fallback)
+  const tc = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `contact.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
+  const stories = successStories.map((story) =>
+    localizeSuccessStory(locale, messages, story),
+  )
+
   // SEO: JSON-LD CollectionPage Schema
   const collectionPageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Success Stories - Confidential AI Case Studies',
-    description:
+    name: translate('metaName', 'Success Stories - Confidential AI Case Studies'),
+    description: translate(
+      'metaDescription',
       'Real-world success stories of companies using Phala confidential AI and TEE technology for private, secure AI deployments.',
+    ),
     url: 'https://phala.com/success-stories',
     publisher: {
       '@type': 'Organization',
@@ -49,7 +69,7 @@ export default function SuccessStoriesPage() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Success Stories',
+          name: translate('eyebrow', 'Success Stories'),
           item: 'https://phala.com/success-stories',
         },
       ],
@@ -69,26 +89,31 @@ export default function SuccessStoriesPage() {
               <div className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(90deg,rgba(197,255,46,.28),rgba(139,159,224,.2),transparent)]" />
               <div className="relative">
                 <div className="exa-kicker mb-5 font-mono uppercase tracking-[.08em]">
-                  Success stories
+                  {translate('eyebrow', 'Success stories')}
                 </div>
                 <h1 className="font-display max-w-4xl text-[48px] leading-[.96] text-balance sm:text-[64px] lg:text-[78px]">
-                  Private AI proof by industry.
+                  {translate('heroTitle', 'Private AI proof by industry.')}
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-                  Case studies for teams that need private model calls, governed
-                  data paths, and evidence that survives the vendor dashboard.
+                  {translate(
+                    'heroCopy',
+                    'Case studies for teams that need private model calls, governed data paths, and evidence that survives the vendor dashboard.',
+                  )}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {['private inference', 'sealed data', 'GPU TEE', 'AI agents'].map(
-                    (item) => (
+                  {[
+                    translate('heroTags.0', 'private inference'),
+                    translate('heroTags.1', 'sealed data'),
+                    translate('heroTags.2', 'GPU TEE'),
+                    translate('heroTags.3', 'AI agents'),
+                  ].map((item) => (
                       <span
                         key={item}
                         className="border border-border bg-[#f7f8f3] px-3 py-2 font-mono text-[11px] uppercase tracking-[.08em] text-muted-foreground"
                       >
                         {item}
                       </span>
-                    ),
-                  )}
+                  ))}
                 </div>
               </div>
             </div>
@@ -110,19 +135,21 @@ export default function SuccessStoriesPage() {
             <div className="mb-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-                  Reports
+                  {translate('reportsEyebrow', 'Reports')}
                 </p>
                 <h2 className="mt-2 text-3xl leading-tight text-foreground sm:text-4xl">
-                  Production evidence library.
+                  {translate('reportsTitle', 'Production evidence library.')}
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-6 text-muted-foreground sm:text-right">
-                Browse private AI deployments by sector, trust boundary, and
-                proof pattern.
+                {translate(
+                  'reportsCopy',
+                  'Browse private AI deployments by sector, trust boundary, and proof pattern.',
+                )}
               </p>
             </div>
             <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {successStories.map((story, index) => (
+              {stories.map((story, index) => (
                 <SuccessStoryCard
                   key={story.id}
                   story={story}
@@ -159,9 +186,11 @@ export default function SuccessStoriesPage() {
               </div>
               <div className="mt-4 flex items-center justify-between gap-4">
                 <p className="text-[18px] leading-tight">
-                  Founder welcome video
+                  {tc('videoTitle', 'Founder welcome video')}
                 </p>
-                <p className="font-mono text-[12px] text-primary">16 sec</p>
+                <p className="font-mono text-[12px] text-primary">
+                  {tc('videoDuration', '16 sec')}
+                </p>
               </div>
             </div>
 
@@ -170,13 +199,13 @@ export default function SuccessStoriesPage() {
                 <ContactForm />
               </div>
               <p className="border-border border-t px-5 py-4 text-[12px] leading-5 text-muted-foreground [overflow-wrap:anywhere] sm:px-4">
-                By submitting, you agree to our{' '}
-                <Link href="/terms" className="underline">
-                  Terms of Service
+                {tc('termsPrefix', 'By submitting, you agree to our')}{' '}
+                <Link href={hrefFor('/terms')} className="underline">
+                  {tc('terms', 'Terms of Service')}
                 </Link>{' '}
-                and{' '}
-                <Link href="/privacy" className="underline">
-                  Privacy Policy
+                {tc('and', 'and')}{' '}
+                <Link href={hrefFor('/privacy')} className="underline">
+                  {tc('privacy', 'Privacy Policy')}
                 </Link>
                 .
               </p>

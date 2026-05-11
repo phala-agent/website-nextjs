@@ -1,6 +1,7 @@
 import { Container, Cpu, ExternalLink, Github, Shield } from 'lucide-react'
 
 import { GpuTeeIcon } from '@/components/icons/gpu-tee'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import {
   AuditPdfWindow,
   PhalaCloudGpuMockup,
@@ -47,18 +48,20 @@ const benefits = [
   },
 ]
 
-export function FeatureSection() {
+export async function FeatureSection() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <section className="border-border border-b bg-[#f7f8f3] py-12 md:py-16">
       <PageContainer>
         <div className="grid gap-6 lg:grid-cols-[0.4fr_1fr] lg:items-center">
           <h2 className="dstack-section-title max-w-3xl text-foreground">
-            Why Dstack
+            {translateSource('Why Dstack')}
           </h2>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            dstack is the full developer stack around TEE hardware:
-            Docker-native launch, reproducible runtime state, attested keys,
-            gateway access, GPU support, and governance.
+            {translateSource(
+              'dstack is the full developer stack around TEE hardware: Docker-native launch, reproducible runtime state, attested keys, gateway access, GPU support, and governance.',
+            )}
           </p>
         </div>
         <div className="mt-8 grid gap-5">
@@ -74,13 +77,13 @@ export function FeatureSection() {
                     <Icon className="size-5 text-foreground/55" />
                   </div>
                   <p className="mt-4 text-[14px] leading-none text-muted-foreground">
-                    {benefit.label}
+                    {translateSource(benefit.label)}
                   </p>
                   <h3 className="dstack-heading mt-3 max-w-sm text-[27px] leading-[1.04]">
-                    {benefit.title}
+                    {translateSource(benefit.title)}
                   </h3>
                   <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted-foreground">
-                    {benefit.copy}
+                    {translateSource(benefit.copy)}
                   </p>
                   {'cta' in benefit && benefit.cta ? (
                     <a
@@ -89,7 +92,7 @@ export function FeatureSection() {
                       rel="noopener noreferrer"
                       className="mt-5 inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[14px] font-medium text-foreground transition hover:bg-muted"
                     >
-                      {benefit.cta.label}
+                      {translateSource(benefit.cta.label)}
                       <ExternalLink className="size-4" />
                     </a>
                   ) : null}
@@ -100,7 +103,7 @@ export function FeatureSection() {
                       key={item}
                       className="bg-[#fbfcf8] px-3 py-3 font-mono text-[11px] text-muted-foreground"
                     >
-                      {item}
+                      {translateSource(item)}
                     </div>
                   ))}
                 </div>

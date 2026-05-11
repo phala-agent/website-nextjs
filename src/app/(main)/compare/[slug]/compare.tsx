@@ -14,6 +14,7 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 
 import FinalCTA from '@/components/final-cta'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { CLOUD_MIGRATION_PROMPT } from '@/lib/skills'
 import type { ComparisonData, ComparisonStatus } from '@/data/comparisons'
 import { cn } from '@/lib/utils'
@@ -68,7 +69,9 @@ interface CompareProps {
   currentSlug?: string
 }
 
-export default function Compare({ data, currentSlug }: CompareProps) {
+export default async function Compare({ data, currentSlug }: CompareProps) {
+  const locale = await getRequestLocale()
+  const translateSource = getSourceT(locale)
   const otherComparisons = allComparisons.filter(
     (comparison) => comparison.slug !== currentSlug,
   )
@@ -79,12 +82,15 @@ export default function Compare({ data, currentSlug }: CompareProps) {
       style={compareTypeVars}
     >
       <CompareStyles />
-      <HeroSection data={data} />
-      <VerdictSection data={data} />
-      <SignalBoardSection data={data} />
-      <MatrixSection data={data} />
-      <SourcesSection data={data} />
-      <MoreComparisons comparisons={otherComparisons} />
+      <HeroSection data={data} translateSource={translateSource} />
+      <VerdictSection data={data} translateSource={translateSource} />
+      <SignalBoardSection data={data} translateSource={translateSource} />
+      <MatrixSection data={data} translateSource={translateSource} />
+      <SourcesSection data={data} translateSource={translateSource} />
+      <MoreComparisons
+        comparisons={otherComparisons}
+        translateSource={translateSource}
+      />
       <FinalCTA
         agentPrompt={CLOUD_MIGRATION_PROMPT}
         agentPromptLabel="Vibe coding · migrate"
@@ -93,34 +99,45 @@ export default function Compare({ data, currentSlug }: CompareProps) {
   )
 }
 
-function HeroSection({ data }: { data: ComparisonData }) {
+function HeroSection({
+  data,
+  translateSource,
+}: {
+  data: ComparisonData
+  translateSource: (fallback: string) => string
+}) {
   return (
     <section className="border-[#d8d6cc] border-b pt-12 pb-16 md:pt-16 md:pb-20">
       <CompareContainer>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.86fr)] lg:gap-16">
           <div>
-            <p className="compare-label text-[#686b63]">Platform comparison</p>
+            <p className="compare-label text-[#686b63]">
+              {translateSource('Platform comparison')}
+            </p>
             <h1 className="compare-hero-title mt-6 max-w-[680px] text-balance text-[34px] leading-[1.05] text-[#202320] sm:text-[44px] lg:text-[52px]">
-              {data.hero.title}
+              {translateSource(data.hero.title)}
             </h1>
             <p className="mt-7 max-w-[640px] text-balance text-[23px] leading-[1.16] text-[#202320] sm:text-[28px]">
-              {data.hero.alternativeText ??
-                `A practical comparison for teams choosing between Phala Cloud and ${data.competitor.name}.`}
+              {data.hero.alternativeText
+                ? translateSource(data.hero.alternativeText)
+                : translateSource(
+                    'A practical comparison for teams choosing between Phala Cloud and a confidential computing provider.',
+                  )}
             </p>
             {data.hero.subtitle ? (
               <p className="mt-5 max-w-[640px] text-base leading-7 text-[#5c6059] md:text-lg">
-                {data.hero.subtitle}
+                {translateSource(data.hero.subtitle)}
               </p>
             ) : null}
             <div className="mt-9 flex flex-wrap gap-3">
               <ActionLink href={data.cta.href} external>
-                {data.cta.text}
+                {translateSource(data.cta.text)}
               </ActionLink>
               <ActionLink href="#comparison" variant="outline">
-                Compare details
+                {translateSource('Compare details')}
               </ActionLink>
               <ActionLink href="/contact" variant="ghost">
-                Talk to sales
+                {translateSource('Talk to sales')}
               </ActionLink>
             </div>
           </div>
@@ -157,7 +174,13 @@ function getCompetitorLogoKey(name: string): CompetitorLogoKey {
   return 'aws'
 }
 
-function VerdictSection({ data }: { data: ComparisonData }) {
+function VerdictSection({
+  data,
+  translateSource,
+}: {
+  data: ComparisonData
+  translateSource: (fallback: string) => string
+}) {
   const proofPoints = data.proofPoints ?? []
   const score = { bad: 0, partial: 1, good: 2 } satisfies Record<
     ComparisonStatus,
@@ -184,14 +207,16 @@ function VerdictSection({ data }: { data: ComparisonData }) {
       <CompareContainer>
         <div className="grid overflow-hidden border border-[#d8d6cc] bg-[#101310] text-white lg:grid-cols-[360px_1fr] xl:grid-cols-[420px_1fr]">
           <div className="flex flex-col border-white/10 border-b p-5 md:p-6 lg:border-r lg:border-b-0 lg:p-7">
-            <p className="compare-label text-white/45">Decision map</p>
+            <p className="compare-label text-white/45">
+              {translateSource('Decision map')}
+            </p>
             <h2 className="mt-3 max-w-[380px] text-balance text-[28px] leading-[1.04] text-white md:text-[36px]">
-              Own the proof, not just the account.
+              {translateSource('Own the proof, not just the account.')}
             </h2>
             <p className="mt-4 max-w-[390px] text-[14px] leading-6 text-white/66">
-              {data.competitor.name} keeps trust close to its cloud control
-              plane. Phala turns the workload, attestation, and AI runtime into
-              portable evidence you can verify outside a single account.
+              {translateSource(
+                'The provider keeps trust close to its cloud control plane. Phala turns the workload, attestation, and AI runtime into portable evidence you can verify outside a single account.',
+              )}
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-px bg-white/12">
@@ -205,7 +230,7 @@ function VerdictSection({ data }: { data: ComparisonData }) {
               </div>
               <div className="bg-[#101310] p-3">
                 <p className="font-mono text-[11px] uppercase text-white/44">
-                  Other
+                  {translateSource('Other')}
                 </p>
                 <p className="mt-2 text-[30px] leading-none text-white">
                   {competitorWins.length}
@@ -219,14 +244,14 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[#c5ff2e]" />
                     <p className="font-mono text-[11px] uppercase text-white/44">
-                      Phala edge
+                      {translateSource('Phala edge')}
                     </p>
                   </div>
                   <p className="mt-2 text-[15px] leading-tight text-white">
-                    {feature.feature}
+                    {translateSource(feature.feature)}
                   </p>
                   <p className="mt-1 text-[13px] leading-tight text-white/58">
-                    {feature.phalaText}
+                    {translateSource(feature.phalaText)}
                   </p>
                 </div>
               ))}
@@ -243,7 +268,7 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                       {data.competitor.name}
                     </p>
                     <h3 className="mt-2 text-[21px] leading-tight text-[#202320]">
-                      Cloud-bound control
+                      {translateSource('Cloud-bound control')}
                     </h3>
                   </div>
                   <LockKeyhole className="mt-1 h-5 w-5 text-[#5c6059]" />
@@ -251,10 +276,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 <DecisionFlow
                   tone="neutral"
                   steps={[
-                    'workload',
-                    'provider TEE',
-                    'cloud API',
-                    'audit trail',
+                    translateSource('workload'),
+                    translateSource('provider TEE'),
+                    translateSource('cloud API'),
+                    translateSource('audit trail'),
                   ]}
                 />
                 <div className="mt-4 grid flex-1 content-start gap-2">
@@ -267,10 +292,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                       className="border border-[#d8d6cc] bg-[#f7f8f3] p-3"
                     >
                       <p className="font-mono text-[11px] uppercase text-[#686b63]">
-                        {feature.feature}
+                        {translateSource(feature.feature)}
                       </p>
                       <p className="mt-1 text-[14px] leading-tight text-[#202320]">
-                        {feature.competitorText}
+                        {translateSource(feature.competitorText)}
                       </p>
                     </div>
                   ))}
@@ -282,7 +307,7 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                   <div>
                     <p className="compare-label text-[#7aaa00]">Phala</p>
                     <h3 className="mt-2 text-[21px] leading-tight text-[#101310]">
-                      Public proof path
+                      {translateSource('Public proof path')}
                     </h3>
                   </div>
                   <ShieldCheck className="mt-1 h-5 w-5 text-[#101310]" />
@@ -290,10 +315,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                 <DecisionFlow
                   tone="phala"
                   steps={[
-                    'workload',
-                    'dstack proof',
-                    'public verify',
-                    'portable AI',
+                    translateSource('workload'),
+                    translateSource('dstack proof'),
+                    translateSource('public verify'),
+                    translateSource('portable AI'),
                   ]}
                 />
                 <div className="mt-4 grid flex-1 content-start gap-2">
@@ -303,10 +328,10 @@ function VerdictSection({ data }: { data: ComparisonData }) {
                       className="border border-[#101310]/12 bg-[#edffad] p-3"
                     >
                       <p className="font-mono text-[11px] uppercase text-[#7aaa00]">
-                        {point.label}
+                        {translateSource(point.label)}
                       </p>
                       <p className="mt-1 text-[14px] leading-tight text-[#101310]">
-                        {point.value}
+                        {translateSource(point.value)}
                       </p>
                     </div>
                   ))}
@@ -455,7 +480,13 @@ function ProofLane({
   )
 }
 
-function SignalBoardSection({ data }: { data: ComparisonData }) {
+function SignalBoardSection({
+  data,
+  translateSource,
+}: {
+  data: ComparisonData
+  translateSource: (fallback: string) => string
+}) {
   const signals = selectSignalFeatures(data.features)
 
   return (
@@ -463,16 +494,18 @@ function SignalBoardSection({ data }: { data: ComparisonData }) {
       <CompareContainer>
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="compare-label text-[#686b63]">Signal board</p>
+            <p className="compare-label text-[#686b63]">
+              {translateSource('Signal board')}
+            </p>
             <h2 className="compare-section-title mt-4 text-[#202320]">
-              Four things to scan.
+              {translateSource('Four things to scan.')}
             </h2>
           </div>
           <Link
             href="#sources"
             className="inline-flex items-center gap-2 font-mono text-[13px] text-[#686b63] hover:text-[#101310]"
           >
-            official sources
+            {translateSource('official sources')}
             <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -483,6 +516,7 @@ function SignalBoardSection({ data }: { data: ComparisonData }) {
               key={feature.feature}
               feature={feature}
               competitorName={data.competitor.name}
+              translateSource={translateSource}
             />
           ))}
         </div>
@@ -494,23 +528,27 @@ function SignalBoardSection({ data }: { data: ComparisonData }) {
 function SignalCard({
   feature,
   competitorName,
+  translateSource,
 }: {
   feature: ComparisonFeature
   competitorName: string
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div className="bg-white p-5">
-      <p className="compare-label text-[#686b63]">{feature.feature}</p>
+      <p className="compare-label text-[#686b63]">
+        {translateSource(feature.feature)}
+      </p>
       <div className="mt-6 space-y-5">
         <SignalMeter
           label="Phala"
           status={feature.phala}
-          value={shortenSignal(feature.phalaText)}
+          value={shortenSignal(translateSource(feature.phalaText))}
         />
         <SignalMeter
           label={competitorName}
           status={feature.competitor}
-          value={shortenSignal(feature.competitorText)}
+          value={shortenSignal(translateSource(feature.competitorText))}
         />
       </div>
     </div>
@@ -579,14 +617,22 @@ function PositioningSection({ data }: { data: ComparisonData }) {
   )
 }
 
-function MatrixSection({ data }: { data: ComparisonData }) {
+function MatrixSection({
+  data,
+  translateSource,
+}: {
+  data: ComparisonData
+  translateSource: (fallback: string) => string
+}) {
   return (
     <CompareSection id="comparison" className="bg-white">
       <CompareContainer>
         <SectionHeading
-          label="Feature matrix"
-          title="Where each platform is strong."
-          copy={`This matrix keeps the comparison concrete: Phala's open proof model and AI deployment path versus ${possessiveName(data.competitor.name)} native cloud posture.`}
+          label={translateSource('Feature matrix')}
+          title={translateSource('Where each platform is strong.')}
+          copy={translateSource(
+            "This matrix keeps the comparison concrete: Phala's open proof model and AI deployment path versus the provider's native cloud posture.",
+          )}
         />
 
         <div className="mt-10 grid gap-px border border-[#d8d6cc] bg-[#d8d6cc] md:hidden">
@@ -595,6 +641,7 @@ function MatrixSection({ data }: { data: ComparisonData }) {
               key={feature.feature}
               feature={feature}
               competitorName={data.competitor.name}
+              translateSource={translateSource}
             />
           ))}
         </div>
@@ -602,16 +649,20 @@ function MatrixSection({ data }: { data: ComparisonData }) {
         <div className="mt-10 hidden overflow-x-auto border border-[#d8d6cc] md:block">
           <div style={{ minWidth: 860 }}>
             <div className="grid grid-cols-[1.08fr_1fr_1fr] bg-[#101310] text-white">
-              <HeaderCell>Capability</HeaderCell>
+              <HeaderCell>{translateSource('Capability')}</HeaderCell>
               <HeaderCell
                 icon={<ShieldCheck className="size-5 text-[#c5ff2e]" />}
               >
                 Phala Cloud
               </HeaderCell>
-              <HeaderCell>{data.competitor.name}</HeaderCell>
+              <HeaderCell>{translateSource(data.competitor.name)}</HeaderCell>
             </div>
             {data.features.map((feature) => (
-              <FeatureRow key={feature.feature} feature={feature} />
+              <FeatureRow
+                key={feature.feature}
+                feature={feature}
+                translateSource={translateSource}
+              />
             ))}
           </div>
         </div>
@@ -623,25 +674,27 @@ function MatrixSection({ data }: { data: ComparisonData }) {
 function MobileFeatureCard({
   feature,
   competitorName,
+  translateSource,
 }: {
   feature: ComparisonFeature
   competitorName: string
+  translateSource: (fallback: string) => string
 }) {
   return (
     <div className="bg-white p-5">
       <h3 className="text-[22px] leading-tight text-[#202320]">
-        {feature.feature}
+        {translateSource(feature.feature)}
       </h3>
       <div className="mt-5 grid gap-4">
         <MobileStatusLine
           label="Phala Cloud"
           status={feature.phala}
-          value={feature.phalaText}
+          value={translateSource(feature.phalaText)}
         />
         <MobileStatusLine
-          label={competitorName}
+          label={translateSource(competitorName)}
           status={feature.competitor}
-          value={feature.competitorText}
+          value={translateSource(feature.competitorText)}
         />
       </div>
     </div>
@@ -670,17 +723,25 @@ function MobileStatusLine({
   )
 }
 
-function FeatureRow({ feature }: { feature: ComparisonFeature }) {
+function FeatureRow({
+  feature,
+  translateSource,
+}: {
+  feature: ComparisonFeature
+  translateSource: (fallback: string) => string
+}) {
   return (
     <div className="grid grid-cols-[1.08fr_1fr_1fr] border-[#d8d6cc] border-t bg-[#d8d6cc]">
       <div className="bg-white p-5">
         <p className="text-[18px] leading-tight text-[#202320]">
-          {feature.feature}
+          {translateSource(feature.feature)}
         </p>
       </div>
-      <StatusCell status={feature.phala}>{feature.phalaText}</StatusCell>
+      <StatusCell status={feature.phala}>
+        {translateSource(feature.phalaText)}
+      </StatusCell>
       <StatusCell status={feature.competitor}>
-        {feature.competitorText}
+        {translateSource(feature.competitorText)}
       </StatusCell>
     </div>
   )
@@ -886,7 +947,13 @@ function PriceBlock({
   )
 }
 
-function SourcesSection({ data }: { data: ComparisonData }) {
+function SourcesSection({
+  data,
+  translateSource,
+}: {
+  data: ComparisonData
+  translateSource: (fallback: string) => string
+}) {
   const sourceNotes = data.sections.sourceNotes
 
   if (!sourceNotes?.length) {
@@ -898,9 +965,11 @@ function SourcesSection({ data }: { data: ComparisonData }) {
       <CompareContainer>
         <div className="grid gap-6 lg:grid-cols-[.5fr_1fr]">
           <div>
-            <p className="compare-label text-[#686b63]">Source notes</p>
+            <p className="compare-label text-[#686b63]">
+              {translateSource('Source notes')}
+            </p>
             <h2 className="mt-3 text-[28px] leading-[1.05] text-[#202320]">
-              Official docs only.
+              {translateSource('Official docs only.')}
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -910,10 +979,10 @@ function SourcesSection({ data }: { data: ComparisonData }) {
                 href={source.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={source.description}
+                title={translateSource(source.description)}
                 className="group inline-flex items-center gap-2 border border-[#d8d6cc] bg-[#f7f8f3] px-3 py-2 font-mono text-[12px] text-[#5c6059] transition hover:border-[#101310]"
               >
-                {source.title}
+                {translateSource(source.title)}
                 <ExternalLink className="size-3.5 text-[#686b63] transition group-hover:text-[#7aaa00]" />
               </a>
             ))}
@@ -926,8 +995,10 @@ function SourcesSection({ data }: { data: ComparisonData }) {
 
 function MoreComparisons({
   comparisons,
+  translateSource,
 }: {
   comparisons: typeof allComparisons
+  translateSource: (fallback: string) => string
 }) {
   if (!comparisons.length) {
     return null
@@ -952,14 +1023,14 @@ function MoreComparisons({
               </div>
               <div className="flex min-w-0 flex-col justify-center p-5">
                 <p className="compare-label text-[#686b63]">
-                  {comparison.label}
+                  {translateSource(comparison.label)}
                 </p>
                 <h3 className="mt-2 flex items-center justify-between gap-4 text-[22px] leading-[1.08] text-[#202320]">
-                  {comparison.heading}
+                  {translateCompareHeading(comparison.heading, translateSource)}
                   <ArrowRight className="size-5 shrink-0 transition group-hover:translate-x-1" />
                 </h3>
                 <p className="mt-3 line-clamp-2 text-[14px] leading-6 text-[#5c6059]">
-                  {comparison.description}
+                  {translateSource(comparison.description)}
                 </p>
               </div>
             </Link>
@@ -968,6 +1039,26 @@ function MoreComparisons({
       </CompareContainer>
     </CompareSection>
   )
+}
+
+function translateCompareHeading(
+  heading: string,
+  translateSource: (fallback: string) => string,
+) {
+  const translated = translateSource(heading)
+  if (translated !== heading) {
+    return translated
+  }
+
+  if (heading.startsWith('Phala vs ')) {
+    const withoutBrand = heading.replace(/^Phala /, '')
+    const translatedRemainder = translateSource(withoutBrand)
+    if (translatedRemainder !== withoutBrand) {
+      return `Phala ${translatedRemainder}`
+    }
+  }
+
+  return heading
 }
 
 function CompareSection({

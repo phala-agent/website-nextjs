@@ -1,3 +1,5 @@
+'use client'
+
 // Deploy modes for private-training. Two tiers, written for ML teams who
 // already know the stack:
 // (1) 4 modes — one per training phase: SFT (TRL/Unsloth), DPO/RLHF
@@ -7,44 +9,57 @@
 
 import { Check } from 'lucide-react'
 
+import { useSourceT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 
 export function PrivateTrainingDeployModes() {
+  const translateSource = useSourceT()
+
   return (
     <section className="overflow-hidden border-border border-b bg-background py-12 md:py-16">
       <div className="container max-w-7xl">
         {/* Tier 1: 4 modes */}
         <div className="mb-12">
           <h2 className="exa-section-title mb-10 max-w-3xl text-foreground">
-            One pipeline per training phase. Same stack you already use.
+            {translateSource(
+              'One pipeline per training phase. Same stack you already use.',
+            )}
           </h2>
 
           <div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(240px,300px)_minmax(240px,300px)_minmax(0,0.85fr)]">
             {/* Row 1 — alignment: SFT + DPO/RLHF */}
             <FeatureBlurb
-              title="Supervised fine-tuning"
-              body="TRL SFTTrainer or Unsloth. unwrap_dataset() pulls per-owner keys via dstack-guest-agent — your training loop is unchanged. Out: a sealed checkpoint plus a signed manifest."
+              title={translateSource('Supervised fine-tuning')}
+              body={translateSource(
+                'TRL SFTTrainer or Unsloth. unwrap_dataset() pulls per-owner keys via dstack-guest-agent — your training loop is unchanged. Out: a sealed checkpoint plus a signed manifest.',
+              )}
               align="right"
             />
             <ModeChip tag="SFT" mockup={<SftMockup />} />
             <ModeChip tag="DPO · RLHF" mockup={<DpoMockup />} />
             <FeatureBlurb
-              title="Preference / RL alignment"
-              body="DPOTrainer / IPOTrainer for preference-pair optimization, or full RLHF with a reward model + PPO. Sealed prompts, sealed preference data, attested reward model."
+              title={translateSource('Preference / RL alignment')}
+              body={translateSource(
+                'DPOTrainer / IPOTrainer for preference-pair optimization, or full RLHF with a reward model + PPO. Sealed prompts, sealed preference data, attested reward model.',
+              )}
               align="left"
             />
 
             {/* Row 2 — adaptation: PEFT + continued PT */}
             <FeatureBlurb
-              title="PEFT · LoRA / QLoRA"
-              body="HuggingFace PEFT. Train low-rank adapters against a frozen base; the LoRA weights are sealed to the compose-hash and merged on attested re-derive. 4-bit QLoRA for memory-bound runs."
+              title={translateSource('PEFT · LoRA / QLoRA')}
+              body={translateSource(
+                'HuggingFace PEFT. Train low-rank adapters against a frozen base; the LoRA weights are sealed to the compose-hash and merged on attested re-derive. 4-bit QLoRA for memory-bound runs.',
+              )}
               align="right"
             />
             <ModeChip tag="LoRA · QLoRA" mockup={<LoraMockup />} />
             <ModeChip tag="CONTINUED PT" mockup={<ContinuedPtMockup />} />
             <FeatureBlurb
-              title="Continued pre-training"
-              body="Domain-adapt a base model on sealed token corpora. Streaming dataloader unwraps shards in TDX memory; the run emits one signed manifest covering token-hashes, hyperparameters, and final checkpoint."
+              title={translateSource('Continued pre-training')}
+              body={translateSource(
+                'Domain-adapt a base model on sealed token corpora. Streaming dataloader unwraps shards in TDX memory; the run emits one signed manifest covering token-hashes, hyperparameters, and final checkpoint.',
+              )}
               align="left"
             />
           </div>
@@ -54,13 +69,17 @@ export function PrivateTrainingDeployModes() {
         <div className="grid gap-10 border-t border-border pt-12 lg:grid-cols-2 lg:gap-12">
           <MajorFeature
             mockup={<SealedDatasetMockup />}
-            title="Sealed at source · per-owner HKDF"
-            body="Each owner's wrap key is HKDF(kms_root, app_id, compose_hash, owner_id). Change the recipe → key changes, old ciphertext is permanently locked out. The wrap key only re-derives inside an attested CVM whose compose-hash matches."
+            title={translateSource('Sealed at source · per-owner HKDF')}
+            body={translateSource(
+              "Each owner's wrap key is HKDF(kms_root, app_id, compose_hash, owner_id). Change the recipe → key changes, old ciphertext is permanently locked out. The wrap key only re-derives inside an attested CVM whose compose-hash matches.",
+            )}
           />
           <MajorFeature
             mockup={<ManifestMockup />}
-            title="Signed training manifest = audit artifact"
-            body="Out of every run: a Sign-RPC manifest binding code, datasets, hyperparameters, and model checksum to the on-chain compose-hash. Hand the regulator the manifest, not the model file."
+            title={translateSource('Signed training manifest = audit artifact')}
+            body={translateSource(
+              'Out of every run: a Sign-RPC manifest binding code, datasets, hyperparameters, and model checksum to the on-chain compose-hash. Hand the regulator the manifest, not the model file.',
+            )}
           />
         </div>
       </div>
@@ -77,6 +96,8 @@ function FeatureBlurb({
   body: string
   align: 'left' | 'right'
 }) {
+  const translateSource = useSourceT()
+
   return (
     <div
       className={cn(
@@ -85,9 +106,11 @@ function FeatureBlurb({
       )}
     >
       <p className="font-display text-[20px] font-medium leading-tight text-foreground md:text-[22px]">
-        {title}
+        {translateSource(title)}
       </p>
-      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">{body}</p>
+      <p className="mt-2 text-[14px] leading-7 text-muted-foreground">
+        {translateSource(body)}
+      </p>
     </div>
   )
 }
@@ -202,16 +225,18 @@ function MajorFeature({
   title: string
   body: string
 }) {
+  const translateSource = useSourceT()
+
   return (
     <div>
       <div className="border border-border bg-card p-5 shadow-none">
         {mockup}
       </div>
       <h3 className="mt-6 font-display text-[24px] font-medium leading-tight text-foreground md:text-[28px]">
-        {title}
+        {translateSource(title)}
       </h3>
       <p className="mt-3 max-w-md text-[14px] leading-7 text-muted-foreground">
-        {body}
+        {translateSource(body)}
       </p>
     </div>
   )

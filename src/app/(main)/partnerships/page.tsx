@@ -1,15 +1,29 @@
 import type { Metadata } from 'next'
 
 import { ExaSurface } from '@/components/product/exa-typography'
+import { makeMetadata } from '@/lib/metadata'
 import FeaturedLogoFlip from './featured-logo-flip'
 import LatestNews from './latest-news'
 import { partnersData } from './partners-data'
 import PartnershipsClient from './partnerships-client'
 
-export const metadata: Metadata = {
-  title: 'Partners with Trust',
-  description:
-    "Explore Phala's trusted partnerships across AI, blockchain, security, and decentralized computing.",
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('partnerships', {
+    title: 'Partners — NVIDIA, Intel, OpenRouter on Phala',
+    description:
+      'Phala partners with NVIDIA, Intel, OpenRouter, OPPO, Z.AI and 50+ teams across AI, blockchain, security, and decentralized computing.',
+    keywords: [
+      'Phala partnerships',
+      'NVIDIA partner',
+      'Intel TDX partner',
+      'OpenRouter',
+      'OPPO AI',
+      'AI ecosystem',
+      'TEE partners',
+      'decentralized AI partners',
+      'confidential computing alliance',
+    ],
+  })
 }
 
 const featuredPartnerNames = [

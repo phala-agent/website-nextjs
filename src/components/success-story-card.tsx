@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link, { type LinkProps } from 'next/link'
 
 import type { SuccessStory } from '@/data/success-stories-data'
+import { useLocalizedHref, useT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 
 interface SuccessStoryCardProps
@@ -21,9 +22,12 @@ export const SuccessStoryCard = ({
   featured = false,
   ...props
 }: SuccessStoryCardProps) => {
+  const hrefFor = useLocalizedHref()
+  const translate = useT()
+
   return (
     <Link
-      href={`/success-stories/${story.slug}`}
+      href={hrefFor(`/success-stories/${story.slug}`)}
       className={cn(
         'group grid h-full min-h-[340px] grid-rows-[140px_1fr] overflow-hidden bg-background text-foreground transition duration-300 hover:bg-[#f4ffd8]',
         featured &&
@@ -73,7 +77,7 @@ export const SuccessStoryCard = ({
         </p>
 
         <div className="mt-auto border-border border-t pt-4 font-mono text-[11px] uppercase tracking-[.08em] text-muted-foreground transition group-hover:text-foreground">
-          Read industry page
+          {translate('successStories.cardCta', 'Read industry page')}
         </div>
       </div>
     </Link>

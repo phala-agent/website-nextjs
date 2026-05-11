@@ -8,24 +8,30 @@ import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import PrivateInferenceCard from '@/components/solutions/confidential-flow/private-inference-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
 import { fetchAiModels } from '@/lib/ai-models'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { makeMetadata } from '@/lib/metadata'
 import { InferenceDeployModes } from './sections/deploy-modes'
 import { InferenceHero } from './sections/hero'
 import { InferencePrivateByDesign } from './sections/private-by-design'
 import { InferenceProof } from './sections/proof'
 
-export const metadata: Metadata = {
-  title: makeTitle('Private AI Inference - Confidential LLM Serving'),
-  description: makeDescription(
-    'Two-hop RA-TLS into a fleet of attested model CVMs. OpenAI-compatible API with TDX + H100/H200/Blackwell GPU TEE, signed receipt per response, no-log compose-hash registered on-chain.',
-  ),
-  keywords: [
-    'private AI inference',
-    'confidential LLM API',
-    'secure AI predictions',
-    'encrypted inference',
-    'zero trust AI',
-  ],
+export async function generateMetadata(): Promise<Metadata> {
+  return makeMetadata('solutionsPrivateAiInference', {
+    title: 'Private AI Inference — Confidential LLM Serving',
+    description:
+      'Two-hop RA-TLS into attested model CVMs. OpenAI-compatible API on TDX + H100/H200/B300 GPU TEE with signed receipts and on-chain no-log compose-hash.',
+    keywords: [
+      'private AI inference',
+      'confidential LLM API',
+      'private LLM serving',
+      'OpenAI compatible private',
+      'attested LLM',
+      'secure AI predictions',
+      'encrypted inference',
+      'zero trust AI',
+      'no-log AI inference',
+      'signed AI receipt',
+    ],
+  })
 }
 
 export const revalidate = 3600
