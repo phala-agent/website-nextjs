@@ -389,12 +389,17 @@ function translateManifestLines(
   lines: ManifestLines,
   translateSource: (fallback: string) => string,
 ): ManifestLines {
-  return lines.map((line) =>
-    line.map((token) => ({
-      ...token,
-      text: translateSource(token.text),
-    })),
-  )
+  return lines.map((line) => {
+    const source = line.map((token) => token.text).join(' ')
+    const firstToken = line[0]
+
+    return [
+      {
+        ...firstToken,
+        text: translateSource(source),
+      },
+    ]
+  })
 }
 
 function charBaseFor(
@@ -433,7 +438,7 @@ export function DnaManifestSnake({
 }) {
   const locale = useLocale()
   const translateSource = useSourceT()
-  const isCjkLocale = locale === 'zh-CN'
+  const isTranslatedLocale = locale !== 'en'
   const defaultMinHeightClass = showCards
     ? 'min-h-[620px] md:min-h-[720px]'
     : compact
@@ -559,7 +564,7 @@ export function DnaManifestSnake({
         clamp(height / (showCards ? 660 : 680), 0.86, 1.14) *
         (compact ? 0.9 : 1) *
         (isMobileManifest ? 0.84 : 1) *
-        (isCjkLocale ? 0.84 : 1)
+        (isTranslatedLocale ? 0.78 : 1)
 
       entries.forEach((entry, entryIndex) => {
         const columnIndex = useColumns && entryIndex >= splitIndex ? 1 : 0
@@ -936,7 +941,7 @@ export function DnaManifestSnake({
   }, [
     compact,
     copyClassName,
-    isCjkLocale,
+    isTranslatedLocale,
     manifestLines,
     showCards,
     snakeHome.x,

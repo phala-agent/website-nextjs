@@ -60,6 +60,7 @@ function normalizeLingoEntries(
 
 const sourceTranslationOverrides: Partial<Record<Locale, SourceTranslations>> = {
   'zh-CN': {
+    'attestation proof': '可验证证明',
     'Better Security.': '更强安全性。',
     'H100 vs H200 vs B300': 'H100、H200 与 B300',
     'Less complexity.': '更低复杂度。',
@@ -75,7 +76,27 @@ const sourceTranslationOverrides: Partial<Record<Locale, SourceTranslations>> = 
     'Phala vs Tinfoil': 'Phala 与 Tinfoil 对比',
     'Phala vs Tinfoil - Open Source Confidential AI Alternative':
       'Phala 与 Tinfoil 对比 - 开源隐私 AI 替代方案',
+    'Phala turns TEE hardware into a developer primitive.':
+      'Phala 把 TEE 硬件变成开发者可以直接使用的基础能力。',
+    'Private memory': '私密内存',
+    'hardware creates an isolated runtime for your workload.':
+      '硬件为你的工作负载创建一个隔离运行时。',
+    'keeps operators, hosts, and cloud admins out.':
+      '让运营方、宿主机和云管理员无法进入数据边界。',
+    'operators can schedule the workload without reading it.':
+      '运营方可以调度工作负载，但无法读取其中内容。',
+    'proof can leave the cloud and travel with the output.':
+      '证明可以离开云账户，并随输出结果一起流转。',
+    'secrets stay in encrypted memory while apps keep running.':
+      '应用持续运行时，密钥和敏感数据始终留在加密内存中。',
     'Run Docker in a confidential VM.': '在隐私 VM 中运行 Docker。',
+    'that measurement covers firmware, runtime, image, and configuration.':
+      '这份测量覆盖固件、运行时、镜像和配置。',
+    'the CPU or GPU runs code inside a measured boundary.':
+      'CPU 或 GPU 在可测量的边界内执行代码。',
+    'verify hardware, firmware, image, and runtime before trusting the result.':
+      '在信任结果前，先验证硬件、固件、镜像和运行时。',
+    'What is TEE': '什么是 TEE',
     workload: '工作负载',
   },
   fr: {
