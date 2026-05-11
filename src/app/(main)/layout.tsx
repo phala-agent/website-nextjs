@@ -4,7 +4,7 @@ import Footer from '@/components/footer'
 import { PhalaNavbar4 } from '@/components/navbar4-phala'
 import { env } from '@/env'
 import { getMessage, getMessages, getRequestLocale } from '@/i18n/server'
-import { makeDescription, makeTitle } from '@/lib/seo'
+import { makeDescription } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
@@ -14,8 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: {
       template: '%s | Phala',
-      default: makeTitle(
-        metaMessage('title', 'Confidential AI Cloud · Private Inference on GPU TEE | Phala'),
+      // title.default is the homepage title and is NOT processed by the template,
+      // so it must already include the " | Phala" brand suffix. Do NOT run it
+      // through makeTitle() — that 50-char clamp is for page titles before the
+      // template appends "| Phala", and would truncate this string mid-word.
+      default: metaMessage(
+        'title',
+        'Confidential AI Cloud · Private Inference on GPU TEE | Phala',
       ),
     },
     description: makeDescription(
