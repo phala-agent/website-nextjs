@@ -21,15 +21,9 @@ import {
   PostsSectionSkeleton,
 } from '../../posts/skeleton'
 
-// ISR configuration
-export const revalidate = 7200
+// Locale is resolved from request headers, so this route cannot use ISR.
+export const dynamic = 'force-dynamic'
 export const dynamicParams = true
-
-// Return empty array to skip build-time generation
-// Pages will be generated on-demand and cached
-export async function generateStaticParams() {
-  return []
-}
 
 const baseUrl = `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
 

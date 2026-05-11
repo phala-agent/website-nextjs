@@ -8,15 +8,9 @@ import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { queryDatabase } from '@/lib/notion-client'
 import LearnTagClient from './learn-tag-client'
 
-// ISR configuration
-export const revalidate = 7200
+// Locale is resolved from request headers, so this route cannot use ISR.
+export const dynamic = 'force-dynamic'
 export const dynamicParams = true
-
-// Return empty array to skip build-time generation
-// Pages will be generated on-demand and cached
-export async function generateStaticParams() {
-  return []
-}
 
 interface Props {
   params: Promise<{ slug: string }>
