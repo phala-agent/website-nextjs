@@ -5,9 +5,9 @@ import { partnersData } from '@/app/(main)/partnerships/partners-data'
 import type { Model } from '@/lib/ai-models'
 
 export const metadata: Metadata = {
-  title: 'Phala Landing Demo',
+  title: 'Phala: The New Cloud for Confidential AI',
   description:
-    'Phala landing page prototype using Phala color and Exa-inspired structure.',
+    'Phala is the new cloud for confidential AI helping build AI people can trust. Run private inference, agents, and training inside TEE-backed infrastructure.',
 }
 
 export const dynamic = 'force-dynamic'
