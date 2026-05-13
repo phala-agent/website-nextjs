@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+// Skip build-time generation; render on request so Notion outages do not fail deploys.
+export const dynamic = 'force-dynamic'
 export const revalidate = 7200
 
 import { validSlugs as comparisonSlugs } from '@/data/comparisons'
