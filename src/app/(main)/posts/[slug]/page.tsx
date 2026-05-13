@@ -28,11 +28,28 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
+function isNextNotFoundError(error: unknown) {
+  return (error as { digest?: string })?.digest?.startsWith(
+    'NEXT_HTTP_ERROR_FALLBACK;404',
+  )
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const page = await getPostBySlug(slug)
+  try {
+    const page = await getPostBySlug(slug)
 
-  return getPostMetadata(page)
+    return getPostMetadata(page)
+  } catch (error) {
+    if (isNextNotFoundError(error)) {
+      throw error
+    }
+    console.error('Failed to load post metadata:', error)
+    return {
+      title: 'Blog post',
+      robots: { index: false, follow: true },
+    }
+  }
 }
 
 export default async function PostPage({ params }: Props) {
@@ -42,7 +59,41 @@ export default async function PostPage({ params }: Props) {
     getLingoMessage(locale, messages, `content.${key}`, fallback)
   const hrefFor = (href: string) => localizeHref(href, locale)
   const { slug } = await params
-  const page = await getPostBySlug(slug)
+  let page: Awaited<ReturnType<typeof getPostBySlug>>
+  try {
+    page = await getPostBySlug(slug)
+  } catch (error) {
+    if (isNextNotFoundError(error)) {
+      throw error
+    }
+    console.error('Failed to load post:', error)
+    return (
+      <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+        <section className="px-5 py-16 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-[760px] border border-border bg-[#f7f8f3] p-6 md:p-8">
+            <a
+              href={hrefFor('/blog')}
+              className="font-mono text-xs uppercase tracking-[.08em] text-muted-foreground transition hover:text-foreground"
+            >
+              {translate('blog.backToBlog', 'Back to blog')}
+            </a>
+            <h1 className="mt-8 font-display text-[34px] leading-[1.05] md:text-[48px]">
+              {translate(
+                'blog.temporarilyUnavailable',
+                'Post temporarily unavailable.',
+              )}
+            </h1>
+            <p className="mt-5 max-w-[560px] text-[17px] leading-7 text-muted-foreground">
+              {translate(
+                'blog.notionRateLimited',
+                'Our publishing backend is rate-limited right now. Please refresh in a few minutes.',
+              )}
+            </p>
+          </div>
+        </section>
+      </ExaSurface>
+    )
+  }
 
   const recentPages = getRecentPosts(3, page.slug)
   const similarPages = getSimilarPosts(page)

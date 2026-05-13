@@ -1,5 +1,6 @@
 import { ArrowRight, Rss } from 'lucide-react'
 import type { Metadata } from 'next'
+import { unstable_cache } from 'next/cache'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import TagSearch from '@/components/TagSearch'
@@ -81,7 +82,7 @@ async function getAllPublishedPostPages() {
   return pages
 }
 
-async function getBlogData() {
+async function getBlogDataUncached() {
   const [tags, queryBannerPages, postsResult, allPublishedPages] =
     await Promise.all([
       retrieveTags(),
@@ -174,6 +175,11 @@ async function getBlogData() {
   }
 }
 
+const getBlogData = unstable_cache(getBlogDataUncached, ['blog-index-data'], {
+  revalidate: 7200,
+  tags: ['notion', 'blog', 'blog-posts'],
+})
+
 export async function generateMetadata(): Promise<Metadata> {
   return makeMetadata('blog', {
     title: 'Blog',
@@ -187,8 +193,20 @@ export default async function BlogPage() {
   const messages = getMessages(locale)
   const translate = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `content.blog.${key}`, fallback)
-  const { tags, tagCounts, initialPages, initialCursor, bannerPages } =
-    await getBlogData()
+  let blogData: Awaited<ReturnType<typeof getBlogData>>
+  try {
+    blogData = await getBlogData()
+  } catch (error) {
+    console.error('Failed to load blog data:', error)
+    blogData = {
+      tags: [],
+      tagCounts: {},
+      initialPages: [],
+      initialCursor: null,
+      bannerPages: [],
+    }
+  }
+  const { tags, tagCounts, initialPages, initialCursor, bannerPages } = blogData
 
   return (
     <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">

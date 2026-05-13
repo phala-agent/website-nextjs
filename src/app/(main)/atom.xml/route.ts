@@ -1,5 +1,7 @@
 import { getBlogFeed } from '@/lib/rss_feed'
 
+// Skip build-time generation; render on request so Notion outages do not fail deploys.
+export const dynamic = 'force-dynamic'
 export const revalidate = 7200
 
 export async function GET() {
