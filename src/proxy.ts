@@ -54,7 +54,12 @@ function setLocaleCookie(response: NextResponse, locale: Locale): NextResponse {
 
 function isDstackHost(request: NextRequest): boolean {
   const host = request.headers.get('host') ?? ''
-  return host.endsWith('dstack.org')
+  const hostname = host.split(':')[0]?.toLowerCase() ?? ''
+  return hostname === 'dstack.org' || hostname.endsWith('.dstack.org')
+}
+
+function isDstackStandaloneRequest(pathname: string): boolean {
+  return pathname === '/'
 }
 
 export function proxy(request: NextRequest) {
@@ -62,6 +67,20 @@ export function proxy(request: NextRequest) {
   const pathLocale = getLocaleFromPathname(pathname)
   const locale = pathLocale ?? getPreferredLocale(request)
   const requestHeaders = withLocaleHeaders(request, locale)
+
+  if (isDstackHost(request) && !isDstackStandaloneRequest(pathname)) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = '/_not-found'
+
+    return setLocaleCookie(
+      NextResponse.rewrite(destination, {
+        request: {
+          headers: requestHeaders,
+        },
+      }),
+      locale,
+    )
+  }
 
   if (pathLocale) {
     const destination = request.nextUrl.clone()

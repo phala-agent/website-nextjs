@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
           has: [
             {
               type: 'host',
-              value: '(.*\\.)?dstack\\.org',
+              value: '^(?:.*\\.)?dstack\\.org$',
             },
           ],
           destination: '/dstack-standalone',
@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
           has: [
             {
               type: 'host',
-              value: '^(?!.*dstack\\.org).*$',
+              value: '^(?!(?:.*\\.)?dstack\\.org$).*$',
             },
           ],
           destination: '/_not-found',
@@ -63,17 +63,6 @@ const nextConfig: NextConfig = {
         {
           source: '/relay-ph/flags',
           destination: 'https://us.i.posthog.com/flags',
-        },
-        // dstack.org: block non-dstack pages (afterFiles runs after static files are matched)
-        {
-          source: '/:path*',
-          has: [
-            {
-              type: 'host',
-              value: '(.*\\.)?dstack\\.org',
-            },
-          ],
-          destination: '/_not-found',
         },
       ],
       fallback: [],
