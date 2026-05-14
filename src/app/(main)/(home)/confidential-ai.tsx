@@ -11,6 +11,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
+import { ModelGridCard } from '@/components/product/model-card'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,23 +20,18 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel'
-import { ModelGridCard } from '@/components/product/model-card'
 import {
+  getModelProviderIcon,
   type Icon,
   iconMap,
-  getModelProviderIcon,
+  localModelDetailUrl,
   type Model,
 } from '@/lib/ai-models'
 
 const thumbnails: Icon[] = ['openai', 'google', 'deepseek', 'meta', 'qwen']
 
 const ModelCard = ({ model }: { model: Model }) => (
-  <a
-    href={`https://redpill.ai/models/${model.slug}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="block"
-  >
+  <a href={localModelDetailUrl(model.slug)} className="block">
     <div className="bg-background w-[260px] h-[380px] flex-shrink-0 overflow-hidden rounded-[2px] flex flex-col p-6 relative">
       {/* Logo/Icon with Lock Badge */}
       <div className="bg-background rounded-full size-16 flex items-center justify-center border mb-6 sm:mb-12 xl:mb-20 shrink-0 relative">
@@ -162,8 +158,8 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
             </div>
             <div className="mt-6 sm:mt-8">
               <Button variant="outline" asChild>
-                <Link href="/confidential-ai-models">
-                  Explore models
+                <Link href="/models">
+                  Check all
                   <ChevronRight className="ml-1 h-4" />
                 </Link>
               </Button>
@@ -240,6 +236,11 @@ export default function ConfidentialAI({ models }: ConfidentialAIProps) {
                 </Button>
               </div>
             )}
+          </div>
+          <div className="absolute right-4 top-4 z-10 sm:hidden">
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/models">Check all</Link>
+            </Button>
           </div>
         </div>
         <Link

@@ -7,14 +7,16 @@ export const revalidate = 7200
 import { validSlugs as comparisonSlugs } from '@/data/comparisons'
 import { successStories } from '@/data/success-stories-data'
 import { env } from '@/env'
-import { getRecentPosts } from '@/lib/post'
-import { queryDatabase } from '@/lib/notion-client'
+import { fetchModelList } from '@/lib/ai-models'
 import { retrieveLearnTags } from '@/lib/learn'
+import { queryDatabase } from '@/lib/notion-client'
+import { getRecentPosts } from '@/lib/post'
 
 const BASE_URL = `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getRecentPosts(100)
+  const models = await fetchModelList(500)
 
   // Get Learn articles
   const { pages: learnArticles } = await queryDatabase(
@@ -97,6 +99,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
+    },
+    {
+      url: new URL('/models', BASE_URL).toString(),
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.8,
     },
     {
       url: new URL('/dstack', BASE_URL).toString(),
@@ -225,6 +233,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   )
 
+  const modelPages = models.map((model): MetadataRoute.Sitemap[number] => ({
+    url: new URL(`/models/${model.id}`, BASE_URL).toString(),
+    lastModified: model.created ? new Date(model.created * 1000) : new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }))
+
   // Learn tag pages
   const learnTagPages = learnTags.map((tag): MetadataRoute.Sitemap[number] => ({
     url: new URL(`/learn/tags/${encodeURIComponent(tag)}`, BASE_URL).toString(),
@@ -247,6 +262,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticPages,
     ...tagPages,
     ...postPages,
+    ...modelPages,
     ...learnTagPages,
     ...learnPages,
   ]

@@ -17,14 +17,37 @@ export type Model = {
   thumbnailUrl?: string
 }
 
-type ServiceApiModel = {
+export type ModelPricing = {
+  prompt: string
+  completion: string
+  image?: string
+  request?: string
+  input_cache_read?: string
+  input_cache_write?: string
+  input_cache_reads?: string
+  input_cache_writes?: string
+  web_search?: string
+  internal_reasoning?: string
+}
+
+export type ModelProvider = {
+  name: string
+  pricing: ModelPricing
+}
+
+export type ServiceApiModel = {
   id: string
   name: string
   created: number
-  description: string
+  description?: string
   specs: {
-    context_length: number
+    context_length?: number
+    input_modalities?: string[]
+    output_modalities?: string[]
+    supported_parameters?: string[]
+    [key: string]: unknown
   }
+  deprecated_at?: number | null
   providers: string[]
   thumbnail?: string
   thumbnail_url?: string
@@ -34,29 +57,38 @@ type ServiceApiModel = {
   logo_url?: string
   avatar?: string
   avatar_url?: string
-  pricing: {
-    prompt: string
-    completion: string
-    image: string
-    request: string
-  }
+  pricing: ModelPricing
+}
+
+export type ServiceApiModelDetail = Omit<ServiceApiModel, 'providers'> & {
+  providers: ModelProvider[]
 }
 
 type ServiceApiResponse = {
   data: ServiceApiModel[]
+  total?: number
+  page?: number
+  page_size?: number
+  has_next?: boolean
 }
+
+export const BETA_MODEL_IDS = ['z-ai/glm-4.7-flash'] as const
+export const HIDDEN_MODEL_IDS: string[] = []
 
 // GPU TEE infrastructure providers using NVIDIA Confidential Compute.
 // Redpill has used both `near` and `nearai`; normalize both to `near`.
 export const GPU_TEE_PROVIDERS = ['phala', 'near', 'tinfoil', 'chutes'] as const
 
 function normalizeProvider(provider: string) {
-  const normalized = provider.toLowerCase().trim().replace(/[_\s-]/g, '')
+  const normalized = provider
+    .toLowerCase()
+    .trim()
+    .replace(/[_\s-]/g, '')
   if (normalized === 'nearai') return 'near'
   return normalized
 }
 
-function getTeeProviders(providers: string[]) {
+export function getTeeProviders(providers: string[]) {
   return providers
     .map(normalizeProvider)
     .filter((provider): provider is (typeof GPU_TEE_PROVIDERS)[number] =>
@@ -78,6 +110,45 @@ function getModelThumbnail(apiModel: ServiceApiModel) {
     apiModel.avatar ||
     undefined
   )
+}
+
+function inferModelProvider(apiModel: ServiceApiModel) {
+  if (apiModel.name.includes(':')) {
+    return apiModel.name.split(':')[0]?.trim() || 'Phala'
+  }
+  if (apiModel.name.includes('/')) {
+    return apiModel.name.split('/')[0]?.trim() || 'Phala'
+  }
+
+  const providerFromId = apiModel.id.split('/')[0]?.trim()
+  if (providerFromId) return providerFromId
+
+  const firstWord = apiModel.name.split(' ')[0]?.trim() || 'Phala'
+  return firstWord.replace(/[0-9.]+$/, '') || firstWord
+}
+
+export function serviceModelToModel(
+  apiModel: ServiceApiModel,
+  index = 0,
+): Model {
+  return {
+    id: index + 1,
+    slug: apiModel.id,
+    name: apiModel.name,
+    provider: inferModelProvider(apiModel),
+    description: apiModel.description || '',
+    contextLength: apiModel.specs.context_length || 0,
+    promptPrice: apiModel.pricing.prompt || '0',
+    completionPrice: apiModel.pricing.completion || '0',
+    imagePrice: apiModel.pricing.image || '0',
+    requestPrice: apiModel.pricing.request || '0',
+    createdAt: new Date(apiModel.created * 1000).toISOString(),
+    updatedAt: new Date(apiModel.created * 1000).toISOString(),
+    enabled: !apiModel.deprecated_at,
+    verifiable: isGpuTeeModel(apiModel.providers),
+    teeProviders: getTeeProviders(apiModel.providers),
+    thumbnailUrl: getModelThumbnail(apiModel),
+  }
 }
 
 // Local icon overrides - use local SVGs when available for better quality
@@ -155,6 +226,85 @@ export function getModelProviderIcon(providerName: string): string {
   return `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://huggingface.co/&size=32`
 }
 
+export function isGpuTeeModel(
+  providers: string[] | ModelProvider[] | undefined,
+) {
+  if (!providers || providers.length === 0) return false
+  const names = providers.map((provider) =>
+    typeof provider === 'string' ? provider : provider.name,
+  )
+  return getTeeProviders(names).length > 0
+}
+
+export function getModelContextLength(model: {
+  contextLength?: number
+  context_length?: number
+  specs?: { context_length?: number }
+}) {
+  return (
+    model.contextLength ?? model.context_length ?? model.specs?.context_length
+  )
+}
+
+export function formatContextLength(length?: number) {
+  if (!length) return 'Unknown'
+  if (length >= 1_000_000) {
+    const millions = length / 1_000_000
+    return `${Number.isInteger(millions) ? millions : millions.toFixed(1)}M`
+  }
+  if (length >= 1000) return `${Math.round(length / 1000)}K`
+  return length.toString()
+}
+
+export function formatModelCurrency(value: number) {
+  if (!Number.isFinite(value)) return '-'
+  if (value === 0) return 'Free'
+  if (value < 0.01) return `$${value.toFixed(4)}`
+  return `$${value.toFixed(2)}`
+}
+
+export function formatModelPrice(price?: string, suffix = '/M input') {
+  if (!price || price === '0' || price === '0.0' || price === '0.00') {
+    return 'Free'
+  }
+  const parsed = Number.parseFloat(price)
+  if (Number.isNaN(parsed)) return price
+  return `${formatModelCurrency(parsed * 1_000_000)}${suffix}`
+}
+
+export function localModelDetailUrl(slug: string) {
+  return `/models/${slug
+    .split('/')
+    .map((part) => encodeURIComponent(part))
+    .join('/')}`
+}
+
+export function modelCurlCommand(model: Pick<Model, 'slug'>) {
+  const isEmbedding =
+    model.slug.toLowerCase().includes('embed') ||
+    model.slug.toLowerCase().includes('embedding')
+
+  if (isEmbedding) {
+    return `curl -s -X POST 'https://api.redpill.ai/v1/embeddings' \\
+  -H 'Authorization: Bearer $REDPILL_API_KEY' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "model": "${model.slug}",
+    "input": "RedPill protects model calls with hardware TEE"
+  }'`
+  }
+
+  return `curl -s -X POST 'https://api.redpill.ai/v1/chat/completions' \\
+  -H 'Authorization: Bearer $REDPILL_API_KEY' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+    "model": "${model.slug}",
+    "messages": [
+      {"role": "user", "content": "Run this privately and return a short answer."}
+    ]
+  }'`
+}
+
 // Legacy icons array for backward compatibility
 export const icons = [
   { name: 'openai', icon: '/confidential-ai-models/openai.svg' },
@@ -170,7 +320,10 @@ export const icons = [
   { name: 'google', icon: '/confidential-ai-models/google.svg' },
   { name: 'gemma', icon: '/confidential-ai-models/google.svg' },
   { name: 'huggingface', icon: '/confidential-ai-models/huggingface.svg' },
-  { name: 'sentence-transformers', icon: '/confidential-ai-models/huggingface.svg' },
+  {
+    name: 'sentence-transformers',
+    icon: '/confidential-ai-models/huggingface.svg',
+  },
   { name: 'minimax', icon: getModelProviderIcon('minimax') },
   { name: 'moonshotai', icon: getModelProviderIcon('moonshotai') },
   { name: 'kimi', icon: getModelProviderIcon('kimi') },
@@ -205,49 +358,48 @@ export const fetchAiModels = async (limit: number = 20, skip: number = 0) => {
   // Sort by created timestamp (newest first)
   const sortedModels = gpuTeeModels.sort((a, b) => b.created - a.created)
 
-  // Transform API response to match expected Model type
-  const models: Model[] = sortedModels.map((apiModel, index) => {
-    // Use the original model ID as slug (e.g., "meta-llama/llama-3.3-70b-instruct")
-    const slug = apiModel.id
+  const models = sortedModels.map(serviceModelToModel)
 
-    // Extract provider from model name
-    let provider: string
-
-    if (apiModel.name.includes(':')) {
-      // Format: "OpenAI: GPT OSS 20B" -> provider="OpenAI"
-      provider = apiModel.name.split(':')[0]?.trim() || 'Phala'
-    } else if (apiModel.name.includes('/')) {
-      // Format: "deepseek/deepseek-chat-v3-0324" -> provider="deepseek"
-      provider = apiModel.name.split('/')[0]?.trim() || 'Phala'
-    } else {
-      // Fallback: extract provider from first word, removing version numbers
-      // e.g., "Qwen2.5 7B Instruct" -> "Qwen"
-      const firstWord = apiModel.name.split(' ')[0]?.trim() || 'Phala'
-      // Remove version numbers from provider (e.g., "Qwen2.5" -> "Qwen")
-      const providerClean = firstWord.replace(/[0-9.]+$/, '')
-      provider = providerClean || firstWord
-    }
-
-    return {
-      id: index + 1,
-      slug,
-      name: apiModel.name,
-      provider,
-      description: apiModel.description,
-      contextLength: apiModel.specs.context_length,
-      promptPrice: apiModel.pricing.prompt,
-      completionPrice: apiModel.pricing.completion,
-      imagePrice: apiModel.pricing.image,
-      requestPrice: apiModel.pricing.request,
-      createdAt: new Date(apiModel.created * 1000).toISOString(),
-      updatedAt: new Date(apiModel.created * 1000).toISOString(),
-      enabled: true,
-      verifiable: true,
-      teeProviders: getTeeProviders(apiModel.providers),
-      thumbnailUrl: getModelThumbnail(apiModel),
-    }
-  })
-
-  // Apply pagination
   return models.slice(skip, skip + limit)
+}
+
+export async function fetchModelList(
+  pageSize = 1000,
+): Promise<ServiceApiModel[]> {
+  const safePageSize = Math.min(Math.max(pageSize, 1), 100)
+
+  try {
+    const res = await fetch(
+      `https://service.redpill.ai/api/models?page_size=${safePageSize}`,
+      { next: { revalidate: 7200, tags: ['models'] } },
+    )
+    if (!res.ok) return []
+    const apiData: ServiceApiResponse = await res.json()
+    return Array.isArray(apiData.data)
+      ? apiData.data.filter((model) => !HIDDEN_MODEL_IDS.includes(model.id))
+      : []
+  } catch {
+    return []
+  }
+}
+
+export async function fetchModelDetail(
+  modelId: string,
+): Promise<ServiceApiModelDetail | null> {
+  if (HIDDEN_MODEL_IDS.includes(modelId)) return null
+
+  try {
+    const res = await fetch(
+      `https://service.redpill.ai/api/models/${modelId
+        .split('/')
+        .map((part) => encodeURIComponent(part))
+        .join('/')}`,
+      { next: { revalidate: 7200, tags: ['models', `model-${modelId}`] } },
+    )
+    if (!res.ok) return null
+    const model: ServiceApiModelDetail = await res.json()
+    return model?.id ? model : null
+  } catch {
+    return null
+  }
 }

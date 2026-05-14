@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
 import { TypingAnimation } from '@/components/magicui/terminal'
-import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { ModelCatalogGrid } from '@/components/product/model-card'
 import { getModelProviderIcon, type Model } from '@/lib/ai-models'
+import { CopyCliButton } from '../../art-direction-demo/demo-interactions'
 import { fallbackModelRows, products } from './data'
 import { getLandingI18n } from './i18n'
 
@@ -18,7 +18,10 @@ export async function ProductSection({
   const productRows = products.map((product, index) => ({
     ...product,
     title: translate(`products.cards.${index}.title`, product.title),
-    description: translate(`products.cards.${index}.description`, product.description),
+    description: translate(
+      `products.cards.${index}.description`,
+      product.description,
+    ),
     cta: translate(`products.cards.${index}.cta`, product.cta),
     href: href(product.href),
   }))
@@ -77,8 +80,8 @@ export async function ProductSection({
         </div>
 
         <ModelListPanel
-          ctaHref={href('/confidential-ai-models')}
-          ctaLabel={translate('products.models.cta', 'Explore LLM models')}
+          ctaHref={href('/models')}
+          ctaLabel={translate('products.models.cta', 'Check all')}
           eyebrow={translate('products.models.eyebrow', 'Confidential models')}
           models={modelRows}
           title={translate(
@@ -95,7 +98,13 @@ export async function ProductSection({
   )
 }
 
-function ProductArt({ label, modeLabel }: { label: string; modeLabel: string }) {
+function ProductArt({
+  label,
+  modeLabel,
+}: {
+  label: string
+  modeLabel: string
+}) {
   const mode =
     label === 'Confidential AI models'
       ? 'models'
@@ -168,17 +177,19 @@ function ProductArt({ label, modeLabel }: { label: string; modeLabel: string }) 
       )}
       {mode === 'cloud' && (
         <div className="absolute inset-5 grid grid-cols-6 gap-2 pr-28">
-          {Array.from({ length: 48 }).map((_, index) => (
-            <span
-              className={
-                index % 7 === 0 || index % 11 === 0
-                  ? 'square-in bg-primary'
-                  : 'square-in bg-muted-foreground/15'
-              }
-              key={index}
-              style={{ '--i': index } as CSSProperties}
-            />
-          ))}
+          {Array.from({ length: 48 }, (_, index) => `cell-${index}`).map(
+            (cell, index) => (
+              <span
+                className={
+                  index % 7 === 0 || index % 11 === 0
+                    ? 'square-in bg-primary'
+                    : 'square-in bg-muted-foreground/15'
+                }
+                key={cell}
+                style={{ '--i': index } as CSSProperties}
+              />
+            ),
+          )}
           <div className="absolute bottom-4 left-4 right-4 border border-border bg-background/90 p-3 ">
             <TypingAnimation
               as="p"
@@ -218,12 +229,8 @@ function ModelListPanel({
   return (
     <div className="mt-4 border border-border bg-card">
       <div className="border-border p-4 lg:border-r">
-        <p className="mb-8 text-[13px] text-muted-foreground">
-          {eyebrow}
-        </p>
-        <h3 className="text-[26px] font-medium leading-[1.08]">
-          {title}
-        </h3>
+        <p className="mb-8 text-[13px] text-muted-foreground">{eyebrow}</p>
+        <h3 className="text-[26px] font-medium leading-[1.08]">{title}</h3>
         <p className="mt-4 text-[15px] leading-6 text-muted-foreground">
           {copy}
         </p>
@@ -254,7 +261,17 @@ function ModelListPanel({
         </div>
       </div>
 
-      <ModelCatalogGrid models={models} />
+      <div>
+        <ModelCatalogGrid models={models} />
+        <div className="border-border border-t bg-background p-4 text-right">
+          <Link
+            className="inline-flex h-10 items-center justify-center rounded-[4px] border border-border bg-card px-3 text-[13px] font-medium text-foreground transition hover:bg-muted"
+            href={ctaHref}
+          >
+            {ctaLabel}
+          </Link>
+        </div>
+      </div>
     </div>
   )
 }

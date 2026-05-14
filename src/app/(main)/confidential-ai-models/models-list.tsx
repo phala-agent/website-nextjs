@@ -1,6 +1,8 @@
 import { Lock } from 'lucide-react'
+import Link from 'next/link'
 
 import { ModelCatalogGrid } from '@/components/product/model-card'
+import { Button } from '@/components/ui/button'
 import type { Model } from '@/lib/ai-models'
 
 interface ModelsListProps {
@@ -37,10 +39,15 @@ const ModelsList = ({ models }: ModelsListProps) => {
           )}
         </div>
 
-        <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-          <Lock className="size-4 text-primary" />
-          Model requests are routed through confidential AI providers with TEE
-          support.
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Lock className="size-4 text-primary" />
+            Model requests are routed through confidential AI providers with TEE
+            support.
+          </div>
+          <Button asChild className="rounded-none" size="sm" variant="outline">
+            <Link href="/models">Check all</Link>
+          </Button>
         </div>
       </div>
     </section>

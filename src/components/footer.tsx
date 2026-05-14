@@ -49,6 +49,7 @@ const navigation = [
     title: 'Platform',
     links: [
       { name: 'Confidential AI Models', href: '/confidential-ai-models' },
+      { name: 'Model Catalog', href: '/models' },
       { name: 'GPU TEE', href: '/gpu-tee' },
       { name: 'Confidential VM', href: '/confidential-vm' },
       { name: 'H100 GPU', href: '/gpu-tee/h100' },
@@ -193,7 +194,10 @@ const SiteFooter: React.FC = () => {
                   <Input
                     type="email"
                     autoComplete="email"
-                    placeholder={translate('chrome.footer.emailPlaceholder', 'Your email')}
+                    placeholder={translate(
+                      'chrome.footer.emailPlaceholder',
+                      'Your email',
+                    )}
                     disabled={isPending}
                     className="border-phala-blue-300 bg-white/70"
                     {...register('email', {

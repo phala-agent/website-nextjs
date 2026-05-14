@@ -25,6 +25,7 @@ import {
   History,
   LayoutTemplate,
   Library,
+  ListChecks,
   Menu,
   MessageSquareCode,
   Network,
@@ -45,8 +46,6 @@ import { useState } from 'react'
 import { CvmIcon } from '@/components/icons/cvm'
 import { GpuTeeIcon } from '@/components/icons/gpu-tee'
 import { Button } from '@/components/ui/button'
-import { localeEntries, localizeHref, type Locale } from '@/i18n/config'
-import { useLocale, useLocalizedHref, useSourceT, useT } from '@/i18n/client'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -55,6 +54,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
+import { useLocale, useLocalizedHref, useSourceT, useT } from '@/i18n/client'
+import { type Locale, localeEntries, localizeHref } from '@/i18n/config'
 import { cn } from '@/lib/utils'
 
 type MenuIcon = ComponentType<{ className?: string; strokeWidth?: number }>
@@ -125,6 +126,12 @@ const productsMenu: MegaMenuConfig = {
           description: 'Private model calls with verifiable results.',
           href: '/confidential-ai-models',
           icon: Sparkles,
+        },
+        {
+          title: 'Model Catalog',
+          description: 'Model pricing, providers, and API examples.',
+          href: '/models',
+          icon: ListChecks,
         },
         {
           title: 'dstack',
@@ -563,9 +570,7 @@ function FeaturedCard({ item }: { item: FeaturedMenuItem }) {
       )}
     >
       <div>
-        <p
-          className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-phala-blue-500"
-        >
+        <p className="font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-phala-blue-500">
           {translateSource(item.eyebrow)}
         </p>
         <h3 className="mt-5 max-w-[250px] text-[24px] leading-[1.04] text-foreground">
@@ -771,9 +776,18 @@ function MobileRootMenu({
 
       <div className="grid grid-cols-3 gap-px border border-border bg-border">
         {[
-          { title: translate('chrome.nav.pricing', 'Pricing'), href: '/pricing' },
-          { title: translate('chrome.nav.contact', 'Contact'), href: '/contact' },
-          { title: translate('chrome.nav.signIn', 'Sign in'), href: 'https://cloud.phala.com/login' },
+          {
+            title: translate('chrome.nav.pricing', 'Pricing'),
+            href: '/pricing',
+          },
+          {
+            title: translate('chrome.nav.contact', 'Contact'),
+            href: '/contact',
+          },
+          {
+            title: translate('chrome.nav.signIn', 'Sign in'),
+            href: 'https://cloud.phala.com/login',
+          },
         ].map((item) => (
           <a
             key={item.title}
@@ -866,7 +880,11 @@ function MobileMenuPanel({
         <a
           href={localizedHref(menu.featured.href)}
           target={isExternalLink(menu.featured.href) ? '_blank' : undefined}
-          rel={isExternalLink(menu.featured.href) ? 'noopener noreferrer' : undefined}
+          rel={
+            isExternalLink(menu.featured.href)
+              ? 'noopener noreferrer'
+              : undefined
+          }
           onClick={onNavigate}
           className="mt-4 inline-flex h-10 items-center justify-center gap-2 border border-[#070908] bg-[#070908] px-4 text-[14px] text-white"
         >
@@ -996,7 +1014,9 @@ const PhalaNavbar4 = () => {
   const [open, setOpen] = useState(false)
   const [submenu, setSubmenu] = useState<MegaMenuConfig['key'] | null>(null)
 
-  const activeMobileMenu = navigationMenuItems.find((item) => item.key === submenu)
+  const activeMobileMenu = navigationMenuItems.find(
+    (item) => item.key === submenu,
+  )
 
   return (
     <section className="v3-chrome fixed inset-x-0 top-0 z-50 bg-background">

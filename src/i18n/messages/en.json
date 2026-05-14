@@ -98,7 +98,7 @@
         "eyebrow": "Confidential models",
         "title": "Private LLM models with real model choice.",
         "copy": "OpenAI-compatible LLM endpoints, private prompts, and verifiable runtime state.",
-        "cta": "Explore LLM models"
+        "cta": "Check all"
       }
     },
     "platform": {
@@ -247,7 +247,10 @@
       "legal": {
         "category": "Legal\nAI",
         "title": "Legal AI with Privilege Intact",
-        "stats": ["• 12 LLM Models Evaluated", "• Safety-Utility Trade-offs Analysis"],
+        "stats": [
+          "• 12 LLM Models Evaluated",
+          "• Safety-Utility Trade-offs Analysis"
+        ],
         "description": "Comprehensive evaluation of safety-utility trade-offs in Legal AI across 12 Large Language Models. Analysis of model performance balancing accuracy and risk mitigation for legal practice."
       }
     }

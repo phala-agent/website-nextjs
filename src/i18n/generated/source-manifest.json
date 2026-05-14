@@ -366,7 +366,7 @@
     },
     {
       "key": "landing.products.models.cta",
-      "source": "Explore LLM models",
+      "source": "Check all",
       "file": "src/i18n/messages/en.json"
     },
     {
@@ -4584,7 +4584,7 @@
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.7e1d1f46",
-      "source": "Explore models",
+      "source": "Check all",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
       "line": 165
     },
