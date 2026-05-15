@@ -98,7 +98,7 @@
         "eyebrow": "Vertrauliche Modelle",
         "title": "Private LLM-Modelle mit echter Modellauswahl.",
         "copy": "OpenAI-kompatible LLM-Endpunkte, private Prompts und verifizierbarer Laufzeitzustand.",
-        "cta": "LLM-Modelle erkunden"
+        "cta": "Alle ansehen"
       }
     },
     "platform": {
@@ -215,6 +215,105 @@
       "enterpriseEmail": "Enterprise-E-Mail:"
     }
   },
+  "models": {
+    "metadata": {
+      "title": "Vertrauliches KI-Modellkatalog",
+      "description": "Durchsuche OpenAI-kompatible KI-Modelle mit vertraulichen Runtime-Optionen, GPU-TEE-Providern, Preisen, Kontextfenstern und Beispielen für private Inferenz-APIs.",
+      "openGraphDescription": "Durchsuche KI-Modelle, die über die vertrauliche KI-Infrastruktur von Phala mit GPU-TEE-Datenschutz und überprüfbarer Ausführung laufen können."
+    },
+    "hero": {
+      "eyebrow": "Modelle",
+      "title": "Alle TEE-LLM-Modelle",
+      "description": "Modellendpunkte mit GPU TEE, Preisen, Kontextfenstern, API-Aufrufen und Verifizierungsdetails."
+    },
+    "stats": {
+      "teeModels": "TEE-Modelle",
+      "providers": "Anbieter",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "Alle TEE-LLMs",
+      "embeddings": "Embeddings",
+      "searchPlaceholder": "Modell, Anbieter oder Funktion suchen",
+      "allProviders": "alle Anbieter",
+      "showing": "Angezeigt",
+      "of": "von",
+      "teeModels": "TEE-Modelle",
+      "empty": "Keine Modelle entsprechen diesem Filter."
+    }
+  },
+  "modelCard": {
+    "encrypted": "verschlüsselt",
+    "api": "API",
+    "context": "Kontext",
+    "checkDetail": "Details prüfen",
+    "copyApi": "API kopieren"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "Modell nicht gefunden",
+      "notFoundDescription": "Das angeforderte KI-Modell konnte nicht gefunden werden.",
+      "fallbackDescriptionSuffix": "ist über eine OpenAI-kompatible API mit vertraulichen KI-Runtime-Optionen und überprüfbarer Ausführung auf Phala verfügbar.",
+      "catalogTitle": "Phala-Modellkatalog",
+      "modelWord": "Modell",
+      "ogAltSuffix": "Modell auf Phala"
+    },
+    "back": "Modelle",
+    "badges": {
+      "ready": "Bereit",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "Beta",
+      "deprecated": "veraltet",
+      "deprecates": "veraltet"
+    },
+    "modelId": "Modell-ID",
+    "copyModelId": {
+      "aria": "Modell-ID kopieren",
+      "label": "Kopieren"
+    },
+    "actions": {
+      "startBuilding": "Loslegen",
+      "docs": "Doku"
+    },
+    "metrics": {
+      "input": "Eingabe",
+      "output": "Ausgabe",
+      "context": "Kontext",
+      "created": "erstellt"
+    },
+    "apiShape": {
+      "title": "Unterstützte API-Struktur",
+      "tools": "Tools",
+      "jsonMode": "JSON-Modus",
+      "supported": "Unterstützt",
+      "notListed": "Nicht aufgeführt"
+    },
+    "verification": {
+      "title": "Verifizierung",
+      "signature": "Signatur",
+      "responseId": "Antwort-ID",
+      "attestation": "Attestierung",
+      "provider": "Anbieter",
+      "routes": "Routen"
+    },
+    "providers": {
+      "title": "Anbieter",
+      "tdxRoute": "TDX-Route"
+    },
+    "console": {
+      "code": "Code",
+      "verify": "Verifizieren",
+      "api": "API",
+      "copySample": "Codebeispiel kopieren"
+    },
+    "related": {
+      "eyebrow": "Weitere Modelle",
+      "title": "Andere private Inferenzrouten.",
+      "viewCatalog": "Katalog ansehen",
+      "encrypted": "verschlüsselt"
+    }
+  },
   "successStories": {
     "metaName": "Erfolgsgeschichten - Case Studies zu vertraulicher KI",
     "metaDescription": "Praxisnahe Erfolgsgeschichten von Unternehmen, die Phala Confidential AI und TEE-Technologie für private, sichere KI-Deployments nutzen.",
@@ -246,28 +345,19 @@
       "healthcare-research": {
         "category": "Gesundheits-\nforschung",
         "title": "Medizinische KI mit versiegelten PHI",
-        "stats": [
-          "• 5-Krankenhaus-Netzwerk",
-          "• Über 100.000 Patientenakten"
-        ],
+        "stats": ["• 5-Krankenhaus-Netzwerk", "• Über 100.000 Patientenakten"],
         "description": "Zusammenarbeit mehrerer Parteien an Patientendaten ohne Einbußen beim Datenschutz. Beschleunigte Arzneimittelforschung um 60 % bei gleichzeitiger HIPAA-Compliance."
       },
       "ai-saas-platform": {
         "category": "KI-SaaS-\nPlattform",
         "title": "Enterprise KI SaaS",
-        "stats": [
-          "• B2B-KI-Plattform",
-          "• Über 50 Enterprise-Kunden"
-        ],
+        "stats": ["• B2B-KI-Plattform", "• Über 50 Enterprise-Kunden"],
         "description": "Phalas vertrauliche KI half uns, Fortune-500-Kunden zu gewinnen, die nachweisbaren Datenschutz verlangten. Der Enterprise-Umsatz stieg um 300 %."
       },
       "decentralized-ai": {
         "category": "Dezentralisierte\nKI",
         "title": "Dezentralisierte GPU- und KI-Ökonomie",
-        "stats": [
-          "• Autonome Agenten",
-          "• Über 50 Mio. $ TVL"
-        ],
+        "stats": ["• Autonome Agenten", "• Über 50 Mio. $ TVL"],
         "description": "Autonome Trading-Agenten mit verifizierbarer Ausführung entwickelt. Nutzer vertrauen unserer KI, weil sie jede Entscheidung on-chain verifizieren können."
       },
       "legal": {

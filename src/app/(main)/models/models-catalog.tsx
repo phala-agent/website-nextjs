@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react'
 import { ModelCatalogGrid } from '@/components/product/model-card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useT } from '@/i18n/client'
 import { type ServiceApiModel, serviceModelToModel } from '@/lib/ai-models'
 import { cn } from '@/lib/utils'
 
@@ -24,6 +25,7 @@ function isEmbeddingModel(model: ServiceApiModel) {
 }
 
 export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
+  const translate = useT()
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<FilterMode>('all')
   const [provider, setProvider] = useState('all')
@@ -69,8 +71,16 @@ export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
   }, [mode, models, provider, query])
 
   const filterItems: Array<[FilterMode, string, number]> = [
-    ['all', 'All TEE LLMs', models.length],
-    ['embedding', 'Embeddings', embeddingCount],
+    [
+      'all',
+      translate('models.catalog.allTeeLlms', 'All TEE LLMs'),
+      models.length,
+    ],
+    [
+      'embedding',
+      translate('models.catalog.embeddings', 'Embeddings'),
+      embeddingCount,
+    ],
   ]
 
   return (
@@ -81,7 +91,10 @@ export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
             <Search className="-translate-y-1/2 pointer-events-none absolute left-3 top-1/2 size-4 text-muted-foreground" />
             <Input
               className="h-11 rounded-none border-border bg-card pl-9 text-[14px]"
-              placeholder="Search model, provider, or capability"
+              placeholder={translate(
+                'models.catalog.searchPlaceholder',
+                'Search model, provider, or capability',
+              )}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -117,7 +130,7 @@ export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
             type="button"
             onClick={() => setProvider('all')}
           >
-            all providers
+            {translate('models.catalog.allProviders', 'all providers')}
           </button>
           {providers.map(([name, count]) => (
             <button
@@ -138,8 +151,10 @@ export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-border border-y py-3 text-[13px] text-muted-foreground">
           <p>
-            Showing <span className="text-foreground">{filtered.length}</span>{' '}
-            of {models.length} TEE models
+            {translate('models.catalog.showing', 'Showing')}{' '}
+            <span className="text-foreground">{filtered.length}</span>{' '}
+            {translate('models.catalog.of', 'of')} {models.length}{' '}
+            {translate('models.catalog.teeModels', 'TEE models')}
           </p>
           <p className="font-mono">service.redpill.ai/api/models</p>
         </div>
@@ -147,7 +162,10 @@ export function ModelsCatalog({ models }: { models: ServiceApiModel[] }) {
         <div className="mt-5">
           {filtered.length === 0 ? (
             <div className="border border-border bg-card p-10 text-center text-[14px] text-muted-foreground">
-              No models match this filter.
+              {translate(
+                'models.catalog.empty',
+                'No models match this filter.',
+              )}
             </div>
           ) : (
             <ModelCatalogGrid

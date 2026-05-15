@@ -98,7 +98,7 @@
         "eyebrow": "Gizli modeller",
         "title": "Gerçek model seçimiyle özel LLM modelleri.",
         "copy": "OpenAI uyumlu LLM uç noktaları, özel prompt’lar ve doğrulanabilir çalışma zamanı durumu.",
-        "cta": "LLM modellerini keşfedin"
+        "cta": "Tümünü kontrol et"
       }
     },
     "platform": {
@@ -215,18 +215,112 @@
       "enterpriseEmail": "Kurumsal e-posta:"
     }
   },
+  "models": {
+    "metadata": {
+      "title": "Gizli yapay zeka model kataloğu",
+      "description": "Gizli çalışma zamanı seçenekleri, GPU TEE sağlayıcıları, fiyatlandırma, bağlam pencereleri ve özel çıkarım API örnekleriyle OpenAI uyumlu yapay zeka modellerini keşfedin.",
+      "openGraphDescription": "GPU TEE gizliliği ve doğrulanabilir yürütme ile Phala gizli yapay zeka altyapısı üzerinden çalışabilen yapay zeka modellerini keşfedin."
+    },
+    "hero": {
+      "eyebrow": "Modeller",
+      "title": "Tüm TEE LLM Modelleri",
+      "description": "Fiyatlandırma, bağlam pencereleri, API çağrıları ve doğrulama ayrıntılarıyla GPU TEE model uç noktaları."
+    },
+    "stats": {
+      "teeModels": "TEE modelleri",
+      "providers": "sağlayıcılar",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "Tüm TEE LLM'leri",
+      "embeddings": "Gömlemeler",
+      "searchPlaceholder": "Model, sağlayıcı veya yetenek ara",
+      "allProviders": "tüm sağlayıcılar",
+      "showing": "Gösterilen",
+      "of": "arasında",
+      "teeModels": "TEE modelleri",
+      "empty": "Bu filtreyle eşleşen model yok."
+    }
+  },
+  "modelCard": {
+    "encrypted": "şifreli",
+    "api": "api",
+    "context": "bağlam",
+    "checkDetail": "Detayı kontrol et",
+    "copyApi": "API'yi kopyala"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "Model bulunamadı",
+      "notFoundDescription": "İstenen yapay zeka modeli bulunamadı.",
+      "fallbackDescriptionSuffix": "gizli yapay zeka çalışma zamanı seçenekleri ve Phala üzerinde doğrulanabilir yürütme sunan OpenAI uyumlu bir API üzerinden kullanılabilir.",
+      "catalogTitle": "Phala model kataloğu",
+      "modelWord": "model",
+      "ogAltSuffix": "Phala üzerindeki model"
+    },
+    "back": "Modeller",
+    "badges": {
+      "ready": "Hazır",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "beta",
+      "deprecated": "kullanımdan kaldırıldı",
+      "deprecates": "kullanımdan kaldırır"
+    },
+    "modelId": "Model Kimliği",
+    "copyModelId": {
+      "aria": "Model kimliğini kopyala",
+      "label": "Kopyala"
+    },
+    "actions": {
+      "startBuilding": "Geliştirmeye başla",
+      "docs": "Dokümanlar"
+    },
+    "metrics": {
+      "input": "girdi",
+      "output": "çıktı",
+      "context": "bağlam",
+      "created": "oluşturuldu"
+    },
+    "apiShape": {
+      "title": "Desteklenen API yapısı",
+      "tools": "araçlar",
+      "jsonMode": "json modu",
+      "supported": "Destekleniyor",
+      "notListed": "Listelenmiyor"
+    },
+    "verification": {
+      "title": "Doğrulama",
+      "signature": "imza",
+      "responseId": "yanıt kimliği",
+      "attestation": "attestasyon",
+      "provider": "sağlayıcı",
+      "routes": "rotalar"
+    },
+    "providers": {
+      "title": "Sağlayıcılar",
+      "tdxRoute": "TDX rotası"
+    },
+    "console": {
+      "code": "Kod",
+      "verify": "Doğrula",
+      "api": "API",
+      "copySample": "Kod örneğini kopyala"
+    },
+    "related": {
+      "eyebrow": "Daha fazla model",
+      "title": "Diğer özel çıkarım rotaları.",
+      "viewCatalog": "Kataloğu görüntüle",
+      "encrypted": "şifreli"
+    }
+  },
   "successStories": {
     "metaName": "Başarı Hikayeleri - Gizli AI Vaka Çalışmaları",
     "metaDescription": "Phala gizli AI ve TEE teknolojisini özel, güvenli AI dağıtımları için kullanan şirketlerin gerçek dünya başarı hikayeleri.",
     "eyebrow": "Başarı hikayeleri",
     "heroTitle": "Sektöre göre özel AI kanıtı.",
     "heroCopy": "Özel model çağrılarına, denetimli veri yollarına ve tedarikçi panosunun ötesinde de geçerli kanıta ihtiyaç duyan ekipler için vaka çalışmaları.",
-    "heroTags": [
-      "özel çıkarım",
-      "mühürlü veri",
-      "GPU TEE",
-      "AI ajanları"
-    ],
+    "heroTags": ["özel çıkarım", "mühürlü veri", "GPU TEE", "AI ajanları"],
     "reportsEyebrow": "Raporlar",
     "reportsTitle": "Üretim kanıtı kütüphanesi.",
     "reportsCopy": "Sektöre, güven sınırına ve kanıt desenine göre özel AI dağıtımlarını inceleyin.",
@@ -237,37 +331,25 @@
       "financial-services": {
         "category": "Finans\nHizmetleri",
         "title": "Özel Finans AI’ı",
-        "stats": [
-          "• Risk Yönetimi AI’ı",
-          "• 2 Milyar $+ Yönetilen Varlık"
-        ],
+        "stats": ["• Risk Yönetimi AI’ı", "• 2 Milyar $+ Yönetilen Varlık"],
         "description": "Phala, hassas işlem verilerini AI ile işlerken tam mevzuat uyumluluğu sağlamamıza yardımcı oldu. Uyumluluk maliyetlerini %40 azalttık ve model doğruluğunu artırdık."
       },
       "healthcare-research": {
         "category": "Sağlık\nAraştırması",
         "title": "Mühürlü PHI ile tıbbi AI",
-        "stats": [
-          "• 5 Hastane Ağı",
-          "• 100 Binden Fazla Hasta Kaydı"
-        ],
+        "stats": ["• 5 Hastane Ağı", "• 100 Binden Fazla Hasta Kaydı"],
         "description": "Hasta verileri üzerinde gizlilikten ödün vermeden çok taraflı iş birliği. HIPAA uyumunu korurken ilaç keşfini %60 hızlandırdı."
       },
       "ai-saas-platform": {
         "category": "AI SaaS\nPlatformu",
         "title": "Kurumsal AI SaaS",
-        "stats": [
-          "• B2B AI Platformu",
-          "• 50+ Kurumsal Müşteri"
-        ],
+        "stats": ["• B2B AI Platformu", "• 50+ Kurumsal Müşteri"],
         "description": "Phala’nın gizli AI’ı, doğrulanabilir veri koruması isteyen Fortune 500 müşterilerini kazanmamıza yardımcı oldu. Kurumsal satışları %300 artırdı."
       },
       "decentralized-ai": {
         "category": "Merkeziyetsiz\nAI",
         "title": "Merkeziyetsiz GPU ve AI Ekonomisi",
-        "stats": [
-          "• Otonom Ajanlar",
-          "• 50 Milyon $+ TVL"
-        ],
+        "stats": ["• Otonom Ajanlar", "• 50 Milyon $+ TVL"],
         "description": "Doğrulanabilir yürütme ile otonom işlem ajanları kurduk. Kullanıcılar AI’mıza güveniyor çünkü her kararı zincir üzerinde doğrulayabiliyorlar."
       },
       "legal": {

@@ -7,6 +7,7 @@ import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useT } from '@/i18n/client'
 
 type ConsoleMode = 'code' | 'verify' | 'api'
 type Language = 'python' | 'javascript' | 'curl'
@@ -391,6 +392,7 @@ export function ModelConsolePanel({
   model: string
   embeddings?: boolean
 }) {
+  const translate = useT()
   const [mode, setMode] = useState<ConsoleMode>('code')
   const [language, setLanguage] = useState<Language>('python')
   const [copied, setCopied] = useState(false)
@@ -418,9 +420,13 @@ export function ModelConsolePanel({
         <div className="border-base-800 border-b bg-[#0d0f0e]">
           <TabsList className="h-auto justify-start rounded-none bg-transparent p-2.5">
             {[
-              ['code', 'Code', Code2],
-              ['verify', 'Verify', Check],
-              ['api', 'API', Box],
+              ['code', translate('modelDetail.console.code', 'Code'), Code2],
+              [
+                'verify',
+                translate('modelDetail.console.verify', 'Verify'),
+                Check,
+              ],
+              ['api', translate('modelDetail.console.api', 'API'), Box],
             ].map(([value, label, Icon]) => {
               const ConsoleIcon = Icon as typeof Code2
               return (
@@ -479,7 +485,10 @@ export function ModelConsolePanel({
 
               <div className="relative min-h-0 flex-1 overflow-hidden rounded-[4px] bg-[#191b19]">
                 <Button
-                  aria-label={`Copy ${sample.label} sample`}
+                  aria-label={translate(
+                    'modelDetail.console.copySample',
+                    `Copy ${sample.label} sample`,
+                  )}
                   className="absolute right-3 top-3 z-10 h-8 border-0 bg-[#0d0f0e] px-2.5 text-base-300 hover:bg-[#17313a] hover:text-[#77e6ff]"
                   size="sm"
                   variant="outline"

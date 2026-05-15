@@ -275,7 +275,7 @@ export function formatModelPrice(price?: string, suffix = '/M input') {
 export function localModelDetailUrl(slug: string) {
   return `/models/${slug
     .split('/')
-    .map((part) => encodeURIComponent(part))
+    .map((part) => encodeURIComponent(part).replace(/\./g, '%2E'))
     .join('/')}`
 }
 

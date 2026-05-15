@@ -98,7 +98,7 @@
         "eyebrow": "机密模型",
         "title": "具有真实模型选择能力的隐私 LLM 模型。",
         "copy": "兼容 OpenAI 的 LLM 端点、隐私提示词和可验证运行时状态。",
-        "cta": "探索 LLM 模型"
+        "cta": "查看全部"
       }
     },
     "platform": {
@@ -215,18 +215,112 @@
       "enterpriseEmail": "企业邮箱："
     }
   },
+  "models": {
+    "metadata": {
+      "title": "机密 AI 模型目录",
+      "description": "浏览支持 OpenAI 兼容的 AI 模型，提供机密运行时选项、GPU TEE 提供方、定价、上下文窗口以及隐私推理 API 示例。",
+      "openGraphDescription": "浏览可通过 Phala 机密 AI 基础设施运行的 AI 模型，具备 GPU TEE 隐私保护与可验证执行。"
+    },
+    "hero": {
+      "eyebrow": "模型",
+      "title": "全部 TEE LLM 模型",
+      "description": "具备 GPU TEE 的模型端点，包含定价、上下文窗口、API 调用和验证详情。"
+    },
+    "stats": {
+      "teeModels": "TEE 模型",
+      "providers": "提供方",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "全部 TEE LLM",
+      "embeddings": "嵌入",
+      "searchPlaceholder": "搜索模型、提供方或能力",
+      "allProviders": "全部提供方",
+      "showing": "显示",
+      "of": "共",
+      "teeModels": "TEE 模型",
+      "empty": "没有模型匹配此筛选条件。"
+    }
+  },
+  "modelCard": {
+    "encrypted": "已加密",
+    "api": "API",
+    "context": "上下文",
+    "checkDetail": "查看详情",
+    "copyApi": "复制 API"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "未找到模型",
+      "notFoundDescription": "未找到请求的 AI 模型。",
+      "fallbackDescriptionSuffix": "可通过 OpenAI 兼容 API 使用，提供机密 AI 运行时选项，并在 Phala 上支持可验证执行。",
+      "catalogTitle": "Phala 模型目录",
+      "modelWord": "模型",
+      "ogAltSuffix": "Phala 上的模型"
+    },
+    "back": "模型",
+    "badges": {
+      "ready": "就绪",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "测试版",
+      "deprecated": "已弃用",
+      "deprecates": "将弃用"
+    },
+    "modelId": "模型 ID",
+    "copyModelId": {
+      "aria": "复制模型 ID",
+      "label": "复制"
+    },
+    "actions": {
+      "startBuilding": "开始构建",
+      "docs": "文档"
+    },
+    "metrics": {
+      "input": "输入",
+      "output": "输出",
+      "context": "上下文",
+      "created": "创建时间"
+    },
+    "apiShape": {
+      "title": "支持的 API 形态",
+      "tools": "工具",
+      "jsonMode": "JSON 模式",
+      "supported": "已支持",
+      "notListed": "未列出"
+    },
+    "verification": {
+      "title": "验证",
+      "signature": "签名",
+      "responseId": "响应 ID",
+      "attestation": "证明",
+      "provider": "提供方",
+      "routes": "路由"
+    },
+    "providers": {
+      "title": "提供方",
+      "tdxRoute": "TDX 路由"
+    },
+    "console": {
+      "code": "代码",
+      "verify": "验证",
+      "api": "API",
+      "copySample": "复制代码示例"
+    },
+    "related": {
+      "eyebrow": "更多模型",
+      "title": "其他隐私推理路由。",
+      "viewCatalog": "查看目录",
+      "encrypted": "已加密"
+    }
+  },
   "successStories": {
     "metaName": "成功案例 - 机密 AI 案例研究",
     "metaDescription": "Phala 机密 AI 与 TEE 技术在私密、安全 AI 部署中的真实世界成功案例。",
     "eyebrow": "成功案例",
     "heroTitle": "行业级隐私 AI 证明。",
     "heroCopy": "为需要私密模型调用、受治理数据路径以及可留存到供应商仪表盘之外证据的团队提供案例研究。",
-    "heroTags": [
-      "隐私推理",
-      "密封数据",
-      "GPU TEE",
-      "AI agent"
-    ],
+    "heroTags": ["隐私推理", "密封数据", "GPU TEE", "AI agent"],
     "reportsEyebrow": "报告",
     "reportsTitle": "生产环境证据库。",
     "reportsCopy": "按行业、信任边界和证明模式浏览隐私 AI 部署。",
@@ -237,46 +331,31 @@
       "financial-services": {
         "category": "金融\n服务",
         "title": "隐私金融 AI",
-        "stats": [
-          "• 风险管理 AI",
-          "• 管理资产超 $2B"
-        ],
+        "stats": ["• 风险管理 AI", "• 管理资产超 $2B"],
         "description": "Phala 使我们能够在保持完全合规的前提下，用 AI 处理敏感交易数据。我们将合规成本降低了 40%，同时提升了模型准确率。"
       },
       "healthcare-research": {
         "category": "医疗健康\n研究",
         "title": "密封 PHI 的医疗 AI",
-        "stats": [
-          "• 5 家医院网络",
-          "• 10 万+ 患者记录"
-        ],
+        "stats": ["• 5 家医院网络", "• 10 万+ 患者记录"],
         "description": "在不损害隐私的前提下实现患者数据的多方协作。在保持 HIPAA 合规的同时，将药物发现效率提升了 60%。"
       },
       "ai-saas-platform": {
         "category": "AI SaaS\n平台",
         "title": "企业级 AI SaaS",
-        "stats": [
-          "• B2B AI 平台",
-          "• 50+ 企业客户"
-        ],
+        "stats": ["• B2B AI 平台", "• 50+ 企业客户"],
         "description": "Phala 的机密 AI 帮助我们拿下了要求可验证数据保护的 Fortune 500 客户。企业销售额增长了 300%。"
       },
       "decentralized-ai": {
         "category": "去中心化\nAI",
         "title": "去中心化 GPU 与 AI 经济",
-        "stats": [
-          "• 自主 agent",
-          "• TVL 超 $50M"
-        ],
+        "stats": ["• 自主 agent", "• TVL 超 $50M"],
         "description": "构建了可验证执行的自主交易 agent。用户信任我们的 AI，因为他们可以在链上验证每一个决策。"
       },
       "legal": {
         "category": "法律\nAI",
         "title": "保留特权的法律 AI",
-        "stats": [
-          "• 评估了 12 个 LLM 模型",
-          "• 安全-效用权衡分析"
-        ],
+        "stats": ["• 评估了 12 个 LLM 模型", "• 安全-效用权衡分析"],
         "description": "对 12 个大语言模型的法律 AI 安全-效用权衡进行了全面评估。分析了模型性能在准确性与风险缓解之间的平衡，以适用于法律实践。"
       }
     }

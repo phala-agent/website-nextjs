@@ -98,7 +98,7 @@
         "eyebrow": "Modèles confidentiels",
         "title": "Modèles LLM privés avec un vrai choix de modèles.",
         "copy": "Endpoints LLM compatibles OpenAI, prompts privés et état d’exécution vérifiable.",
-        "cta": "Explorer les modèles LLM"
+        "cta": "Voir tout"
       }
     },
     "platform": {
@@ -215,6 +215,105 @@
       "enterpriseEmail": "E-mail entreprise :"
     }
   },
+  "models": {
+    "metadata": {
+      "title": "Catalogue confidentiel de modèles d’IA",
+      "description": "Parcourez des modèles d’IA compatibles OpenAI avec des options d’exécution confidentielle, des fournisseurs GPU TEE, les tarifs, les fenêtres de contexte et des exemples d’API d’inférence privée.",
+      "openGraphDescription": "Parcourez des modèles d’IA pouvant s’exécuter via l’infrastructure d’IA confidentielle de Phala, avec la confidentialité GPU TEE et une exécution vérifiable."
+    },
+    "hero": {
+      "eyebrow": "Modèles",
+      "title": "Tous les modèles LLM TEE",
+      "description": "Points de terminaison de modèles GPU TEE avec tarification, fenêtres de contexte, appels API et détails de vérification."
+    },
+    "stats": {
+      "teeModels": "modèles TEE",
+      "providers": "fournisseurs",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "Tous les LLM TEE",
+      "embeddings": "Embeddings",
+      "searchPlaceholder": "Rechercher un modèle, un fournisseur ou une capacité",
+      "allProviders": "tous les fournisseurs",
+      "showing": "Affichage",
+      "of": "sur",
+      "teeModels": "modèles TEE",
+      "empty": "Aucun modèle ne correspond à ce filtre."
+    }
+  },
+  "modelCard": {
+    "encrypted": "chiffré",
+    "api": "api",
+    "context": "contexte",
+    "checkDetail": "Voir le détail",
+    "copyApi": "Copier l’API"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "Modèle introuvable",
+      "notFoundDescription": "Le modèle d’IA demandé est introuvable.",
+      "fallbackDescriptionSuffix": "est disponible via une API compatible OpenAI avec des options d’exécution d’IA confidentielle et une exécution vérifiable sur Phala.",
+      "catalogTitle": "Catalogue de modèles Phala",
+      "modelWord": "modèle",
+      "ogAltSuffix": "modèle sur Phala"
+    },
+    "back": "Modèles",
+    "badges": {
+      "ready": "Prêt",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "bêta",
+      "deprecated": "obsolète",
+      "deprecates": "rend obsolète"
+    },
+    "modelId": "ID du modèle",
+    "copyModelId": {
+      "aria": "Copier l’ID du modèle",
+      "label": "Copier"
+    },
+    "actions": {
+      "startBuilding": "Commencer à construire",
+      "docs": "Docs"
+    },
+    "metrics": {
+      "input": "entrée",
+      "output": "sortie",
+      "context": "contexte",
+      "created": "créé"
+    },
+    "apiShape": {
+      "title": "Forme d’API prise en charge",
+      "tools": "outils",
+      "jsonMode": "mode JSON",
+      "supported": "Pris en charge",
+      "notListed": "Non सूचीé"
+    },
+    "verification": {
+      "title": "Vérification",
+      "signature": "signature",
+      "responseId": "ID de réponse",
+      "attestation": "attestation",
+      "provider": "fournisseur",
+      "routes": "routes"
+    },
+    "providers": {
+      "title": "Fournisseurs",
+      "tdxRoute": "route TDX"
+    },
+    "console": {
+      "code": "Code",
+      "verify": "Vérifier",
+      "api": "API",
+      "copySample": "Copier l’exemple de code"
+    },
+    "related": {
+      "eyebrow": "Plus de modèles",
+      "title": "Autres routes d’inférence privée.",
+      "viewCatalog": "Voir le catalogue",
+      "encrypted": "chiffré"
+    }
+  },
   "successStories": {
     "metaName": "Success Stories - Confidential AI Case Studies",
     "metaDescription": "Success stories concrètes d’entreprises utilisant l’IA confidentielle Phala et la technologie TEE pour des déploiements IA privés et sécurisés.",
@@ -255,19 +354,13 @@
       "ai-saas-platform": {
         "category": "Plateforme\nIA SaaS",
         "title": "IA SaaS pour entreprise",
-        "stats": [
-          "• Plateforme IA B2B",
-          "• Plus de 50 clients entreprise"
-        ],
+        "stats": ["• Plateforme IA B2B", "• Plus de 50 clients entreprise"],
         "description": "L’IA confidentielle de Phala nous a aidés à signer des clients Fortune 500 qui exigeaient une protection des données vérifiable. Les ventes enterprise ont augmenté de 300 %."
       },
       "decentralized-ai": {
         "category": "IA\ndécentralisée",
         "title": "Économie GPU et IA décentralisée",
-        "stats": [
-          "• Agents autonomes",
-          "• Plus de 50 M$ de TVL"
-        ],
+        "stats": ["• Agents autonomes", "• Plus de 50 M$ de TVL"],
         "description": "Nous avons construit des agents de trading autonomes avec une exécution vérifiable. Les utilisateurs font confiance à notre IA parce qu’ils peuvent vérifier chaque décision on-chain."
       },
       "legal": {

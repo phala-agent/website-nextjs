@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { useLocalizedHref, useT } from '@/i18n/client'
 import {
   formatContextLength,
   formatModelPrice,
@@ -21,6 +22,8 @@ export function ModelGridCard({
   model: Model
   className?: string
 }) {
+  const hrefFor = useLocalizedHref()
+  const translate = useT()
   const providerKey = model.slug.split('/')[0] || model.provider
   const iconSrc = model.thumbnailUrl || getModelProviderIcon(providerKey)
 
@@ -51,7 +54,9 @@ export function ModelGridCard({
               : 'bg-[#d5dbf8] text-[#31448d] group-hover:bg-base-50',
           )}
         >
-          {model.verifiable ? 'encrypted' : 'api'}
+          {model.verifiable
+            ? translate('modelCard.encrypted', 'encrypted')
+            : translate('modelCard.api', 'api')}
         </span>
       </div>
 
@@ -59,21 +64,24 @@ export function ModelGridCard({
         {model.name}
       </p>
       <div className="mt-3 grid gap-1 text-[11px] text-muted-foreground transition-colors group-hover:text-base-700 sm:mt-4 sm:text-[13px]">
-        <p>{formatContextLength(model.contextLength)} context</p>
+        <p>
+          {formatContextLength(model.contextLength)}{' '}
+          {translate('modelCard.context', 'context')}
+        </p>
         <p>{formatModelPrice(model.promptPrice)}</p>
       </div>
 
       <div className="mt-4 grid gap-1.5 sm:mt-5 sm:gap-2 min-[460px]:grid-cols-[148px_minmax(0,1fr)]">
         <Link
           className="inline-flex h-8 items-center justify-center border border-border bg-card px-2 text-[11px] font-medium text-foreground transition group-hover:border-[#6b80cc]/30 group-hover:bg-white group-hover:text-base-1000 sm:h-9 sm:px-3 sm:text-[13px]"
-          href={localModelDetailUrl(model.slug)}
+          href={hrefFor(localModelDetailUrl(model.slug))}
         >
-          Check detail
+          {translate('modelCard.checkDetail', 'Check detail')}
         </Link>
         <InlineCommandButton
           className="h-8 px-2 text-[11px] group-hover:bg-[#6b80cc] group-hover:text-base-50 sm:h-9 sm:px-3 sm:text-[12px] [&>span:last-child]:truncate"
           command={modelCurlCommand(model)}
-          label="Copy API"
+          label={translate('modelCard.copyApi', 'Copy API')}
         />
       </div>
     </div>

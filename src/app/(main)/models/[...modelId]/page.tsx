@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Badge } from '@/components/ui/badge'
+import { localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import {
   BETA_MODEL_IDS,
   fetchModelDetail,
@@ -36,9 +38,9 @@ function pricePerMillion(price?: string) {
   return Number.isFinite(parsed) ? parsed * 1_000_000 : 0
 }
 
-function createdLabel(created?: number) {
+function createdLabel(created: number | undefined, locale = 'en') {
   if (!created) return 'Unknown'
-  return new Intl.DateTimeFormat('en', {
+  return new Intl.DateTimeFormat(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -53,8 +55,13 @@ function supports(model: ServiceApiModelDetail, parameter: string) {
   return model.specs.supported_parameters?.includes(parameter) ?? false
 }
 
-function supportLabel(model: ServiceApiModelDetail, parameter: string) {
-  return supports(model, parameter) ? 'Supported' : 'Not listed'
+function supportLabel(
+  model: ServiceApiModelDetail,
+  parameter: string,
+  supportedLabel: string,
+  notListedLabel: string,
+) {
+  return supports(model, parameter) ? supportedLabel : notListedLabel
 }
 
 export async function generateStaticParams() {
@@ -67,33 +74,45 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const t = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `modelDetail.${key}`, fallback)
   const resolvedParams = await params
   const modelId = resolveModelId(resolvedParams.modelId)
   const model = await fetchModelDetail(modelId)
 
   if (!model) {
     return {
-      title: makeTitle('Model not found'),
-      description: 'The requested AI model could not be found.',
+      title: makeTitle(t('metadata.notFoundTitle', 'Model not found')),
+      description: t(
+        'metadata.notFoundDescription',
+        'The requested AI model could not be found.',
+      ),
     }
   }
 
   const description = makeDescription(
     model.description ||
-      `${model.name} is available through an OpenAI-compatible API with confidential AI runtime options and verifiable execution on Phala.`,
+      `${model.name} ${t(
+        'metadata.fallbackDescriptionSuffix',
+        'is available through an OpenAI-compatible API with confidential AI runtime options and verifiable execution on Phala.',
+      )}`,
   )
   const ogImageUrl = `/api/og/model?id=${encodeURIComponent(model.id)}`
+  const modelUrl = localizeHref(localModelDetailUrl(model.id), locale)
+  const catalogTitle = t('metadata.catalogTitle', 'Phala model catalog')
 
   return {
-    title: makeTitle(`${model.name} model`),
+    title: makeTitle(`${model.name} ${t('metadata.modelWord', 'model')}`),
     description,
     alternates: {
-      canonical: `/models/${model.id}`,
+      canonical: modelUrl,
     },
     openGraph: {
-      title: `${model.name} | Phala model catalog`,
+      title: `${model.name} | ${catalogTitle}`,
       description,
-      url: `https://phala.com/models/${model.id}`,
+      url: `https://phala.com${modelUrl}`,
       siteName: 'Phala',
       type: 'website',
       images: [
@@ -101,14 +120,14 @@ export async function generateMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${model.name} model on Phala`,
+          alt: `${model.name} ${t('metadata.ogAltSuffix', 'model on Phala')}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       site: '@PhalaNetwork',
-      title: `${model.name} | Phala model catalog`,
+      title: `${model.name} | ${catalogTitle}`,
       description,
       images: [ogImageUrl],
     },
@@ -116,6 +135,11 @@ export async function generateMetadata({
 }
 
 export default async function ModelDetailPage({ params }: PageProps) {
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const t = (key: string, fallback: string) =>
+    getLingoMessage(locale, messages, `modelDetail.${key}`, fallback)
+  const hrefFor = (href: string) => localizeHref(href, locale)
   const resolvedParams = await params
   const modelId = resolveModelId(resolvedParams.modelId)
   const [model, models] = await Promise.all([
@@ -136,7 +160,9 @@ export default async function ModelDetailPage({ params }: PageProps) {
   const isDeprecated = deprecatedAt ? deprecatedAt < new Date() : false
   const isDeprecating = deprecatedAt ? deprecatedAt >= new Date() : false
   const isEmbeddingModel = model.specs.output_modalities?.includes('embeddings')
-  const routeLabel = isGpu ? 'GPU TEE' : 'Intel TDX'
+  const routeLabel = isGpu
+    ? t('badges.gpuTee', 'GPU TEE')
+    : t('badges.intelTdx', 'Intel TDX')
   const relatedModels = models
     .filter((candidate) => candidate.id !== model.id)
     .sort((a, b) => {
@@ -154,10 +180,10 @@ export default async function ModelDetailPage({ params }: PageProps) {
         <div className="container max-w-[1440px] py-5 md:py-7">
           <Link
             className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
-            href="/models"
+            href={hrefFor('/models')}
           >
             <ArrowLeft className="size-4" />
-            Models
+            {t('back', 'Models')}
           </Link>
 
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,0.6fr)_minmax(420px,0.4fr)] lg:items-start">
@@ -174,14 +200,14 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   />
                 </span>
                 <Badge className="rounded-none bg-primary text-primary-foreground">
-                  Ready
+                  {t('badges.ready', 'Ready')}
                 </Badge>
                 <Badge className="rounded-none bg-[#d5dbf8] text-[#31448d]">
                   {routeLabel}
                 </Badge>
                 {isBeta ? (
                   <Badge className="rounded-none" variant="outline">
-                    beta
+                    {t('badges.beta', 'beta')}
                   </Badge>
                 ) : null}
                 {isDeprecated ? (
@@ -189,7 +215,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                     className="rounded-none border-red-300 text-red-700"
                     variant="outline"
                   >
-                    deprecated
+                    {t('badges.deprecated', 'deprecated')}
                   </Badge>
                 ) : null}
                 {isDeprecating && deprecatedAt ? (
@@ -197,7 +223,8 @@ export default async function ModelDetailPage({ params }: PageProps) {
                     className="rounded-none border-amber-300 text-amber-700"
                     variant="outline"
                   >
-                    deprecates {createdLabel(model.deprecated_at || undefined)}
+                    {t('badges.deprecates', 'deprecates')}{' '}
+                    {createdLabel(model.deprecated_at || undefined, locale)}
                   </Badge>
                 ) : null}
               </div>
@@ -208,7 +235,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="font-mono uppercase tracking-[0.14em] text-muted-foreground">
-                  Model ID
+                  {t('modelId', 'Model ID')}
                 </span>
                 <code className="border border-border bg-card px-2.5 py-1.5 font-mono text-[12px]">
                   {model.id}
@@ -229,7 +256,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Start building
+                  {t('actions.startBuilding', 'Start building')}
                 </Link>
                 <Link
                   className="inline-flex h-9 items-center justify-center gap-2 rounded-[4px] border border-border bg-card px-3.5 text-[14px] font-medium text-foreground transition hover:bg-muted"
@@ -237,7 +264,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Docs
+                  {t('actions.docs', 'Docs')}
                   <ExternalLink className="size-4" />
                 </Link>
               </div>
@@ -245,17 +272,23 @@ export default async function ModelDetailPage({ params }: PageProps) {
               <div className="mt-5 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   [
-                    'input',
+                    t('metrics.input', 'input'),
                     `${formatModelCurrency(pricePerMillion(model.pricing.prompt))}/M`,
                   ],
                   [
-                    'output',
+                    t('metrics.output', 'output'),
                     `${formatModelCurrency(
                       pricePerMillion(model.pricing.completion),
                     )}/M`,
                   ],
-                  ['context', formatContextLength(model.specs.context_length)],
-                  ['created', createdLabel(model.created)],
+                  [
+                    t('metrics.context', 'context'),
+                    formatContextLength(model.specs.context_length),
+                  ],
+                  [
+                    t('metrics.created', 'created'),
+                    createdLabel(model.created, locale),
+                  ],
                 ].map(([label, value]) => (
                   <div key={label} className="bg-card p-3">
                     <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
@@ -272,21 +305,37 @@ export default async function ModelDetailPage({ params }: PageProps) {
                 <div className="overflow-hidden border border-border bg-card">
                   <div className="border-border border-b p-3">
                     <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                      Supported API shape
+                      {t('apiShape.title', 'Supported API shape')}
                     </p>
                   </div>
                   <div className="grid gap-px bg-border sm:grid-cols-2">
                     {[
                       [
-                        'input',
+                        t('metrics.input', 'input'),
                         model.specs.input_modalities?.join(' · ') || 'text',
                       ],
                       [
-                        'output',
+                        t('metrics.output', 'output'),
                         model.specs.output_modalities?.join(' · ') || 'text',
                       ],
-                      ['tools', supportLabel(model, 'tools')],
-                      ['json mode', supportLabel(model, 'structured_outputs')],
+                      [
+                        t('apiShape.tools', 'tools'),
+                        supportLabel(
+                          model,
+                          'tools',
+                          t('apiShape.supported', 'Supported'),
+                          t('apiShape.notListed', 'Not listed'),
+                        ),
+                      ],
+                      [
+                        t('apiShape.jsonMode', 'json mode'),
+                        supportLabel(
+                          model,
+                          'structured_outputs',
+                          t('apiShape.supported', 'Supported'),
+                          t('apiShape.notListed', 'Not listed'),
+                        ),
+                      ],
                     ].map(([label, value]) => (
                       <div key={label} className="bg-background p-3">
                         <div className="flex items-center justify-between gap-4">
@@ -306,15 +355,27 @@ export default async function ModelDetailPage({ params }: PageProps) {
                 <div className="border border-border bg-card p-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                      Verification
+                      {t('verification.title', 'Verification')}
                     </p>
                     <ShieldCheck className="size-4 text-primary" />
                   </div>
                   <div className="mt-3 grid gap-px border border-border bg-border">
                     {[
-                      ['signature', 'response ID'],
-                      ['attestation', routeLabel],
-                      ['provider', `${model.providers.length} routes`],
+                      [
+                        t('verification.signature', 'signature'),
+                        t('verification.responseId', 'response ID'),
+                      ],
+                      [
+                        t('verification.attestation', 'attestation'),
+                        routeLabel,
+                      ],
+                      [
+                        t('verification.provider', 'provider'),
+                        `${model.providers.length} ${t(
+                          'verification.routes',
+                          'routes',
+                        )}`,
+                      ],
                     ].map(([label, value]) => (
                       <div key={label} className="bg-[#f7f8f3] px-3 py-2">
                         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
@@ -330,7 +391,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
               <div className="mt-4 overflow-hidden border border-border bg-card">
                 <div className="border-border border-b p-3">
                   <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                    Providers
+                    {t('providers.title', 'Providers')}
                   </p>
                 </div>
                 <div className="grid gap-px bg-border">
@@ -356,26 +417,26 @@ export default async function ModelDetailPage({ params }: PageProps) {
                           </p>
                           <p className="font-mono text-[11px] text-muted-foreground">
                             {isGpuTeeModel([modelProvider])
-                              ? 'GPU TEE'
-                              : 'TDX route'}
+                              ? t('badges.gpuTee', 'GPU TEE')
+                              : t('providers.tdxRoute', 'TDX route')}
                           </p>
                         </div>
                       </div>
                       {[
                         [
-                          'input',
+                          t('metrics.input', 'input'),
                           `${formatModelCurrency(
                             pricePerMillion(modelProvider.pricing.prompt),
                           )}/M`,
                         ],
                         [
-                          'output',
+                          t('metrics.output', 'output'),
                           `${formatModelCurrency(
                             pricePerMillion(modelProvider.pricing.completion),
                           )}/M`,
                         ],
                         [
-                          'context',
+                          t('metrics.context', 'context'),
                           formatContextLength(model.specs.context_length),
                         ],
                       ].map(([label, value]) => (
@@ -410,17 +471,17 @@ export default async function ModelDetailPage({ params }: PageProps) {
             <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-[13px] uppercase tracking-[0.16em] text-muted-foreground">
-                  More models
+                  {t('related.eyebrow', 'More models')}
                 </p>
                 <h2 className="mt-3 font-display text-[34px] leading-[1.04] md:text-[44px]">
-                  Other private inference routes.
+                  {t('related.title', 'Other private inference routes.')}
                 </h2>
               </div>
               <Link
                 className="inline-flex h-11 items-center rounded-[4px] border border-border bg-card px-4 text-[15px] font-medium transition hover:bg-muted"
-                href="/models"
+                href={hrefFor('/models')}
               >
-                View catalog
+                {t('related.viewCatalog', 'View catalog')}
               </Link>
             </div>
             <div className="grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
@@ -433,7 +494,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   <Link
                     key={relatedModel.id}
                     className="group grid min-h-[220px] grid-rows-[auto_1fr_auto] bg-card p-4 transition-colors hover:bg-[#d5dbf8]"
-                    href={localModelDetailUrl(relatedModel.id)}
+                    href={hrefFor(localModelDetailUrl(relatedModel.id))}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="flex size-10 items-center justify-center border border-border bg-background">
@@ -447,7 +508,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                         />
                       </span>
                       <Badge className="rounded-none bg-primary text-primary-foreground">
-                        encrypted
+                        {t('related.encrypted', 'encrypted')}
                       </Badge>
                     </div>
                     <div className="mt-6">
@@ -463,7 +524,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                     <div className="mt-6 grid grid-cols-2 gap-px bg-border text-[12px]">
                       <div className="bg-background p-3">
                         <p className="font-mono text-muted-foreground">
-                          context
+                          {t('metrics.context', 'context')}
                         </p>
                         <p className="mt-1 font-medium">
                           {formatContextLength(
@@ -472,7 +533,9 @@ export default async function ModelDetailPage({ params }: PageProps) {
                         </p>
                       </div>
                       <div className="bg-background p-3">
-                        <p className="font-mono text-muted-foreground">input</p>
+                        <p className="font-mono text-muted-foreground">
+                          {t('metrics.input', 'input')}
+                        </p>
                         <p className="mt-1 font-medium">
                           {formatModelCurrency(
                             pricePerMillion(relatedModel.pricing.prompt),

@@ -98,7 +98,7 @@
         "eyebrow": "Confidential models",
         "title": "Private LLM-modellen met echte modelkeuze.",
         "copy": "OpenAI-compatibele LLM-endpoints, private prompts en verifieerbare runtime-status.",
-        "cta": "Verken LLM-modellen"
+        "cta": "Bekijk alles"
       }
     },
     "platform": {
@@ -215,6 +215,105 @@
       "enterpriseEmail": "Enterprise e-mail:"
     }
   },
+  "models": {
+    "metadata": {
+      "title": "Vertrouwelijke AI-modelcatalogus",
+      "description": "Blader door OpenAI-compatibele AI-modellen met vertrouwelijke runtime-opties, GPU TEE-providers, prijzen, contextvensters en voorbeelden voor private inference API's.",
+      "openGraphDescription": "Blader door AI-modellen die kunnen draaien via Phala vertrouwelijke AI-infrastructuur met GPU TEE-privacy en verifieerbare uitvoering."
+    },
+    "hero": {
+      "eyebrow": "Modellen",
+      "title": "Alle TEE LLM-modellen",
+      "description": "Modelendpoints met GPU TEE, prijzen, contextvensters, API-aanroepen en verificatiedetails."
+    },
+    "stats": {
+      "teeModels": "TEE-modellen",
+      "providers": "providers",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "Alle TEE LLM's",
+      "embeddings": "Embeddings",
+      "searchPlaceholder": "Zoek model, provider of mogelijkheid",
+      "allProviders": "alle providers",
+      "showing": "Weergeven",
+      "of": "van",
+      "teeModels": "TEE-modellen",
+      "empty": "Geen modellen komen overeen met dit filter."
+    }
+  },
+  "modelCard": {
+    "encrypted": "versleuteld",
+    "api": "api",
+    "context": "context",
+    "checkDetail": "Bekijk details",
+    "copyApi": "API kopiëren"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "Model niet gevonden",
+      "notFoundDescription": "Het gevraagde AI-model kon niet worden gevonden.",
+      "fallbackDescriptionSuffix": "is beschikbaar via een OpenAI-compatibele API met vertrouwelijke AI-runtime-opties en verifieerbare uitvoering op Phala.",
+      "catalogTitle": "Phala-modelcatalogus",
+      "modelWord": "model",
+      "ogAltSuffix": "model op Phala"
+    },
+    "back": "Modellen",
+    "badges": {
+      "ready": "Klaar",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "bèta",
+      "deprecated": "verouderd",
+      "deprecates": "veroudert"
+    },
+    "modelId": "Model-ID",
+    "copyModelId": {
+      "aria": "Model-ID kopiëren",
+      "label": "Kopiëren"
+    },
+    "actions": {
+      "startBuilding": "Begin met bouwen",
+      "docs": "Documentatie"
+    },
+    "metrics": {
+      "input": "input",
+      "output": "output",
+      "context": "context",
+      "created": "aangemaakt"
+    },
+    "apiShape": {
+      "title": "Ondersteunde API-vorm",
+      "tools": "tools",
+      "jsonMode": "JSON-modus",
+      "supported": "Ondersteund",
+      "notListed": "Niet vermeld"
+    },
+    "verification": {
+      "title": "Verificatie",
+      "signature": "handtekening",
+      "responseId": "respons-ID",
+      "attestation": "attestatie",
+      "provider": "provider",
+      "routes": "routes"
+    },
+    "providers": {
+      "title": "Providers",
+      "tdxRoute": "TDX-route"
+    },
+    "console": {
+      "code": "Code",
+      "verify": "Verifiëren",
+      "api": "API",
+      "copySample": "Codevoorbeeld kopiëren"
+    },
+    "related": {
+      "eyebrow": "Meer modellen",
+      "title": "Andere private inferentie-routes.",
+      "viewCatalog": "Catalogus bekijken",
+      "encrypted": "versleuteld"
+    }
+  },
   "successStories": {
     "metaName": "Succesverhalen - Casestudy's voor Confidential AI",
     "metaDescription": "Succesverhalen uit de praktijk van bedrijven die Phala confidential AI en TEE-technologie gebruiken voor private, veilige AI-deployments.",
@@ -237,37 +336,25 @@
       "financial-services": {
         "category": "Financiële\nDiensten",
         "title": "Private financiële AI",
-        "stats": [
-          "• AI voor risicobeheer",
-          "• $2B+ beheerd vermogen"
-        ],
+        "stats": ["• AI voor risicobeheer", "• $2B+ beheerd vermogen"],
         "description": "Phala stelde ons in staat gevoelige handelsdata met AI te verwerken met volledige naleving van regelgeving. We hebben de compliancekosten met 40% verlaagd en tegelijk de modelnauwkeurigheid verbeterd."
       },
       "healthcare-research": {
         "category": "Zorg\nOnderzoek",
         "title": "Medische AI met verzegelde PHI",
-        "stats": [
-          "• 5 ziekenhuisnetwerk",
-          "• 100K+ patiëntendossiers"
-        ],
+        "stats": ["• 5 ziekenhuisnetwerk", "• 100K+ patiëntendossiers"],
         "description": "Samenwerking tussen meerdere partijen op patiëntdata zonder inbreuk op privacy. Versnelde geneesmiddelenontwikkeling met 60% terwijl HIPAA-compliance behouden bleef."
       },
       "ai-saas-platform": {
         "category": "AI SaaS\nPlatform",
         "title": "Enterprise AI SaaS",
-        "stats": [
-          "• B2B AI-platform",
-          "• 50+ enterprise-klanten"
-        ],
+        "stats": ["• B2B AI-platform", "• 50+ enterprise-klanten"],
         "description": "Phala's confidential AI hielp ons Fortune 500-klanten binnen te halen die verifieerbare databeveiliging eisten. Enterprise-omzet gestegen met 300%."
       },
       "decentralized-ai": {
         "category": "Gedecentraliseerde\nAI",
         "title": "Gedecentraliseerde GPU- en AI-economie",
-        "stats": [
-          "• Autonome agents",
-          "• $50M+ TVL"
-        ],
+        "stats": ["• Autonome agents", "• $50M+ TVL"],
         "description": "We bouwden autonome trading agents met verifieerbare uitvoering. Gebruikers vertrouwen onze AI omdat ze elke beslissing on-chain kunnen verifiëren."
       },
       "legal": {

@@ -206,6 +206,105 @@
       "enterpriseEmail": "Enterprise email:"
     }
   },
+  "models": {
+    "metadata": {
+      "title": "Confidential AI model catalog",
+      "description": "Browse OpenAI-compatible AI models with confidential runtime options, GPU TEE providers, pricing, context windows, and private inference API examples.",
+      "openGraphDescription": "Browse AI models that can run through Phala confidential AI infrastructure with GPU TEE privacy and verifiable execution."
+    },
+    "hero": {
+      "eyebrow": "Models",
+      "title": "All TEE LLM Models",
+      "description": "GPU TEE model endpoints with pricing, context windows, API calls, and verification details."
+    },
+    "stats": {
+      "teeModels": "TEE models",
+      "providers": "providers",
+      "api": "API"
+    },
+    "catalog": {
+      "allTeeLlms": "All TEE LLMs",
+      "embeddings": "Embeddings",
+      "searchPlaceholder": "Search model, provider, or capability",
+      "allProviders": "all providers",
+      "showing": "Showing",
+      "of": "of",
+      "teeModels": "TEE models",
+      "empty": "No models match this filter."
+    }
+  },
+  "modelCard": {
+    "encrypted": "encrypted",
+    "api": "api",
+    "context": "context",
+    "checkDetail": "Check detail",
+    "copyApi": "Copy API"
+  },
+  "modelDetail": {
+    "metadata": {
+      "notFoundTitle": "Model not found",
+      "notFoundDescription": "The requested AI model could not be found.",
+      "fallbackDescriptionSuffix": "is available through an OpenAI-compatible API with confidential AI runtime options and verifiable execution on Phala.",
+      "catalogTitle": "Phala model catalog",
+      "modelWord": "model",
+      "ogAltSuffix": "model on Phala"
+    },
+    "back": "Models",
+    "badges": {
+      "ready": "Ready",
+      "gpuTee": "GPU TEE",
+      "intelTdx": "Intel TDX",
+      "beta": "beta",
+      "deprecated": "deprecated",
+      "deprecates": "deprecates"
+    },
+    "modelId": "Model ID",
+    "copyModelId": {
+      "aria": "Copy model ID",
+      "label": "Copy"
+    },
+    "actions": {
+      "startBuilding": "Start building",
+      "docs": "Docs"
+    },
+    "metrics": {
+      "input": "input",
+      "output": "output",
+      "context": "context",
+      "created": "created"
+    },
+    "apiShape": {
+      "title": "Supported API shape",
+      "tools": "tools",
+      "jsonMode": "json mode",
+      "supported": "Supported",
+      "notListed": "Not listed"
+    },
+    "verification": {
+      "title": "Verification",
+      "signature": "signature",
+      "responseId": "response ID",
+      "attestation": "attestation",
+      "provider": "provider",
+      "routes": "routes"
+    },
+    "providers": {
+      "title": "Providers",
+      "tdxRoute": "TDX route"
+    },
+    "console": {
+      "code": "Code",
+      "verify": "Verify",
+      "api": "API",
+      "copySample": "Copy code sample"
+    },
+    "related": {
+      "eyebrow": "More models",
+      "title": "Other private inference routes.",
+      "viewCatalog": "View catalog",
+      "encrypted": "encrypted"
+    }
+  },
   "successStories": {
     "metaName": "Success Stories - Confidential AI Case Studies",
     "metaDescription": "Real-world success stories of companies using Phala confidential AI and TEE technology for private, secure AI deployments.",

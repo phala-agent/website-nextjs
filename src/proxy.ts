@@ -62,8 +62,45 @@ function isDstackStandaloneRequest(pathname: string): boolean {
   return pathname === '/'
 }
 
+function encodeModelPathSegments(pathname: string): string | null {
+  const segments = pathname.split('/')
+  const modelsIndex = segments.indexOf('models')
+
+  if (modelsIndex < 0 || segments.length <= modelsIndex + 2) {
+    return null
+  }
+
+  let changed = false
+  const nextSegments = segments.map((segment, index) => {
+    if (index <= modelsIndex || segment.length === 0) {
+      return segment
+    }
+
+    let decoded = segment
+    try {
+      decoded = decodeURIComponent(segment)
+    } catch {
+      decoded = segment
+    }
+
+    const encoded = encodeURIComponent(decoded).replace(/\./g, '%2E')
+    if (encoded !== segment) changed = true
+    return encoded
+  })
+
+  return changed ? nextSegments.join('/') : null
+}
+
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
+  const encodedModelPathname = encodeModelPathSegments(pathname)
+
+  if (encodedModelPathname) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = encodedModelPathname
+    return NextResponse.redirect(destination)
+  }
+
   const pathLocale = getLocaleFromPathname(pathname)
   const locale = pathLocale ?? getPreferredLocale(request)
   const requestHeaders = withLocaleHeaders(request, locale)
@@ -120,5 +157,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/((?!api|_next|favicon.ico|icon.png|opengraph-image.png|twitter-image.png|sitemap.xml|robots.txt|rss.xml|atom.xml|.*\\..*).*)',
+    '/models/:path*',
+    '/:locale/models/:path*',
   ],
 }
