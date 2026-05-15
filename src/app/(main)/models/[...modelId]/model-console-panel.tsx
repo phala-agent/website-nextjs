@@ -99,15 +99,30 @@ print(attestation.get("request_nonce"))`,
         language: 'javascript',
         label: 'Javascript',
         syntax: 'javascript',
-        install: 'npm install @redpill-ai/verifier',
-        code: `import { verifyModel } from "@redpill-ai/verifier"
+        code: `import { randomBytes } from "node:crypto"
 
 const MODEL = "${model}"
+const API_KEY = process.env.REDPILL_API_KEY
 
-const proof = await verifyModel({ model: MODEL })
+const nonce = randomBytes(32).toString("hex")
+const url = new URL("https://api.redpill.ai/v1/attestation/report")
+url.searchParams.set("model", MODEL)
+url.searchParams.set("nonce", nonce)
 
-console.log(proof.verified)
-console.log(proof.provider)`,
+const attestation = await fetch(url, {
+  headers: { Authorization: \`Bearer \${API_KEY}\` },
+}).then((res) => res.json())
+
+const reportNonce =
+  attestation.request_nonce ??
+  attestation.gateway_attestation?.request_nonce ??
+  attestation.nonce
+
+if (reportNonce && reportNonce !== nonce) {
+  throw new Error("Nonce mismatch")
+}
+
+console.log(attestation.gateway_attestation ?? attestation)`,
       },
       {
         language: 'curl',
@@ -148,38 +163,52 @@ response = client.chat.completions.create(
 
 signature = requests.get(
     f"https://api.redpill.ai/v1/signature/{response.id}",
-    params={"model": MODEL, "signing_algo": "ecdsa"},
+    params={"model": MODEL},
     headers={"Authorization": f"Bearer {API_KEY}"},
 ).json()
 
 nonce = secrets.token_hex(32)
 signing_address = signature.get("signing_address")
-params = {"model": MODEL, "nonce": nonce}
-if signing_address:
-    params["signing_address"] = signing_address
+if not signing_address:
+    raise RuntimeError("Signature response did not include signing_address")
 
 attestation = requests.get(
     "https://api.redpill.ai/v1/attestation/report",
-    params=params,
+    params={
+        "model": MODEL,
+        "nonce": nonce,
+        "signing_address": signing_address,
+    },
     headers={"Authorization": f"Bearer {API_KEY}"},
 ).json()
 
-print(signature)
-print(attestation.get("request_nonce"))`,
+report_nonce = (
+    attestation.get("request_nonce")
+    or attestation.get("gateway_attestation", {}).get("request_nonce")
+    or attestation.get("nonce")
+)
+if report_nonce and report_nonce != nonce:
+    raise RuntimeError("Nonce mismatch")
+
+print("request:", response.id)
+print("signer:", signing_address)
+print("signature:", signature["signature"][:18] + "...")
+print("attested:", bool(attestation))`,
       },
       {
         language: 'javascript',
         label: 'Javascript',
         syntax: 'javascript',
-        install: 'npm install openai @redpill-ai/verifier',
+        install: 'npm install openai',
         code: `import OpenAI from "openai"
-import { verify } from "@redpill-ai/verifier"
+import { randomBytes } from "node:crypto"
 
 const MODEL = "${model}"
+const API_KEY = process.env.REDPILL_API_KEY
 
 const openai = new OpenAI({
   baseURL: "https://api.redpill.ai/v1",
-  apiKey: process.env.REDPILL_API_KEY,
+  apiKey: API_KEY,
 })
 
 const response = await openai.chat.completions.create({
@@ -187,13 +216,42 @@ const response = await openai.chat.completions.create({
   messages: [{ role: "user", content: "Run this privately." }],
 })
 
-const proof = await verify(response.id, {
-  model: MODEL,
-  apiKey: process.env.REDPILL_API_KEY,
-})
+const signatureUrl = new URL(
+  \`https://api.redpill.ai/v1/signature/\${response.id}\`,
+)
+signatureUrl.searchParams.set("model", MODEL)
+const signature = await fetch(signatureUrl, {
+  headers: { Authorization: \`Bearer \${API_KEY}\` },
+}).then((res) => res.json())
 
-console.log(proof.verified)
-console.log(proof.signingAddress)`,
+if (!signature.signing_address) {
+  throw new Error("Signature response did not include signing_address")
+}
+
+const nonce = randomBytes(32).toString("hex")
+const attestationUrl = new URL(
+  "https://api.redpill.ai/v1/attestation/report",
+)
+attestationUrl.searchParams.set("model", MODEL)
+attestationUrl.searchParams.set("nonce", nonce)
+attestationUrl.searchParams.set("signing_address", signature.signing_address)
+
+const attestation = await fetch(attestationUrl, {
+  headers: { Authorization: \`Bearer \${API_KEY}\` },
+}).then((res) => res.json())
+
+const reportNonce =
+  attestation.request_nonce ??
+  attestation.gateway_attestation?.request_nonce ??
+  attestation.nonce
+
+if (reportNonce && reportNonce !== nonce) {
+  throw new Error("Nonce mismatch")
+}
+
+console.log(response.id)
+console.log(signature.signing_address)
+console.log(signature.signature.slice(0, 18) + "...")`,
       },
       {
         language: 'curl',
@@ -209,11 +267,12 @@ console.log(proof.signingAddress)`,
 
 REQUEST_ID=$(echo "$RESPONSE" | jq -r ".id")
 
-curl "https://api.redpill.ai/v1/signature/$REQUEST_ID?model=${model}&signing_algo=ecdsa" \\
-  -H "Authorization: Bearer $REDPILL_API_KEY"
+SIGNATURE=$(curl -s "https://api.redpill.ai/v1/signature/$REQUEST_ID?model=${model}" \\
+  -H "Authorization: Bearer $REDPILL_API_KEY")
+SIGNING_ADDRESS=$(echo "$SIGNATURE" | jq -r ".signing_address")
 
 NONCE=$(openssl rand -hex 32)
-curl "https://api.redpill.ai/v1/attestation/report?model=${model}&nonce=$NONCE" \\
+curl "https://api.redpill.ai/v1/attestation/report?model=${model}&nonce=$NONCE&signing_address=$SIGNING_ADDRESS" \\
   -H "Authorization: Bearer $REDPILL_API_KEY"`,
       },
     ]
@@ -233,6 +292,7 @@ HEADERS = {
     "Content-Type": "application/json",
 }
 
+MODELS = f"{BASE_URL}/models"
 CHAT_COMPLETIONS = f"{BASE_URL}/chat/completions"
 EMBEDDINGS = f"{BASE_URL}/embeddings"
 SIGNATURE = f"{BASE_URL}/signature/{{request_id}}"
@@ -249,6 +309,7 @@ const headers = {
 }
 
 const endpoints = {
+  models: \`\${baseURL}/models\`,
   chat: \`\${baseURL}/chat/completions\`,
   embeddings: \`\${baseURL}/embeddings\`,
   signature: (id) => \`\${baseURL}/signature/\${id}\`,
@@ -259,7 +320,11 @@ const endpoints = {
         language: 'curl',
         label: 'curl',
         syntax: 'bash',
-        code: `POST /v1/${endpoint}
+        code: `GET /v1/models
+Host: api.redpill.ai
+Authorization: Bearer $REDPILL_API_KEY
+
+POST /v1/${endpoint}
 Host: api.redpill.ai
 Authorization: Bearer $REDPILL_API_KEY
 Content-Type: application/json
@@ -268,7 +333,7 @@ ${curlBody}
 
 GET /v1/signature/{request_id}?model=${model}&signing_algo=ecdsa
 
-GET /v1/attestation/report?model=${model}&nonce={64_hex_nonce}`,
+GET /v1/attestation/report?model=${model}&nonce={64_hex_nonce}&signing_address={address}`,
       },
     ]
   }
