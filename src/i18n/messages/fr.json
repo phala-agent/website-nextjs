@@ -215,6 +215,28 @@
       "enterpriseEmail": "E-mail entreprise :"
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "Prenez-vous des parts ?",
+          "answer": "Non. Le programme offre des crédits et un accompagnement technique."
+        },
+        {
+          "question": "Qui doit postuler ?",
+          "answer": "Des équipes de pré-amorçage à Série A qui construisent avec de l’IA privée ou vérifiable."
+        },
+        {
+          "question": "Faut-il avoir de l’expérience en TEE ?",
+          "answer": "Non. Apportez le contexte produit et la charge de travail ; nous vous aidons à trouver la bonne approche."
+        },
+        {
+          "question": "Les startups internationales peuvent-elles postuler ?",
+          "answer": "Oui. Le programme est ouvert aux équipes du monde entier."
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "Catalogue confidentiel de modèles d’IA",

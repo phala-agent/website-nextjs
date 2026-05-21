@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { faqPageSchema } from '@/lib/seo'
 
 const faqs = [
@@ -80,9 +81,16 @@ const faqs = [
   },
 ]
 
-export default function DstackFAQ() {
+export default async function DstackFAQ() {
+  const translateSource = getSourceT(await getRequestLocale())
+  const localizedFaqs = faqs.map((faq) => ({
+    ...faq,
+    question: translateSource(faq.question),
+    answer: translateSource(faq.answer),
+    category: translateSource(faq.category),
+  }))
   // SEO: Generate FAQPage JSON-LD schema
-  const faqJsonLd = faqPageSchema(faqs)
+  const faqJsonLd = faqPageSchema(localizedFaqs)
 
   return (
     <>
@@ -95,16 +103,20 @@ export default function DstackFAQ() {
       <section className="w-full py-16 md:py-24 max-w-7xl mx-auto">
         <div className="container mx-auto">
           <div className="text-center">
-            <Badge className="text-xs leading-4 font-medium">FAQ</Badge>
+            <Badge className="text-xs leading-4 font-medium">
+              {translateSource('FAQ')}
+            </Badge>
             <h2 className="font-display mt-4 font-semibold text-foreground text-3xl leading-tight md:text-4xl lg:text-5xl">
-              dstack — FAQ
+              {translateSource('dstack — FAQ')}
             </h2>
             <p className="mt-4 text-lg leading-7 md:text-xl font-display font-medium text-muted-foreground">
-              Everything you need to know about confidential orchestration
+              {translateSource(
+                'Everything you need to know about confidential orchestration',
+              )}
             </p>
           </div>
           <div className="mx-auto mt-14 grid gap-8 md:grid-cols-2 md:gap-12">
-            {faqs.map((faq, index) => (
+            {localizedFaqs.map((faq, index) => (
               <div key={faq.question} className="flex gap-4">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-[2px] bg-muted font-mono text-sm leading-5 text-muted-foreground font-semibold">
                   {index + 1}

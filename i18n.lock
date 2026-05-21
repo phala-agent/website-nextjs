@@ -137,6 +137,14 @@ checksums:
     pricing/cta/startTrial: e346e4ed7d138dcc873db187922369da
     pricing/cta/contactSales: 96b007a10422b3b066647330a8d5adf9
     pricing/cta/enterpriseEmail: 0c5406e583debcc3b8faf3b0fbd43702
+    startupProgram/faq/items/0/question: e147bf825352381b27bb984934a78e7d
+    startupProgram/faq/items/0/answer: d41feb100dec3fd6503f2ddb1993223f
+    startupProgram/faq/items/1/question: e3a53b0c62cfad448d06708ac5e056f6
+    startupProgram/faq/items/1/answer: 4f72c3794d34ca4833adc9d64f0e84f9
+    startupProgram/faq/items/2/question: 71dd82b3e9ab0c6f0b76cde8d906154f
+    startupProgram/faq/items/2/answer: ad9b01545e3d4f0e0de25000414bf7db
+    startupProgram/faq/items/3/question: 0c933c20a13c0c3472fb56947264ab3d
+    startupProgram/faq/items/3/answer: cc10281f1612829f91615070e29380f6
     models/metadata/title: 55ce05853ae73713576a2bdc8d71e007
     models/metadata/description: 83518d54a7e2686d348300ee6ec14039
     models/metadata/openGraphDescription: 1f735da69729d5eacb8f319115e93d08

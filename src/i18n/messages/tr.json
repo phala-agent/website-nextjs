@@ -215,6 +215,28 @@
       "enterpriseEmail": "Kurumsal e-posta:"
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "Hisse alıyor musunuz?",
+          "answer": "Hayır. Program kredi ve mühendislik desteği sağlar."
+        },
+        {
+          "question": "Kimler başvurmalı?",
+          "answer": "Özel veya doğrulanabilir yapay zekâ ile çalışan, pre-seed’den Series A’ya kadar olan ekipler."
+        },
+        {
+          "question": "TEE deneyimimiz olması gerekir mi?",
+          "answer": "Hayır. Ürün ve iş yükü bağlamını getirin; yolu birlikte belirleyelim."
+        },
+        {
+          "question": "Uluslararası girişimler başvurabilir mi?",
+          "answer": "Evet. Program dünya genelindeki ekiplere açıktır."
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "Gizli yapay zeka model kataloğu",

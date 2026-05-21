@@ -206,6 +206,28 @@
       "enterpriseEmail": "Enterprise email:"
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "Do you take equity?",
+          "answer": "No. The program is credit and engineering support."
+        },
+        {
+          "question": "Who should apply?",
+          "answer": "Pre-seed to Series A teams building with private or verifiable AI."
+        },
+        {
+          "question": "Do we need TEE experience?",
+          "answer": "No. Bring the product and workload context; we help with the path."
+        },
+        {
+          "question": "Can international startups apply?",
+          "answer": "Yes. The program is open to teams worldwide."
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "Confidential AI model catalog",

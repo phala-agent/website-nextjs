@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, CircleCheck, Clock3 } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
+import { useT } from '@/i18n/client'
 
 const CONTACT_EMAIL = 'startups@phala.network'
 
@@ -484,11 +485,17 @@ function StoriesSection() {
 }
 
 function FaqSection() {
+  const translate = useT()
+  const items = faqs.map(([question, answer], index) => [
+    translate(`startupProgram.faq.items.${index}.question`, question),
+    translate(`startupProgram.faq.items.${index}.answer`, answer),
+  ])
+
   return (
     <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
       <div className="mx-auto w-full max-w-[1180px]">
         <div className="grid gap-px border border-border bg-border md:grid-cols-2">
-          {faqs.map(([question, answer]) => (
+          {items.map(([question, answer]) => (
             <div key={question} className="bg-card p-5">
               <h2 className="text-[24px] leading-tight">{question}</h2>
               <p className="mt-3 text-[15px] leading-6 text-muted-foreground">

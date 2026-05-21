@@ -215,6 +215,28 @@
       "enterpriseEmail": "企业邮箱："
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "会占股吗？",
+          "answer": "不会。该计划提供的是云额度和工程支持。"
+        },
+        {
+          "question": "哪些团队适合申请？",
+          "answer": "适合正在构建隐私或可验证 AI 产品的 pre-seed 到 Series A 团队。"
+        },
+        {
+          "question": "需要有 TEE 经验吗？",
+          "answer": "不需要。带上产品和工作负载背景，我们会帮助你规划实现路径。"
+        },
+        {
+          "question": "海外创业公司可以申请吗？",
+          "answer": "可以。该计划面向全球团队开放。"
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "机密 AI 模型目录",

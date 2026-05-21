@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
@@ -8,6 +7,7 @@ import { DATA_COANALYSIS_PROMPT } from '@/lib/skills'
 import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import PrivateAIDataCard from '@/components/solutions/confidential-flow/private-ai-data-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 import { privateAIDataContent } from './content'
 import { CohortDirectory } from './sections/cohorts'
 import { DataDeployModes } from './sections/deploy-modes'
@@ -35,30 +35,32 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-function generateFAQSchema() {
+function generateFAQSchema(translateSource: (fallback: string) => string) {
   const allFAQs = privateAIDataContent.faqs.flatMap((cat) => cat.items)
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: allFAQs.map((faq) => ({
       '@type': 'Question',
-      name: faq.question,
+      name: translateSource(faq.question),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: translateSource(faq.answer),
       },
     })),
   }
 }
 
-export default function PrivateAIDataPage() {
+export default async function PrivateAIDataPage() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <ExaSurface>
-      <Script
+      <script
         id="faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateFAQSchema()),
+          __html: JSON.stringify(generateFAQSchema(translateSource)),
         }}
       />
 

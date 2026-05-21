@@ -1,4 +1,5 @@
 import { Badge } from '@/components/ui/badge'
+import { getRequestLocale, getSourceT } from '@/i18n/server'
 
 const faqs = [
   {
@@ -33,18 +34,23 @@ const faqs = [
   },
 ]
 
-export default function FAQ() {
+export default async function FAQ() {
+  const translateSource = getSourceT(await getRequestLocale())
+
   return (
     <section className="w-full py-16 md:py-24 max-w-7xl mx-auto">
       <div className="container mx-auto">
         <div className="text-center">
-          <Badge className="text-xs leading-4 font-medium">FAQ</Badge>
+          <Badge className="text-xs leading-4 font-medium">
+            {translateSource('FAQ')}
+          </Badge>
           <h1 className="font-display mt-4 text-3xl leading-none md:text-4xl font-semibold">
-            Common Questions & Answers
+            {translateSource('Common Questions & Answers')}
           </h1>
           <p className="mt-4 text-lg leading-7 md:text-xl font-display font-medium text-muted-foreground">
-            Find out all the essential details about our platform and how it can
-            serve your needs.
+            {translateSource(
+              'Find out all the essential details about our platform and how it can serve your needs.',
+            )}
           </p>
         </div>
         <div className="mx-auto mt-14 grid gap-8 md:grid-cols-2 md:gap-12">
@@ -56,11 +62,11 @@ export default function FAQ() {
               <div>
                 <div className="mb-2 flex items-center justify-between">
                   <h3 className="font-semibold text-lg leading-7">
-                    {faq.question}
+                    {translateSource(faq.question)}
                   </h3>
                 </div>
                 <p className="text-muted-foreground text-base leading-6">
-                  {faq.answer}
+                  {translateSource(faq.answer)}
                 </p>
               </div>
             </div>

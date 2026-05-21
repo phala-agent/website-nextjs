@@ -215,6 +215,28 @@
       "enterpriseEmail": "Enterprise e-mail:"
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "Nemen jullie aandelen?",
+          "answer": "Nee. Het programma biedt credits en technische ondersteuning."
+        },
+        {
+          "question": "Wie zou zich moeten aanmelden?",
+          "answer": "Teams in de pre-seed- tot en met Series A-fase die bouwen met private of verifieerbare AI."
+        },
+        {
+          "question": "Hebben we TEE-ervaring nodig?",
+          "answer": "Nee. Breng de product- en workloadcontext mee; wij helpen met het traject."
+        },
+        {
+          "question": "Kunnen internationale startups zich aanmelden?",
+          "answer": "Ja. Het programma staat open voor teams wereldwijd."
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "Vertrouwelijke AI-modelcatalogus",

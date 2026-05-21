@@ -215,6 +215,28 @@
       "enterpriseEmail": "Enterprise-E-Mail:"
     }
   },
+  "startupProgram": {
+    "faq": {
+      "items": [
+        {
+          "question": "Nehmt ihr Anteile?",
+          "answer": "Nein. Das Programm umfasst Guthaben und technische Unterstützung."
+        },
+        {
+          "question": "Wer sollte sich bewerben?",
+          "answer": "Teams von Pre-Seed bis Series A, die mit privater oder verifizierbarer KI arbeiten."
+        },
+        {
+          "question": "Brauchen wir TEE-Erfahrung?",
+          "answer": "Nein. Bringt den Produkt- und Workload-Kontext mit; wir helfen beim Weg."
+        },
+        {
+          "question": "Können sich internationale Startups bewerben?",
+          "answer": "Ja. Das Programm steht Teams weltweit offen."
+        }
+      ]
+    }
+  },
   "models": {
     "metadata": {
       "title": "Vertrauliches KI-Modellkatalog",

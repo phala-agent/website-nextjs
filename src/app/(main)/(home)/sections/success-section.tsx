@@ -1,10 +1,24 @@
 import Link from 'next/link'
 
 import { successStories } from '@/data/success-stories-data'
+import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { getLandingI18n } from './i18n'
 
 export async function SuccessSection() {
   const { href, t: translate } = await getLandingI18n()
+  const locale = await getRequestLocale()
+  const messages = getMessages(locale)
+  const translateStory = (
+    slug: string,
+    key: 'category' | 'title' | 'description',
+    fallback: string,
+  ) =>
+    getLingoMessage(
+      locale,
+      messages,
+      `successStories.items.${slug}.${key}`,
+      fallback,
+    )
 
   return (
     <section className="border-border border-b bg-card py-14 md:py-20">
@@ -37,13 +51,17 @@ export async function SuccessSection() {
               </div>
               <div className="p-4">
                 <p className="mb-5 whitespace-pre-line text-[13px] text-muted-foreground">
-                  {story.category}
+                  {translateStory(story.slug, 'category', story.category)}
                 </p>
                 <h3 className="text-[21px] font-medium leading-tight transition-colors group-hover:text-primary-700 dark:group-hover:text-primary">
-                  {story.title}
+                  {translateStory(story.slug, 'title', story.title)}
                 </h3>
                 <p className="mt-4 line-clamp-3 text-[15px] leading-6 text-muted-foreground">
-                  {story.description}
+                  {translateStory(
+                    story.slug,
+                    'description',
+                    story.description,
+                  )}
                 </p>
               </div>
             </Link>
