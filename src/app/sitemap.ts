@@ -233,12 +233,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   )
 
-  const modelPages = models.map((model): MetadataRoute.Sitemap[number] => ({
-    url: new URL(`/models/${model.id}`, BASE_URL).toString(),
-    lastModified: model.created ? new Date(model.created * 1000) : new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }))
+  const modelPages = models.map((model): MetadataRoute.Sitemap[number] => {
+    const encodedId = model.id
+      .split('/')
+      .map((s) => encodeURIComponent(s).replace(/\./g, '%2E'))
+      .join('/')
+    return {
+      url: new URL(`/models/${encodedId}`, BASE_URL).toString(),
+      lastModified: model.created ? new Date(model.created * 1000) : new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }
+  })
 
   // Learn tag pages
   const learnTagPages = learnTags.map((tag): MetadataRoute.Sitemap[number] => ({

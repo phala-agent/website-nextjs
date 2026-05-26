@@ -98,7 +98,7 @@ export function proxy(request: NextRequest) {
   if (encodedModelPathname) {
     const destination = request.nextUrl.clone()
     destination.pathname = encodedModelPathname
-    return NextResponse.redirect(destination)
+    return NextResponse.redirect(destination, 301)
   }
 
   const pathLocale = getLocaleFromPathname(pathname)
