@@ -32,7 +32,7 @@ export type ModelPricing = {
 
 export type ModelProvider = {
   name: string
-  pricing: ModelPricing
+  pricing?: ModelPricing
 }
 
 export type ServiceApiModel = {

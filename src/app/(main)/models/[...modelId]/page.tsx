@@ -426,13 +426,13 @@ export default async function ModelDetailPage({ params }: PageProps) {
                         [
                           t('metrics.input', 'input'),
                           `${formatModelCurrency(
-                            pricePerMillion(modelProvider.pricing.prompt),
+                            pricePerMillion((modelProvider.pricing ?? model.pricing).prompt),
                           )}/M`,
                         ],
                         [
                           t('metrics.output', 'output'),
                           `${formatModelCurrency(
-                            pricePerMillion(modelProvider.pricing.completion),
+                            pricePerMillion((modelProvider.pricing ?? model.pricing).completion),
                           )}/M`,
                         ],
                         [
