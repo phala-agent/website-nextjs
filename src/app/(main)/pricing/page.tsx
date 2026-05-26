@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return makeMetadata('pricing', {
     title: 'Phala Cloud Pricing — Pay-As-You-Go GPU TEE',
     description:
-      'Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage.',
+      'Transparent pricing for confidential GPU TEE compute. NVIDIA H100, H200, and B300 GPU capacity with on-demand and commitment plans where available.',
     keywords: [
       'Phala Cloud pricing',
       'GPU TEE pricing',

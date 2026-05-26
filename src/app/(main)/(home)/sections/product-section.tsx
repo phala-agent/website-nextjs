@@ -143,8 +143,8 @@ function ProductArt({
       {mode === 'gpu' && (
         <div className="absolute bottom-4 left-4 right-4 grid gap-3">
           {[
-            ['H200', '141GB VRAM', '$2.56/GPU/hr', 'US · 24 vCPU'],
-            ['B300', '288GB VRAM', '$5.63/GPU/hr', 'US · 12 vCPU'],
+            ['H200', '141GB VRAM', 'from $3.20/GPU/hr', 'US · 24 vCPU'],
+            ['B300', '288GB VRAM', 'from $5.60/GPU/hr', 'US · 16 vCPU'],
           ].map(([name, memory, price, status], index) => (
             <div
               className="grid grid-cols-[92px_1fr] gap-0 overflow-hidden border border-border bg-card"

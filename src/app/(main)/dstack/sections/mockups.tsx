@@ -391,9 +391,9 @@ export function PhalaCloudAttestationsMockup() {
 
 export function PhalaCloudGpuMockup() {
   const cards = [
-    ['NVIDIA H100', '$2.18/hr', '80GB', 'TEE ready'],
-    ['NVIDIA H200', '$3.10/hr', '141GB', 'verified'],
-    ['NVIDIA B300', '$5.63/hr', '288GB', 'private AI'],
+    ['NVIDIA H100', 'from $2.38/hr', '80GB', 'TEE ready'],
+    ['NVIDIA H200', 'from $3.20/hr', '141GB', 'verified'],
+    ['NVIDIA B300', 'from $5.60/hr', '288GB', 'private AI'],
   ]
 
   return (

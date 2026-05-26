@@ -70,9 +70,9 @@ export function GpuInventorySection() {
 
               <div className="mt-5 grid grid-cols-2 gap-px bg-[#d8d6cc]">
                 <Price
-                  label="On-demand"
+                  label={sku.entryLabel}
                   value={sku.onDemand}
-                  sub="24h minimum"
+                  sub={sku.entrySub}
                 />
                 <Price label="Slot" value={sku.reserved} sub="reserved" />
               </div>

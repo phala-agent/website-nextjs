@@ -1,27 +1,19 @@
 'use client'
 
-import {
-  ArrowRight,
-  CheckCircle2,
-  CirclePause,
-  Cpu,
-  Server,
-  Zap,
-} from 'lucide-react'
+import { ArrowRight, CirclePause, Cpu, Server, Zap } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { useState } from 'react'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { useLocalizedHref, useT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
-
 import {
+  type BillingMode,
   cvmInstances,
   faqItems,
   formatPrice,
   gpuInstances,
-  type BillingMode,
   type ProductTab,
 } from './pricing-data'
 
@@ -556,7 +548,8 @@ function GpuInstanceCard({
           instance.featured ? 'text-white/58' : 'text-muted-foreground',
         )}
       >
-        On-demand ${formatPrice(instance.priceOnDemand, billingMode)}/
+        {instance.priceEntryLabel} $
+        {formatPrice(instance.priceOnDemand, billingMode)}/
         {billingMode === 'monthly' ? 'month' : 'hour'}
       </p>
       <SpecRows

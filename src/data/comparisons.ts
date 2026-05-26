@@ -250,7 +250,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       pricing: {
         title: 'Pricing Comparison',
         phalaContent:
-          'Pay-what-you-use pricing starting from $0.10/hour for CPU TEE and $0.50/hour for GPU TEE. No upfront costs, enterprise contracts, or vendor lock-in fees. Transparent community-driven pricing.',
+          'Pay-what-you-use pricing for CPU TEE and current active GPU commitments from $3.20/GPU/hour. H200 on-demand starts at $4.80/GPU/hour with a 24-hour minimum.',
         competitorContent:
           'AWS documents no additional charge for Nitro Enclaves itself. You still pay for the parent EC2 instance and any AWS services you attach, such as KMS, networking, logging, and support.',
       },
@@ -449,7 +449,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       pricing: {
         title: 'Pricing Comparison',
         phalaContent:
-          'Transparent pay-what-you-use pricing starting from $0.10/hour for CPU TEE and $0.50/hour for GPU TEE. No enterprise markup, hidden fees, or long-term commitments required.',
+          'Transparent pay-what-you-use pricing for CPU TEE and current active GPU commitments from $3.20/GPU/hour. H200 on-demand starts at $4.80/GPU/hour with a 24-hour minimum.',
         competitorContent:
           'Premium GCP pricing with enterprise SLAs, Confidential VM surcharges on top of standard Compute Engine costs. Often requires committed use discounts for cost optimization.',
       },
@@ -654,7 +654,7 @@ const comparisons: Record<ComparisonSlug, ComparisonData> = {
       pricing: {
         title: 'Pricing Comparison',
         phalaContent:
-          'Transparent pay-what-you-use pricing starting from $0.50/hour for GPU TEE. No subscription fees, setup costs, or vendor lock-in charges. Scale up or down instantly.',
+          'Transparent GPU TEE pricing with current active GPU commitments from $3.20/GPU/hour. H200 on-demand starts at $4.80/GPU/hour with a 24-hour minimum.',
         competitorContent:
           'Subscription-based pricing tiers with monthly commitments. Includes managed service premium but limits flexibility and requires ongoing subscription fees regardless of usage.',
       },
