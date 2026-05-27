@@ -5,64 +5,73 @@ export const HOURS_PER_MONTH = 730
 export type BillingMode = 'hourly' | 'monthly'
 export type ProductTab = 'cvm' | 'gpu'
 
-export const cvmInstances = [
+export type CvmInstance = {
+  name: string
+  cpu: string
+  ram: string
+  storage: string
+  price: number
+  note: string
+  featured?: boolean
+}
+
+export type GpuInstance = {
+  name: string
+  gpu: string
+  vram: string
+  region: string
+  price: number
+  note: string
+  href: string
+  featured?: boolean
+}
+
+export const fallbackCvmInstances: CvmInstance[] = [
   {
-    name: 'tdx.medium',
+    name: 'tdx.small',
     cpu: '1 vCPU',
     ram: '2 GB',
-    storage: '40 GB',
-    price: 0.069,
-    note: 'small services',
+    storage: '20 GB',
+    price: 0.058,
+    note: 'Small TDX Instance',
   },
   {
-    name: 'tdx.large',
+    name: 'tdx.medium',
     cpu: '2 vCPU',
     ram: '4 GB',
-    storage: '80 GB',
-    price: 0.139,
-    note: 'default app CVM',
+    storage: '20 GB',
+    price: 0.116,
+    note: 'Medium TDX Instance',
     featured: true,
   },
   {
-    name: 'tdx.2xlarge',
+    name: 'tdx.large',
     cpu: '4 vCPU',
     ram: '8 GB',
-    storage: '160 GB',
-    price: 0.279,
-    note: 'larger API workers',
+    storage: '20 GB',
+    price: 0.232,
+    note: 'Large TDX Instance',
   },
 ]
 
-export const gpuInstances = [
+export const fallbackGpuInstances: GpuInstance[] = [
   {
-    name: 'H100',
-    memory: '80 GB HBM3',
-    bandwidth: '3.35 TB/s',
-    priceOnDemand: 3.08,
-    priceEntryLabel: 'On-demand',
-    priceReserved: 2.38,
-    savings: '23%',
-    href: '/gpu-tee/h100',
-  },
-  {
-    name: 'H200',
-    memory: '141 GB HBM3e',
-    bandwidth: '4.8 TB/s',
-    priceOnDemand: 4.8,
-    priceEntryLabel: 'On-demand',
-    priceReserved: 3.2,
-    savings: '33%',
+    name: 'H200-GPU1-US',
+    gpu: '1x H200',
+    vram: '141 GB',
+    region: 'US',
+    price: 3.8,
+    note: '180-day commitment',
     href: '/gpu-tee/h200',
     featured: true,
   },
   {
-    name: 'B300',
-    memory: '288 GB HBM3e',
-    bandwidth: '8 TB/s class',
-    priceOnDemand: 6.5,
-    priceEntryLabel: '1-month commitment',
-    priceReserved: 5.6,
-    savings: '14%',
+    name: 'B300-GPU1-US',
+    gpu: '1x B300',
+    vram: '288 GB',
+    region: 'US',
+    price: 6.2,
+    note: '180-day commitment',
     href: '/gpu-tee/b300',
   },
 ]

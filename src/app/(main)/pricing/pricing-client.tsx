@@ -10,14 +10,25 @@ import { useLocalizedHref, useT } from '@/i18n/client'
 import { cn } from '@/lib/utils'
 import {
   type BillingMode,
-  cvmInstances,
+  type CvmInstance,
   faqItems,
   formatPrice,
-  gpuInstances,
+  type GpuInstance,
   type ProductTab,
 } from './pricing-data'
 
-export default function PricingClient() {
+const STORAGE_PRICE_PER_GB_HOUR = 0.000139
+const BILLING_EXAMPLE_STORAGE_GB = 100
+
+type PricingClientProps = {
+  cvmInstances: CvmInstance[]
+  gpuInstances: GpuInstance[]
+}
+
+export default function PricingClient({
+  cvmInstances,
+  gpuInstances,
+}: PricingClientProps) {
   const [billingMode, setBillingMode] = useState<BillingMode>('hourly')
   const [productTab, setProductTab] = useState<ProductTab>('cvm')
 
@@ -26,11 +37,15 @@ export default function PricingClient() {
       <main className="w-full max-w-[100vw] overflow-x-hidden">
         <PricingHero
           billingMode={billingMode}
+          cvmInstances={cvmInstances}
+          gpuInstances={gpuInstances}
           setBillingMode={setBillingMode}
         />
-        <BillingModel billingMode={billingMode} />
+        <BillingModel billingMode={billingMode} cvmInstances={cvmInstances} />
         <InstanceMatrix
           billingMode={billingMode}
+          cvmInstances={cvmInstances}
+          gpuInstances={gpuInstances}
           productTab={productTab}
           setProductTab={setProductTab}
         />
@@ -43,13 +58,23 @@ export default function PricingClient() {
 
 function PricingHero({
   billingMode,
+  cvmInstances,
+  gpuInstances,
   setBillingMode,
 }: {
   billingMode: BillingMode
+  cvmInstances: CvmInstance[]
+  gpuInstances: GpuInstance[]
   setBillingMode: (mode: BillingMode) => void
 }) {
   const hrefFor = useLocalizedHref()
   const translate = useT()
+  const startingCvmPrice = Math.min(
+    ...cvmInstances.map((instance) => instance.price),
+  )
+  const startingGpuPrice = Math.min(
+    ...gpuInstances.map((instance) => instance.price),
+  )
 
   return (
     <section className="border-border border-b bg-[#f7f8f3] pt-12 pb-16 md:pt-16 md:pb-20">
@@ -75,7 +100,7 @@ function PricingHero({
           <PriceFamily
             eyebrow="Confidential VM"
             title={translate('pricing.lanes.cvm.title', 'CVMs from')}
-            price={formatPrice(0.069, billingMode)}
+            price={formatPrice(startingCvmPrice, billingMode)}
             cadence={billingMode === 'monthly' ? '/month' : '/hour'}
             description={translate(
               'pricing.lanes.cvm.description',
@@ -87,9 +112,9 @@ function PricingHero({
           />
           <PriceFamily
             eyebrow="GPU TEE"
-            title={translate('pricing.lanes.gpu.title', 'Reserved H100 from')}
-            price={formatPrice(2.38, billingMode)}
-            cadence={billingMode === 'monthly' ? '/GPU/month' : '/GPU/hour'}
+            title="GPU TEE from"
+            price={formatPrice(startingGpuPrice, billingMode)}
+            cadence={billingMode === 'monthly' ? '/month' : '/hour'}
             description={translate(
               'pricing.lanes.gpu.description',
               'TEE-ready GPU capacity for private inference, training, and protected batch jobs.',
@@ -232,13 +257,21 @@ function PriceFamily({
   )
 }
 
-function BillingModel({ billingMode }: { billingMode: BillingMode }) {
+function BillingModel({
+  billingMode,
+  cvmInstances,
+}: {
+  billingMode: BillingMode
+  cvmInstances: CvmInstance[]
+}) {
   const translate = useT()
-  const runningCompute =
-    billingMode === 'monthly' ? formatPrice(0.139, billingMode) : '0.139'
-  const runningStorage = billingMode === 'monthly' ? '10.00' : '0.014'
-  const runningTotal =
-    billingMode === 'monthly' ? formatPrice(0.153, billingMode) : '0.153'
+  const exampleInstance =
+    cvmInstances.find((instance) => instance.featured) ?? cvmInstances[0]
+  const computePrice = exampleInstance?.price ?? 0
+  const storagePrice = STORAGE_PRICE_PER_GB_HOUR * BILLING_EXAMPLE_STORAGE_GB
+  const runningCompute = formatPrice(computePrice, billingMode)
+  const runningStorage = formatPrice(storagePrice, billingMode)
+  const runningTotal = formatPrice(computePrice + storagePrice, billingMode)
 
   return (
     <section className="border-border border-b bg-[#101310] py-16 text-white md:py-20">
@@ -345,10 +378,14 @@ function UsageState({
 
 function InstanceMatrix({
   billingMode,
+  cvmInstances,
+  gpuInstances,
   productTab,
   setProductTab,
 }: {
   billingMode: BillingMode
+  cvmInstances: CvmInstance[]
+  gpuInstances: GpuInstance[]
   productTab: ProductTab
   setProductTab: (value: ProductTab) => void
 }) {
@@ -383,15 +420,27 @@ function InstanceMatrix({
         </div>
 
         {productTab === 'cvm' ? (
-          <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
-            {cvmInstances.map((instance) => (
-              <CvmInstanceCard
-                key={instance.name}
-                instance={instance}
-                billingMode={billingMode}
-              />
-            ))}
-          </div>
+          <>
+            <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
+              {cvmInstances.map((instance) => (
+                <CvmInstanceCard
+                  key={instance.name}
+                  instance={instance}
+                  billingMode={billingMode}
+                />
+              ))}
+            </div>
+            <div className="mt-5 flex justify-end">
+              <ActionLink
+                href="https://cloud.phala.com/about/pricing"
+                external
+                variant="outline"
+                compact
+              >
+                View all
+              </ActionLink>
+            </div>
+          </>
         ) : (
           <div className="mt-9 grid gap-px border border-border bg-border md:grid-cols-3">
             {gpuInstances.map((instance) => (
@@ -442,7 +491,7 @@ function CvmInstanceCard({
   instance,
   billingMode,
 }: {
-  instance: (typeof cvmInstances)[number]
+  instance: CvmInstance
   billingMode: BillingMode
 }) {
   return (
@@ -488,7 +537,7 @@ function GpuInstanceCard({
   instance,
   billingMode,
 }: {
-  instance: (typeof gpuInstances)[number]
+  instance: GpuInstance
   billingMode: BillingMode
 }) {
   return (
@@ -506,7 +555,7 @@ function GpuInstanceCard({
               instance.featured ? 'text-primary' : 'text-foreground',
             )}
           >
-            NVIDIA {instance.name}
+            {instance.name}
           </p>
           <p
             className={cn(
@@ -514,7 +563,7 @@ function GpuInstanceCard({
               instance.featured ? 'text-white/58' : 'text-muted-foreground',
             )}
           >
-            reserved from
+            {instance.note}
           </p>
         </div>
         <Server
@@ -531,7 +580,7 @@ function GpuInstanceCard({
             instance.featured && 'text-primary',
           )}
         >
-          ${formatPrice(instance.priceReserved, billingMode)}
+          ${formatPrice(instance.price, billingMode)}
         </span>
         <span
           className={cn(
@@ -539,7 +588,7 @@ function GpuInstanceCard({
             instance.featured ? 'text-white/58' : 'text-muted-foreground',
           )}
         >
-          /GPU/{billingMode === 'monthly' ? 'month' : 'hour'}
+          /{billingMode === 'monthly' ? 'month' : 'hour'}
         </span>
       </div>
       <p
@@ -548,16 +597,14 @@ function GpuInstanceCard({
           instance.featured ? 'text-white/58' : 'text-muted-foreground',
         )}
       >
-        {instance.priceEntryLabel} $
-        {formatPrice(instance.priceOnDemand, billingMode)}/
-        {billingMode === 'monthly' ? 'month' : 'hour'}
+        Best available plan from Phala Cloud
       </p>
       <SpecRows
         invert={instance.featured}
         rows={[
-          ['Memory', instance.memory],
-          ['Bandwidth', instance.bandwidth],
-          ['Reserved savings', instance.savings],
+          ['GPU', instance.gpu],
+          ['VRAM', instance.vram],
+          ['Region', instance.region],
         ]}
       />
       <ActionLink
