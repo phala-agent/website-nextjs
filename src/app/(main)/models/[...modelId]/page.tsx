@@ -47,9 +47,8 @@ function createdLabel(created: number | undefined, locale = 'en') {
   }).format(new Date(created * 1000))
 }
 
-function primaryProvider(model: ServiceApiModelDetail) {
-  return model.id.split('/')[0] || model.providers[0]?.name || 'unknown'
-}
+const CUSTOMER_PROVIDER = 'phala'
+const CUSTOMER_PROVIDER_LABEL = 'Phala'
 
 function supports(model: ServiceApiModelDetail, parameter: string) {
   return model.specs.supported_parameters?.includes(parameter) ?? false
@@ -149,7 +148,6 @@ export default async function ModelDetailPage({ params }: PageProps) {
 
   if (!model) notFound()
 
-  const provider = primaryProvider(model)
   const isGpu = isGpuTeeModel(model.providers)
   const isBeta = BETA_MODEL_IDS.includes(
     model.id as (typeof BETA_MODEL_IDS)[number],
@@ -166,11 +164,9 @@ export default async function ModelDetailPage({ params }: PageProps) {
   const relatedModels = models
     .filter((candidate) => candidate.id !== model.id)
     .sort((a, b) => {
-      const aSameProvider = a.id.split('/')[0] === provider ? 1 : 0
-      const bSameProvider = b.id.split('/')[0] === provider ? 1 : 0
       const aTee = isGpuTeeModel(a.providers) ? 1 : 0
       const bTee = isGpuTeeModel(b.providers) ? 1 : 0
-      return bSameProvider - aSameProvider || bTee - aTee
+      return bTee - aTee
     })
     .slice(0, 4)
 
@@ -194,7 +190,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                     alt=""
                     className="size-5 object-contain"
                     height={20}
-                    src={getModelProviderIcon(provider)}
+                    src={getModelProviderIcon(CUSTOMER_PROVIDER)}
                     unoptimized
                     width={20}
                   />
@@ -371,10 +367,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                       ],
                       [
                         t('verification.provider', 'provider'),
-                        `${model.providers.length} ${t(
-                          'verification.routes',
-                          'routes',
-                        )}`,
+                        CUSTOMER_PROVIDER_LABEL,
                       ],
                     ].map(([label, value]) => (
                       <div key={label} className="bg-[#f7f8f3] px-3 py-2">
@@ -391,66 +384,57 @@ export default async function ModelDetailPage({ params }: PageProps) {
               <div className="mt-4 overflow-hidden border border-border bg-card">
                 <div className="border-border border-b p-3">
                   <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {t('providers.title', 'Providers')}
+                    {t('providers.providerTitle', 'Provider')}
                   </p>
                 </div>
                 <div className="grid gap-px bg-border">
-                  {model.providers.map((modelProvider) => (
-                    <div
-                      key={modelProvider.name}
-                      className="grid gap-3 bg-card p-3 sm:grid-cols-[minmax(140px,1fr)_100px_100px_100px] sm:items-center"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-9 items-center justify-center border border-border bg-background">
-                          <Image
-                            alt=""
-                            className="size-5 object-contain"
-                            height={20}
-                            src={getModelProviderIcon(modelProvider.name)}
-                            unoptimized
-                            width={20}
-                          />
-                        </span>
-                        <div>
-                          <p className="text-[14px] font-medium capitalize">
-                            {modelProvider.name}
-                          </p>
-                          <p className="font-mono text-[11px] text-muted-foreground">
-                            {isGpuTeeModel([modelProvider])
-                              ? t('badges.gpuTee', 'GPU TEE')
-                              : t('providers.tdxRoute', 'TDX route')}
-                          </p>
-                        </div>
+                  <div className="grid gap-3 bg-card p-3 sm:grid-cols-[minmax(140px,1fr)_100px_100px_100px] sm:items-center">
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-9 items-center justify-center border border-border bg-background">
+                        <Image
+                          alt=""
+                          className="size-5 object-contain"
+                          height={20}
+                          src={getModelProviderIcon(CUSTOMER_PROVIDER)}
+                          unoptimized
+                          width={20}
+                        />
+                      </span>
+                      <div>
+                        <p className="text-[14px] font-medium">
+                          {CUSTOMER_PROVIDER_LABEL}
+                        </p>
+                        <p className="font-mono text-[11px] text-muted-foreground">
+                          {routeLabel}
+                        </p>
                       </div>
-                      {[
-                        [
-                          t('metrics.input', 'input'),
-                          `${formatModelCurrency(
-                            pricePerMillion((modelProvider.pricing ?? model.pricing).prompt),
-                          )}/M`,
-                        ],
-                        [
-                          t('metrics.output', 'output'),
-                          `${formatModelCurrency(
-                            pricePerMillion((modelProvider.pricing ?? model.pricing).completion),
-                          )}/M`,
-                        ],
-                        [
-                          t('metrics.context', 'context'),
-                          formatContextLength(model.specs.context_length),
-                        ],
-                      ].map(([label, value]) => (
-                        <div key={label}>
-                          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                            {label}
-                          </p>
-                          <p className="mt-1 text-[13px] font-medium">
-                            {value}
-                          </p>
-                        </div>
-                      ))}
                     </div>
-                  ))}
+                    {[
+                      [
+                        t('metrics.input', 'input'),
+                        `${formatModelCurrency(
+                          pricePerMillion(model.pricing.prompt),
+                        )}/M`,
+                      ],
+                      [
+                        t('metrics.output', 'output'),
+                        `${formatModelCurrency(
+                          pricePerMillion(model.pricing.completion),
+                        )}/M`,
+                      ],
+                      [
+                        t('metrics.context', 'context'),
+                        formatContextLength(model.specs.context_length),
+                      ],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                          {label}
+                        </p>
+                        <p className="mt-1 text-[13px] font-medium">{value}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -486,10 +470,6 @@ export default async function ModelDetailPage({ params }: PageProps) {
             </div>
             <div className="grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
               {relatedModels.map((relatedModel) => {
-                const relatedProvider =
-                  relatedModel.id.split('/')[0] ||
-                  relatedModel.providers[0] ||
-                  'unknown'
                 return (
                   <Link
                     key={relatedModel.id}
@@ -502,7 +482,7 @@ export default async function ModelDetailPage({ params }: PageProps) {
                           alt=""
                           className="size-6 object-contain"
                           height={24}
-                          src={getModelProviderIcon(relatedProvider)}
+                          src={getModelProviderIcon(CUSTOMER_PROVIDER)}
                           unoptimized
                           width={24}
                         />
