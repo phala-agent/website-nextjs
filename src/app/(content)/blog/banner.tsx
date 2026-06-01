@@ -3,8 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 import { CdnImage } from '@/components/ui/cdn-image'
-import { localizeHref } from '@/i18n/config'
-import { getRequestLocale } from '@/i18n/server'
+import { type Locale, localizeHref } from '@/i18n/config'
 import { buildCoverUrl } from '@/lib/image-url'
 import type { ParsedListPage } from '@/lib/notion-client'
 
@@ -56,8 +55,13 @@ function ArticleDate({ page }: { page: ParsedListPage }) {
   )
 }
 
-export default async function Banners({ pages }: { pages: ParsedListPage[] }) {
-  const locale = await getRequestLocale()
+export default function Banners({
+  pages,
+  locale,
+}: {
+  pages: ParsedListPage[]
+  locale: Locale
+}) {
   const hrefFor = (href: string) => localizeHref(href, locale)
 
   if (!pages || pages.length === 0) {
@@ -70,6 +74,7 @@ export default async function Banners({ pages }: { pages: ParsedListPage[] }) {
     <section className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,.65fr)]">
       <Link
         href={hrefFor(`/posts/${major.slug}`)}
+        prefetch={false}
         className="group block space-y-4"
         aria-label={`Read ${major.title}`}
       >
@@ -91,6 +96,7 @@ export default async function Banners({ pages }: { pages: ParsedListPage[] }) {
           <Link
             key={page.id}
             href={hrefFor(`/posts/${page.slug}`)}
+            prefetch={false}
             className="group block space-y-3"
             aria-label={`Read ${page.title}`}
           >

@@ -64,6 +64,10 @@ function isDstackStandaloneRequest(pathname: string): boolean {
   return pathname === '/'
 }
 
+function isStaticBlogPath(pathname: string): boolean {
+  return stripLocalePrefix(pathname) === '/blog'
+}
+
 function encodeModelPathSegments(pathname: string): string | null {
   const segments = pathname.split('/')
   const modelsIndex = segments.indexOf('models')
@@ -101,6 +105,10 @@ export function proxy(request: NextRequest) {
     const destination = request.nextUrl.clone()
     destination.pathname = encodedModelPathname
     return NextResponse.redirect(destination, 301)
+  }
+
+  if (isStaticBlogPath(pathname)) {
+    return NextResponse.next()
   }
 
   const pathLocale = getLocaleFromPathname(pathname)

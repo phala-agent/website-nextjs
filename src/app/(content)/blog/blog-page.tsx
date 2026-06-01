@@ -5,14 +5,15 @@ import { unstable_cache } from 'next/cache'
 import { ExaSurface } from '@/components/product/exa-typography'
 import TagSearch from '@/components/TagSearch'
 import { env } from '@/env'
-import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
-import { makeMetadata } from '@/lib/metadata'
+import { type Locale, localeEntries, localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessage, getMessages } from '@/i18n/server'
 import { queryDatabase } from '@/lib/notion-client'
 import { retrieveTags } from '@/lib/post'
+import { makeDescription, makeTitle } from '@/lib/seo'
 import Banners from './banner'
 import List from './list'
 
-export const revalidate = 7200
+export const blogRevalidateSeconds = 3600
 
 function countTags(pages: Awaited<ReturnType<typeof queryDatabase>>['pages']) {
   const counts: Record<string, number> = {}
@@ -176,20 +177,41 @@ async function getBlogDataUncached() {
 }
 
 const getBlogData = unstable_cache(getBlogDataUncached, ['blog-index-data'], {
-  revalidate: 7200,
-  tags: ['notion', 'blog', 'blog-posts'],
+  revalidate: blogRevalidateSeconds,
+  tags: ['notion', 'blog', 'blog-posts', 'blog-banners'],
 })
 
-export async function generateMetadata(): Promise<Metadata> {
-  return makeMetadata('blog', {
-    title: 'Blog',
-    description:
-      'Confidential AI engineering notes, TEE deep dives, and product updates from the Phala team.',
-  })
+function absoluteUrl(pathname: string) {
+  return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}${pathname}`
 }
 
-export default async function BlogPage() {
-  const locale = await getRequestLocale()
+export function generateBlogMetadata(locale: Locale): Metadata {
+  const messages = getMessages(locale)
+  const t = (key: string, fallback: string) =>
+    getMessage(messages, `meta.blog.${key}`, fallback)
+  const path = localizeHref('/blog', locale)
+
+  return {
+    title: makeTitle(t('title', 'Blog')),
+    description: makeDescription(
+      t(
+        'description',
+        'Confidential AI engineering notes, TEE deep dives, and product updates from the Phala team.',
+      ),
+    ),
+    alternates: {
+      canonical: absoluteUrl(path),
+      languages: Object.fromEntries(
+        localeEntries.map((entry) => [
+          entry.code,
+          absoluteUrl(localizeHref('/blog', entry.code)),
+        ]),
+      ),
+    },
+  }
+}
+
+export async function BlogIndexPage({ locale }: { locale: Locale }) {
   const messages = getMessages(locale)
   const translate = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `content.blog.${key}`, fallback)
@@ -245,7 +267,7 @@ export default async function BlogPage() {
 
       <section className="px-5 py-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1180px]">
-          <Banners pages={bannerPages} />
+          <Banners pages={bannerPages} locale={locale} />
         </div>
       </section>
 

@@ -1,14 +1,7 @@
-import fontVariables from '@/lib/fonts'
-import { I18nProvider } from '@/i18n/client'
-import {
-  getLingoCompilerTranslations,
-  getMessages,
-  getRequestLocale,
-  getSourceTranslations,
-} from '@/i18n/server'
-import { LingoClientProvider } from '@/i18n/lingo-client-provider'
-import { RuntimeTranslationBridge } from '@/i18n/runtime-translation-bridge'
 import type { Viewport } from 'next'
+
+import { defaultLocale, normalizeLocale } from '@/i18n/config'
+import fontVariables from '@/lib/fonts'
 import './globals.css'
 
 export const viewport: Viewport = {
@@ -18,31 +11,21 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params?: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const locale = await getRequestLocale()
-  const messages = getMessages(locale)
-  const lingoCompilerTranslations = getLingoCompilerTranslations(locale)
-  const sourceTranslations = getSourceTranslations(locale)
+  const resolvedParams = await params
+  const localeParam = resolvedParams?.locale
+  const locale =
+    typeof localeParam === 'string'
+      ? (normalizeLocale(localeParam) ?? defaultLocale)
+      : defaultLocale
 
   return (
     <html lang={locale} className={fontVariables}>
-      <body>
-        <LingoClientProvider
-          locale={locale}
-          translations={lingoCompilerTranslations}
-        >
-          <I18nProvider
-            locale={locale}
-            messages={messages}
-            sourceTranslations={sourceTranslations}
-          >
-            <RuntimeTranslationBridge />
-            {children}
-          </I18nProvider>
-        </LingoClientProvider>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
