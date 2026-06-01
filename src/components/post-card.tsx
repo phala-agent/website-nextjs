@@ -14,9 +14,11 @@ import type { ParsedListPage } from '@/lib/notion-client'
 export default function PostCard({
   page,
   basePath = '/posts',
+  prefetch,
 }: {
   page: ParsedListPage
   basePath?: string
+  prefetch?: boolean
 }) {
   const hrefFor = useLocalizedHref()
 
@@ -30,6 +32,7 @@ export default function PostCard({
     <article className="group relative flex h-full flex-col bg-background transition">
       <Link
         href={postHref}
+        prefetch={prefetch}
         className="absolute inset-0 z-10"
         aria-label={`Read ${page.title}`}
       />
@@ -57,7 +60,9 @@ export default function PostCard({
           <div className="pointer-events-auto relative z-20 flex flex-wrap items-center gap-2">
             {page.tags.slice(0, 3).map((tag, i) => (
               <div key={`${page.id}-${tag}-${i}`}>
-                <TagLink href={hrefFor(`${tagBasePath}/${encodeURIComponent(tag)}`)}>
+                <TagLink
+                  href={hrefFor(`${tagBasePath}/${encodeURIComponent(tag)}`)}
+                >
                   {tag}
                 </TagLink>
               </div>

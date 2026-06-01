@@ -36,7 +36,12 @@ export default function List({ initialPages, initialCursor }: Props) {
       setCursor(result.nextCursor || null)
     } catch (error) {
       console.error('Failed to load more posts:', error)
-      setError(translate('content.blog.loadError', 'Could not load more posts. Try again.'))
+      setError(
+        translate(
+          'content.blog.loadError',
+          'Could not load more posts. Try again.',
+        ),
+      )
     } finally {
       setIsPending(false)
     }
@@ -46,7 +51,7 @@ export default function List({ initialPages, initialCursor }: Props) {
     <>
       <div className="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
         {pages.map((page) => (
-          <PostCard key={page.id} page={page} />
+          <PostCard key={page.id} page={page} prefetch={false} />
         ))}
       </div>
       <div className={cn('flex w-full items-center justify-center pt-10 pb-4')}>

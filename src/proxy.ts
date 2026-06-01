@@ -4,16 +4,18 @@ import {
   defaultLocale,
   getLocaleFromPathname,
   getLocalePrefix,
+  type Locale,
   localizeHref,
   normalizeLocale,
   stripLocalePrefix,
-  type Locale,
 } from '@/i18n/config'
 
 const localeCookieName = 'phala_locale'
 
 function getPreferredLocale(request: NextRequest): Locale {
-  const cookieLocale = normalizeLocale(request.cookies.get(localeCookieName)?.value)
+  const cookieLocale = normalizeLocale(
+    request.cookies.get(localeCookieName)?.value,
+  )
 
   if (cookieLocale) {
     return cookieLocale
@@ -62,6 +64,10 @@ function isDstackStandaloneRequest(pathname: string): boolean {
   return pathname === '/'
 }
 
+function isStaticBlogPath(pathname: string): boolean {
+  return stripLocalePrefix(pathname) === '/blog'
+}
+
 function encodeModelPathSegments(pathname: string): string | null {
   const segments = pathname.split('/')
   const modelsIndex = segments.indexOf('models')
@@ -101,6 +107,10 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(destination, 301)
   }
 
+  if (isStaticBlogPath(pathname)) {
+    return NextResponse.next()
+  }
+
   const pathLocale = getLocaleFromPathname(pathname)
   const locale = pathLocale ?? getPreferredLocale(request)
   const requestHeaders = withLocaleHeaders(request, locale)
@@ -109,14 +119,11 @@ export function proxy(request: NextRequest) {
     const destination = request.nextUrl.clone()
     destination.pathname = '/_not-found'
 
-    return setLocaleCookie(
-      NextResponse.rewrite(destination, {
-        request: {
-          headers: requestHeaders,
-        },
-      }),
-      locale,
-    )
+    return NextResponse.rewrite(destination, {
+      request: {
+        headers: requestHeaders,
+      },
+    })
   }
 
   if (pathLocale) {
@@ -144,19 +151,16 @@ export function proxy(request: NextRequest) {
     return setLocaleCookie(NextResponse.redirect(destination), locale)
   }
 
-  return setLocaleCookie(
-    NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    }),
-    locale,
-  )
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  })
 }
 
 export const config = {
   matcher: [
-    '/((?!api|_next|favicon.ico|icon.png|opengraph-image.png|twitter-image.png|sitemap.xml|robots.txt|rss.xml|atom.xml|.*\\..*).*)',
+    '/((?!api|_next|relay-ph|favicon.ico|icon.png|opengraph-image.png|twitter-image.png|sitemap.xml|robots.txt|rss.xml|atom.xml|.*\\..*).*)',
     '/models/:path*',
     '/:locale/models/:path*',
   ],

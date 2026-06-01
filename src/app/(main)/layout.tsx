@@ -4,6 +4,7 @@ import Footer from '@/components/footer'
 import { PhalaNavbar4 } from '@/components/navbar4-phala'
 import { env } from '@/env'
 import { getMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { I18nServerProvider } from '@/i18n/server-provider'
 import { makeDescription } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -69,18 +70,20 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function MainLayout({
+export default async function MainLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const locale = await getRequestLocale()
+
   return (
-    <>
+    <I18nServerProvider locale={locale}>
       <PhalaNavbar4 />
       <div className="pt-20">
         {children}
         <Footer />
       </div>
-    </>
+    </I18nServerProvider>
   )
 }
