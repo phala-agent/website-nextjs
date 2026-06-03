@@ -4,11 +4,18 @@ import { env } from '@/env'
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/cdn-cgi/'],
-    },
+    rules: [
+      {
+        userAgent: 'Twitterbot',
+        allow: ['/', '/api/og/'],
+        disallow: ['/api/', '/cdn-cgi/'],
+      },
+      {
+        userAgent: '*',
+        allow: ['/', '/api/og/'],
+        disallow: ['/api/', '/cdn-cgi/'],
+      },
+    ],
     sitemap: `https://${env.VERCEL_PROJECT_PRODUCTION_URL}/sitemap.xml`,
   }
 }
