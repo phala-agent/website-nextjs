@@ -7,8 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: 'Twitterbot',
-        allow: ['/', '/api/og/'],
-        disallow: ['/api/', '/cdn-cgi/'],
+        allow: '/',
       },
       {
         userAgent: '*',

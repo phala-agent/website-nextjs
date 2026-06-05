@@ -98,20 +98,21 @@ export async function generateMetadata({
         'is available through an OpenAI-compatible API with confidential AI runtime options and verifiable execution on Phala.',
       )}`,
   )
-  const ogImageUrl = `/api/og/model?id=${encodeURIComponent(model.id)}`
+  const ogImageUrl = `/api/og/model?id=${encodeURIComponent(model.id)}&v=20260604`
   const modelUrl = localizeHref(localModelDetailUrl(model.id), locale)
+  const absoluteModelUrl = `https://phala.com${modelUrl}`
   const catalogTitle = t('metadata.catalogTitle', 'Phala model catalog')
 
   return {
     title: makeTitle(`${model.name} ${t('metadata.modelWord', 'model')}`),
     description,
     alternates: {
-      canonical: modelUrl,
+      canonical: absoluteModelUrl,
     },
     openGraph: {
       title: `${model.name} | ${catalogTitle}`,
       description,
-      url: `https://phala.com${modelUrl}`,
+      url: absoluteModelUrl,
       siteName: 'Phala',
       type: 'website',
       images: [
