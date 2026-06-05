@@ -2,9 +2,20 @@
 
 ## Context
 
-The site is deployed on Vercel and currently behaves like a dynamic Next.js app for high-traffic content pages. The first target is not a full static export. The plan is a phased micro-static migration with explicit cache lifetimes and manual invalidation.
+The site is deployed on Vercel. The first optimization wave reduced the original
+`/blog` function hot path. The plan now splits cost work into two tracks:
 
-Recent usage snapshot:
+1. Fast Data Transfer and Fast Origin Transfer attribution.
+2. Fluid Compute reduction for the remaining dynamic route families.
+
+Vercel billing definitions used by this plan:
+
+- Fast Data Transfer: bytes transferred between Vercel CDN and visitors.
+- Fast Origin Transfer: bytes transferred between Vercel CDN and compute such as
+  Vercel Functions, Middleware, and ISR/Data Cache generation.
+- Fluid Compute: function invocations and Active CPU for Vercel Functions.
+
+Original usage snapshot:
 
 - 18,740,284 Edge Requests
 - 1.55 TB Fast Origin Transfer
@@ -26,15 +37,69 @@ Vercel Functions screenshot, Production, last 24 hours:
 | `/success-stories/[slug]` | 1.3K | 47s |
 | `/_not-found` | 1.8K | 41s |
 
-Primary conclusion: `/blog` is the first optimization target. It accounts for almost all observed function invocations in the screenshot window.
+Original conclusion: `/blog` was the first optimization target because it
+accounted for almost all observed function invocations in the screenshot window.
+
+Latest observability snapshot after the Phase 1/`/blog` changes:
+
+Edge Requests, top routes:
+
+| Route | Requests | Cache / CDN % |
+| --- | ---: | ---: |
+| `/blog` | 611K | 100% |
+| `/404` | 41K | 99.7% |
+| `/models/[...modelId]` | 23K | 0% |
+| `/_next/static/not-found.txt` | 17K | 99.7% |
+| `/tags/[slug]` | 16K | 0% |
+| `/posts/[slug]` | 15K | 0% |
+| `/` | 8.1K | 0% |
+| `/success-stories/[slug]` | 7.3K | 0% |
+| `/_next/image` | 5.8K | 97.2% |
+| `/learn/[slug]` | 4.7K | 0% |
+
+Vercel Functions, top routes:
+
+| Route | Invocations | Active CPU | Cache / CDN % |
+| --- | ---: | ---: | ---: |
+| `/models/[...modelId]` | 21K | 23m | 0% |
+| `/posts/[slug]` | 11K | 13m | 0.1% |
+| `/tags/[slug]` | 12K | 8m | 52.7% |
+| `/` | 4.5K | 8m | 0% |
+| `/success-stories/[slug]` | 6.6K | 6m | 0% |
+| `/learn/[slug]` | 3.6K | 5m | 37.2% |
+| `/compare/[slug]` | 3K | 3m | 0% |
+| `/solutions` | 2.1K | 2m | 0% |
+| `/api/og/model` | 239 | 2m | 0% |
+| `/blog` | 37 | 18s | 0% |
+
+Updated conclusion:
+
+- `/blog` is no longer the main Fluid Compute target. It still has the largest
+  Edge Request count, so it remains a Fast Data Transfer target if response
+  bytes are large.
+- The next single-route Fluid Compute target is `/models/[...modelId]`: 21K
+  invocations and 23m Active CPU. `/posts/[slug]` plus `/tags/[slug]` are
+  comparable as a combined group, but `/models/[...modelId]` is the larger
+  individual route.
+- The next Fast Data Transfer target is not 404 traffic. `/404` and legacy 404
+  probes are small, while blog/post cover images can be hundreds of KB each.
+
+Immediate next step: run the second optimization batch:
+
+1. Phase 3A: make `/models/[...modelId]` cacheable or otherwise remove it from
+   per-request compute.
+2. Phase 3B: reduce blog/post/learn image transfer by fixing `next/image`
+   candidate sizes and image formats.
 
 ## Goals
 
-1. Reduce `/blog` function invocations without rewriting the whole site.
-2. Keep content freshness controlled through explicit revalidation.
-3. Keep each change small enough to rollback independently.
-4. Preserve existing publishing behavior and preview routes.
-5. Create a repeatable pattern for `/posts`, `/tags`, and `/learn` after `/blog` proves stable.
+1. Keep `/blog` function invocations low after the Phase 1/`/blog` win.
+2. Attribute Fast Data Transfer by route and asset size before changing media or
+   bundles.
+3. Reduce Fluid Compute on the current top dynamic route families.
+4. Keep content freshness controlled through explicit revalidation.
+5. Keep each change small enough to rollback independently.
+6. Preserve existing publishing behavior and preview routes.
 
 ## Non-goals
 
@@ -46,7 +111,50 @@ Primary conclusion: `/blog` is the first optimization target. It accounts for al
 
 ## Current Hot Spots
 
-### Request locale is currently request-header driven
+### Fast Data Transfer candidates
+
+Measured transfer candidates:
+
+- `/blog`: 611K Edge Requests, 100% CDN/cache. Function cost is mostly fixed;
+  compressed HTML is about 29.8KB.
+- `/404` and legacy 404 probes such as `/Article/ShowArticle.asp`: about 2.1KB
+  compressed. This is not the next transfer target.
+- `/_next/static/not-found.txt`: 9 bytes.
+- `/_next/image`: lower request count than `/blog`, but image bytes dominate
+  per request. A representative blog cover source is 3.4MB JPEG. Next Image
+  WebP output is about 58.6KB at 828w, 102.9KB at 1200w, 188.8KB at 1920w,
+  and 225KB at 3840w.
+- Blog index currently exposes many 1920w cover image URLs and one 3840w URL in
+  the HTML. Article pages can expose 1200w/3840w URLs for cover and inline
+  Notion images.
+- Legacy bot paths such as `/Article/ShowArticle.asp`, `/sort.asp`, and
+  `/list.asp`: keep grouped in reports, but do not prioritize unless byte
+  volume changes.
+
+### Fluid Compute candidates
+
+The current Active CPU order is:
+
+1. `/models/[...modelId]`: 21K invocations, 23m Active CPU.
+2. `/posts/[slug]`: 11K invocations, 13m Active CPU.
+3. `/tags/[slug]`: 12K invocations, 8m Active CPU.
+4. `/`: 4.5K invocations, 8m Active CPU.
+5. `/success-stories/[slug]`: 6.6K invocations, 6m Active CPU.
+6. `/learn/[slug]`: 3.6K invocations, 5m Active CPU.
+7. `/compare/[slug]`: 3K invocations, 3m Active CPU.
+8. `/api/og/model`: 239 invocations, 2m Active CPU.
+
+Second-batch compute priority:
+
+1. `/models/[...modelId]` first because it is the highest individual Active CPU
+   route.
+2. `/api/og/model` can be handled with the same model work if the route stays
+   small and isolated.
+3. `/posts/[slug]` and `/tags/[slug]` are next; combined they are close to
+   `/models`, but they depend on the content route/static-locale pattern and
+   publishing invalidation.
+
+### Request locale is still a structural risk
 
 Relevant files:
 
@@ -60,7 +168,7 @@ The root layout calls `getRequestLocale()`, and `getRequestLocale()` reads `head
 
 `src/proxy.ts` currently calls `setLocaleCookie()` for ordinary `NextResponse.next()` responses. This adds `Set-Cookie` to page responses and makes them harder to cache safely.
 
-### `/blog` still depends on request locale
+### `/blog` has moved from compute hot path to transfer candidate
 
 Relevant files:
 
@@ -70,7 +178,9 @@ Relevant files:
 - `src/components/navbar4-phala.tsx`
 - `src/components/footer.tsx`
 
-`/blog` reads locale from request headers through the layout and some nested components. It also renders many article links; if those links prefetch dynamic article pages, it can amplify function usage.
+`/blog` now shows 611K Edge Requests with only 37 Vercel Function invocations in
+the latest snapshot. The remaining question is not function volume; it is the
+size of the cached response sent to visitors.
 
 ## Target Architecture
 
@@ -86,15 +196,31 @@ Browser
           -> /blog renders as dynamic function
 ```
 
-### After Phase 2
+### After `/blog` optimization
 
 ```txt
 Browser
   -> Vercel CDN
-    -> /blog bypasses locale proxy behavior
+    -> /blog is served from CDN/ISR cache
       -> static blog route uses explicit locale
         -> ISR cache serves HTML
           -> cache refreshes every 1 hour or by revalidate API
+```
+
+### Second Optimization Batch Target
+
+```txt
+Browser
+  -> Vercel CDN
+    -> /models/[...modelId] avoids request-header rendering
+      -> cached model detail HTML/RSC where freshness allows
+        -> service.redpill.ai data refreshes every 2 hours
+
+Browser
+  -> Vercel CDN
+    -> /_next/image for blog/post/learn covers
+      -> browser receives right-sized WebP/AVIF candidates
+        -> fewer bytes per image request
 ```
 
 ## Cache Contract
@@ -106,12 +232,17 @@ This plan relies on two cache controls:
 
 | Route | First target phase | Time-based revalidate | Manual invalidation | Worst-case stale content |
 | --- | ---: | ---: | --- | ---: |
-| `/blog` | Phase 2 | 3600s | `blog-posts`, `blog-banners`, `path=/blog` | 1 hour |
-| `/:locale/blog` | Phase 2b | 3600s | locale-specific paths | 1 hour |
-| `/posts/[slug]` | Phase 4 | 86400s | `blog-${slug}`, article path | 24 hours |
-| `/tags/[slug]` | Phase 4 | 3600s | `blog-tag-${tag}`, tag path | 1 hour |
-| `/learn` | Phase 5 | 3600-7200s | `learn-articles`, learn path | 1-2 hours |
-| `/learn/[slug]` | Phase 5 | 86400s | `learn-${slug}`, article path | 24 hours |
+| `/blog` | Completed / sustain | 3600s | `blog-posts`, `blog-banners`, `path=/blog` | 1 hour |
+| `/:locale/blog` | Completed / sustain | 3600s | locale-specific paths | 1 hour |
+| `/models/[...modelId]` | Phase 3A | 7200s if static-cacheable | `models`, `model-${modelId}`, model path | 2 hours |
+| `/api/og/model` | Phase 3A | 7200s or explicit CDN cache | `models`, `model-${modelId}` if available | 2 hours |
+| Blog/post/learn images | Phase 3B | image cache headers | content-hashed or timestamped URLs | until image URL changes |
+| `/posts/[slug]` | Phase 4A | 86400s | `blog-${slug}`, article path | 24 hours |
+| `/tags/[slug]` | Phase 4A | 3600s | `blog-tag-${tag}`, tag path | 1 hour |
+| `/learn` | Phase 4B | 3600-7200s | `learn-articles`, learn path | 1-2 hours |
+| `/learn/[slug]` | Phase 4B | 86400s | `learn-${slug}`, article path | 24 hours |
+| `/success-stories/[slug]` | Phase 4C | 86400s | story path/tag if available | 24 hours |
+| `/compare/[slug]` | Phase 5 | TBD after code review | compare path/tag if available | TBD |
 | `/posts/preview/[id]` | Never | none | none | always dynamic |
 
 ### `/blog` manual invalidation set
@@ -166,6 +297,9 @@ Exit criteria:
 
 Purpose: reduce accidental compute/cache pollution without changing page rendering.
 
+Status: latest production data shows the original `/blog` function spike is gone.
+Keep this phase in the plan as the rollback boundary for proxy/cookie changes.
+
 Planned changes:
 
 - [ ] Exclude `/relay-ph/:path*` from `src/proxy.ts` matcher.
@@ -191,9 +325,13 @@ Rollback:
 
 - [ ] Revert the proxy matcher/cookie PR only.
 
-### Phase 2: Static `/blog` island, English first
+### Phase 2: Static `/blog` island
 
-Purpose: remove the largest observed function route from the hot path.
+Purpose: keep the original largest function route out of the hot path.
+
+Status: latest production data shows `/blog` at 611K Edge Requests but only
+37 Vercel Function invocations and 18s Active CPU. Localized blog routes also
+show only single-digit function invocations in the latest window.
 
 Planned architecture:
 
@@ -293,7 +431,141 @@ Rollback:
 
 - [ ] Remove localized blog routes and keep English `/blog` static.
 
-### Phase 3: Publishing revalidation hardening
+### Phase 3A: Static/cacheable `/models` route family
+
+Purpose: reduce the current highest individual Fluid Compute route.
+
+Current findings:
+
+- `/models/[...modelId]`: 21K invocations, 23m Active CPU.
+- Sample model detail pages return `cache-control: private, no-cache, no-store`
+  and `x-vercel-cache: MISS`.
+- Model data fetches already use `next.revalidate = 7200` and tags
+  `['models']` / `['models', model-${modelId}]` in `src/lib/ai-models.ts`.
+- The blocking issue is route rendering, not the model API fetch. The route is
+  still inside `(main)` and reads request locale through the layout and page.
+- Non-encoded model paths with dots redirect to `%2E`, adding one request before
+  the final page render.
+- `/api/og/model` repeatedly returns `x-vercel-cache: MISS` despite
+  `revalidate = 7200`.
+
+Relevant files:
+
+- `src/app/(main)/layout.tsx`
+- `src/app/(main)/models/page.tsx`
+- `src/app/(main)/models/[...modelId]/page.tsx`
+- `src/app/api/og/model/route.tsx`
+- `src/lib/ai-models.ts`
+- `src/i18n/server.ts`
+
+Planned changes:
+
+- [ ] Move `/models` and `/models/[...modelId]` out of the request-locale
+      `(main)` layout into a static/cacheable route group.
+- [ ] Use explicit locale input for model metadata, labels, and `hrefFor`
+      instead of `getRequestLocale()`.
+- [ ] Keep model API data freshness at 7200s unless product requires a shorter
+      catalog freshness window.
+- [ ] Keep `dynamicParams = true` so long-tail model IDs can generate on demand.
+- [ ] Keep `generateStaticParams()` bounded to the existing first 100 models.
+- [ ] Ensure canonical model URLs are emitted in the encoded format the route
+      actually serves, avoiding extra 301s for dots when possible.
+- [ ] Add cache headers or another cache strategy for `/api/og/model` so
+      repeated identical OG image requests do not spend CPU every time.
+- [ ] Do not change interactive model-console client behavior unless required
+      for route cacheability.
+
+Validation:
+
+```bash
+curl -I https://phala.com/models/phala/qwen3%2E6-35b-a3b-uncensored
+curl -I https://phala.com/models/qwen/qwen3%2E6-27b
+curl -I 'https://phala.com/api/og/model?id=phala%2Fqwen3.6-35b-a3b-uncensored'
+curl -sS -L --compressed -o /dev/null -w '%{url_effective} %{http_code} %{size_download}\n' https://phala.com/models/phala/qwen3%2E6-35b-a3b-uncensored
+```
+
+Expected results:
+
+- [ ] Final model detail response is not `private, no-cache, no-store`.
+- [ ] Repeated model detail requests show cacheable behavior.
+- [ ] `/models/[...modelId]` function invocations and Active CPU drop in the
+      next comparable 24h window.
+- [ ] `/api/og/model` no longer returns `MISS` on repeated identical requests,
+      or has a documented reason to remain dynamic.
+- [ ] Model detail page still renders pricing, provider badges, verification
+      labels, console panel, related models, metadata, and OG image.
+
+Rollback:
+
+- [ ] Revert only the models route-group/cache PR. Blog remains static.
+
+### Phase 3B: Blog/post/learn image transfer reduction
+
+Purpose: reduce Fast Data Transfer from right-sized content images without
+changing publishing behavior.
+
+Current findings:
+
+- `/blog` HTML is about 29.8KB compressed.
+- `/404` and legacy 404 responses are about 2.1KB compressed.
+- `/_next/static/not-found.txt` is 9 bytes.
+- A representative blog cover source is 3.4MB JPEG.
+- With a modern image `Accept` header, Next Image returns WebP:
+  - 828w: about 58.6KB
+  - 1200w: about 102.9KB
+  - 1920w: about 188.8KB
+  - 3840w: about 225KB
+- The problem is not missing image optimization. The problem is oversized image
+  candidates being exposed for card and article layouts.
+
+Relevant files:
+
+- `src/components/post-card.tsx`
+- `src/app/(content)/blog/banner.tsx`
+- `src/app/(main)/posts/post.tsx`
+- `src/components/notion-render/Image.tsx`
+- `src/app/(main)/learn/page.tsx`
+- `src/app/(main)/learn/sections/*`
+- `src/components/ui/cdn-image.tsx`
+- `next.config.ts`
+
+Planned changes:
+
+- [ ] Add explicit `sizes` to `CdnImage` usage in blog cards.
+- [ ] Add explicit `sizes` to blog banner images: one for the major story and
+      one for secondary cards.
+- [ ] Add explicit `sizes` to article cover images so they do not expose 3840w
+      when rendered inside an 820px content column.
+- [ ] Add explicit `sizes` to Notion-rendered inline images.
+- [ ] Apply the same image sizing pattern to learn index/detail components that
+      reuse the article image layout.
+- [ ] Consider enabling `images.formats = ['image/avif', 'image/webp']` only
+      after checking build/runtime support and visual output.
+- [ ] Do not route already-S3-backed assets through `/api/media/*` except as the
+      existing fallback path.
+
+Validation:
+
+```bash
+curl -sS -L --compressed https://phala.com/blog | rg -o 'src="/_next/image\?[^"]+' | head -n 20
+curl -sS -L --compressed https://phala.com/posts/preparing-for-the-ai-margin-call | rg -o '/_next/image\?[^" ]+' | head -n 20
+curl -sS -L -H 'Accept: image/avif,image/webp,image/*,*/*;q=0.8' -o /dev/null -w '%{http_code} %{size_download} %{content_type}\n' '<sample image URL>'
+```
+
+Expected results:
+
+- [ ] Blog card image candidates no longer default to 1920w/3840w for card
+      layouts.
+- [ ] Article cover image candidates match the real content column width.
+- [ ] Inline Notion image candidates are bounded to the prose width.
+- [ ] Modern browsers still receive WebP or AVIF.
+- [ ] Visual layout for blog index, post detail, and learn pages is unchanged.
+
+Rollback:
+
+- [ ] Revert only image sizing/format changes. Route caching remains unchanged.
+
+### Phase 3C: Publishing revalidation hardening
 
 Purpose: make the cache freshness contract operational.
 
@@ -323,9 +595,9 @@ Rollback:
 
 - [ ] Revert only publishing revalidation changes; time-based revalidation remains as fallback.
 
-### Phase 4: Static `/posts` and `/tags`
+### Phase 4A: Static `/posts` and `/tags`
 
-Purpose: apply the proven blog pattern to article detail and tag pages.
+Purpose: reduce the next content-route Fluid Compute group after `/models`.
 
 Planned changes for `/posts/[slug]`:
 
@@ -356,12 +628,14 @@ Expected results:
 - [ ] Public tag pages are cacheable.
 - [ ] Preview pages remain dynamic and private enough for preview use.
 - [ ] Function table shows reduced `/posts/[slug]` and `/tags/[slug]` activity.
+- [ ] Fast Origin Transfer drops for these routes because fewer requests reach
+      compute.
 
 Rollback:
 
-- [ ] Revert Phase 4 only; `/blog` remains static.
+- [ ] Revert Phase 4A only; `/blog` remains static.
 
-### Phase 5: Static `/learn`
+### Phase 4B: Static `/learn`
 
 Purpose: repeat the pattern for learn pages after blog and posts are stable.
 
@@ -380,7 +654,61 @@ Validation:
 
 Rollback:
 
-- [ ] Revert Phase 5 only.
+- [ ] Revert Phase 4B only.
+
+### Phase 4C: Static success stories and selected marketing pages
+
+Purpose: reduce current medium CPU routes that are likely content-like pages.
+
+Planned changes:
+
+- [ ] Review `/success-stories/[slug]` data dependencies and request-header
+      usage.
+- [ ] Add `revalidate = 86400` if stories are publish-driven content.
+- [ ] Add manual invalidation paths/tags if the publishing flow updates stories.
+- [ ] Review `/`, `/solutions`, `/gpu-tee`, `/contact`, and other marketing
+      pages for accidental request-locale dependencies.
+- [ ] Convert only pages with clear freshness rules and no per-user behavior.
+
+Validation:
+
+- [ ] Function table shows reduced `/success-stories/[slug]` activity.
+- [ ] Marketing pages chosen in this phase are cacheable and do not set
+      `phala_locale` during normal requests.
+- [ ] No language switcher or canonical URL regression.
+
+Rollback:
+
+- [ ] Revert Phase 4C only.
+
+### Phase 5: `/compare` and remaining compute review
+
+Purpose: reduce remaining dynamic compute after the model and content route
+batches.
+
+Planned investigation:
+
+- [ ] Read `/compare/[slug]` implementation and data dependencies.
+- [ ] Identify whether comparison data is static catalog data, live API data, or
+      request-specific data.
+- [ ] Measure response size and compute duration for representative compare
+      pages.
+- [ ] Decide per route: ISR, CDN-cached function response, smaller response, or
+      keep dynamic.
+
+Validation:
+
+```bash
+curl -I https://phala.com/compare/example-slug
+```
+
+Expected results:
+
+- [ ] `/compare/[slug]` has the same decision recorded.
+
+Rollback:
+
+- [ ] Revert compare changes independently.
 
 ### Phase 6: Sitewide i18n cleanup
 
@@ -469,34 +797,45 @@ Static public pages should generally avoid:
 
 ## Risk Register
 
-| Risk | Impact | Mitigation |
+| Risk | User-visible effect | Mitigation |
 | --- | --- | --- |
-| Root layout provider move breaks old pages | High | Keep old dynamic behavior inside `(main)` route group first. |
-| `/blog` cache serves stale content after publishing | Medium | Use both `revalidate = 3600` and manual `tag/path` invalidation. |
-| Localized routes lose correct `html lang` | Medium | Ship English `/blog` first; treat localized static routes as Phase 2b. |
-| Article link prefetch moves load from `/blog` to `/posts/[slug]` | Medium | Disable prefetch on blog article links until post pages are cacheable. |
-| Notion outage breaks regeneration | Medium | Preserve existing catch/fallback behavior where possible. |
-| Revalidation warm-up creates a request spike | Medium | Keep warm-up bounded and avoid broad parallel fetches. |
-| PostHog proxy changes affect analytics collection | Medium | Move analytics proxy in its own phase with a rollback path. |
+| Root layout provider move breaks old pages | Public pages can render with the wrong locale or fail. | Keep old dynamic behavior inside `(main)` route group first. |
+| `/blog` cache serves stale content after publishing | New or edited posts do not appear until the next cache refresh. | Use both `revalidate = 3600` and manual `tag/path` invalidation. |
+| Localized routes lose correct `html lang` | Search engines and users can see the wrong language metadata. | Treat localized static routes as their own rollback boundary. |
+| Article link prefetch moves load from `/blog` to `/posts/[slug]` | Function usage shifts from the index page to article pages. | Disable or limit prefetch until post pages are cacheable. |
+| Edge Request count is mistaken for transfer bytes | Work targets popular routes that are not actually driving the bill. | Rank Fast Data Transfer by bytes before implementation. |
+| Missing image `sizes` creates oversized candidates | Users download images wider than the rendered card or content column. | Add layout-specific `sizes` and verify generated image URLs. |
+| `/models` static route serves stale catalog data | Users see outdated pricing or model status for up to the cache window. | Keep 7200s model revalidation and add manual model-tag invalidation if needed. |
+| Notion outage breaks regeneration | Cached pages fail to refresh after content changes. | Preserve existing catch/fallback behavior where possible. |
+| Revalidation warm-up creates a request spike | Publishing creates a short compute burst. | Keep warm-up bounded and avoid broad parallel fetches. |
+| PostHog proxy changes affect analytics collection | Analytics events are dropped or delayed. | Move analytics proxy in its own phase with a rollback path. |
 
 ## Success Metrics
 
-Primary metric:
+Primary metrics:
 
-- `/blog` function invocations drop by at least 90% in the next comparable 24h window after Phase 2.
+- `/models/[...modelId]` Active CPU drops in the next comparable 24h window
+  after Phase 3A ships.
+- Blog/post/learn image transfer per request drops after Phase 3B ships.
 
 Secondary metrics:
 
-- Total function invocations drop materially from the 1.3M/day screenshot baseline.
-- `/blog` Active CPU drops materially from the 17h/day screenshot baseline.
-- No 4xx/5xx regression on `/blog`, `/api/posts/[cursor]`, or article routes.
-- Content publishing still refreshes `/blog` within the expected manual invalidation window.
+- `/blog` remains low-function after the original fix.
+- Fast Origin Transfer drops for routes converted away from per-request compute.
+- No 4xx/5xx regression on `/blog`, `/api/posts/[cursor]`, article routes,
+  model routes, or selected marketing pages.
+- Content publishing still refreshes `/blog`, posts, tags, and learn pages within
+  the expected manual invalidation window.
+- 404 and legacy bot paths remain bounded response sizes.
 
 ## Decision Log
 
 | Decision | Choice | Reason |
 | --- | --- | --- |
-| First route to optimize | `/blog` | It dominates observed function invocations and CPU. |
+| First route optimized | `/blog` | It dominated the original observed function invocations and CPU. |
+| Second optimization batch | `/models/[...modelId]` compute plus blog/post/learn image transfer | `/models` is the highest individual CPU route; images are the clearest transfer target. |
+| Next compute route | `/models/[...modelId]` | It is higher than `/posts/[slug]` or `/tags/[slug]` individually. |
+| 404 handling | Not a second-batch target | Current measured 404 responses are about 2.1KB and cached. |
 | First cache duration | 3600s for `/blog` | Balances cost reduction with publishing freshness. |
 | Static export | Not now | Too broad and would remove current dynamic capabilities. |
 | Locale strategy | Path-driven for static islands | Avoids request headers and Proxy-injected locale for cacheable routes. |
