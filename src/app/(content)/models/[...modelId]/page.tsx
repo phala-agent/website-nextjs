@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Badge } from '@/components/ui/badge'
-import { localizeHref } from '@/i18n/config'
-import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { defaultLocale, localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages } from '@/i18n/server'
 import {
   BETA_MODEL_IDS,
   fetchModelDetail,
@@ -73,7 +73,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const locale = await getRequestLocale()
+  const locale = defaultLocale
   const messages = getMessages(locale)
   const t = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `modelDetail.${key}`, fallback)
@@ -135,7 +135,7 @@ export async function generateMetadata({
 }
 
 export default async function ModelDetailPage({ params }: PageProps) {
-  const locale = await getRequestLocale()
+  const locale = defaultLocale
   const messages = getMessages(locale)
   const t = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `modelDetail.${key}`, fallback)

@@ -86,6 +86,8 @@ export async function GET(request: NextRequest) {
   const modelId = request.nextUrl.searchParams.get('id')
   const model = modelId ? await fetchModelDetail(modelId) : null
   const size = { width: 1200, height: 630 }
+  const cacheControl =
+    'public, max-age=0, s-maxage=7200, stale-while-revalidate=86400'
   const name = model?.name || 'Model not found'
   const id = model?.id || modelId || 'unknown/model'
   const provider = providerName(id)
@@ -485,7 +487,14 @@ export async function GET(request: NextRequest) {
         </div>
       </div>
     </div>,
-    size,
+    {
+      ...size,
+      headers: {
+        'Cache-Control': cacheControl,
+        'CDN-Cache-Control': cacheControl,
+        'Vercel-CDN-Cache-Control': cacheControl,
+      },
+    },
   )
 }
 
