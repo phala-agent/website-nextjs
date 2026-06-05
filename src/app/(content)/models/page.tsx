@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
-import { localizeHref } from '@/i18n/config'
-import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
+import { defaultLocale, localizeHref } from '@/i18n/config'
+import { getLingoMessage, getMessages } from '@/i18n/server'
 import { fetchModelList, isGpuTeeModel } from '@/lib/ai-models'
 import { makeDescription, makeTitle } from '@/lib/seo'
 import { ModelsCatalog } from './models-catalog'
@@ -9,7 +9,7 @@ import { ModelsCatalog } from './models-catalog'
 export const revalidate = 7200
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getRequestLocale()
+  const locale = defaultLocale
   const messages = getMessages(locale)
   const t = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `models.${key}`, fallback)
@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ModelsPage() {
-  const locale = await getRequestLocale()
+  const locale = defaultLocale
   const messages = getMessages(locale)
   const t = (key: string, fallback: string) =>
     getLingoMessage(locale, messages, `models.${key}`, fallback)

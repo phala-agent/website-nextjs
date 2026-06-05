@@ -41,6 +41,7 @@ export default function AdvancedSection({ articles }: AdvancedSectionProps) {
                   src={getLearnArticleCover(article)}
                   alt={article.title}
                   fill
+                  sizes="(min-width: 768px) 260px, 100vw"
                   className="object-cover object-center transition duration-300 hover:scale-[1.04]"
                 />
               </Link>

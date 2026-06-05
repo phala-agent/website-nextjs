@@ -55,6 +55,7 @@ export default function HeroBlog14({
                 src={getLearnArticleCover(featuredArticle)}
                 alt={featuredArticle.title}
                 fill
+                sizes="(min-width: 1024px) 440px, 100vw"
                 className="object-cover opacity-76 grayscale transition duration-300 group-hover:scale-[1.03] group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070908] via-[#070908]/24 to-transparent" />
@@ -83,6 +84,7 @@ export default function HeroBlog14({
                   src={getLearnArticleCover(article)}
                   alt={article.title}
                   fill
+                  sizes="(min-width: 768px) 120px, 100vw"
                   className="object-cover transition duration-300 group-hover:scale-[1.04]"
                 />
               </div>

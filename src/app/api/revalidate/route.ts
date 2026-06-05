@@ -42,7 +42,12 @@ export async function GET(request: Request) {
           path,
           `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`,
         )
-        return fetch(url.toString())
+        return fetch(url.toString(), {
+          headers: {
+            'User-Agent': 'ISR-Revalidate-Bot/1.0',
+          },
+          signal: AbortSignal.timeout(10000),
+        })
       })
     }
 

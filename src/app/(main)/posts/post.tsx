@@ -246,6 +246,7 @@ ${page.markdown}`
                 width={1744}
                 height={974}
                 className="mt-8 aspect-[21/9] w-full rounded-[4px] border border-border object-cover max-md:aspect-[16/9]"
+                sizes="(min-width: 1024px) 820px, calc(100vw - 40px)"
               />
             )}
           </div>

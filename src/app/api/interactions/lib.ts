@@ -3,6 +3,7 @@ import { verifyKey } from 'discord-interactions'
 import * as R from 'ramda'
 
 import { env } from '@/env'
+import { localeEntries, localizeHref } from '@/i18n/config'
 import attempt from '@/lib/attempt-promise'
 import { notion, queryDatabase } from '@/lib/notion-client'
 import { generateSlug } from '@/lib/post'
@@ -61,10 +62,6 @@ export const adminPublishPost = async (
     R.prop('plain_text'),
     R.pathOr([], ['Title', 'title'], page.properties),
   ).join(' ')
-  const tags = R.map(
-    R.prop('name'),
-    R.pathOr([], ['Tags', 'multi_select'], page.properties),
-  )
   const status: string = R.pathOr(
     'Drafting',
     ['Status', 'status', 'name'],
@@ -77,7 +74,7 @@ export const adminPublishPost = async (
   }
 
   if (status !== 'Published') {
-    properties['Status'] = {
+    properties.Status = {
       status: { name: 'Published' },
     }
     properties['Published Time'] = {
@@ -124,7 +121,16 @@ export const adminPublishPost = async (
       return fetch(url)
     }
 
+    const revalidateByPath = (path: string) => {
+      const url = new URL(apiUrl)
+      url.searchParams.set('path', path)
+      return fetch(url)
+    }
+
     const slugWithoutSlash = slug.replace(/^\//, '')
+    const blogPaths = localeEntries.map((entry) =>
+      localizeHref('/blog', entry.code),
+    )
     const revalidatePromises = [
       // Revalidate blog posts list cache (affects /blog page and /api/posts pagination)
       revalidateByTag('blog-posts'),
@@ -134,6 +140,10 @@ export const adminPublishPost = async (
       revalidateByTag(`blog-${slugWithoutSlash}`),
       // Revalidate RSS feed
       revalidateByTag('blog-rss'),
+      // Revalidate static blog pages after publishing
+      ...blogPaths.map(revalidateByPath),
+      // Revalidate the public post path when post pages become static
+      revalidateByPath(`/posts/${slugWithoutSlash}`),
     ]
 
     // Wait for all revalidation requests to complete

@@ -44,6 +44,7 @@ export default function PostCard({
             height={433}
             alt={page.title}
             src={buildCoverUrl(page.id, page.lastEditedTime)}
+            sizes="(min-width: 1280px) 370px, (min-width: 768px) 50vw, 100vw"
           />
         ) : (
           <Image

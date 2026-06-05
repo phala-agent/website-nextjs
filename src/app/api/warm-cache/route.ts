@@ -2,7 +2,12 @@ import { after } from 'next/server'
 import crypto from 'node:crypto'
 
 import { env } from '@/env'
+import { localeEntries, localizeHref } from '@/i18n/config'
 import { getRecentPosts, retrieveTags } from '@/lib/post'
+
+const WARMUP_CONCURRENCY = 5
+const POST_WARMUP_LIMIT = 20
+const TAG_WARMUP_LIMIT = 20
 
 interface VercelWebhookPayload {
   type: string
@@ -42,29 +47,31 @@ async function warmUpUrls(
   paths: string[],
 ): Promise<{ successful: number; failed: number }> {
   const urls = paths.map((path) => new URL(path, baseUrl).toString())
-
-  const results = await Promise.allSettled(
-    urls.map((url) =>
-      fetch(url, {
-        method: 'GET',
-        headers: {
-          'User-Agent': 'ISR-Warmup-Bot/1.0',
-        },
-        signal: AbortSignal.timeout(30000),
-      }),
-    ),
-  )
-
   let successful = 0
   let failed = 0
 
-  results.forEach((result) => {
-    if (result.status === 'fulfilled' && result.value.ok) {
-      successful++
-    } else {
-      failed++
-    }
-  })
+  for (let index = 0; index < urls.length; index += WARMUP_CONCURRENCY) {
+    const batch = urls.slice(index, index + WARMUP_CONCURRENCY)
+    const results = await Promise.allSettled(
+      batch.map((url) =>
+        fetch(url, {
+          method: 'GET',
+          headers: {
+            'User-Agent': 'ISR-Warmup-Bot/1.0',
+          },
+          signal: AbortSignal.timeout(30000),
+        }),
+      ),
+    )
+
+    results.forEach((result) => {
+      if (result.status === 'fulfilled' && result.value.ok) {
+        successful++
+      } else {
+        failed++
+      }
+    })
+  }
 
   return { successful, failed }
 }
@@ -101,22 +108,26 @@ export async function POST(request: Request) {
     console.log('Starting ISR warm-up for production deployment')
     try {
       const baseUrl = `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+      const blogPaths = localeEntries.map((entry) =>
+        localizeHref('/blog', entry.code),
+      )
 
       // Get all paths to warm up
       const [postPaths, tagPaths] = await Promise.all([
-        fetchRecentPostPaths(50),
+        fetchRecentPostPaths(POST_WARMUP_LIMIT),
         fetchAllTagPaths(),
       ])
+      const boundedTagPaths = tagPaths.slice(0, TAG_WARMUP_LIMIT)
 
       console.log(
-        `Warming up ${postPaths.length} posts, ${tagPaths.length} tags, and 1 blog page`,
+        `Warming up ${postPaths.length} posts, ${boundedTagPaths.length} tags, and ${blogPaths.length} blog pages`,
       )
 
-      // Warm up all URLs in parallel
+      // Warm up groups in parallel, with per-group concurrency bounded.
       const [blogResult, postResults, tagResults] = await Promise.allSettled([
-        warmUpUrls(baseUrl, ['/blog']),
+        warmUpUrls(baseUrl, blogPaths),
         warmUpUrls(baseUrl, postPaths),
-        warmUpUrls(baseUrl, tagPaths),
+        warmUpUrls(baseUrl, boundedTagPaths),
       ])
 
       const summary = {
@@ -138,13 +149,13 @@ export async function POST(request: Request) {
               : postPaths.length,
         },
         tags: {
-          total: tagPaths.length,
+          total: boundedTagPaths.length,
           successful:
             tagResults.status === 'fulfilled' ? tagResults.value.successful : 0,
           failed:
             tagResults.status === 'fulfilled'
               ? tagResults.value.failed
-              : tagPaths.length,
+              : boundedTagPaths.length,
         },
       }
 
