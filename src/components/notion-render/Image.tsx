@@ -18,6 +18,7 @@ const Image = ({ block }: { block: ParsedBlock }) => {
           alt={caption}
           width={1200}
           height={675}
+          sizes="(min-width: 1024px) 760px, calc(100vw - 40px)"
           style={{ width: '100%', height: 'auto' }}
         />
         {caption && (

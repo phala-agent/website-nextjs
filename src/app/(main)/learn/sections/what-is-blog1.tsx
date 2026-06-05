@@ -40,6 +40,7 @@ export default function WhatIsBlog1({ articles }: WhatIsBlog1Props) {
                         src={getLearnArticleCover(article)}
                         alt={article.title}
                         fill
+                        sizes="(min-width: 1280px) 393px, (min-width: 768px) 50vw, 100vw"
                         className="object-cover object-center"
                       />
                     </div>

@@ -102,6 +102,11 @@ function ArticleImage({
         width={priority ? 1200 : 824}
         height={priority ? 630 : 433}
         className="aspect-[1200/630] w-full object-cover transition duration-300 group-hover:scale-[1.025]"
+        sizes={
+          priority
+            ? '(min-width: 1024px) 760px, 100vw'
+            : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw'
+        }
       />
     </div>
   )

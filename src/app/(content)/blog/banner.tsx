@@ -22,6 +22,11 @@ function ArticleImage({
         height={priority ? 630 : 433}
         src={buildCoverUrl(page.id, page.lastEditedTime)}
         alt={page.title}
+        sizes={
+          priority
+            ? '(min-width: 1024px) 760px, 100vw'
+            : '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw'
+        }
       />
     </div>
   )
