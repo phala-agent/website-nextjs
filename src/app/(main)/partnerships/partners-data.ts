@@ -444,7 +444,7 @@ export const partnersData: PartnerItem[] = [
   {
     name: 'Intel',
     url: 'https://www.intel.com/',
-    icon: '/partnerships/intel.svg',
+    icon: '/partnerships/intel-2023.png',
     description:
       'Intel® Trust Domain Extension (Intel® TDX) allows you to deploy hardware-isolated confidential virtual machines (CVMs) called trust domains (TDs).',
     tags: ['CPU'],
