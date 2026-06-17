@@ -68,44 +68,8 @@ function isStaticBlogPath(pathname: string): boolean {
   return stripLocalePrefix(pathname) === '/blog'
 }
 
-function encodeModelPathSegments(pathname: string): string | null {
-  const segments = pathname.split('/')
-  const modelsIndex = segments.indexOf('models')
-
-  if (modelsIndex < 0 || segments.length <= modelsIndex + 2) {
-    return null
-  }
-
-  let changed = false
-  const nextSegments = segments.map((segment, index) => {
-    if (index <= modelsIndex || segment.length === 0) {
-      return segment
-    }
-
-    let decoded = segment
-    try {
-      decoded = decodeURIComponent(segment)
-    } catch {
-      decoded = segment
-    }
-
-    const encoded = encodeURIComponent(decoded).replace(/\./g, '%2E')
-    if (encoded !== segment) changed = true
-    return encoded
-  })
-
-  return changed ? nextSegments.join('/') : null
-}
-
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
-  const encodedModelPathname = encodeModelPathSegments(pathname)
-
-  if (encodedModelPathname) {
-    const destination = request.nextUrl.clone()
-    destination.pathname = encodedModelPathname
-    return NextResponse.redirect(destination, 301)
-  }
 
   if (isStaticBlogPath(pathname)) {
     return NextResponse.next()

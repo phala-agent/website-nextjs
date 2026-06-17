@@ -236,7 +236,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const modelPages = models.map((model): MetadataRoute.Sitemap[number] => {
     const encodedId = model.id
       .split('/')
-      .map((s) => encodeURIComponent(s).replace(/\./g, '%2E'))
+      .map((s) => encodeURIComponent(s))
       .join('/')
     return {
       url: new URL(`/models/${encodedId}`, BASE_URL).toString(),
