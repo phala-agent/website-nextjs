@@ -315,7 +315,12 @@
       "title": "Vérification",
       "signature": "signature",
       "responseId": "ID de réponse",
+      "receipt": "reçu",
+      "receiptId": "x-receipt-id",
       "attestation": "attestation",
+      "gatewayReport": "rapport passerelle",
+      "session": "session",
+      "attestedSession": "amont attesté",
       "provider": "fournisseur",
       "routes": "routes"
     },

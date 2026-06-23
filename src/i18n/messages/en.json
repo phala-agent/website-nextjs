@@ -306,7 +306,12 @@
       "title": "Verification",
       "signature": "signature",
       "responseId": "response ID",
+      "receipt": "receipt",
+      "receiptId": "x-receipt-id",
       "attestation": "attestation",
+      "gatewayReport": "gateway report",
+      "session": "session",
+      "attestedSession": "attested upstream",
       "provider": "provider",
       "routes": "routes"
     },

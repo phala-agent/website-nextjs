@@ -34,7 +34,7 @@ export async function InferenceDeployModes() {
             {/* Row 1 — drop-in API ergonomics */}
             <FeatureBlurb
               title="cURL · drop-in"
-              body="Hit api.redpill.ai/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl."
+              body="Hit inference.phala.com/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl."
               align="right"
               translateSource={translateSource}
             />
@@ -50,7 +50,7 @@ export async function InferenceDeployModes() {
             />
             <FeatureBlurb
               title="OpenAI Python SDK"
-              body="`base_url=&quot;https://api.redpill.ai/v1&quot;` and you’re done. Existing code keeps working; receipts attach to the response object."
+              body="`base_url=&quot;https://inference.phala.com/v1&quot;` and you’re done. Existing code keeps working; capture x-receipt-id from the raw response when you need proof."
               align="left"
               translateSource={translateSource}
             />
@@ -91,8 +91,8 @@ export async function InferenceDeployModes() {
           />
           <MajorFeature
             mockup={<ReceiptMockup />}
-            title="Signed receipt + on-chain compose-hash, every response"
-            body="Every response carries x-phala-receipt-sig + x-phala-compose-hash. The signature chains to the TDX root and the on-chain DstackApp.sol entry — verify offline that the build that ran is the build that was registered."
+            title="Signed receipt + attested session, every response"
+            body="Every response carries x-receipt-id plus the gateway identity headers. Fetch the receipt, match it to a fresh gateway attestation, then follow upstream.verified.session_id when you need deeper audit evidence."
             translateSource={translateSource}
           />
         </div>
@@ -156,7 +156,7 @@ function ModeChip({
 function CurlMockup() {
   return (
     <div className="flex h-full flex-col gap-1 bg-[#0c0d09] p-3 font-mono text-[11px] leading-relaxed">
-      <span className="text-emerald-300">$ curl https://api.redpill.ai \</span>
+      <span className="text-emerald-300">$ curl https://inference.phala.com \</span>
       <span className="pl-2 text-white/85">/v1/chat/completions \</span>
       <span className="pl-2 text-white/85">
         -H &quot;Authorization: …&quot; \
@@ -164,8 +164,8 @@ function CurlMockup() {
       <span className="pl-2 text-white/85">
         -d &apos;{'{'}&quot;model&quot;:…{'}'}&apos;
       </span>
-      <span className="text-amber-300">x-phala-receipt-sig: 0x9c..</span>
-      <span className="text-cyan-300">x-phala-compose-hash: 0xa1..</span>
+      <span className="text-amber-300">x-receipt-id: rcpt-e0ee..</span>
+      <span className="text-cyan-300">x-aci-keyset-digest: sha256:3eff..</span>
     </div>
   )
 }
@@ -180,10 +180,10 @@ function PythonMockup() {
       <span className="mt-1 text-muted-foreground">c = OpenAI(</span>
       <span className="pl-2 text-muted-foreground">
         base_url=
-        <span className="text-emerald-700">&quot;…redpill.ai/v1&quot;</span>,
+        <span className="text-emerald-700">&quot;…phala.com/v1&quot;</span>,
       </span>
       <span className="pl-2 text-muted-foreground">
-        api_key=<span className="text-emerald-700">RP_KEY</span>)
+        api_key=<span className="text-emerald-700">PHALA_KEY</span>)
       </span>
       <span className="text-muted-foreground">
         r = c.chat.completions.create(…)
@@ -372,20 +372,20 @@ function ReceiptMockup() {
         </span>
       </div>
       <div className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 font-mono text-[11px]">
-        <span className="text-muted-foreground">x-phala-receipt-sig</span>
-        <span className="text-amber-700">0x9c1a…f7e2</span>
-        <span className="text-muted-foreground">x-phala-compose-hash</span>
-        <span className="text-foreground">0xa1b2…d1f3</span>
-        <span className="text-muted-foreground">x-phala-app-id</span>
-        <span className="text-foreground">vllm-llama-3.1-70b</span>
-        <span className="text-muted-foreground">x-phala-no-log</span>
-        <span className="text-emerald-700">true · by build</span>
+        <span className="text-muted-foreground">x-receipt-id</span>
+        <span className="text-amber-700">rcpt-e0eefe…</span>
+        <span className="text-muted-foreground">x-aci-identity</span>
+        <span className="text-foreground">sha256:3def…</span>
+        <span className="text-muted-foreground">x-aci-keyset-digest</span>
+        <span className="text-foreground">sha256:3eff…</span>
+        <span className="text-muted-foreground">session</span>
+        <span className="text-emerald-700">upstream.verified</span>
       </div>
       <div className="flex items-center justify-between border-t border-border pt-2 font-mono text-[10px]">
-        <span className="text-muted-foreground">verify offline</span>
+        <span className="text-muted-foreground">verify receipt</span>
         <span className="flex items-center gap-1 text-emerald-700">
           <Check className="size-3" />
-          chains to DstackApp.sol
+          matches attestation
         </span>
       </div>
     </div>

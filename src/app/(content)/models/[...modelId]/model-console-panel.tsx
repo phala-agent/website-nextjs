@@ -26,6 +26,8 @@ const languageLabels: Record<Language, string> = {
   curl: 'curl',
 }
 
+const PHALA_INFERENCE_BASE_URL = 'https://inference.phala.com/v1'
+
 function samplesForMode(
   mode: ConsoleMode,
   model: string,
@@ -35,7 +37,7 @@ function samplesForMode(
   const pythonRequest = embeddings
     ? `response = client.embeddings.create(
     model=MODEL,
-    input="RedPill protects model calls with hardware TEE",
+    input="Phala keeps inference data inside a confidential runtime.",
 )
 
 print(response.data[0].embedding[:8])`
@@ -49,7 +51,7 @@ print(response.choices[0].message.content)`
   const javascriptRequest = embeddings
     ? `const response = await openai.embeddings.create({
   model: MODEL,
-  input: "RedPill protects model calls with hardware TEE",
+  input: "Phala keeps inference data inside a confidential runtime.",
 })
 
 console.log(response.data[0].embedding.slice(0, 8))`
@@ -63,7 +65,7 @@ console.log(response.choices[0].message.content)`
   const curlBody = embeddings
     ? `{
     "model": "${model}",
-    "input": "RedPill protects model calls with hardware TEE"
+    "input": "Phala keeps inference data inside a confidential runtime."
   }`
     : `{
     "model": "${model}",
@@ -83,18 +85,18 @@ console.log(response.choices[0].message.content)`
 import secrets
 import requests
 
-MODEL = "${model}"
-API_KEY = os.environ["REDPILL_API_KEY"]
+API_KEY = os.environ["PHALA_API_KEY"]
+BASE_URL = "${PHALA_INFERENCE_BASE_URL}"
 
 nonce = secrets.token_hex(32)
 attestation = requests.get(
-    "https://api.redpill.ai/v1/attestation/report",
-    params={"model": MODEL, "nonce": nonce},
+    f"{BASE_URL}/aci/attestation",
+    params={"nonce": nonce},
     headers={"Authorization": f"Bearer {API_KEY}"},
 ).json()
 
-print(attestation.get("signing_address"))
-print(attestation.get("request_nonce"))`,
+print(attestation["workload_id"])
+print(attestation["workload_keyset_digest"])`,
       },
       {
         language: 'javascript',
@@ -102,28 +104,19 @@ print(attestation.get("request_nonce"))`,
         syntax: 'javascript',
         code: `import { randomBytes } from "node:crypto"
 
-const MODEL = "${model}"
-const API_KEY = process.env.REDPILL_API_KEY
+const API_KEY = process.env.PHALA_API_KEY
+const BASE_URL = "${PHALA_INFERENCE_BASE_URL}"
 
 const nonce = randomBytes(32).toString("hex")
-const url = new URL("https://api.redpill.ai/v1/attestation/report")
-url.searchParams.set("model", MODEL)
+const url = new URL(\`\${BASE_URL}/aci/attestation\`)
 url.searchParams.set("nonce", nonce)
 
 const attestation = await fetch(url, {
   headers: { Authorization: \`Bearer \${API_KEY}\` },
 }).then((res) => res.json())
 
-const reportNonce =
-  attestation.request_nonce ??
-  attestation.gateway_attestation?.request_nonce ??
-  attestation.nonce
-
-if (reportNonce && reportNonce !== nonce) {
-  throw new Error("Nonce mismatch")
-}
-
-console.log(attestation.gateway_attestation ?? attestation)`,
+console.log(attestation.workload_id)
+console.log(attestation.workload_keyset_digest)`,
       },
       {
         language: 'curl',
@@ -131,8 +124,8 @@ console.log(attestation.gateway_attestation ?? attestation)`,
         syntax: 'bash',
         code: `NONCE=$(openssl rand -hex 32)
 
-curl "https://api.redpill.ai/v1/attestation/report?model=${model}&nonce=$NONCE" \\
-  -H "Authorization: Bearer $REDPILL_API_KEY"`,
+curl "${PHALA_INFERENCE_BASE_URL}/aci/attestation?nonce=$NONCE" \\
+  -H "Authorization: Bearer $PHALA_API_KEY"`,
       },
     ]
   }
@@ -150,51 +143,45 @@ import requests
 from openai import OpenAI
 
 MODEL = "${model}"
-API_KEY = os.environ["REDPILL_API_KEY"]
+API_KEY = os.environ["PHALA_API_KEY"]
+BASE_URL = "${PHALA_INFERENCE_BASE_URL}"
 
 client = OpenAI(
-    base_url="https://api.redpill.ai/v1",
+    base_url=BASE_URL,
     api_key=API_KEY,
 )
+
+nonce = secrets.token_hex(32)
+attestation = requests.get(
+    f"{BASE_URL}/aci/attestation",
+    params={"nonce": nonce},
+    headers={"Authorization": f"Bearer {API_KEY}"},
+).json()
 
 response = client.chat.completions.create(
     model=MODEL,
     messages=[{"role": "user", "content": "Run this privately."}],
 )
 
-signature = requests.get(
-    f"https://api.redpill.ai/v1/signature/{response.id}",
-    params={"model": MODEL},
+receipt = requests.get(
+    f"{BASE_URL}/aci/receipts/{response.id}",
     headers={"Authorization": f"Bearer {API_KEY}"},
 ).json()
 
-nonce = secrets.token_hex(32)
-signing_address = signature.get("signing_address")
-if not signing_address:
-    raise RuntimeError("Signature response did not include signing_address")
+if receipt["workload_id"] != attestation["workload_id"]:
+    raise RuntimeError("Receipt workload mismatch")
+if receipt["workload_keyset_digest"] != attestation["workload_keyset_digest"]:
+    raise RuntimeError("Receipt keyset mismatch")
 
-attestation = requests.get(
-    "https://api.redpill.ai/v1/attestation/report",
-    params={
-        "model": MODEL,
-        "nonce": nonce,
-        "signing_address": signing_address,
-    },
-    headers={"Authorization": f"Bearer {API_KEY}"},
-).json()
-
-report_nonce = (
-    attestation.get("request_nonce")
-    or attestation.get("gateway_attestation", {}).get("request_nonce")
-    or attestation.get("nonce")
+upstream = next(
+    event for event in receipt["event_log"]
+    if event["type"] == "upstream.verified"
 )
-if report_nonce and report_nonce != nonce:
-    raise RuntimeError("Nonce mismatch")
 
-print("request:", response.id)
-print("signer:", signing_address)
-print("signature:", signature["signature"][:18] + "...")
-print("attested:", bool(attestation))`,
+print("response:", response.id)
+print("receipt:", receipt["receipt_id"])
+print("upstream:", upstream["result"])
+print("session:", upstream.get("session_id"))`,
       },
       {
         language: 'javascript',
@@ -205,76 +192,67 @@ print("attested:", bool(attestation))`,
 import { randomBytes } from "node:crypto"
 
 const MODEL = "${model}"
-const API_KEY = process.env.REDPILL_API_KEY
+const API_KEY = process.env.PHALA_API_KEY
+const BASE_URL = "${PHALA_INFERENCE_BASE_URL}"
 
 const openai = new OpenAI({
-  baseURL: "https://api.redpill.ai/v1",
+  baseURL: BASE_URL,
   apiKey: API_KEY,
 })
+
+const nonce = randomBytes(32).toString("hex")
+const attestationUrl = new URL(\`\${BASE_URL}/aci/attestation\`)
+attestationUrl.searchParams.set("nonce", nonce)
+const attestation = await fetch(attestationUrl, {
+  headers: { Authorization: \`Bearer \${API_KEY}\` },
+}).then((res) => res.json())
 
 const response = await openai.chat.completions.create({
   model: MODEL,
   messages: [{ role: "user", content: "Run this privately." }],
 })
 
-const signatureUrl = new URL(
-  \`https://api.redpill.ai/v1/signature/\${response.id}\`,
-)
-signatureUrl.searchParams.set("model", MODEL)
-const signature = await fetch(signatureUrl, {
+const receipt = await fetch(\`\${BASE_URL}/aci/receipts/\${response.id}\`, {
   headers: { Authorization: \`Bearer \${API_KEY}\` },
 }).then((res) => res.json())
 
-if (!signature.signing_address) {
-  throw new Error("Signature response did not include signing_address")
+if (receipt.workload_id !== attestation.workload_id) {
+  throw new Error("Receipt workload mismatch")
+}
+if (receipt.workload_keyset_digest !== attestation.workload_keyset_digest) {
+  throw new Error("Receipt keyset mismatch")
 }
 
-const nonce = randomBytes(32).toString("hex")
-const attestationUrl = new URL(
-  "https://api.redpill.ai/v1/attestation/report",
+const upstream = receipt.event_log.find(
+  (event) => event.type === "upstream.verified",
 )
-attestationUrl.searchParams.set("model", MODEL)
-attestationUrl.searchParams.set("nonce", nonce)
-attestationUrl.searchParams.set("signing_address", signature.signing_address)
-
-const attestation = await fetch(attestationUrl, {
-  headers: { Authorization: \`Bearer \${API_KEY}\` },
-}).then((res) => res.json())
-
-const reportNonce =
-  attestation.request_nonce ??
-  attestation.gateway_attestation?.request_nonce ??
-  attestation.nonce
-
-if (reportNonce && reportNonce !== nonce) {
-  throw new Error("Nonce mismatch")
-}
 
 console.log(response.id)
-console.log(signature.signing_address)
-console.log(signature.signature.slice(0, 18) + "...")`,
+console.log(receipt.receipt_id)
+console.log(upstream?.result, upstream?.session_id)`,
       },
       {
         language: 'curl',
         label: 'curl',
         syntax: 'bash',
-        code: `RESPONSE=$(curl -s https://api.redpill.ai/v1/chat/completions \\
-  -H "Authorization: Bearer $REDPILL_API_KEY" \\
+        code: `NONCE=$(openssl rand -hex 32)
+curl -s "${PHALA_INFERENCE_BASE_URL}/aci/attestation?nonce=$NONCE" \\
+  -H "Authorization: Bearer $PHALA_API_KEY" -o report.json
+
+curl -s "${PHALA_INFERENCE_BASE_URL}/chat/completions" -D headers.txt \\
+  -H "Authorization: Bearer $PHALA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "${model}",
     "messages": [{"role": "user", "content": "Run this privately."}]
-  }')
+  }' -o response.json
 
-REQUEST_ID=$(echo "$RESPONSE" | jq -r ".id")
+RECEIPT_ID="$(grep -i '^x-receipt-id:' headers.txt | tr -d '\\r' | awk '{print $2}')"
 
-SIGNATURE=$(curl -s "https://api.redpill.ai/v1/signature/$REQUEST_ID?model=${model}" \\
-  -H "Authorization: Bearer $REDPILL_API_KEY")
-SIGNING_ADDRESS=$(echo "$SIGNATURE" | jq -r ".signing_address")
+curl -s "${PHALA_INFERENCE_BASE_URL}/aci/receipts/$RECEIPT_ID" \\
+  -H "Authorization: Bearer $PHALA_API_KEY" -o receipt.json
 
-NONCE=$(openssl rand -hex 32)
-curl "https://api.redpill.ai/v1/attestation/report?model=${model}&nonce=$NONCE&signing_address=$SIGNING_ADDRESS" \\
-  -H "Authorization: Bearer $REDPILL_API_KEY"`,
+jq '.event_log[] | select(.type=="upstream.verified") | {result, required, session_id}' receipt.json`,
       },
     ]
   }
@@ -287,25 +265,26 @@ curl "https://api.redpill.ai/v1/attestation/report?model=${model}&nonce=$NONCE&s
         syntax: 'python',
         code: `import os
 
-BASE_URL = "https://api.redpill.ai/v1"
+BASE_URL = "${PHALA_INFERENCE_BASE_URL}"
 HEADERS = {
-    "Authorization": f"Bearer {os.environ['REDPILL_API_KEY']}",
+    "Authorization": f"Bearer {os.environ['PHALA_API_KEY']}",
     "Content-Type": "application/json",
 }
 
 MODELS = f"{BASE_URL}/models"
 CHAT_COMPLETIONS = f"{BASE_URL}/chat/completions"
 EMBEDDINGS = f"{BASE_URL}/embeddings"
-SIGNATURE = f"{BASE_URL}/signature/{{request_id}}"
-ATTESTATION = f"{BASE_URL}/attestation/report"`,
+ATTESTATION = f"{BASE_URL}/aci/attestation?nonce={{nonce}}"
+RECEIPT = f"{BASE_URL}/aci/receipts/{{receipt_id}}"
+SESSION = f"{BASE_URL}/aci/sessions/{{session_id}}"`,
       },
       {
         language: 'javascript',
         label: 'Javascript',
         syntax: 'javascript',
-        code: `const baseURL = "https://api.redpill.ai/v1"
+        code: `const baseURL = "${PHALA_INFERENCE_BASE_URL}"
 const headers = {
-  Authorization: \`Bearer \${process.env.REDPILL_API_KEY}\`,
+  Authorization: \`Bearer \${process.env.PHALA_API_KEY}\`,
   "Content-Type": "application/json",
 }
 
@@ -313,8 +292,9 @@ const endpoints = {
   models: \`\${baseURL}/models\`,
   chat: \`\${baseURL}/chat/completions\`,
   embeddings: \`\${baseURL}/embeddings\`,
-  signature: (id) => \`\${baseURL}/signature/\${id}\`,
-  attestation: \`\${baseURL}/attestation/report\`,
+  attestation: (nonce) => \`\${baseURL}/aci/attestation?nonce=\${nonce}\`,
+  receipt: (id) => \`\${baseURL}/aci/receipts/\${id}\`,
+  session: (id) => \`\${baseURL}/aci/sessions/\${id}\`,
 }`,
       },
       {
@@ -322,19 +302,21 @@ const endpoints = {
         label: 'curl',
         syntax: 'bash',
         code: `GET /v1/models
-Host: api.redpill.ai
-Authorization: Bearer $REDPILL_API_KEY
+Host: inference.phala.com
+Authorization: Bearer $PHALA_API_KEY
 
 POST /v1/${endpoint}
-Host: api.redpill.ai
-Authorization: Bearer $REDPILL_API_KEY
+Host: inference.phala.com
+Authorization: Bearer $PHALA_API_KEY
 Content-Type: application/json
 
 ${curlBody}
 
-GET /v1/signature/{request_id}?model=${model}&signing_algo=ecdsa
+GET /v1/aci/attestation?nonce={fresh_hex_nonce}
 
-GET /v1/attestation/report?model=${model}&nonce={64_hex_nonce}&signing_address={address}`,
+GET /v1/aci/receipts/{receipt_id}
+
+GET /v1/aci/sessions/{session_id}`,
       },
     ]
   }
@@ -351,8 +333,8 @@ import os
 MODEL = "${model}"
 
 client = OpenAI(
-    base_url="https://api.redpill.ai/v1",
-    api_key=os.environ["REDPILL_API_KEY"],
+    base_url="${PHALA_INFERENCE_BASE_URL}",
+    api_key=os.environ["PHALA_API_KEY"],
 )
 
 ${pythonRequest}`,
@@ -367,18 +349,18 @@ ${pythonRequest}`,
 const MODEL = "${model}"
 
 const openai = new OpenAI({
-  baseURL: "https://api.redpill.ai/v1",
-  apiKey: process.env.REDPILL_API_KEY,
+  baseURL: "${PHALA_INFERENCE_BASE_URL}",
+  apiKey: process.env.PHALA_API_KEY,
 })
 
 ${javascriptRequest}`,
     },
     {
       language: 'curl',
-      label: 'curl',
-      syntax: 'bash',
-      code: `curl https://api.redpill.ai/v1/${endpoint} \\
-  -H "Authorization: Bearer $REDPILL_API_KEY" \\
+        label: 'curl',
+        syntax: 'bash',
+        code: `curl ${PHALA_INFERENCE_BASE_URL}/${endpoint} \\
+  -H "Authorization: Bearer $PHALA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '${curlBody}'`,
     },

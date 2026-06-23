@@ -61,7 +61,7 @@ export const GPU_VLLM_PROMPT = vibePrompt({
 export const INFERENCE_CALL_PROMPT = vibePrompt({
   goal: 'Call the hosted Phala Confidential AI API from your code.',
   skillUrl: SKILL_URLS.inferenceCall,
-  confirm: 'curl https://api.redpill.ai/v1/chat/completions',
+  confirm: 'curl https://inference.phala.com/v1/chat/completions',
 })
 
 export const GPU_TEE_CUSTOM_PROMPT = vibePrompt({

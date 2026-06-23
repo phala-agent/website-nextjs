@@ -285,17 +285,17 @@ export function modelCurlCommand(model: Pick<Model, 'slug'>) {
     model.slug.toLowerCase().includes('embedding')
 
   if (isEmbedding) {
-    return `curl -s -X POST 'https://api.redpill.ai/v1/embeddings' \\
-  -H 'Authorization: Bearer $REDPILL_API_KEY' \\
+    return `curl -s -X POST 'https://inference.phala.com/v1/embeddings' \\
+  -H 'Authorization: Bearer $PHALA_API_KEY' \\
   -H 'Content-Type: application/json' \\
   -d '{
     "model": "${model.slug}",
-    "input": "RedPill protects model calls with hardware TEE"
+    "input": "Phala keeps inference data inside a confidential runtime."
   }'`
   }
 
-  return `curl -s -X POST 'https://api.redpill.ai/v1/chat/completions' \\
-  -H 'Authorization: Bearer $REDPILL_API_KEY' \\
+  return `curl -s -X POST 'https://inference.phala.com/v1/chat/completions' \\
+  -H 'Authorization: Bearer $PHALA_API_KEY' \\
   -H 'Content-Type: application/json' \\
   -d '{
     "model": "${model.slug}",

@@ -30,10 +30,10 @@ const HOPS = [
   },
   {
     label: 'hop 03 · response + receipt',
-    cert: 'application/json · x-phala-receipt-sig: 0x9c1a…f7e2',
+    cert: 'application/json · x-receipt-id: rcpt-e0eefe…',
     payload:
-      '{ model_id, prompt_hash, response_hash, app_id, compose_hash, ts }',
-    note: 'Sign-RPC per-app key chains to TDX root + DstackApp.sol. Verify offline.',
+      '{ receipt_id, workload_id, request_hash, response_hash, session_id }',
+    note: 'Receipt signature chains to the gateway keyset published in the attestation report.',
   },
 ]
 
@@ -273,7 +273,7 @@ function HardwareLockup() {
           fontSize="9"
           fill="rgba(245,158,11,0.85)"
         >
-          x-phala-receipt-sig 0x9c1a…
+          x-receipt-id rcpt-e0eefe…
         </text>
       </svg>
     </div>
@@ -294,7 +294,7 @@ export function InferenceArchitecture() {
               Every prompt makes{' '}
               <span className="text-primary">two TLS handshakes</span> inside{' '}
               <span className="text-primary">two TDX quotes</span> — and returns
-              one signed <span className="text-amber-400">x-phala-receipt</span>
+              one signed <span className="text-amber-400">receipt</span>
               .
             </h2>
             <p className="mt-7 max-w-xl text-base text-white/65 leading-7 md:text-lg">

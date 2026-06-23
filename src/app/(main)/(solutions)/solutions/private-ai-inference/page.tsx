@@ -70,9 +70,9 @@ export default async function PrivateAIInferencePage() {
       {/* 8. Developer CTA */}
       <FinalCta
         eyebrow="Deploy private inference"
-        title="Two-hop RA-TLS. Signed receipts. On-chain no-log."
-        description="Drop-in with the OpenAI SDK you already use. Point at api.redpill.ai. Get a signed receipt with every response."
-        command={`curl https://api.redpill.ai/v1/chat/completions \\\n  -H "Authorization: Bearer $RP_KEY" \\\n  -d '{"model":"phala/llama-3.1-70b","messages":[{"role":"user","content":"…"}]}'`}
+        title="OpenAI-compatible. Attested. Receipt-backed."
+        description="Drop in with the OpenAI SDK you already use. Point at inference.phala.com and capture x-receipt-id for per-response proof."
+        command={`curl https://inference.phala.com/v1/chat/completions \\\n  -H "Authorization: Bearer $PHALA_API_KEY" \\\n  -d '{"model":"qwen/qwen3.5-27b","messages":[{"role":"user","content":"…"}]}'`}
         commandLabel="Deploy recipe"
         agentPrompt={GPU_VLLM_PROMPT}
         agentPromptLabel="Vibe coding · self-host"
@@ -81,8 +81,8 @@ export default async function PrivateAIInferencePage() {
         bullets={[
           'OpenAI-compatible base URL',
           'TDX + H100 / H200 / Blackwell',
-          'Signed receipt per response',
-          'On-chain compose-hash registry',
+          'x-receipt-id per response',
+          'Gateway attestation + attested sessions',
           '5–15% TEE overhead vs bare-metal',
         ]}
       />

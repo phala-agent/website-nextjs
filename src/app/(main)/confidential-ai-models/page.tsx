@@ -41,7 +41,7 @@ const aiModelPageStyle = {
 } as CSSProperties
 
 const PRIVATE_LLM_CURL =
-  'curl https://api.redpill.ai/v1/chat/completions -H "Authorization: Bearer $REDPILL_API_KEY" -H "Content-Type: application/json" -d \'{"model":"phala/deepseek-chat-v3-0324","messages":[{"role":"user","content":"Say hello from a private LLM."}]}\''
+  'curl https://inference.phala.com/v1/chat/completions -H "Authorization: Bearer $PHALA_API_KEY" -H "Content-Type: application/json" -d \'{"model":"qwen/qwen3.5-27b","messages":[{"role":"user","content":"Say hello from a private LLM."}]}\''
 
 function AiModelFontStyles() {
   return (
@@ -143,7 +143,7 @@ export default async function ConfidentialAiModelsPage() {
           <FinalCTA
             commandTitle="private-llm.ts"
             commands={PRIVATE_LLM_CURL}
-            commandResult="One OpenAI-compatible call. Set REDPILL_API_KEY, copy, and run."
+            commandResult="One OpenAI-compatible call. Set PHALA_API_KEY, copy, and run."
             agentPrompt={INFERENCE_CALL_PROMPT}
           />
         </div>

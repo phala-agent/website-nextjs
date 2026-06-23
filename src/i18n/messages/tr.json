@@ -315,7 +315,12 @@
       "title": "Doğrulama",
       "signature": "imza",
       "responseId": "yanıt kimliği",
+      "receipt": "receipt",
+      "receiptId": "x-receipt-id",
       "attestation": "attestasyon",
+      "gatewayReport": "gateway raporu",
+      "session": "oturum",
+      "attestedSession": "attested upstream",
       "provider": "sağlayıcı",
       "routes": "rotalar"
     },

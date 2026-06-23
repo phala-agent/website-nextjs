@@ -315,7 +315,12 @@
       "title": "Verificatie",
       "signature": "handtekening",
       "responseId": "respons-ID",
+      "receipt": "receipt",
+      "receiptId": "x-receipt-id",
       "attestation": "attestatie",
+      "gatewayReport": "gatewayrapport",
+      "session": "sessie",
+      "attestedSession": "geattesteerde upstream",
       "provider": "provider",
       "routes": "routes"
     },

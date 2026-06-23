@@ -359,12 +359,16 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   <div className="mt-3 grid gap-px border border-border bg-border">
                     {[
                       [
-                        t('verification.signature', 'signature'),
-                        t('verification.responseId', 'response ID'),
+                        t('verification.receipt', 'receipt'),
+                        t('verification.receiptId', 'x-receipt-id'),
                       ],
                       [
                         t('verification.attestation', 'attestation'),
-                        routeLabel,
+                        t('verification.gatewayReport', 'gateway report'),
+                      ],
+                      [
+                        t('verification.session', 'session'),
+                        t('verification.attestedSession', 'attested upstream'),
                       ],
                       [
                         t('verification.provider', 'provider'),

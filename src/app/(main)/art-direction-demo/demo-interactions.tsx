@@ -31,7 +31,7 @@ const tabs = [
     title: 'Private Inference',
     eyebrow: 'OpenAI compatible',
     copy: 'Route prompts to private LLM endpoints with proof attached.',
-    artifact: 'base_url=https://api.redpill.ai/v1',
+    artifact: 'base_url=https://inference.phala.com/v1',
     cta: 'Call private model',
     href: '/confidential-ai-models',
   },

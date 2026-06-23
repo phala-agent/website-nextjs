@@ -182,7 +182,7 @@ const solutionsMenu: MegaMenuConfig = {
     copy: 'OpenAI-compatible API into a fleet of attested model CVMs. Signed receipt per response, no logs by construction.',
     href: '/confidential-ai-models',
     cta: 'Explore confidential AI',
-    command: 'curl api.redpill.ai',
+    command: 'curl inference.phala.com',
     dark: true,
   },
   groups: [

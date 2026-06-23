@@ -315,7 +315,12 @@
       "title": "验证",
       "signature": "签名",
       "responseId": "响应 ID",
+      "receipt": "收据",
+      "receiptId": "x-receipt-id",
       "attestation": "证明",
+      "gatewayReport": "网关报告",
+      "session": "会话",
+      "attestedSession": "已证明上游",
       "provider": "提供方",
       "routes": "路由"
     },

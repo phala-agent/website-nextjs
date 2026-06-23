@@ -315,7 +315,12 @@
       "title": "Verifizierung",
       "signature": "Signatur",
       "responseId": "Antwort-ID",
+      "receipt": "Receipt",
+      "receiptId": "x-receipt-id",
       "attestation": "Attestierung",
+      "gatewayReport": "Gateway-Bericht",
+      "session": "Sitzung",
+      "attestedSession": "attestierter Upstream",
       "provider": "Anbieter",
       "routes": "Routen"
     },
