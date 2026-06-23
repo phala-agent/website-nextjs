@@ -9,6 +9,8 @@ import { Button } from '../ui/button'
 import MermaidDiagram from './MermaidDiagram'
 import RichText from './RichText'
 
+const CODE_FONT_FAMILY = 'var(--v3-code)'
+
 const Code = ({ block }: { block: ParsedBlock }) => {
   const codeBlock = block as CodeBlockObjectResponse
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>(
@@ -85,6 +87,12 @@ const Code = ({ block }: { block: ParsedBlock }) => {
           padding: '1em',
           margin: 0,
           backgroundColor: 'transparent',
+          fontFamily: CODE_FONT_FAMILY,
+        }}
+        codeTagProps={{
+          style: {
+            fontFamily: CODE_FONT_FAMILY,
+          },
         }}
         style={github}
       >
