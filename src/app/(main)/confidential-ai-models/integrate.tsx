@@ -8,7 +8,7 @@ import { InlineCommandButton } from '@/components/product/marketing'
 import traditionalAiAnimation from './traditional-ai-animation.json'
 
 const privateLlmCommand =
-  'curl https://inference.phala.com/v1/chat/completions -d model=qwen/qwen3.5-27b'
+  'curl https://inference.phala.com/v1/chat/completions -d model=openai/gpt-oss-20b'
 
 const evidenceNodes = [
   {

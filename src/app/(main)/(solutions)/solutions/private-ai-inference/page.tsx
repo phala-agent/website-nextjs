@@ -72,7 +72,7 @@ export default async function PrivateAIInferencePage() {
         eyebrow="Deploy private inference"
         title="OpenAI-compatible. Attested. Receipt-backed."
         description="Drop in with the OpenAI SDK you already use. Point at inference.phala.com and capture x-receipt-id for per-response proof."
-        command={`curl https://inference.phala.com/v1/chat/completions \\\n  -H "Authorization: Bearer $PHALA_API_KEY" \\\n  -d '{"model":"qwen/qwen3.5-27b","messages":[{"role":"user","content":"…"}]}'`}
+        command={`curl https://inference.phala.com/v1/chat/completions \\\n  -H "Authorization: Bearer $PHALA_API_KEY" \\\n  -d '{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"…"}]}'`}
         commandLabel="Deploy recipe"
         agentPrompt={GPU_VLLM_PROMPT}
         agentPromptLabel="Vibe coding · self-host"
