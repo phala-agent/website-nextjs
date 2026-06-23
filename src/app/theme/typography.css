@@ -3,9 +3,11 @@
   --v3-heading: "ABCArizonaFlare", Georgia, serif;
   --v3-body: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
   --v3-ui: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
-  /* Unified to two families. `font-mono` resolves to ABCDiatype with tabular
-     numerals so eyebrows / status chips / code labels still align cleanly. */
-  --v3-mono: "ABCDiatype", "Trebuchet MS", Arial, sans-serif;
+  --v3-label: var(--v3-ui);
+  /* True monospace: semantic code/pre rely on this token. */
+  --v3-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 }
 
 /* Per-locale font cascade — ABC fonts (en/fr/de/nl/tr) ship Latin Ext-A so
@@ -19,9 +21,10 @@
    `:lang(ja)` matches ja, ja-JP. `:lang(ko)` matches ko, ko-KR. */
 :lang(zh) {
   --v3-heading: "ABCArizonaFlare", var(--font-noto-serif-sc), Georgia, serif;
-  --v3-body: "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
-  --v3-ui: "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
-  --v3-mono: "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
+  --v3-body:
+    "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
+  --v3-ui:
+    "ABCDiatype", var(--font-noto-serif-sc), "Trebuchet MS", Arial, sans-serif;
 }
 
 /* CJK title size adjustment — Chinese characters fill more of the em-box
@@ -92,22 +95,26 @@
 
 :lang(ja) {
   --v3-heading: "ABCArizonaFlare", var(--font-noto-serif-jp), Georgia, serif;
-  --v3-body: "ABCDiatype", var(--font-noto-serif-jp), "Trebuchet MS", Arial, sans-serif;
-  --v3-ui: "ABCDiatype", var(--font-noto-serif-jp), "Trebuchet MS", Arial, sans-serif;
-  --v3-mono: "ABCDiatype", var(--font-noto-serif-jp), "Trebuchet MS", Arial, sans-serif;
+  --v3-body:
+    "ABCDiatype", var(--font-noto-serif-jp), "Trebuchet MS", Arial, sans-serif;
+  --v3-ui:
+    "ABCDiatype", var(--font-noto-serif-jp), "Trebuchet MS", Arial, sans-serif;
 }
 
 :lang(ko) {
   --v3-heading: "ABCArizonaFlare", var(--font-noto-serif-kr), Georgia, serif;
-  --v3-body: "ABCDiatype", var(--font-noto-serif-kr), "Trebuchet MS", Arial, sans-serif;
-  --v3-ui: "ABCDiatype", var(--font-noto-serif-kr), "Trebuchet MS", Arial, sans-serif;
-  --v3-mono: "ABCDiatype", var(--font-noto-serif-kr), "Trebuchet MS", Arial, sans-serif;
+  --v3-body:
+    "ABCDiatype", var(--font-noto-serif-kr), "Trebuchet MS", Arial, sans-serif;
+  --v3-ui:
+    "ABCDiatype", var(--font-noto-serif-kr), "Trebuchet MS", Arial, sans-serif;
 }
 
 @theme inline {
   --font-sans: var(--v3-body);
   --font-display: var(--v3-heading);
-  --font-mono: var(--v3-mono);
+  --font-label: var(--v3-label);
+  /* Legacy UI uses font-mono as the v3 label face; semantic code uses --v3-mono below. */
+  --font-mono: var(--v3-label);
 }
 
 @layer base {
@@ -125,9 +132,24 @@
     font-family: var(--font-sans);
   }
 
-  .font-mono {
-    font-family: var(--font-mono);
-    font-feature-settings: "tnum" 1, "ss01" 1;
+  code,
+  kbd,
+  samp,
+  pre,
+  .notion_code pre,
+  .notion_code code,
+  .notion_inline_code {
+    font-family: var(--v3-mono);
+    font-feature-settings: normal;
+    letter-spacing: 0;
+  }
+
+  .font-mono,
+  .font-label {
+    font-family: var(--font-label);
+    font-feature-settings:
+      "tnum" 1,
+      "ss01" 1;
     letter-spacing: 0.01em;
   }
 }

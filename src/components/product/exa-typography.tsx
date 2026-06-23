@@ -11,6 +11,7 @@ const exaTypeVars = {
   '--exa-heading': 'var(--v3-heading)',
   '--exa-body': 'var(--v3-body)',
   '--exa-ui': 'var(--v3-ui)',
+  '--exa-label': 'var(--v3-label)',
   '--exa-mono': 'var(--v3-mono)',
 } as CSSProperties
 
@@ -138,6 +139,11 @@ export function ExaFontStyles() {
       }
 
       .exa-surface .font-mono,
+      .exa-surface .font-label {
+        font-family: var(--exa-label);
+        font-weight: 400;
+      }
+
       .exa-surface pre,
       .exa-surface code {
         font-family: var(--exa-mono);

@@ -501,7 +501,7 @@ export function ModelConsolePanel({
                   }}
                   codeTagProps={{
                     style: {
-                      fontFamily: 'var(--font-mono)',
+                      fontFamily: 'var(--v3-mono)',
                     },
                   }}
                 >
