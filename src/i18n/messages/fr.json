@@ -525,6 +525,24 @@
     "successStories": {
       "title": "Success Stories — Confidential AI Case Studies",
       "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    },
+    "research": {
+      "title": "Phala Research — IA de confiance, TEE et inférence GPU sécurisée",
+      "description": "Les recherches de Phala vers une IA de confiance : environnements d’exécution de confiance, inférence GPU sécurisée et systèmes vérifiables. Consultez les résumés et les PDF complets."
     }
+  },
+  "research": {
+    "heroCopy": "Nos recherches pour une IA de confiance — environnements d’exécution de confiance, inférence GPU sécurisée et systèmes vérifiables que vous pouvez contrôler vous-même.",
+    "latest": "Dernières publications",
+    "allPapers": "Tous les articles",
+    "filterAll": "Tout",
+    "readPaper": "Lire l’article",
+    "backToResearch": "Toutes les recherches",
+    "highlights": "Points forts",
+    "abstract": "Résumé",
+    "viewArxiv": "Voir sur arXiv",
+    "downloadPdf": "Télécharger le PDF",
+    "download": "Télécharger",
+    "loadingPaper": "Chargement de l’article…"
   }
 }

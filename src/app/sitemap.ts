@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic'
 export const revalidate = 7200
 
 import { validSlugs as comparisonSlugs } from '@/data/comparisons'
+import { researchPapers } from '@/data/research-papers'
 import { successStories } from '@/data/success-stories-data'
 import { env } from '@/env'
 import { fetchModelList } from '@/lib/ai-models'
@@ -155,6 +156,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...comparisonSlugs.map((slug): MetadataRoute.Sitemap[number] => ({
       url: new URL(`/compare/${slug}`, BASE_URL).toString(),
       lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })),
+    {
+      url: new URL('/research', BASE_URL).toString(),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    ...researchPapers.map((paper): MetadataRoute.Sitemap[number] => ({
+      url: new URL(`/research/${paper.slug}`, BASE_URL).toString(),
+      lastModified: new Date(`${paper.date}T00:00:00Z`),
       changeFrequency: 'monthly',
       priority: 0.7,
     })),

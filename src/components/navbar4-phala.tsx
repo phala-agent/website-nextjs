@@ -18,6 +18,7 @@ import {
   Database,
   ExternalLink,
   FileCode2,
+  FlaskConical,
   GitCompare,
   Github,
   Gpu,
@@ -362,6 +363,12 @@ const developersMenu: MegaMenuConfig = {
           icon: FileCode2,
         },
         {
+          title: 'Research',
+          description: 'Papers on TEEs and secure GPU inference.',
+          href: '/research',
+          icon: FlaskConical,
+        },
+        {
           title: 'GitHub',
           description: 'Explore source and examples.',
           href: 'https://github.com/Phala-Network',
@@ -403,6 +410,12 @@ const resourcesMenu: MegaMenuConfig = {
           description: 'Product updates and engineering notes.',
           href: '/blog',
           icon: Newspaper,
+        },
+        {
+          title: 'Research',
+          description: 'Papers on confidential computing and TEEs.',
+          href: '/research',
+          icon: FlaskConical,
         },
         {
           title: 'Learn',

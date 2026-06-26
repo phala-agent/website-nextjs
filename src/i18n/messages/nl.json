@@ -519,6 +519,24 @@
     "successStories": {
       "title": "Success Stories — Confidential AI Case Studies",
       "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    },
+    "research": {
+      "title": "Phala-onderzoek — Vertrouwde AI, TEE's en veilige GPU-inferentie",
+      "description": "Phala-onderzoek naar vertrouwde AI: trusted execution environments, veilige GPU-inferentie en verifieerbare systemen. Lees de samenvattingen en volledige pdf's."
     }
+  },
+  "research": {
+    "heroCopy": "Ons onderzoek naar betrouwbare AI — trusted execution environments, veilige GPU-inferentie en verifieerbare systemen die je zelf kunt controleren.",
+    "latest": "Nieuwste",
+    "allPapers": "Alle papers",
+    "filterAll": "Alles",
+    "readPaper": "Paper lezen",
+    "backToResearch": "Alle onderzoeken",
+    "highlights": "Hoogtepunten",
+    "abstract": "Samenvatting",
+    "viewArxiv": "Bekijk op arXiv",
+    "downloadPdf": "PDF downloaden",
+    "download": "Downloaden",
+    "loadingPaper": "Paper laden…"
   }
 }

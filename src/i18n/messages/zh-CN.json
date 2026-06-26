@@ -511,6 +511,24 @@
     "successStories": {
       "title": "Success Stories — Confidential AI Case Studies",
       "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    },
+    "research": {
+      "title": "Phala 研究 — 可信 AI、TEE 与安全 GPU 推理",
+      "description": "Phala 在可信 AI 方向的研究：可信执行环境、安全 GPU 推理与可验证系统。阅读摘要并查看完整 PDF。"
     }
+  },
+  "research": {
+    "heroCopy": "我们在可信 AI 方向的研究——可信执行环境、安全 GPU 推理，以及您可自行验证的系统。",
+    "latest": "最新",
+    "allPapers": "全部论文",
+    "filterAll": "全部",
+    "readPaper": "阅读论文",
+    "backToResearch": "返回全部研究",
+    "highlights": "亮点",
+    "abstract": "摘要",
+    "viewArxiv": "在 arXiv 查看",
+    "downloadPdf": "下载 PDF",
+    "download": "下载",
+    "loadingPaper": "正在加载论文…"
   }
 }

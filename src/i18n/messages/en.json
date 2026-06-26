@@ -104,9 +104,18 @@
     "platform": {
       "title": "All-in-one confidential compute platform for AI workloads.",
       "cards": [
-        { "title": "Easy", "subtitle": "Build in minutes" },
-        { "title": "Open", "subtitle": "Audit everything" },
-        { "title": "Private", "subtitle": "Hardware-level security" }
+        {
+          "title": "Easy",
+          "subtitle": "Build in minutes"
+        },
+        {
+          "title": "Open",
+          "subtitle": "Audit everything"
+        },
+        {
+          "title": "Private",
+          "subtitle": "Hardware-level security"
+        }
       ]
     },
     "scale": {
@@ -505,6 +514,24 @@
     "successStories": {
       "title": "Success Stories — Confidential AI Case Studies",
       "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    },
+    "research": {
+      "title": "Phala Research — Trusted AI, TEEs & Secure GPU Inference",
+      "description": "Phala research toward trusted AI: trusted execution environments, secure GPU inference, and verifiable systems. Read the abstracts and full PDFs."
     }
+  },
+  "research": {
+    "heroCopy": "Our research toward trusted AI — trusted execution environments, secure GPU inference, and verifiable systems you can check yourself.",
+    "latest": "Latest",
+    "allPapers": "All papers",
+    "filterAll": "All",
+    "readPaper": "Read paper",
+    "backToResearch": "All research",
+    "highlights": "Highlights",
+    "abstract": "Abstract",
+    "viewArxiv": "View on arXiv",
+    "downloadPdf": "Download PDF",
+    "download": "Download",
+    "loadingPaper": "Loading paper…"
   }
 }

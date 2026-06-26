@@ -83,6 +83,7 @@ const navigation = [
     title: 'Learn',
     links: [
       { name: 'Explore Learn', href: '/learn' },
+      { name: 'Research', href: '/research' },
       { name: 'Blog', href: '/blog' },
       { name: 'vs AWS Nitro', href: '/compare/phala-vs-aws-nitro' },
       { name: 'vs Google Cloud', href: '/compare/phala-vs-gcp' },

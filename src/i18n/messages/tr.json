@@ -514,6 +514,24 @@
     "successStories": {
       "title": "Success Stories — Confidential AI Case Studies",
       "description": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports."
+    },
+    "research": {
+      "title": "Phala Research — Güvenilir Yapay Zeka, TEE'ler ve Güvenli GPU Çıkarımı",
+      "description": "Phala'nın güvenilir yapay zekaya yönelik araştırmaları: güvenilir yürütme ortamları, güvenli GPU çıkarımı ve doğrulanabilir sistemler. Özetleri ve tam PDF'leri okuyun."
     }
+  },
+  "research": {
+    "heroCopy": "Güvenilir yapay zekâya yönelik araştırmalarımız — güvenilir yürütme ortamları, güvenli GPU çıkarımı ve kendiniz doğrulayabileceğiniz doğrulanabilir sistemler.",
+    "latest": "En yeni",
+    "allPapers": "Tüm makaleler",
+    "filterAll": "Tümü",
+    "readPaper": "Makaleyi oku",
+    "backToResearch": "Tüm araştırmalar",
+    "highlights": "Öne çıkanlar",
+    "abstract": "Özet",
+    "viewArxiv": "arXiv'de görüntüle",
+    "downloadPdf": "PDF indir",
+    "download": "İndir",
+    "loadingPaper": "Makale yükleniyor…"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-05-10T19:23:52.735Z",
+  "generatedAt": "2026-06-26T00:36:39.307Z",
   "sourceLocale": "en",
-  "messageCount": 252,
-  "hardcodedCount": 2607,
+  "messageCount": 344,
+  "hardcodedCount": 2608,
   "entries": [
     {
       "key": "chrome.nav.products",
@@ -685,6 +685,396 @@
       "file": "src/i18n/messages/en.json"
     },
     {
+      "key": "startupProgram.faq.items.0.question",
+      "source": "Do you take equity?",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.0.answer",
+      "source": "No. The program is credit and engineering support.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.1.question",
+      "source": "Who should apply?",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.1.answer",
+      "source": "Pre-seed to Series A teams building with private or verifiable AI.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.2.question",
+      "source": "Do we need TEE experience?",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.2.answer",
+      "source": "No. Bring the product and workload context; we help with the path.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.3.question",
+      "source": "Can international startups apply?",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "startupProgram.faq.items.3.answer",
+      "source": "Yes. The program is open to teams worldwide.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.metadata.title",
+      "source": "Confidential AI model catalog",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.metadata.description",
+      "source": "Browse OpenAI-compatible AI models with confidential runtime options, GPU TEE providers, pricing, context windows, and private inference API examples.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.metadata.openGraphDescription",
+      "source": "Browse AI models that can run through Phala confidential AI infrastructure with GPU TEE privacy and verifiable execution.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.hero.eyebrow",
+      "source": "Models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.hero.title",
+      "source": "All TEE LLM Models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.hero.description",
+      "source": "GPU TEE model endpoints with pricing, context windows, API calls, and verification details.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.stats.teeModels",
+      "source": "TEE models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.stats.providers",
+      "source": "providers",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.stats.api",
+      "source": "API",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.allTeeLlms",
+      "source": "All TEE LLMs",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.embeddings",
+      "source": "Embeddings",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.searchPlaceholder",
+      "source": "Search model, provider, or capability",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.allProviders",
+      "source": "all providers",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.showing",
+      "source": "Showing",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.of",
+      "source": "of",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.teeModels",
+      "source": "TEE models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "models.catalog.empty",
+      "source": "No models match this filter.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelCard.encrypted",
+      "source": "encrypted",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelCard.api",
+      "source": "api",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelCard.context",
+      "source": "context",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelCard.checkDetail",
+      "source": "Check detail",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelCard.copyApi",
+      "source": "Copy API",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.notFoundTitle",
+      "source": "Model not found",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.notFoundDescription",
+      "source": "The requested AI model could not be found.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.fallbackDescriptionSuffix",
+      "source": "is available through an OpenAI-compatible API with confidential AI runtime options and verifiable execution on Phala.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.catalogTitle",
+      "source": "Phala model catalog",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.modelWord",
+      "source": "model",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metadata.ogAltSuffix",
+      "source": "model on Phala",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.back",
+      "source": "Models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.ready",
+      "source": "Ready",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.gpuTee",
+      "source": "GPU TEE",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.intelTdx",
+      "source": "Intel TDX",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.beta",
+      "source": "beta",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.deprecated",
+      "source": "deprecated",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.badges.deprecates",
+      "source": "deprecates",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.modelId",
+      "source": "Model ID",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.copyModelId.aria",
+      "source": "Copy model ID",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.copyModelId.label",
+      "source": "Copy",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.actions.startBuilding",
+      "source": "Start building",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.actions.docs",
+      "source": "Docs",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metrics.input",
+      "source": "input",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metrics.output",
+      "source": "output",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metrics.context",
+      "source": "context",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.metrics.created",
+      "source": "created",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.apiShape.title",
+      "source": "Supported API shape",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.apiShape.tools",
+      "source": "tools",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.apiShape.jsonMode",
+      "source": "json mode",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.apiShape.supported",
+      "source": "Supported",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.apiShape.notListed",
+      "source": "Not listed",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.title",
+      "source": "Verification",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.signature",
+      "source": "signature",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.responseId",
+      "source": "response ID",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.receipt",
+      "source": "receipt",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.receiptId",
+      "source": "x-receipt-id",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.attestation",
+      "source": "attestation",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.gatewayReport",
+      "source": "gateway report",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.session",
+      "source": "session",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.attestedSession",
+      "source": "attested upstream",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.provider",
+      "source": "provider",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.verification.routes",
+      "source": "routes",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.title",
+      "source": "Providers",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.tdxRoute",
+      "source": "TDX route",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.console.code",
+      "source": "Code",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.console.verify",
+      "source": "Verify",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.console.api",
+      "source": "API",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.console.copySample",
+      "source": "Copy code sample",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.related.eyebrow",
+      "source": "More models",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.related.title",
+      "source": "Other private inference routes.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.related.viewCatalog",
+      "source": "View catalog",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.related.encrypted",
+      "source": "encrypted",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
       "key": "successStories.metaName",
       "source": "Success Stories - Confidential AI Case Studies",
       "file": "src/i18n/messages/en.json"
@@ -1263,6 +1653,112 @@
       "key": "meta.successStories.description",
       "source": "Real confidential AI deployments across finance, healthcare, legal, AI SaaS, and decentralized AI. Case studies, mockups, and downloadable evidence reports.",
       "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "meta.research.title",
+      "source": "Phala Research — Trusted AI, TEEs & Secure GPU Inference",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "meta.research.description",
+      "source": "Phala research toward trusted AI: trusted execution environments, secure GPU inference, and verifiable systems. Read the abstracts and full PDFs.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.heroCopy",
+      "source": "Our research toward trusted AI — trusted execution environments, secure GPU inference, and verifiable systems you can check yourself.",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.latest",
+      "source": "Latest",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.allPapers",
+      "source": "All papers",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.filterAll",
+      "source": "All",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.readPaper",
+      "source": "Read paper",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.backToResearch",
+      "source": "All research",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.highlights",
+      "source": "Highlights",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.abstract",
+      "source": "Abstract",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.viewArxiv",
+      "source": "View on arXiv",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.downloadPdf",
+      "source": "Download PDF",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.download",
+      "source": "Download",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "research.loadingPaper",
+      "source": "Loading paper…",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "hardcoded.app.content.models.modelid.model.console.panel.51b52d12",
+      "source": "('code') const [language, setLanguage] = useState",
+      "file": "src/app/(content)/models/[...modelId]/model-console-panel.tsx",
+      "line": 378
+    },
+    {
+      "key": "hardcoded.app.content.models.modelid.page.6594a144",
+      "source": "localizeHref(href, locale) const resolvedParams = await params const modelId = resolveModelId(resolvedParams.modelId) const [model, models] = await Promise.all([ fetchModelDetail(modelId), fetchModelList(24), ]) if (!model) notFound() const isGpu = isGpuTeeModel(model.providers) const isBeta = BETA_MODEL_IDS.includes( model.id as (typeof BETA_MODEL_IDS)[number], ) const deprecatedAt = model.deprecated_at ? new Date(model.deprecated_at * 1000) : null const isDeprecated = deprecatedAt ? deprecatedAt",
+      "file": "src/app/(content)/models/[...modelId]/page.tsx",
+      "line": 142
+    },
+    {
+      "key": "hardcoded.app.content.models.models.catalog.ab4380bd",
+      "source": "= [ [ 'all', translate('models.catalog.allTeeLlms', 'All TEE LLMs'), models.length, ], [ 'embedding', translate('models.catalog.embeddings', 'Embeddings'), embeddingCount, ], ] return (",
+      "file": "src/app/(content)/models/models-catalog.tsx",
+      "line": 73
+    },
+    {
+      "key": "hardcoded.app.content.models.page.100617e6",
+      "source": "model.id.split('/')[0]).filter(Boolean), ).size return (",
+      "file": "src/app/(content)/models/page.tsx",
+      "line": 52
+    },
+    {
+      "key": "hardcoded.app.dstack.standalone.layout.407ebdf9",
+      "source": "Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, and verifiable compute.",
+      "file": "src/app/dstack-standalone/layout.tsx",
+      "line": 11
+    },
+    {
+      "key": "hardcoded.app.dstack.standalone.layout.a56564d0",
+      "source": "dstack — Open-Source TEE Runtime for Confidential AI",
+      "file": "src/app/dstack-standalone/layout.tsx",
+      "line": 31
     },
     {
       "key": "hardcoded.app.main.about.about.03a112b3",
@@ -2036,7 +2532,7 @@
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.5eedf31f",
       "source": "Secured Hardware",
       "file": "src/app/(main)/art-direction-demo/compute-genome-hero.tsx",
-      "line": 603
+      "line": 607
     },
     {
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.5f57b62a",
@@ -2054,7 +2550,7 @@
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.6d8e0444",
       "source": "TEE Type",
       "file": "src/app/(main)/art-direction-demo/compute-genome-hero.tsx",
-      "line": 684
+      "line": 690
     },
     {
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.737f7d23",
@@ -2066,7 +2562,7 @@
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.841e5fe5",
       "source": "(null) const webglSupported = useWebGLSupport() const activeChip = hoveredChip ?? pinnedChip return (",
       "file": "src/app/(main)/art-direction-demo/compute-genome-hero.tsx",
-      "line": 618
+      "line": 622
     },
     {
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.88a82cfc",
@@ -2102,13 +2598,13 @@
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.ba7c0f1f",
       "source": "(null) const [pinnedChip, setPinnedChip] = useState",
       "file": "src/app/(main)/art-direction-demo/compute-genome-hero.tsx",
-      "line": 617
+      "line": 621
     },
     {
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.ce7e08f6",
       "source": "DNA visual fallback",
       "file": "src/app/(main)/art-direction-demo/compute-genome-hero.tsx",
-      "line": 606
+      "line": 610
     },
     {
       "key": "hardcoded.app.main.art.direction.demo.compute.genome.hero.d704a25f",
@@ -2265,12 +2761,6 @@
       "source": "public_urls[0].app → https://ai-agent-7bd8.dstack-prod.phala.network",
       "file": "src/app/(main)/art-direction-demo/demo-interactions.tsx",
       "line": 261
-    },
-    {
-      "key": "hardcoded.app.main.blog.page.c8908969",
-      "source": "Confidential AI engineering notes, TEE deep dives, and product updates from the Phala team.",
-      "file": "src/app/(main)/blog/page.tsx",
-      "line": 180
     },
     {
       "key": "hardcoded.app.main.compare.slug.compare.06ce22f6",
@@ -2804,31 +3294,37 @@
       "key": "hardcoded.app.main.confidential.ai.models.models.list.48455079",
       "source": "OpenAI-compatible models with hardware-backed privacy and verification. Keep your SDK flow, change the endpoint, and copy the real call when you need it.",
       "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
-      "line": 23
+      "line": 25
     },
     {
       "key": "hardcoded.app.main.confidential.ai.models.models.list.7b210585",
       "source": "No models available",
       "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
-      "line": 32
+      "line": 34
     },
     {
       "key": "hardcoded.app.main.confidential.ai.models.models.list.8c2a5653",
       "source": "Private LLM catalog",
       "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
-      "line": 16
+      "line": 18
     },
     {
       "key": "hardcoded.app.main.confidential.ai.models.models.list.9d8eb4c7",
       "source": "Model requests are routed through confidential AI providers with TEE support.",
       "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
-      "line": 41
+      "line": 44
     },
     {
       "key": "hardcoded.app.main.confidential.ai.models.models.list.b0e617f5",
       "source": "Frontier models with private runtime.",
       "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
-      "line": 19
+      "line": 21
+    },
+    {
+      "key": "hardcoded.app.main.confidential.ai.models.models.list.c6f3674a",
+      "source": "Check all",
+      "file": "src/app/(main)/confidential-ai-models/models-list.tsx",
+      "line": 49
     },
     {
       "key": "hardcoded.app.main.confidential.ai.models.page.cb5d4ffe",
@@ -3038,55 +3534,31 @@
       "key": "hardcoded.app.main.confidential.vm.sections.hero.24cc0b39",
       "source": "Confidential VM",
       "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 120
-    },
-    {
-      "key": "hardcoded.app.main.confidential.vm.sections.hero.43ded56b",
-      "source": "Run Docker in a confidential VM.",
-      "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 126
+      "line": 123
     },
     {
       "key": "hardcoded.app.main.confidential.vm.sections.hero.466f6789",
       "source": "Read CVM docs",
       "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 147
-    },
-    {
-      "key": "hardcoded.app.main.confidential.vm.sections.hero.69a1a58e",
-      "source": "Less complexity.",
-      "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 123
-    },
-    {
-      "key": "hardcoded.app.main.confidential.vm.sections.hero.7f523bca",
-      "source": "Deploy existing containers into hardware-backed TEEs. Keep AI secrets private, and prove what ran.",
-      "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 129
+      "line": 151
     },
     {
       "key": "hardcoded.app.main.confidential.vm.sections.hero.92fd9e89",
       "source": "Contact sales",
       "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 154
+      "line": 158
     },
     {
       "key": "hardcoded.app.main.confidential.vm.sections.hero.a0c16116",
       "source": "Phala Cloud",
       "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 16
+      "line": 17
     },
     {
       "key": "hardcoded.app.main.confidential.vm.sections.hero.cb696a35",
       "source": "Google Cloud",
       "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 29
-    },
-    {
-      "key": "hardcoded.app.main.confidential.vm.sections.hero.d06470da",
-      "source": "Better Security.",
-      "file": "src/app/(main)/confidential-vm/sections/hero.tsx",
-      "line": 121
+      "line": 30
     },
     {
       "key": "hardcoded.app.main.confidential.vm.sections.runtime.362d2f8f",
@@ -3303,18 +3775,6 @@
       "source": "Try TEE Cloud",
       "file": "src/app/(main)/dstack/cta.tsx",
       "line": 75
-    },
-    {
-      "key": "hardcoded.app.main.dstack.faq.7384fa7d",
-      "source": "dstack — FAQ",
-      "file": "src/app/(main)/dstack/faq.tsx",
-      "line": 99
-    },
-    {
-      "key": "hardcoded.app.main.dstack.faq.de606d67",
-      "source": "Everything you need to know about confidential orchestration",
-      "file": "src/app/(main)/dstack/faq.tsx",
-      "line": 102
     },
     {
       "key": "hardcoded.app.main.dstack.features.10d2e3e9",
@@ -4280,37 +4740,37 @@
       "key": "hardcoded.app.main.gpu.tee.sections.data.035a4ac0",
       "source": "Custom H100, H200, or B300 deals with TEE-aware infrastructure support and deployment planning.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 207
+      "line": 213
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.0aaaa204",
       "source": "NVIDIA H200",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 27
+      "line": 29
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.0d3ffbcd",
       "source": "Dedicated clusters with TEE operations.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 206
+      "line": 212
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.172e0492",
       "source": "H100 is the practical starting point for private inference trials, agent GPU tools, and proof pipelines where a 24-hour machine is enough to validate the workload before reserving larger capacity.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 95
+      "line": 101
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.202bbee2",
       "source": "Short test windows for builders validating private inference, model serving, or proof generation.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 195
+      "line": 201
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.25b4f7a4",
       "source": "NVIDIA B300",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 50
+      "line": 54
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.283baee7",
@@ -4322,31 +4782,31 @@
       "key": "hardcoded.app.main.gpu.tee.sections.data.46089955",
       "source": "B300 is for frontier inference, Blackwell Ultra evaluation, and enterprise clusters where protected GPU memory, model throughput, and a clean evidence path matter as much as raw capacity.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 139
+      "line": 145
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.74fcd0ba",
       "source": "Predictable GPU access for sustained training, fine-tuning, and benchmark windows.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 201
+      "line": 207
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.8f14cb2a",
       "source": "Reserve capacity before the next run.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 200
+      "line": 206
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.e16ac243",
       "source": "Trial a confidential GPU in 24 hours.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 194
+      "line": 200
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.data.ee39133e",
       "source": "H200 is the better fit for larger LLM serving, long-context inference, protected batch jobs, and tuning runs that need more model or KV-cache memory without immediately moving to a Blackwell cluster.",
       "file": "src/app/(main)/gpu-tee/sections/data.ts",
-      "line": 117
+      "line": 123
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.hero.348d8214",
@@ -4431,12 +4891,6 @@
       "source": "Prices include Intel TDX + NVIDIA confidential computing readiness. Volume and enterprise pricing are quoted by workload.",
       "file": "src/app/(main)/gpu-tee/sections/inventory.tsx",
       "line": 99
-    },
-    {
-      "key": "hardcoded.app.main.gpu.tee.sections.inventory.81f3a58b",
-      "source": "24h minimum",
-      "file": "src/app/(main)/gpu-tee/sections/inventory.tsx",
-      "line": 75
     },
     {
       "key": "hardcoded.app.main.gpu.tee.sections.inventory.9737b6fb",
@@ -4529,118 +4983,154 @@
       "line": 53
     },
     {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.287656a6",
+      "source": "Serve OpenAI-compatible model calls where prompts, outputs, and customer context need encrypted-in-use protection.",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 24
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.38672635",
+      "source": "Private model training",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 35
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.55981547",
+      "source": "Move models to sensitive records and return approved outputs without exposing raw data to the model operator.",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 45
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.6cb04396",
+      "source": "Private AI inference",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 21
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.7025c18d",
+      "source": "Private AI agents",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 28
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.86324a92",
+      "source": "Adapt models on proprietary data while keeping datasets, gradients, checkpoints, and evaluation traces inside the boundary.",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 38
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.94e92595",
+      "source": "Run agents with keys, tools, memory, and actions inside a verified runtime instead of a visible automation cloud.",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 31
+    },
+    {
+      "key": "hardcoded.app.main.gpu.tee.sections.workloads.f063c363",
+      "source": "Private AI data",
+      "file": "src/app/(main)/gpu-tee/sections/workloads.tsx",
+      "line": 42
+    },
+    {
       "key": "hardcoded.app.main.home.confidential.ai.0276ac17",
       "source": "NVIDIA H200 GPU TEE",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 264
+      "line": 265
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.07a12852",
       "source": "with only 5% performance trade-off",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 281
+      "line": 282
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.1ce026cf",
       "source": "Confidential AI",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 129
+      "line": 125
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.31918d1c",
       "source": "Learn more",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 381
+      "line": 382
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.466c657e",
       "source": "GPU TEE",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 342
+      "line": 343
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.4afa9c1b",
       "source": "CONFIDENTIAL AI MODELS",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 141
+      "line": 137
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.597f5e6c",
       "source": "Pre-configured AI models ready to deploy on hardware-secured GPU servers for instant, private computing.",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 132
+      "line": 128
+    },
+    {
+      "key": "hardcoded.app.main.home.confidential.ai.6887dda5",
+      "source": "Check all",
+      "file": "src/app/(main)/(home)/confidential-ai.tsx",
+      "line": 161
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.72120ce4",
       "source": "Native GPU",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 304
+      "line": 305
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.764f21e7",
       "source": "Secure AI models",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 145
-    },
-    {
-      "key": "hardcoded.app.main.home.confidential.ai.7e1d1f46",
-      "source": "Check all",
-      "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 165
+      "line": 141
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.84c40e52",
       "source": "PERFORMANCE VS PRIVACY",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 276
+      "line": 277
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.92b7ceca",
       "source": "Fully private",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 361
+      "line": 362
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.a636cd88",
       "source": "No models available",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 176
+      "line": 172
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.a9a18579",
       "source": "Nearly native",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 348
+      "line": 349
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.c6e39bd7",
       "source": "Data exposed",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 322
+      "line": 323
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.d444a600",
       "source": "Access pre-configured confidential AI models with complete privacy protection.",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 148
+      "line": 144
     },
     {
       "key": "hardcoded.app.main.home.confidential.ai.f4d0c9c1",
       "source": "Deploy Confidential GPUs,",
       "file": "src/app/(main)/(home)/confidential-ai.tsx",
-      "line": 268
-    },
-    {
-      "key": "hardcoded.app.main.home.faq.1806c115",
-      "source": "Common Questions & Answers",
-      "file": "src/app/(main)/(home)/faq.tsx",
-      "line": 42
-    },
-    {
-      "key": "hardcoded.app.main.home.faq.fc5491d1",
-      "source": "Find out all the essential details about our platform and how it can serve your needs.",
-      "file": "src/app/(main)/(home)/faq.tsx",
-      "line": 45
+      "line": 269
     },
     {
       "key": "hardcoded.app.main.home.hero.2054d818",
@@ -4946,13 +5436,13 @@
       "key": "hardcoded.app.main.home.sections.data.00852cd2",
       "source": "Confidential AI cloud",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 418
+      "line": 423
     },
     {
       "key": "hardcoded.app.main.home.sections.data.04350157",
       "source": "Daily Attestations",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 458
+      "line": 463
     },
     {
       "key": "hardcoded.app.main.home.sections.data.08026424",
@@ -4970,7 +5460,7 @@
       "key": "hardcoded.app.main.home.sections.data.0e24dc37",
       "source": "Building with confidential AI",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 453
+      "line": 458
     },
     {
       "key": "hardcoded.app.main.home.sections.data.0f797947",
@@ -5012,7 +5502,7 @@
       "key": "hardcoded.app.main.home.sections.data.5660489e",
       "source": "TEE Performance",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 464
+      "line": 469
     },
     {
       "key": "hardcoded.app.main.home.sections.data.5d5cddf8",
@@ -5024,13 +5514,13 @@
       "key": "hardcoded.app.main.home.sections.data.5ec7f2a5",
       "source": "Runtime proofs generated and checked",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 459
+      "line": 464
     },
     {
       "key": "hardcoded.app.main.home.sections.data.6f9f6af6",
       "source": "Near-native confidential GPU execution",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 465
+      "line": 470
     },
     {
       "key": "hardcoded.app.main.home.sections.data.719da66b",
@@ -5048,7 +5538,7 @@
       "key": "hardcoded.app.main.home.sections.data.74ceacfc",
       "source": "Move existing Docker Compose workloads into CPU or GPU confidential machines. Keep the deploy path familiar; make the runtime verifiable.",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 419
+      "line": 424
     },
     {
       "key": "hardcoded.app.main.home.sections.data.7f570d80",
@@ -5072,7 +5562,7 @@
       "key": "hardcoded.app.main.home.sections.data.9cb779d0",
       "source": "Instead of asking users to trust a cloud claim, Phala emits runtime measurements that software can verify.",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 434
+      "line": 439
     },
     {
       "key": "hardcoded.app.main.home.sections.data.a4a4041e",
@@ -5108,7 +5598,7 @@
       "key": "hardcoded.app.main.home.sections.data.ad1933b8",
       "source": "partner.name === name)) .filter((partner): partner is NonNullable",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 412
+      "line": 417
     },
     {
       "key": "hardcoded.app.main.home.sections.data.b7a024cd",
@@ -5126,7 +5616,7 @@
       "key": "hardcoded.app.main.home.sections.data.ccf1261b",
       "source": "Every result can carry proof",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 433
+      "line": 438
     },
     {
       "key": "hardcoded.app.main.home.sections.data.e27b21e3",
@@ -5150,7 +5640,7 @@
       "key": "hardcoded.app.main.home.sections.data.f1289c35",
       "source": "Confidential VM",
       "file": "src/app/(main)/(home)/sections/data.ts",
-      "line": 417
+      "line": 422
     },
     {
       "key": "hardcoded.app.main.home.sections.data.f4671155",
@@ -5216,13 +5706,13 @@
       "key": "hardcoded.app.main.home.sections.product.section.ef16d34f",
       "source": "Intel TDX + NVIDIA CC",
       "file": "src/app/(main)/(home)/sections/product-section.tsx",
-      "line": 157
+      "line": 166
     },
     {
       "key": "hardcoded.app.main.home.sections.product.section.f4932dbd",
       "source": "phala deploy -c docker-compose.yml -n myapp",
       "file": "src/app/(main)/(home)/sections/product-section.tsx",
-      "line": 187
+      "line": 198
     },
     {
       "key": "hardcoded.app.main.home.sections.scale.section.1ddcc34f",
@@ -5528,25 +6018,25 @@
       "key": "hardcoded.app.main.layout.58119950",
       "source": "Phala News",
       "file": "src/app/(main)/layout.tsx",
-      "line": 53
+      "line": 59
     },
     {
       "key": "hardcoded.app.main.learn.page.4ed9fe2a",
       "source": "localizeHref(href, locale) const data = await getLearnData() return (",
       "file": "src/app/(main)/learn/page.tsx",
-      "line": 208
+      "line": 213
     },
     {
       "key": "hardcoded.app.main.learn.page.724d8f47",
       "source": "Master confidential computing from basics to advanced. Learn what TEE is, how to build secure AI, explore real-world use cases, and dive into advanced topics.",
       "file": "src/app/(main)/learn/page.tsx",
-      "line": 198
+      "line": 203
     },
     {
       "key": "hardcoded.app.main.learn.page.76dee82d",
       "source": "Learn Confidential Computing - Phala Network",
       "file": "src/app/(main)/learn/page.tsx",
-      "line": 197
+      "line": 202
     },
     {
       "key": "hardcoded.app.main.learn.sections.advanced.367fe321",
@@ -5558,7 +6048,7 @@
       "key": "hardcoded.app.main.learn.sections.advanced.99a2d81d",
       "source": "Read more",
       "file": "src/app/(main)/learn/sections/advanced.tsx",
-      "line": 69
+      "line": 70
     },
     {
       "key": "hardcoded.app.main.learn.sections.advanced.eb5a3a82",
@@ -5570,7 +6060,7 @@
       "key": "hardcoded.app.main.learn.sections.comparisons.blog24.764a8c2d",
       "source": "Read comparison",
       "file": "src/app/(main)/learn/sections/comparisons-blog24.tsx",
-      "line": 71
+      "line": 72
     },
     {
       "key": "hardcoded.app.main.learn.sections.comparisons.blog24.c98c52b2",
@@ -5630,7 +6120,7 @@
       "key": "hardcoded.app.main.learn.sections.use.cases.2c52f0c7",
       "source": "Use Case",
       "file": "src/app/(main)/learn/sections/use-cases.tsx",
-      "line": 56
+      "line": 57
     },
     {
       "key": "hardcoded.app.main.learn.sections.use.cases.61d86386",
@@ -5654,25 +6144,25 @@
       "key": "hardcoded.app.main.learn.slug.page.71f597c1",
       "source": "Phala Network",
       "file": "src/app/(main)/learn/[slug]/page.tsx",
-      "line": 73
+      "line": 67
     },
     {
       "key": "hardcoded.app.main.learn.slug.page.8160dd16",
       "source": "Recent Articles",
       "file": "src/app/(main)/learn/[slug]/page.tsx",
-      "line": 124
+      "line": 118
     },
     {
       "key": "hardcoded.app.main.learn.slug.page.fd1ff5be",
       "source": "Related Articles",
       "file": "src/app/(main)/learn/[slug]/page.tsx",
-      "line": 137
+      "line": 131
     },
     {
       "key": "hardcoded.app.main.learn.tags.slug.page.e06928f1",
       "source": "localizeHref(href, locale) return (",
       "file": "src/app/(main)/learn/tags/[slug]/page.tsx",
-      "line": 96
+      "line": 90
     },
     {
       "key": "hardcoded.app.main.not.found.016b87d8",
@@ -6224,109 +6714,163 @@
       "key": "hardcoded.app.main.posts.slug.page.015a871a",
       "source": "Related Posts",
       "file": "src/app/(main)/posts/[slug]/page.tsx",
-      "line": 128
+      "line": 173
     },
     {
       "key": "hardcoded.app.main.posts.slug.page.1e19a756",
       "source": "Recent Posts",
       "file": "src/app/(main)/posts/[slug]/page.tsx",
-      "line": 116
+      "line": 161
+    },
+    {
+      "key": "hardcoded.app.main.posts.slug.page.b132b10c",
+      "source": "Blog post",
+      "file": "src/app/(main)/posts/[slug]/page.tsx",
+      "line": 49
     },
     {
       "key": "hardcoded.app.main.posts.slug.page.b9e5de59",
       "source": "Phala Network",
       "file": "src/app/(main)/posts/[slug]/page.tsx",
-      "line": 70
+      "line": 115
+    },
+    {
+      "key": "hardcoded.app.main.pricing.page.316b923d",
+      "source": "Transparent pricing for confidential GPU TEE compute. NVIDIA H100, H200, and B300 GPU capacity with on-demand and commitment plans where available.",
+      "file": "src/app/(main)/pricing/page.tsx",
+      "line": 169
     },
     {
       "key": "hardcoded.app.main.pricing.page.31c7b77f",
       "source": "Phala Cloud Pricing — Pay-As-You-Go GPU TEE",
       "file": "src/app/(main)/pricing/page.tsx",
-      "line": 8
-    },
-    {
-      "key": "hardcoded.app.main.pricing.page.c9f65eae",
-      "source": "Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage.",
-      "file": "src/app/(main)/pricing/page.tsx",
-      "line": 9
+      "line": 168
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.01c22087",
       "source": "GPU TEE",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 97
+      "line": 114
+    },
+    {
+      "key": "hardcoded.app.main.pricing.pricing.client.056f5956",
+      "source": "Best available plan from Phala Cloud",
+      "file": "src/app/(main)/pricing/pricing-client.tsx",
+      "line": 599
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.475e333b",
       "source": "('cvm') return (",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 30
+      "line": 33
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.90a237ea",
       "source": "Confidential VM",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 84
+      "line": 101
     },
     {
-      "key": "hardcoded.app.main.pricing.pricing.client.a5e5dbbb",
-      "source": "reserved from",
+      "key": "hardcoded.app.main.pricing.pricing.client.92fa52f7",
+      "source": "GPU TEE from",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 524
+      "line": 115
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.ad17ecdc",
       "source": "View details",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 574
+      "line": 614
+    },
+    {
+      "key": "hardcoded.app.main.pricing.pricing.client.b2b6bfd5",
+      "source": "instance.featured) ?? cvmInstances[0] const computePrice = exampleInstance?.price ?? 0 const storagePrice = STORAGE_PRICE_PER_GB_HOUR * BILLING_EXAMPLE_STORAGE_GB const runningCompute = formatPrice(computePrice, billingMode) const runningStorage = formatPrice(storagePrice, billingMode) const runningTotal = formatPrice(computePrice + storagePrice, billingMode) return (",
+      "file": "src/app/(main)/pricing/pricing-client.tsx",
+      "line": 269
+    },
+    {
+      "key": "hardcoded.app.main.pricing.pricing.client.c848b8d5",
+      "source": "View all",
+      "file": "src/app/(main)/pricing/pricing-client.tsx",
+      "line": 439
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.cf592b6d",
       "source": "cloud@phala.network",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 701
+      "line": 741
+    },
+    {
+      "key": "hardcoded.app.main.pricing.pricing.client.e3b6f7c2",
+      "source": "instance.price), ) return (",
+      "file": "src/app/(main)/pricing/pricing-client.tsx",
+      "line": 76
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.client.fbbd9a5d",
       "source": "('hourly') const [productTab, setProductTab] = useState",
       "file": "src/app/(main)/pricing/pricing-client.tsx",
-      "line": 29
+      "line": 32
     },
     {
-      "key": "hardcoded.app.main.pricing.pricing.data.7e0c569f",
-      "source": "TEE included",
+      "key": "hardcoded.app.main.pricing.pricing.data.49a2dbf4",
+      "source": "GPU minimums apply",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 80
+      "line": 92
     },
     {
-      "key": "hardcoded.app.main.pricing.pricing.data.ae190e6e",
-      "source": "CVM prices include TDX-backed execution. GPU prices include the TEE-ready operations path.",
+      "key": "hardcoded.app.main.pricing.pricing.data.9cd029e7",
+      "source": "On-demand GPU TEE capacity has a 24-hour minimum. Reserved GPU prices are shown as starting prices and vary by region, GPU count, and commitment.",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 81
+      "line": 93
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.data.bed1423f",
       "source": "Per-minute billing",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 70
+      "line": 82
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.data.cdf14e63",
       "source": "Storage remains separate",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 75
+      "line": 87
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.data.e3f1e69b",
       "source": "Compute is measured by active runtime. Stop the workload and compute billing stops.",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 71
+      "line": 83
     },
     {
       "key": "hardcoded.app.main.pricing.pricing.data.e5534605",
       "source": "$0.10/GB/month while the CVM disk exists. Delete the CVM to stop storage billing.",
       "file": "src/app/(main)/pricing/pricing-data.ts",
-      "line": 76
+      "line": 88
+    },
+    {
+      "key": "hardcoded.app.main.research.page.0a754f45",
+      "source": "Phala Research",
+      "file": "src/app/(main)/research/page.tsx",
+      "line": 45
+    },
+    {
+      "key": "hardcoded.app.main.research.page.382e674a",
+      "source": "Research papers from Phala on confidential computing, TEEs, verifiable systems, and AI safety.",
+      "file": "src/app/(main)/research/page.tsx",
+      "line": 46
+    },
+    {
+      "key": "hardcoded.app.main.research.page.48e180f2",
+      "source": "Phala research toward trusted AI: trusted execution environments, secure GPU inference, and verifiable systems. Read the abstracts and full PDFs.",
+      "file": "src/app/(main)/research/page.tsx",
+      "line": 14
+    },
+    {
+      "key": "hardcoded.app.main.research.page.5f77c784",
+      "source": "Phala Research — Trusted AI, TEEs & Secure GPU Inference",
+      "file": "src/app/(main)/research/page.tsx",
+      "line": 13
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.ai.agents.page.253177cf",
@@ -6645,36 +7189,6 @@
       "source": "Claude Code, Codex, and verifiable CI agents like Vijil run in a CVM where the repo, secrets, and tool tokens stay sealed against the registered compose-hash. Every diff signed before merge.",
       "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/frameworks.tsx",
       "line": 32
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.hero.1c234944",
-      "source": "Read agent docs",
-      "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/hero.tsx",
-      "line": 36
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.hero.a752de0d",
-      "source": "Private AI Agents",
-      "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/hero.tsx",
-      "line": 20
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.hero.b9fc3c55",
-      "source": "AI agents need privacy the most.",
-      "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/hero.tsx",
-      "line": 21
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.hero.bdeb1722",
-      "source": "Talk to experts",
-      "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/hero.tsx",
-      "line": 43
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.hero.c1faeafe",
-      "source": "Agents hold your keys, your tokens, your inbox, and your wallet — and act on your behalf. Run them inside an attested CVM where the compose-hash is the scope and every action is signed.",
-      "file": "src/app/(main)/(solutions)/solutions/ai-agents/sections/hero.tsx",
-      "line": 24
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.ai.agents.sections.metrics.0eba3e8e",
@@ -7688,25 +8202,25 @@
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.page.0b0abfbb",
       "source": "Walk a compute-to-data run end to end.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/page.tsx",
-      "line": 73
+      "line": 75
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.page.0c388319",
       "source": "Sealed datasets at source. Multi-sig approval on-chain. Only the agreed aggregate leaves the CVM, signed.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/page.tsx",
-      "line": 92
+      "line": 94
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.page.265fac1a",
       "source": "Run compute-to-data",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/page.tsx",
-      "line": 90
+      "line": 92
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.page.fcb7f871",
       "source": "Compute travels. Data stays.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/page.tsx",
-      "line": 91
+      "line": 93
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.architecture.002d8db6",
@@ -8213,142 +8727,82 @@
       "line": 57
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.04e3883c",
-      "source": "Talk to sales",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 311
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.059645ac",
-      "source": "sealed at source",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 269
-    },
-    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.0b730d17",
       "source": "Research D",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 33
+      "line": 34
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.1172b816",
       "source": "Hospital B",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 24
+      "line": 25
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.14e8bacf",
       "source": "sig chains TDX root + on-chain DstackApp",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 261
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.43cd996e",
-      "source": "data has gravity · compute travels",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 55
+      "line": 264
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.47deefa4",
       "source": "Lab E",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 39
+      "line": 40
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.484997c2",
       "source": "Bank C",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 30
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.564ad7be",
-      "source": "data topology · 5 sealed sources",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 52
+      "line": 31
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.6068d4bc",
       "source": "ε = 1.5 · ✓ verified",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 244
+      "line": 247
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.663a8010",
       "source": "multi-sig owner · 5 / 5",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 225
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.8196a2b3",
-      "source": "Private AI Data · Compute-to-Data",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 289
+      "line": 228
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.82114bb3",
       "source": "TDX + H100",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 193
+      "line": 196
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.8bd8e87f",
       "source": "analysis CVM",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 188
+      "line": 191
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.98f9ca50",
       "source": "Hospital A",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 16
+      "line": 17
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.9d0a3547",
       "source": "signed output",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 238
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.a545943f",
-      "source": "signed aggregate out",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 275
+      "line": 241
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.c2ffc63d",
       "source": "DstackApp.sol · 0x73c2…be09",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 228
+      "line": 231
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.d7a04ca5",
       "source": "cohort risk model",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 196
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.e04a37b3",
-      "source": "Sealed at source. Multi-sig on-chain. Only the agreed aggregate leaves the CVM, signed.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 293
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.e911805e",
-      "source": "Read data docs",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 304
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.f68b511d",
-      "source": "attested compute",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 272
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.hero.ff1e0492",
-      "source": "Compute travels. Data stays.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-data/sections/hero.tsx",
-      "line": 290
+      "line": 199
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.data.sections.proof.0429f580",
@@ -8471,22 +8925,22 @@
       "line": 20
     },
     {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.2519c19e",
+      "source": "Drop in with the OpenAI SDK you already use. Point at inference.phala.com and capture x-receipt-id for per-response proof.",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/page.tsx",
+      "line": 74
+    },
+    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.552527d4",
       "source": "Deploy private inference",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/page.tsx",
       "line": 72
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.b90b2022",
-      "source": "Two-hop RA-TLS. Signed receipts. On-chain no-log.",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.eeed9358",
+      "source": "OpenAI-compatible. Attested. Receipt-backed.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/page.tsx",
       "line": 73
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.eeabcb31",
-      "source": "Drop-in with the OpenAI SDK you already use. Point at api.redpill.ai. Get a signed receipt with every response.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/page.tsx",
-      "line": 74
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.page.fe6538a8",
@@ -8549,16 +9003,16 @@
       "line": 300
     },
     {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.architecture.96b95f7b",
+      "source": "x-receipt-id rcpt-e0eefe…",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/architecture.tsx",
+      "line": 275
+    },
+    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.architecture.9d2ac46b",
       "source": "two TLS handshakes",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/architecture.tsx",
       "line": 295
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.architecture.b66b9ca4",
-      "source": "x-phala-receipt-sig 0x9c1a…",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/architecture.tsx",
-      "line": 275
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.architecture.c105150d",
@@ -8615,10 +9069,10 @@
       "line": 61
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.07545526",
-      "source": "chains to DstackApp.sol",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.11fcf9f0",
+      "source": "$ curl https://inference.phala.com \\",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 387
+      "line": 159
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.1b9246e6",
@@ -8633,16 +9087,34 @@
       "line": 60
     },
     {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.234b3be8",
+      "source": "Signed receipt + attested session, every response",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 94
+    },
+    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.24e15060",
       "source": "Confidential routes through Phala on OpenRouter price the same as the open route. Privacy is no longer a procurement line item — just a header you opted into.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 77
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.2cdf1006",
-      "source": "`base_url=&quot;https://api.redpill.ai/v1&quot;` and you’re done. Existing code keeps working; receipts attach to the response object.",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.2793e942",
+      "source": "Every response carries x-receipt-id plus the gateway identity headers. Fetch the receipt, match it to a fresh gateway attestation, then follow upstream.verified.session_id when you need deeper audit evidence.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 53
+      "line": 95
+    },
+    {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.28145fd5",
+      "source": "sha256:3eff…",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 380
+    },
+    {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.2dea4d05",
+      "source": "&quot;…phala.com/v1&quot;",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 183
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.3113dcd3",
@@ -8663,16 +9135,22 @@
       "line": 318
     },
     {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.5d86b2e2",
+      "source": "x-aci-keyset-digest: sha256:3eff..",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 168
+    },
+    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.6ee10408",
       "source": "DeepSeek · phala",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 270
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.76ef7859",
-      "source": "Hit api.redpill.ai/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl.",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.78ff364e",
+      "source": "x-receipt-id: rcpt-e0ee..",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 37
+      "line": 167
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.7c7d38bb",
@@ -8693,22 +9171,22 @@
       "line": 227
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.85638122",
-      "source": "Every response carries x-phala-receipt-sig + x-phala-compose-hash. The signature chains to the TDX root and the on-chain DstackApp.sol entry — verify offline that the build that ran is the build that was registered.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 95
-    },
-    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.86f68506",
       "source": "OpenAI Python SDK",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 52
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.8d63fbd9",
-      "source": "x-phala-compose-hash: 0xa1..",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.889c96d5",
+      "source": "Hit inference.phala.com/v1/chat/completions with the OpenAI request shape. Receipt headers come back on every response — even from curl.",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 168
+      "line": 37
+    },
+    {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.91b44c25",
+      "source": "`base_url=&quot;https://inference.phala.com/v1&quot;` and you’re done. Existing code keeps working; capture x-receipt-id from the raw response when you need proof.",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 53
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.9385aa7a",
@@ -8747,16 +9225,22 @@
       "line": 89
     },
     {
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.a9811f73",
+      "source": "sha256:3def…",
+      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
+      "line": 378
+    },
+    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.aa91c5b3",
       "source": "Llama · open",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 258
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.adf55f38",
-      "source": "true · by build",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.ad34e20b",
+      "source": "matches attestation",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 382
+      "line": 387
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.b0ac21c1",
@@ -8771,22 +9255,16 @@
       "line": 323
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.c4d963a2",
-      "source": "&quot;…redpill.ai/v1&quot;",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 183
-    },
-    {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.c5f4d5c8",
       "source": "response · /v1/chat/completions",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 367
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.cc01c8d5",
-      "source": "0xa1b2…d1f3",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.c7c28148",
+      "source": "verify receipt",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 378
+      "line": 385
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.cc4e3f48",
@@ -8801,10 +9279,10 @@
       "line": 181
     },
     {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.d97bf3fd",
-      "source": "Signed receipt + on-chain compose-hash, every response",
+      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.d71ea081",
+      "source": "rcpt-e0eefe…",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 94
+      "line": 376
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.dd31d076",
@@ -8841,66 +9319,6 @@
       "source": "two-hop RA-TLS · X.509 with TDX-quote extension",
       "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
       "line": 309
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.f85ebc5e",
-      "source": "0x9c1a…f7e2",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 376
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.f9e04d59",
-      "source": "verify offline",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 385
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.fba87781",
-      "source": "$ curl https://api.redpill.ai \\",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 159
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.deploy.modes.fe16f427",
-      "source": "x-phala-receipt-sig: 0x9c..",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/deploy-modes.tsx",
-      "line": 167
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.0d927e47",
-      "source": "OpenAI-compatible. Signed receipts. By construction, no logs.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 50
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.415e9b13",
-      "source": "Private Inference",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 46
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.65e635a5",
-      "source": "Talk to experts",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 67
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.9a20e48d",
-      "source": "your thoughts stay yours",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 26
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.acfc8446",
-      "source": "Inference without exposing the prompt.",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 47
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.hero.f5b4efeb",
-      "source": "Read inference docs",
-      "file": "src/app/(main)/(solutions)/solutions/private-ai-inference/sections/hero.tsx",
-      "line": 60
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.ai.inference.sections.private.by.design.19b4fe8c",
@@ -9320,55 +9738,19 @@
       "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.2f4786f5",
       "source": "attested merge",
       "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 220
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.316b1bc6",
-      "source": "Private Training",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 279
+      "line": 223
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.4eeae973",
       "source": "1 signed model",
       "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 223
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.6c7d683d",
-      "source": "6 parties · 1 sealed model",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 155
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.6dda702f",
-      "source": "Train on data that never leaves the silo.",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 280
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.82d2b3da",
-      "source": "Read training docs",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 294
+      "line": 226
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.9fb3fcb9",
       "source": "6 sealed parties",
       "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 217
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.c7292cac",
-      "source": "Talk to experts",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 301
-    },
-    {
-      "key": "hardcoded.app.main.solutions.solutions.private.training.sections.hero.fd3c60a2",
-      "source": "SFT · DPO · RLHF · PEFT · continued pre-training. Your stack, sealed end-to-end. Signed manifest out, no logs by construction.",
-      "file": "src/app/(main)/(solutions)/solutions/private-training/sections/hero.tsx",
-      "line": 283
+      "line": 220
     },
     {
       "key": "hardcoded.app.main.solutions.solutions.private.training.sections.proof.0727a707",
@@ -9602,229 +9984,229 @@
       "key": "hardcoded.app.main.startup.program.startup.program.client.0f8dfd89",
       "source": "Program path",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 423
+      "line": 424
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.10bde0a5",
       "source": "NVIDIA Inception",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 30
+      "line": 31
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.11df5d41",
       "source": "Proof points",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 460
+      "line": 461
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.1bd63dc9",
       "source": "Startup support for teams already shipping.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 461
+      "line": 462
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.25b34e7f",
       "source": "Send the workload, team, stage, and what needs to stay private.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 77
+      "line": 78
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.277100e4",
       "source": "Series A",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 296
+      "line": 297
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.364848c1",
       "source": "Teams building around private data or verifiable execution.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 397
+      "line": 398
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.38121bcd",
       "source": "Build with credits",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 84
+      "line": 85
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.3c0a22ad",
       "source": "CVM, GPU TEE, and private model API credits for early product builds.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 14
+      "line": 15
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.4a4e3691",
       "source": "Build near the teams already shaping private AI.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 347
+      "line": 348
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.4da67b15",
       "source": "Kosher Capital",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 103
+      "line": 104
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.4f042222",
       "source": "Startup Program",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 147
+      "line": 148
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.50ad9ef7",
       "source": "Credits, GPU TEE capacity, and engineering review for startups building private or verifiable AI products.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 151
+      "line": 152
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.54e1e0c9",
       "source": "Apply below",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 194
+      "line": 195
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.64626330",
       "source": "What the review maps",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 173
+      "line": 174
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.7b14bfb7",
       "source": "Send the build context.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 213
+      "line": 214
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.7ba4cf35",
       "source": "We map the right runtime, proof path, and launch support.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 81
+      "line": 82
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.7eb46801",
       "source": "Startup Program application",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 255
+      "line": 256
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.823de812",
       "source": "Tell us what you are building.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 258
+      "line": 259
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.8bc5303a",
       "source": "Launch support",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 22
+      "line": 23
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.a5e1ea4c",
       "source": "Product context",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 304
+      "line": 305
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.b0815285",
       "source": "Startup ecosystem",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 344
+      "line": 345
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.b356bacb",
       "source": "Qualified teams receive credits and engineering access within 48 hours.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 85
+      "line": 86
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.b5570cac",
       "source": "Best fit",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 396
+      "line": 397
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.b6c40420",
       "source": "Three steps. One clear decision.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 424
+      "line": 425
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c3bea112",
       "source": "Apply now",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 323
+      "line": 324
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c3c71347",
       "source": "Engineering access",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 17
+      "line": 18
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c4db4853",
       "source": "Direct help mapping your agent, model, dataset, or workload to Phala.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 19
+      "line": 20
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c4e40162",
       "source": "What needs to stay private? What do you need to prove?",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 311
+      "line": 312
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c7cfb722",
       "source": "48-hour review target",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 263
+      "line": 264
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.c9ca56df",
       "source": "Cloud credits",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 12
+      "line": 13
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.cc7b4d0c",
       "source": "Your name",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 270
+      "line": 271
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.d462859a",
       "source": "Support for demos, ecosystem intros, and proof-of-concept launches.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 24
+      "line": 25
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.df0bc7cf",
       "source": "One note is enough: product, stage, private data, and the proof your users or customers need.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 214
+      "line": 215
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.e065ad28",
       "source": "Technical review",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 80
+      "line": 81
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.e8afed59",
       "source": "Select stage",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 291
+      "line": 292
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.eb61d891",
       "source": "Private AI startup credits.",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 148
+      "line": 149
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.client.f30d8b25",
       "source": "Work email",
       "file": "src/app/(main)/startup-program/startup-program-client.tsx",
-      "line": 272
+      "line": 273
     },
     {
       "key": "hardcoded.app.main.startup.program.startup.program.dialog.42143269",
@@ -10802,7 +11184,7 @@
       "key": "hardcoded.app.main.tags.slug.page.e7b115e4",
       "source": "localizeHref(href, locale) return (",
       "file": "src/app/(main)/tags/[slug]/page.tsx",
-      "line": 92
+      "line": 86
     },
     {
       "key": "hardcoded.app.main.trust.page.1c046300",
@@ -12425,88 +12807,100 @@
       "line": 109
     },
     {
+      "key": "hardcoded.components.dstack.footer.d0fe0656",
+      "source": "Open source under Apache 2.0 License.",
+      "file": "src/components/dstack/footer.tsx",
+      "line": 17
+    },
+    {
+      "key": "hardcoded.components.dstack.navbar.7b5f9b71",
+      "source": "Toggle menu",
+      "file": "src/components/dstack/navbar.tsx",
+      "line": 55
+    },
+    {
       "key": "hardcoded.components.footer.0db47298",
       "source": "H200 GPU",
       "file": "src/components/footer.tsx",
-      "line": 55
+      "line": 56
     },
     {
       "key": "hardcoded.components.footer.1ae3e4aa",
       "source": "vs AWS Nitro",
       "file": "src/components/footer.tsx",
-      "line": 86
+      "line": 88
     },
     {
       "key": "hardcoded.components.footer.23c0ad6c",
       "source": "B300 GPU",
       "file": "src/components/footer.tsx",
-      "line": 56
+      "line": 57
     },
     {
       "key": "hardcoded.components.footer.2fcf3835",
       "source": "Private AI Data",
       "file": "src/components/footer.tsx",
-      "line": 62
+      "line": 63
     },
     {
       "key": "hardcoded.components.footer.3499a29d",
       "source": "Confidential VM",
       "file": "src/components/footer.tsx",
-      "line": 53
+      "line": 54
     },
     {
       "key": "hardcoded.components.footer.3da751ea",
       "source": "What is Confidential AI?",
       "file": "src/components/footer.tsx",
-      "line": 90
+      "line": 92
     },
     {
       "key": "hardcoded.components.footer.3ef90453",
       "source": "What is TEE?",
       "file": "src/components/footer.tsx",
-      "line": 93
+      "line": 95
     },
     {
       "key": "hardcoded.components.footer.42900d8d",
       "source": "vs Tinfoil",
       "file": "src/components/footer.tsx",
-      "line": 88
+      "line": 90
     },
     {
       "key": "hardcoded.components.footer.4b56871f",
       "source": "Financial Services",
       "file": "src/components/footer.tsx",
-      "line": 73
+      "line": 74
     },
     {
       "key": "hardcoded.components.footer.4e1bb277",
       "source": "AI SaaS",
       "file": "src/components/footer.tsx",
-      "line": 77
+      "line": 78
     },
     {
       "key": "hardcoded.components.footer.5c22b9e5",
       "source": "vs Google Cloud",
       "file": "src/components/footer.tsx",
-      "line": 87
+      "line": 89
     },
     {
       "key": "hardcoded.components.footer.5eaa166c",
       "source": "Decentralized AI",
       "file": "src/components/footer.tsx",
-      "line": 78
+      "line": 79
     },
     {
       "key": "hardcoded.components.footer.618a116a",
       "source": "H100 GPU",
       "file": "src/components/footer.tsx",
-      "line": 54
+      "line": 55
     },
     {
       "key": "hardcoded.components.footer.852766a3",
       "source": "Private Training",
       "file": "src/components/footer.tsx",
-      "line": 64
+      "line": 65
     },
     {
       "key": "hardcoded.components.footer.8b32b3c7",
@@ -12518,37 +12912,43 @@
       "key": "hardcoded.components.footer.8b8c78d3",
       "source": "Phala Status",
       "file": "src/components/footer.tsx",
-      "line": 285
+      "line": 290
     },
     {
       "key": "hardcoded.components.footer.a33fad49",
       "source": "AI Agents",
       "file": "src/components/footer.tsx",
-      "line": 65
+      "line": 66
     },
     {
       "key": "hardcoded.components.footer.b45eb3c2",
       "source": "Explore Learn",
       "file": "src/components/footer.tsx",
-      "line": 84
+      "line": 85
     },
     {
       "key": "hardcoded.components.footer.bbc3f007",
       "source": "Private AI Inference",
       "file": "src/components/footer.tsx",
-      "line": 63
+      "line": 64
+    },
+    {
+      "key": "hardcoded.components.footer.c0de1292",
+      "source": "Model Catalog",
+      "file": "src/components/footer.tsx",
+      "line": 52
     },
     {
       "key": "hardcoded.components.footer.d4735850",
       "source": "Responsible Disclosure",
       "file": "src/components/footer.tsx",
-      "line": 105
+      "line": 107
     },
     {
       "key": "hardcoded.components.footer.d594f619",
       "source": "By use case",
       "file": "src/components/footer.tsx",
-      "line": 71
+      "line": 72
     },
     {
       "key": "hardcoded.components.footer.db68a4ed",
@@ -12560,7 +12960,7 @@
       "key": "hardcoded.components.footer.e69ec8af",
       "source": "GPU TEE",
       "file": "src/components/footer.tsx",
-      "line": 52
+      "line": 53
     },
     {
       "key": "hardcoded.components.globe.error.boundary.b9990eec",
@@ -12728,613 +13128,637 @@
       "key": "hardcoded.components.navbar4.phala.025c27af",
       "source": "Portable proof outside the cloud account.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 222
+      "line": 230
     },
     {
       "key": "hardcoded.components.navbar4.phala.0309bcba",
       "source": "Verifiable privacy for Fortune 500 AI buyers.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 251
+      "line": 259
     },
     {
       "key": "hardcoded.components.navbar4.phala.036d3917",
       "source": "Security posture and review material.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 431
+      "line": 451
     },
     {
       "key": "hardcoded.components.navbar4.phala.05842a35",
       "source": "Build History",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 496
+      "line": 516
     },
     {
       "key": "hardcoded.components.navbar4.phala.08847e03",
       "source": "Enterprise AI",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 453
+      "line": 473
     },
     {
       "key": "hardcoded.components.navbar4.phala.0a8cd4f5",
       "source": "Blackwell Ultra for confidential AI.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 160
+      "line": 168
     },
     {
       "key": "hardcoded.components.navbar4.phala.0bc8f0f4",
       "source": "Phala vs GCP Confidential VM",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 221
+      "line": 229
     },
     {
       "key": "hardcoded.components.navbar4.phala.0eb35a83",
       "source": "Read generated repo documentation.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 365
+      "line": 379
     },
     {
       "key": "hardcoded.components.navbar4.phala.1022b39c",
       "source": "Browse topics and categories.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 408
+      "line": 428
     },
     {
       "key": "hardcoded.components.navbar4.phala.115255e0",
       "source": "Trial machines for private AI.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 148
+      "line": 156
     },
     {
       "key": "hardcoded.components.navbar4.phala.122a5f00",
       "source": "Mission, team, and company story.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 491
+      "line": 511
     },
     {
       "key": "hardcoded.components.navbar4.phala.15b859bc",
       "source": "Private AI Inference",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 192
+      "line": 200
     },
     {
       "key": "hardcoded.components.navbar4.phala.15ec662f",
       "source": "Phala vs Tinfoil",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 227
+      "line": 235
     },
     {
       "key": "hardcoded.components.navbar4.phala.1b127703",
       "source": "Compare Clouds",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 212
+      "line": 220
+    },
+    {
+      "key": "hardcoded.components.navbar4.phala.1eff6145",
+      "source": "Papers on confidential computing and TEEs.",
+      "file": "src/components/navbar4-phala.tsx",
+      "line": 416
     },
     {
       "key": "hardcoded.components.navbar4.phala.1fb617ad",
       "source": "Legal AI",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 262
+      "line": 270
     },
     {
       "key": "hardcoded.components.navbar4.phala.1ff074a9",
       "source": "Bring secure GPU capacity online.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 460
+      "line": 480
     },
     {
       "key": "hardcoded.components.navbar4.phala.20304271",
       "source": "Explore the ecosystem network.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 466
+      "line": 486
     },
     {
       "key": "hardcoded.components.navbar4.phala.246af62d",
       "source": "Verify Attestation",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 341
+      "line": 349
     },
     {
       "key": "hardcoded.components.navbar4.phala.2667183a",
       "source": "Run Docker in a confidential VM.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 113
+      "line": 115
     },
     {
       "key": "hardcoded.components.navbar4.phala.2b02e6d0",
       "source": "Vendors used to operate the service.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 437
+      "line": 457
     },
     {
       "key": "hardcoded.components.navbar4.phala.2ca5d110",
       "source": "Risk-management AI inside compliance gates.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 239
+      "line": 247
     },
     {
       "key": "hardcoded.components.navbar4.phala.302fabb6",
       "source": "Build against Phala interfaces.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 353
+      "line": 361
     },
     {
       "key": "hardcoded.components.navbar4.phala.31512259",
       "source": "Built for public proof.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 480
+      "line": 500
     },
     {
       "key": "hardcoded.components.navbar4.phala.31f637a3",
       "source": "GPU Marketplace",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 141
+      "line": 149
     },
     {
       "key": "hardcoded.components.navbar4.phala.33764b99",
       "source": "Deploy from the Phala CLI.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 301
+      "line": 309
     },
     {
       "key": "hardcoded.components.navbar4.phala.33bb35e6",
       "source": "$ phala deploy",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 283
+      "line": 291
     },
     {
       "key": "hardcoded.components.navbar4.phala.37a1ab54",
       "source": "Credits and engineering help.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 448
+      "line": 468
     },
     {
       "key": "hardcoded.components.navbar4.phala.39804910",
       "source": "Read the network documentation.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 520
+      "line": 540
     },
     {
       "key": "hardcoded.components.navbar4.phala.3b033d7b",
       "source": "Private model calls with verifiable results.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 125
+      "line": 127
     },
     {
       "key": "hardcoded.components.navbar4.phala.3c7af596",
       "source": "Learn private AI.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 385
+      "line": 399
     },
     {
       "key": "hardcoded.components.navbar4.phala.3cf6ed18",
       "source": "Start with Docker Compose, seal secrets, deploy a CVM, and verify attestation from the command line.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 284
+      "line": 292
     },
     {
       "key": "hardcoded.components.navbar4.phala.3d2374b1",
       "source": "Manage PHA and network actions.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 514
+      "line": 534
     },
     {
       "key": "hardcoded.components.navbar4.phala.3ecf74ba",
       "source": "Use open-source TEE infrastructure.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 330
+      "line": 338
     },
     {
       "key": "hardcoded.components.navbar4.phala.414dea7b",
       "source": "Private AI Data",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 204
+      "line": 212
     },
     {
       "key": "hardcoded.components.navbar4.phala.4ad526b7",
       "source": "Security review and capacity planning.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 454
+      "line": 474
     },
     {
       "key": "hardcoded.components.navbar4.phala.4c26fbdb",
       "source": "Agents with sealed keys and tools.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 187
+      "line": 195
     },
     {
       "key": "hardcoded.components.navbar4.phala.51c432fd",
       "source": "Open-source TEE infrastructure.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 131
+      "line": 139
     },
     {
       "key": "hardcoded.components.navbar4.phala.53eccfac",
       "source": "How teams use Phala in production.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 414
+      "line": 434
     },
     {
       "key": "hardcoded.components.navbar4.phala.56f4ab5a",
       "source": "OpenAI-compatible API into a fleet of attested model CVMs. Signed receipt per response, no logs by construction.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 175
+      "line": 183
     },
     {
       "key": "hardcoded.components.navbar4.phala.5a3f005f",
       "source": "Product updates and engineering notes.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 396
+      "line": 410
+    },
+    {
+      "key": "hardcoded.components.navbar4.phala.5a4f9b02",
+      "source": "item.key === submenu, ) return (",
+      "file": "src/components/navbar4-phala.tsx",
+      "line": 1031
     },
     {
       "key": "hardcoded.components.navbar4.phala.5bde607e",
       "source": "Guides for private AI builders.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 402
+      "line": 422
     },
     {
       "key": "hardcoded.components.navbar4.phala.62735f00",
       "source": "Open roles and company profile.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 526
+      "line": 546
+    },
+    {
+      "key": "hardcoded.components.navbar4.phala.63963461",
+      "source": "Model pricing, providers, and API examples.",
+      "file": "src/components/navbar4-phala.tsx",
+      "line": 133
     },
     {
       "key": "hardcoded.components.navbar4.phala.6713c030",
       "source": "Milestones and open-source progress.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 497
+      "line": 517
     },
     {
       "key": "hardcoded.components.navbar4.phala.69258d20",
       "source": "Decentralized AI",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 256
+      "line": 264
     },
     {
       "key": "hardcoded.components.navbar4.phala.6979a21c",
       "source": "AI SaaS Platform",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 250
+      "line": 258
     },
     {
       "key": "hardcoded.components.navbar4.phala.6bc23d10",
       "source": "Confidential VM",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 112
+      "line": 114
     },
     {
       "key": "hardcoded.components.navbar4.phala.6c46ed58",
       "source": "Run GPU TEE",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 335
+      "line": 343
     },
     {
       "key": "hardcoded.components.navbar4.phala.6ffda4af",
       "source": "High-memory slots for larger models.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 154
+      "line": 162
     },
     {
       "key": "hardcoded.components.navbar4.phala.709a1ae5",
       "source": "Featured product",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 99
+      "line": 101
     },
     {
       "key": "hardcoded.components.navbar4.phala.71185df4",
       "source": "Multi-party trials without exposing patient data.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 245
+      "line": 253
     },
     {
       "key": "hardcoded.components.navbar4.phala.73dcbfc3",
       "source": "Main navigation",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 897
+      "line": 928
     },
     {
       "key": "hardcoded.components.navbar4.phala.76552765",
       "source": "Talk with the Phala team.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 503
+      "line": 523
     },
     {
       "key": "hardcoded.components.navbar4.phala.76c976ff",
       "source": "Guides and reference material.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 295
+      "line": 303
     },
     {
       "key": "hardcoded.components.navbar4.phala.78bcba2a",
       "source": "Check what ran before trusting it.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 342
+      "line": 350
     },
     {
       "key": "hardcoded.components.navbar4.phala.7d8cbb01",
       "source": "Safety-utility evaluation across 12 LLMs.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 263
+      "line": 271
     },
     {
       "key": "hardcoded.components.navbar4.phala.838b6725",
       "source": "TEE-ready GPU capacity for AI builders.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 142
+      "line": 150
     },
     {
       "key": "hardcoded.components.navbar4.phala.84441cd9",
       "source": "Trust Center",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 424
+      "line": 444
     },
     {
       "key": "hardcoded.components.navbar4.phala.846965f2",
       "source": "About Us",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 477
+      "line": 497
     },
     {
       "key": "hardcoded.components.navbar4.phala.86f4e2d8",
       "source": "About Phala",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 490
+      "line": 510
     },
     {
       "key": "hardcoded.components.navbar4.phala.8e3d2b03",
       "source": "Deploy path",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 282
+      "line": 290
     },
     {
       "key": "hardcoded.components.navbar4.phala.8e720d20",
       "source": "All use cases",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 268
+      "line": 276
     },
     {
       "key": "hardcoded.components.navbar4.phala.93dcd38a",
       "source": "GPU TEE",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 118
+      "line": 120
     },
     {
       "key": "hardcoded.components.navbar4.phala.94506336",
       "source": "Explore source and examples.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 359
+      "line": 373
     },
     {
       "key": "hardcoded.components.navbar4.phala.95a605d2",
       "source": "Service Status",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 370
+      "line": 384
     },
     {
       "key": "hardcoded.components.navbar4.phala.96295bba",
       "source": "GPU Providers",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 459
+      "line": 479
     },
     {
       "key": "hardcoded.components.navbar4.phala.988758c6",
       "source": "For Teams",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 444
+      "line": 464
     },
     {
       "key": "hardcoded.components.navbar4.phala.9fbd10f6",
       "source": "Wallet, Stake, Bridge",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 513
+      "line": 533
     },
     {
       "key": "hardcoded.components.navbar4.phala.a2afa7db",
       "source": "Confidential AI Models",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 124
+      "line": 126
     },
     {
       "key": "hardcoded.components.navbar4.phala.a5cff52a",
       "source": "Controls, evidence, and compliance.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 425
+      "line": 445
     },
     {
       "key": "hardcoded.components.navbar4.phala.a67a6f21",
       "source": "Phala Cloud",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 100
+      "line": 102
     },
     {
       "key": "hardcoded.components.navbar4.phala.a9aa0739",
       "source": "Private AI Training",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 198
+      "line": 206
+    },
+    {
+      "key": "hardcoded.components.navbar4.phala.ac63525b",
+      "source": "Papers on TEEs and secure GPU inference.",
+      "file": "src/components/navbar4-phala.tsx",
+      "line": 367
     },
     {
       "key": "hardcoded.components.navbar4.phala.acfad4ff",
       "source": "Private LLM inference, verifiable.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 174
+      "line": 182
     },
     {
       "key": "hardcoded.components.navbar4.phala.ae2952f7",
       "source": "About Phala Network",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 519
+      "line": 539
     },
     {
       "key": "hardcoded.components.navbar4.phala.afc5f6bd",
       "source": "Public proof beyond one AWS account.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 216
+      "line": 224
     },
     {
       "key": "hardcoded.components.navbar4.phala.b720db9f",
       "source": "Private prompts with verifiable output.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 193
+      "line": 201
     },
     {
       "key": "hardcoded.components.navbar4.phala.b7dff276",
       "source": "Healthcare Research",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 244
+      "line": 252
     },
     {
       "key": "hardcoded.components.navbar4.phala.b9de1984",
       "source": "Check network and cloud health.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 371
+      "line": 385
     },
     {
       "key": "hardcoded.components.navbar4.phala.ba55f068",
       "source": "By use case",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 235
+      "line": 243
     },
     {
       "key": "hardcoded.components.navbar4.phala.ba58fb59",
       "source": "Core Products",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 109
+      "line": 111
     },
     {
       "key": "hardcoded.components.navbar4.phala.bdfb8251",
       "source": "Main Menu",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 1070
+      "line": 1103
     },
     {
       "key": "hardcoded.components.navbar4.phala.bdfe0541",
       "source": "Run Docker inside a confidential VM.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 324
+      "line": 332
     },
     {
       "key": "hardcoded.components.navbar4.phala.bf9c136f",
       "source": "API Reference",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 352
+      "line": 360
     },
     {
       "key": "hardcoded.components.navbar4.phala.c1d59d18",
       "source": "Compare private AI trust boundaries.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 228
+      "line": 236
     },
     {
       "key": "hardcoded.components.navbar4.phala.c34583b0",
       "source": "Secure data access for AI workloads.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 205
+      "line": 213
     },
     {
       "key": "hardcoded.components.navbar4.phala.c8d2ce97",
       "source": "Proof & Security",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 421
+      "line": 441
     },
     {
       "key": "hardcoded.components.navbar4.phala.d80d0f49",
       "source": "Browse the full industry library.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 269
+      "line": 277
     },
     {
       "key": "hardcoded.components.navbar4.phala.dc0ed938",
       "source": "Financial Services",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 238
+      "line": 246
     },
     {
       "key": "hardcoded.components.navbar4.phala.dcdddbb3",
       "source": "Start from working examples.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 313
+      "line": 321
     },
     {
       "key": "hardcoded.components.navbar4.phala.df0e38dd",
       "source": "Guides, technical explainers, customer stories, and trust material for teams evaluating confidential compute.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 386
+      "line": 400
     },
     {
       "key": "hardcoded.components.navbar4.phala.e06f61ed",
       "source": "Deploy dstack",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 329
+      "line": 337
     },
     {
-      "key": "hardcoded.components.navbar4.phala.e3332f25",
-      "source": "item.key === submenu) return (",
+      "key": "hardcoded.components.navbar4.phala.e22e371c",
+      "source": "Model Catalog",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 999
+      "line": 132
     },
     {
       "key": "hardcoded.components.navbar4.phala.e6de9636",
       "source": "On-chain trading agents with verifiable execution.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 257
+      "line": 265
     },
     {
       "key": "hardcoded.components.navbar4.phala.e7f9f524",
       "source": "Phala builds private compute infrastructure for AI systems that need evidence outside one cloud account.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 481
+      "line": 501
     },
     {
       "key": "hardcoded.components.navbar4.phala.eb4a7e2d",
       "source": "Confidential GPU capacity with proof.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 119
+      "line": 121
     },
     {
       "key": "hardcoded.components.navbar4.phala.eb70085f",
       "source": "Run agents, apps, and GPU jobs inside hardware-backed TEEs. Keep secrets private and prove what ran.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 101
+      "line": 103
     },
     {
       "key": "hardcoded.components.navbar4.phala.ed4d5645",
       "source": "Reserve confidential GPU capacity.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 336
+      "line": 344
     },
     {
       "key": "hardcoded.components.navbar4.phala.f7f1940d",
       "source": "Install and operate workloads.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 307
+      "line": 315
     },
     {
       "key": "hardcoded.components.navbar4.phala.f9307cf4",
       "source": "By Workload",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 183
+      "line": 191
     },
     {
       "key": "hardcoded.components.navbar4.phala.f93a251a",
       "source": "AI Agents",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 186
+      "line": 194
     },
     {
       "key": "hardcoded.components.navbar4.phala.fa5d673d",
       "source": "Phala vs AWS Nitro",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 215
+      "line": 223
     },
     {
       "key": "hardcoded.components.navbar4.phala.fec0f56a",
       "source": "Fine-tune without exposing data.",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 199
+      "line": 207
     },
     {
       "key": "hardcoded.components.navbar4.phala.ff8b1bf7",
       "source": "Deploy CVM",
       "file": "src/components/navbar4-phala.tsx",
-      "line": 323
+      "line": 331
     },
     {
       "key": "hardcoded.components.notion.render.code.0d883466",
@@ -13490,7 +13914,7 @@
       "key": "hardcoded.components.product.dna.manifest.snake.078807e6",
       "source": "([]) const charRefs = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 1021
+      "line": 1030
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.0888bac8",
@@ -13574,13 +13998,13 @@
       "key": "hardcoded.components.product.dna.manifest.snake.6f80e321",
       "source": "translateManifestLines( customManifestLines ?? (variant === 'tee' ? TEE_MANIFEST : compact ? AI_PRIVACY_COMPACT_MANIFEST : AI_PRIVACY_MANIFEST), translateSource, ), [compact, customManifestLines, translateSource, variant], ) const panelRef = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 441
+      "line": 448
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.72d25f58",
       "source": "(null) const lineRefs = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 1019
+      "line": 1028
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.7d340f44",
@@ -13598,7 +14022,7 @@
       "key": "hardcoded.components.product.dna.manifest.snake.7e963ce9",
       "source": "(null) const copyRef = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 1018
+      "line": 1027
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.952e92e3",
@@ -13628,7 +14052,7 @@
       "key": "hardcoded.components.product.dna.manifest.snake.9b3c6f56",
       "source": "([]) const snakeRefs = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 1020
+      "line": 1029
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.ab3b62ae",
@@ -13676,7 +14100,7 @@
       "key": "hardcoded.components.product.dna.manifest.snake.e619196e",
       "source": "(null) const canvasRef = useRef",
       "file": "src/components/product/dna-manifest-snake.tsx",
-      "line": 453
+      "line": 460
     },
     {
       "key": "hardcoded.components.product.dna.manifest.snake.e9262382",
@@ -13721,18 +14145,6 @@
       "line": 311
     },
     {
-      "key": "hardcoded.components.product.model.card.2eb95498",
-      "source": "Check detail",
-      "file": "src/components/product/model-card.tsx",
-      "line": 84
-    },
-    {
-      "key": "hardcoded.components.product.model.card.90c30249",
-      "source": "Copy API",
-      "file": "src/components/product/model-card.tsx",
-      "line": 90
-    },
-    {
       "key": "hardcoded.components.product.phala.cloud.mockup.4048bd6d",
       "source": "GPU Marketplace",
       "file": "src/components/product/phala-cloud-mockup.tsx",
@@ -13760,103 +14172,97 @@
       "key": "hardcoded.components.product.solution.blocks.0052d586",
       "source": "Uptime SLA",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 194
+      "line": 206
     },
     {
       "key": "hardcoded.components.product.solution.blocks.00be9c67",
       "source": "fine-tune templates",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 642
+      "line": 660
     },
     {
       "key": "hardcoded.components.product.solution.blocks.01b7a0bb",
       "source": "SOC 2 Type I",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 190
+      "line": 202
     },
     {
       "key": "hardcoded.components.product.solution.blocks.0bf6f46f",
       "source": "ISO 27001",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 192
+      "line": 204
     },
     {
       "key": "hardcoded.components.product.solution.blocks.0e1e7cec",
       "source": ") return item.href ? (",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 265
+      "line": 283
     },
     {
       "key": "hardcoded.components.product.solution.blocks.24be15fe",
       "source": "Enterprise support",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 195
+      "line": 207
     },
     {
       "key": "hardcoded.components.product.solution.blocks.442389ba",
       "source": "active multi-party studies",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 856
+      "line": 874
     },
     {
       "key": "hardcoded.components.product.solution.blocks.48dba734",
       "source": "agent templates",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 749
+      "line": 767
     },
     {
       "key": "hardcoded.components.product.solution.blocks.49c4aa3d",
       "source": "API · CLI · SDK",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 1163
+      "line": 1181
     },
     {
       "key": "hardcoded.components.product.solution.blocks.4c64b313",
       "source": "in production today",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 306
-    },
-    {
-      "key": "hardcoded.components.product.solution.blocks.a2c30786",
-      "source": "Enterprise grade · audit ready",
-      "file": "src/components/product/solution-blocks.tsx",
-      "line": 206
+      "line": 324
     },
     {
       "key": "hardcoded.components.product.solution.blocks.ab6f930d",
       "source": "Frequently asked",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 1390
+      "line": 1408
     },
     {
       "key": "hardcoded.components.product.solution.blocks.ae6bcee0",
       "source": ") return c.href ? (",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 1334
+      "line": 1352
     },
     {
       "key": "hardcoded.components.product.solution.blocks.c6a52b2b",
       "source": "enterprise grade · audit ready",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 1354
+      "line": 1372
     },
     {
       "key": "hardcoded.components.product.solution.blocks.d4ba03ac",
       "source": "hardware proof rail",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 131
+      "line": 141
     },
     {
       "key": "hardcoded.components.product.solution.blocks.e7c28e0d",
       "source": "what you can build",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 977
+      "line": 995
     },
     {
       "key": "hardcoded.components.product.solution.blocks.f0aba1df",
       "source": "Ready to deploy?",
       "file": "src/components/product/solution-blocks.tsx",
-      "line": 38
+      "line": 39
     },
     {
       "key": "hardcoded.components.product.terminal.mockup.22ed7bec",
@@ -13881,6 +14287,24 @@
       "source": "(null) const containerRef = useRef",
       "file": "src/components/react-globe-network.tsx",
       "line": 19
+    },
+    {
+      "key": "hardcoded.components.research.pdf.viewer.694ef3ac",
+      "source": "View PDF",
+      "file": "src/components/research/pdf-viewer.tsx",
+      "line": 77
+    },
+    {
+      "key": "hardcoded.components.research.research.grid.1d9424c1",
+      "source": "p.category === f).length const active = filter === f return (",
+      "file": "src/components/research/research-grid.tsx",
+      "line": 51
+    },
+    {
+      "key": "hardcoded.components.research.research.grid.2bd19a14",
+      "source": "p.category === filter), [papers, filter], ) return (",
+      "file": "src/components/research/research-grid.tsx",
+      "line": 40
     },
     {
       "key": "hardcoded.components.solutions.confidential.flow.ai.agents.card.0a6cbda4",
@@ -15093,6 +15517,48 @@
       "source": "Tinfoil asks you to trust their company and infrastructure. Phala uses blockchain-secured attestation where trust is mathematically verifiable, not dependent on corporate reputation.",
       "file": "src/data/comparisons.ts",
       "line": 635
+    },
+    {
+      "key": "hardcoded.data.research.papers.25d2a5ac",
+      "source": "Implementing Kubernetes Pod-Level Remote Attestation for Confidential Workloads on dstack",
+      "file": "src/data/research-papers.ts",
+      "line": 64
+    },
+    {
+      "key": "hardcoded.data.research.papers.592ce746",
+      "source": "Persistent BitTorrent Trackers",
+      "file": "src/data/research-papers.ts",
+      "line": 129
+    },
+    {
+      "key": "hardcoded.data.research.papers.59efb676",
+      "source": "Dstack: A Zero Trust Framework for Confidential Containers",
+      "file": "src/data/research-papers.ts",
+      "line": 153
+    },
+    {
+      "key": "hardcoded.data.research.papers.5a044099",
+      "source": "The Serialized Bridge: Understanding and Recovering LLM Serving Performance under Blackwell GPU Confidential Computing",
+      "file": "src/data/research-papers.ts",
+      "line": 44
+    },
+    {
+      "key": "hardcoded.data.research.papers.a5ebb01d",
+      "source": "Confidential Computing on NVIDIA Hopper GPUs: A Performance Benchmark Study",
+      "file": "src/data/research-papers.ts",
+      "line": 171
+    },
+    {
+      "key": "hardcoded.data.research.papers.f48153cf",
+      "source": "PASS: A Provenanced Access Subaccount System for Blockchain Wallets",
+      "file": "src/data/research-papers.ts",
+      "line": 110
+    },
+    {
+      "key": "hardcoded.data.research.papers.fec3b971",
+      "source": "LegalCiteBench: Evaluating Citation Reliability in Legal Language Models",
+      "file": "src/data/research-papers.ts",
+      "line": 91
     },
     {
       "key": "hardcoded.data.success.stories.data.29273a55",

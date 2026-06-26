@@ -197,7 +197,12 @@ checksums:
     modelDetail/verification/title: 33fc4ee308e79667653c2513ec043189
     modelDetail/verification/signature: 244563684c17074352da118882cb4084
     modelDetail/verification/responseId: f58c68f2c3b973bab1db67a86475e84e
+    modelDetail/verification/receipt: 9f0ecffa430c850c263171cb3122ebb8
+    modelDetail/verification/receiptId: e0570a6d326bb1f792b5f43502ce820e
     modelDetail/verification/attestation: 0dee780e3c27495c9c6636f7075d608f
+    modelDetail/verification/gatewayReport: 69fb7e8425ee00f32c85e2c37a9e0e37
+    modelDetail/verification/session: b903131aa12a6b22e3d3201f2dcce041
+    modelDetail/verification/attestedSession: 2b56966f5b75cf72f797536d311c2c30
     modelDetail/verification/provider: 61b6d929a039ca4a6bba28d825af9d52
     modelDetail/verification/routes: 5e121205cb5adcbca550ba65701c1a83
     modelDetail/providers/title: 94cd628d14b0871875fb41a8cdf150ac
@@ -326,3 +331,17 @@ checksums:
     meta/startupProgram/description: 5b013ef175a098c634120536681ad954
     meta/successStories/title: b5875248668d703a336ec319b96dab10
     meta/successStories/description: 79420c1b92fafabe48e007478d97ac6d
+    meta/research/title: 6e555589b269bafb9fa13a65c6c6c628
+    meta/research/description: 6db6fcdeff023dd3420885410037219a
+    research/heroCopy: 9a7748bb7e0c9a4c9ccfb5353cf0ac29
+    research/latest: 8c8fd65aab552dc21d0bc1c76e5d22f6
+    research/allPapers: 007fdf8eb52c938156380a7c4f9c975a
+    research/filterAll: 5e2e93f8e2a5f315b6fecdd0a0e6f55f
+    research/readPaper: 008993f64955422de9ef0199f2eff16e
+    research/backToResearch: 4fab6c3acf46d43bceff0be47a6f170c
+    research/highlights: 1c1a597f2bd80968c58a99e08d534d23
+    research/abstract: 69776017347a9d5bede900d0591c1b63
+    research/viewArxiv: 9873f8aa13565d50262873bf5c9578d5
+    research/downloadPdf: dfbcc86cfac971ae88ba5d033c04fcbf
+    research/download: 56b7d0834952b39ee394b44bd8179178
+    research/loadingPaper: 56c021acc74c3d589ef508bc622f2602
