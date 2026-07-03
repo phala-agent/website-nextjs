@@ -8,14 +8,20 @@ export const revalidate = 3600 // Cache for 1 hour
 
 export async function generateMetadata(): Promise<Metadata> {
   return makeMetadata('dstack', {
-    title: 'dstack — Open-Source TEE Runtime for Confidential AI',
+    title: 'dstack — Open-Source Runtime for Confidential AI',
     description:
-      'Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, verifiable compute. Build private AI without trusting Phala or the cloud.',
+      'Open-source TEE runtime for Confidential AI and private inference: TDX, SEV-SNP, attested deployments, and verifiable compute.',
     keywords: [
       'dstack',
       'TEE open source',
       'TDX SDK',
-      'TDX docker',
+      'AMD SEV-SNP',
+      'AWS Nitro Enclaves',
+      'GCP TDX TPM',
+      'NVIDIA Confidential Computing',
+      'Confidential AI',
+      'private inference',
+      'TDX containers',
       'open source private cloud',
       'TEE runtime',
       'confidential VM open source',

@@ -25,7 +25,7 @@ const Feature102 = () => {
               </div>
               <div className="flex flex-col justify-center gap-5 px-0 min-[960px]:gap-6 min-[960px]:px-4 min-[960px]:py-4">
                 <h3 className="font-display text-xl leading-none min-[960px]:text-2xl font-semibold">
-                  Paste Docker Compose
+                  Paste compose file
                 </h3>
                 <p className="font-display text-sm leading-5 text-muted-foreground min-[960px]:text-base min-[960px]:leading-6">
                   Copy your existing docker-compose.yml file - no modifications

@@ -19,8 +19,8 @@ const Cta3 = ({ isStandalone = false }: Cta3Props) => {
               Build apps that can prove where they ran.
             </h1>
             <p className="font-display text-muted-foreground leading-6">
-              Deploy Docker workloads, bind HTTPS to attestation, and give users
-              verifiable runtime proof.
+              Deploy container workloads, bind HTTPS to attestation, and give
+              users verifiable runtime proof.
             </p>
             <div className="mt-8 flex flex-col items-center gap-2 sm:flex-row">
               <Button className="w-full sm:w-auto" asChild>

@@ -11,38 +11,38 @@ import { PageContainer } from './shared'
 
 const benefits = [
   {
-    label: 'Zero friction onboarding',
-    title: 'Bring Docker Compose as-is.',
-    copy: 'dstack uses full-VM isolation, so teams can deploy an existing docker-compose.yaml without porting code into enclave-specific SDKs. Network traffic and disk state are encrypted by default.',
-    visual: <PhalaCloudOverviewMockup />,
+    label: 'Compose file',
+    title: 'Bring the compose file as-is.',
+    copy: 'dstack runs the app in a confidential VM, so teams can keep services and sidecars without rewriting around enclave SDKs.',
+    visual: <PhalaCloudOverviewMockup compact />,
     Icon: Container,
   },
   {
-    label: 'Hardware-rooted security',
-    title: 'Private by hardware, verifiable by anyone.',
-    copy: 'Intel TDX protects app memory from host operators. Reproducible OS images, workload identity, RTMR event logs, and attestation reports make the runtime state inspectable.',
+    label: 'Attestation',
+    title: 'One identity for the workload.',
+    copy: 'The runtime checks the hardware report before it treats a VM as the same app, whether the host is bare metal, GCP, or AWS Nitro.',
     visual: <TrustCenterVisual />,
     Icon: Cpu,
     cta: { label: 'View Trust Center', href: 'https://trust.phala.com' },
   },
   {
-    label: 'Trustless operations',
-    title: 'Keys and upgrades follow policy.',
-    copy: 'Per-app keys are derived inside TEEs and released only after attestation passes. Code governance rules prevent operators from swapping workloads or extracting secrets.',
+    label: 'Operations',
+    title: 'Keys follow the measurement.',
+    copy: 'Per-app keys are released only after attestation passes. Governance rules keep operators from swapping code or extracting secrets out of band.',
     visual: <PolicyLifecycleVisual />,
     Icon: Shield,
   },
   {
-    label: 'CPU and GPU TEEs',
-    title: 'One runtime path for services and models.',
-    copy: 'Run CPU services and NVIDIA Confidential Computing GPUs under the same trust model, including H100 and Blackwell-class private AI workloads.',
+    label: 'CPU and GPU',
+    title: 'Use the same proof path for models.',
+    copy: 'Run services on CPU TEEs, then move private inference workloads onto Hopper or Blackwell confidential GPUs without changing how the app proves itself.',
     visual: <PhalaCloudGpuMockup />,
     Icon: GpuTeeIcon,
   },
   {
-    label: 'Open source stack',
+    label: 'Open source',
     title: 'Open code, visible audit trail.',
-    copy: 'dstack is an open-source Linux Foundation project with an audit surface developers can inspect: code, reproducible images, KMS behavior, gateway paths, and policy state.',
+    copy: 'dstack keeps the audit surface public: source, image state, KMS behavior, gateway paths, and policy state are available for review.',
     visual: <AuditPdfWindow />,
     Icon: Github,
   },
@@ -60,7 +60,7 @@ export async function FeatureSection() {
           </h2>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
             {translateSource(
-              'dstack is the full developer stack around TEE hardware: Docker-native launch, reproducible runtime state, attested keys, gateway access, GPU support, and governance.',
+              'dstack packages the parts teams usually wire by hand: VM launch, attestation, key release, and gateway access. GPU support and upgrade policy use the same path.',
             )}
           </p>
         </div>
@@ -68,50 +68,38 @@ export async function FeatureSection() {
           {benefits.map((benefit, index) => {
             const { Icon } = benefit
             const copy = (
-              <div className="flex flex-col justify-between p-2 md:p-3">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <p className="font-mono text-[12px] text-muted-foreground">
-                      0{index + 1}
-                    </p>
-                    <Icon className="size-5 text-foreground/55" />
-                  </div>
-                  <p className="mt-4 text-[14px] leading-none text-muted-foreground">
-                    {translateSource(benefit.label)}
+              <div className="p-2 md:p-3">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[12px] text-muted-foreground">
+                    0{index + 1}
                   </p>
-                  <h3 className="dstack-heading mt-3 max-w-sm text-[27px] leading-[1.04]">
-                    {translateSource(benefit.title)}
-                  </h3>
-                  <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted-foreground">
-                    {translateSource(benefit.copy)}
-                  </p>
-                  {'cta' in benefit && benefit.cta ? (
-                    <a
-                      href={benefit.cta.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[14px] font-medium text-foreground transition hover:bg-muted"
-                    >
-                      {translateSource(benefit.cta.label)}
-                      <ExternalLink className="size-4" />
-                    </a>
-                  ) : null}
+                  <Icon className="size-5 text-foreground/55" />
                 </div>
-                <div className="mt-6 grid grid-cols-3 gap-px border border-border bg-border">
-                  {['compose', 'proof', 'policy'].map((item) => (
-                    <div
-                      key={item}
-                      className="bg-[#fbfcf8] px-3 py-3 font-mono text-[11px] text-muted-foreground"
-                    >
-                      {translateSource(item)}
-                    </div>
-                  ))}
-                </div>
+                <p className="mt-5 text-[14px] leading-none text-muted-foreground">
+                  {translateSource(benefit.label)}
+                </p>
+                <h3 className="dstack-heading mt-3 max-w-sm text-[27px] leading-[1.04]">
+                  {translateSource(benefit.title)}
+                </h3>
+                <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted-foreground">
+                  {translateSource(benefit.copy)}
+                </p>
+                {'cta' in benefit && benefit.cta ? (
+                  <a
+                    href={benefit.cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-[4px] border border-border bg-card px-4 text-[14px] font-medium text-foreground transition hover:bg-muted"
+                  >
+                    {translateSource(benefit.cta.label)}
+                    <ExternalLink className="size-4" />
+                  </a>
+                ) : null}
               </div>
             )
             const visual = (
-              <div className="min-h-[300px] bg-[#070908] p-3 md:min-h-[380px] md:p-4">
-                <div className="h-full min-h-[296px] overflow-hidden md:min-h-[328px]">
+              <div className="min-h-[280px] bg-[#070908] p-3 md:min-h-[340px] md:p-4">
+                <div className="h-full min-h-[256px] overflow-hidden md:min-h-[308px]">
                   {benefit.visual}
                 </div>
               </div>
@@ -123,8 +111,8 @@ export async function FeatureSection() {
                 key={benefit.title}
                 className={`grid gap-4 border border-border bg-background p-3 md:p-4 lg:items-stretch ${
                   reversed
-                    ? 'lg:grid-cols-[0.66fr_0.34fr]'
-                    : 'lg:grid-cols-[0.34fr_0.66fr]'
+                    ? 'lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.38fr)]'
+                    : 'lg:grid-cols-[minmax(260px,0.38fr)_minmax(0,1fr)]'
                 }`}
               >
                 {reversed ? (
@@ -215,8 +203,8 @@ function PolicyLifecycleVisual() {
               <path d="M0 0 L10 5 L0 10 Z" fill="#111412" />
             </marker>
           </defs>
-          {edges.map(([d, dashed], index) => (
-            <g key={`${d}-${index}`}>
+          {edges.map(([d, dashed]) => (
+            <g key={d}>
               <path
                 d={d}
                 fill="none"

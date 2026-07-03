@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react'
+import Image from 'next/image'
 
 import { TRUST_CENTER } from './data'
 import { PageContainer, SectionHeader } from './shared'
@@ -34,8 +35,14 @@ function DstackCloudMockup() {
       <div className="grid border-border border-b bg-[#f7f8f3] md:grid-cols-[190px_1fr]">
         <div className="border-border border-b p-4 md:border-r md:border-b-0">
           <div className="flex items-center gap-2">
-            <img src="/dstack-icon.svg" alt="" className="size-6" />
-            <span className="font-mono text-[12px]">dstack-cloud</span>
+            <Image
+              src="/dstack-icon.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="size-6"
+            />
+            <span className="font-mono text-[12px]">dstack operator</span>
           </div>
           <div className="mt-8 grid gap-1 text-sm">
             {nav.map((item, index) => (
@@ -66,9 +73,9 @@ function DstackCloudMockup() {
           </div>
           <div className="mt-5 grid gap-px border border-border bg-border md:grid-cols-4">
             {[
-              ['provider', 'BYOH + Nitro'],
-              ['cpu tee', 'TDX / SEV'],
-              ['gpu tee', 'H200 / B300'],
+              ['provider', 'BYOH + Cloud'],
+              ['cpu tee', 'TDX / SEV-SNP'],
+              ['gpu tee', 'Hopper / Blackwell'],
               ['gateway', 'RA-HTTPS'],
             ].map(([label, value]) => (
               <div key={label} className="bg-background p-3">

@@ -6,15 +6,21 @@ import { DstackNavbar } from '@/components/dstack/navbar'
 export const metadata: Metadata = {
   title: {
     template: '%s | dstack',
-    default: 'dstack — Open-Source TEE Runtime for Confidential AI',
+    default: 'dstack — Open-Source Runtime for Confidential AI',
   },
   description:
-    'Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, and verifiable compute.',
+    'Open-source TEE runtime for Confidential AI and private inference: TDX, SEV-SNP, attested deployments, and verifiable compute.',
   keywords: [
     'dstack',
     'TEE open source',
     'TDX SDK',
-    'TDX docker',
+    'AMD SEV-SNP',
+    'AWS Nitro Enclaves',
+    'GCP TDX TPM',
+    'NVIDIA Confidential Computing',
+    'Confidential AI',
+    'private inference',
+    'TDX containers',
     'open source private cloud',
     'TEE runtime',
     'confidential VM open source',
@@ -28,16 +34,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'dstack',
-    title: 'dstack — Open-Source TEE Runtime for Confidential AI',
+    title: 'dstack — Open-Source Runtime for Confidential AI',
     description:
-      'Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, and verifiable compute.',
+      'Open-source TEE runtime for Confidential AI and private inference: TDX, SEV-SNP, attested deployments, and verifiable compute.',
     url: 'https://dstack.org',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'dstack — Open-Source TEE Runtime for Confidential AI',
+    title: 'dstack — Open-Source Runtime for Confidential AI',
     description:
-      'Open-source TEE runtime for confidential AI: TDX SDK, Docker on TEE, attested deployments, and verifiable compute.',
+      'Open-source TEE runtime for Confidential AI and private inference: TDX, SEV-SNP, attested deployments, and verifiable compute.',
   },
   metadataBase: new URL('https://dstack.org'),
 }

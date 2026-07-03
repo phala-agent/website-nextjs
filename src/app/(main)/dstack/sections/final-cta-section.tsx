@@ -2,13 +2,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react'
 
 import { InlineAgentPromptButton } from '@/components/product/marketing'
 import { DSTACK_SELF_HOST_PROMPT } from '@/lib/skills'
-import {
-  DEEPWIKI,
-  DOCS,
-  DSTACK_CLOUD,
-  DSTACK_GITHUB,
-  DSTACK_NITRO,
-} from './data'
+import { DEEPWIKI, DOCS, DSTACK_GITHUB, ONBOARDING } from './data'
 import { PageContainer, PrimaryLink, QuietLink, SecondaryLink } from './shared'
 
 export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
@@ -22,9 +16,8 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               Build a confidential cloud you can inspect.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/62">
-              Use the repo when you want ownership. Use Phala Cloud when you
-              want managed capacity. Keep GitHub, DeepWiki, and docs one click
-              away.
+              Clone the OSS repo to self-host. Use Phala Cloud for one-click
+              deployment. Keep GitHub, DeepWiki, and docs one click away.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryLink href={DSTACK_GITHUB}>
@@ -40,6 +33,9 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
               <SecondaryLink href={DOCS} dark>
                 Docs
               </SecondaryLink>
+              <SecondaryLink href={ONBOARDING} dark>
+                Onboarding
+              </SecondaryLink>
               {!isStandalone ? (
                 <QuietLink href="https://cloud.phala.com" dark>
                   Try Phala Cloud
@@ -50,31 +46,31 @@ export function FinalCtaSection({ isStandalone }: { isStandalone?: boolean }) {
           <div className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
             <a
               className="group bg-white p-5 text-black"
-              href={DSTACK_CLOUD}
+              href={DSTACK_GITHUB}
               target="_blank"
               rel="noopener noreferrer"
             >
               <p className="font-mono text-[12px] text-muted-foreground">
-                self-hosted
+                source
               </p>
-              <p className="mt-5 text-[28px] leading-none">dstack-cloud</p>
+              <p className="mt-5 text-[28px] leading-none">Dstack-TEE/dstack</p>
               <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                Run dstack control plane for your own hosts, AWS, GCP, or BYOH
-                path.
+                Deploy Compose apps from the OSS repo and keep the runtime
+                public.
               </p>
               <ArrowRight className="mt-8 size-5 transition group-hover:translate-x-1" />
             </a>
             <a
               className="group bg-primary p-5 text-primary-foreground"
-              href={DSTACK_NITRO}
+              href={DOCS}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="font-mono text-[12px] opacity-70">AWS path</p>
-              <p className="mt-5 text-[28px] leading-none">Nitro support</p>
+              <p className="font-mono text-[12px] opacity-70">docs</p>
+              <p className="mt-5 text-[28px] leading-none">Deployment docs</p>
               <p className="mt-4 text-sm leading-6 opacity-75">
-                Use the Nitro Enclave support repo when AWS is the deployment
-                boundary.
+                Use the docs for self-hosting, app deployment, attestation, and
+                Trust Center setup.
               </p>
               <ArrowRight className="mt-8 size-5 transition group-hover:translate-x-1" />
             </a>

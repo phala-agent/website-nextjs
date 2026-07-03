@@ -6,12 +6,13 @@ export interface DstackClientProps {
 }
 
 export const DSTACK_GITHUB = 'https://github.com/Dstack-TEE/dstack'
-export const DSTACK_CLOUD = 'https://github.com/Phala-Network/dstack-cloud'
 export const DSTACK_NITRO =
   'https://github.com/Phala-Network/dstack-cloud-with-nitro-enclave-support'
 export const DEEPWIKI = 'https://deepwiki.com/Dstack-TEE/dstack'
-export const DOCS = 'https://docs.phala.com/dstack/overview'
+export const DOCS = 'https://docs.phala.com/dstack'
 export const DESIGN_DOCS = 'https://docs.phala.com/dstack/design-documents'
+export const ONBOARDING =
+  'https://github.com/Dstack-TEE/dstack/blob/master/docs/onboarding.md'
 export const TRUST_CENTER = 'https://trust.phala.com'
 
 export const dstackPageStyle = {
@@ -25,8 +26,8 @@ export const dstackPageStyle = {
 export const architectureNodes = [
   {
     title: 'Control plane',
-    subtitle: 'dstack-cloud / operator',
-    body: 'Own cluster policy, workload registry, and deployment workflow across BYOH, AWS Nitro, and Google Confidential VMs.',
+    subtitle: 'dstack operator',
+    body: 'Own cluster policy, workload registry, and deployment workflow for self-hosted machines, GCP confidential VMs, and AWS Nitro paths.',
     tone: 'light',
   },
   {
@@ -38,7 +39,7 @@ export const architectureNodes = [
   {
     title: 'Guest Agent',
     subtitle: 'inside the CVM',
-    body: 'Lets apps request quotes, keys, and certificates without learning TEE internals.',
+    body: 'Lets apps request quotes, keys, and certificates through the dstack API without learning TEE internals.',
     tone: 'light',
   },
   {
@@ -57,7 +58,7 @@ export const architectureNodes = [
 
 export const featureRows = [
   [
-    'Docker-first',
+    'Container-first',
     'Bring a compose file. dstack handles CVM launch, quote, app key, and endpoint plumbing.',
   ],
   [
@@ -66,11 +67,11 @@ export const featureRows = [
   ],
   [
     'Portable ownership',
-    'Run your confidential cloud on BYOH, AWS Nitro Enclaves, or Google Cloud Confidential Computing.',
+    'Run your confidential cloud without locking it to a single provider.',
   ],
   [
     'CPU and GPU paths',
-    'Use CPU TEEs for services and GPU TEEs for private AI workloads under the same proof language.',
+    'Use CPU TEEs for services and GPU TEEs for private AI workloads under the same proof path.',
   ],
   [
     'Public proof',
@@ -78,7 +79,7 @@ export const featureRows = [
   ],
   [
     'Open-source base',
-    'dstack is an audited Linux Foundation project and one of the most visible open TEE developer stacks.',
+    'dstack is an audited Linux Foundation project with public source, design docs, and runtime evidence.',
   ],
 ]
 

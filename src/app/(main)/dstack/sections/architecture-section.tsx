@@ -1,8 +1,8 @@
 import {
   ArrowRight,
   FileCheck2,
-  type LucideIcon,
   Hexagon,
+  type LucideIcon,
   Server,
   Users,
 } from 'lucide-react'
@@ -55,7 +55,7 @@ const steps: ReadonlyArray<readonly [string, string, StepIcon]> = [
   ],
   [
     'Application CVM',
-    'Guest Agent exposes the dstack socket to Docker workloads.',
+    'Guest Agent exposes the dstack API to workloads.',
     CvmIcon,
   ],
   [
@@ -70,7 +70,7 @@ const steps: ReadonlyArray<readonly [string, string, StepIcon]> = [
   ],
   [
     'Trust path',
-    'RA-TLS and key requests bind runtime state to access.',
+    'RA-TLS, compose hash, and key requests bind runtime state to access.',
     RaTlsIcon,
   ],
 ] as const
@@ -92,7 +92,7 @@ export async function ArchitectureSection() {
             </h2>
             <p className="mt-5 max-w-2xl text-[19px] leading-[1.2] text-[#101310]">
               {translateSource(
-                'dstack turns TEE hardware into a verifiable runtime path before peers, keys, or traffic are trusted.',
+                'dstack turns TEE hardware and cloud attestation evidence into a verifiable runtime path before peers, keys, or traffic are trusted.',
               )}
             </p>
           </div>
@@ -296,7 +296,7 @@ function DstackArchitectureDiagram() {
             y={568}
             width={266}
             height={50}
-            title="Docker Container"
+            title="App Container"
             lines={['Your application']}
             tone="dark"
             small

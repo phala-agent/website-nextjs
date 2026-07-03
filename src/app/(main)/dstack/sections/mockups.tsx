@@ -65,8 +65,8 @@ export function PhalaCloudOverviewMockup({
     ['prod-inference-01', 'H100 80GB', 'Verified', 'running'],
     ['ml-training-04', 'H200 141GB', 'Verified', 'running'],
     ['data-pipeline-x', 'Intel TDX 32vCPU', 'Verified', 'running'],
-    ['ai-agent-m2', 'AMD SEV-SNP 16vCPU', 'Verified', 'running'],
-    ['staging-vm-09', 'Intel TDX 8vCPU', 'Verified', 'idle'],
+    ['ai-agent-m2', 'AMD SEV-SNP 16vCPU', 'Host support', 'running'],
+    ['gcp-api-09', 'GCP TDX + TPM', 'Verified', 'idle'],
   ]
 
   return (
@@ -109,8 +109,8 @@ export function PhalaCloudProfessionalMockup() {
   const rows = [
     ['prod-tee-01', 'H100 80GB', 'US-West-2', '347', '2 min'],
     ['staging-vm-04', 'Intel TDX 16vCPU', 'EU-Central-1', '218', '8 min'],
-    ['ai-agent-m2', 'AMD SEV-SNP 8vCPU', 'US-East-1', '156', '12 min'],
-    ['inference-gpu-3', 'H100 80GB', 'US-West-2', '142', '15 min'],
+    ['ai-agent-m2', 'AMD SEV-SNP 8vCPU', 'BYOH', '156', '12 min'],
+    ['nitro-signer-3', 'AWS Nitro NSM', 'US-East-1', '142', '15 min'],
   ]
 
   const chart = [
@@ -131,7 +131,7 @@ export function PhalaCloudProfessionalMockup() {
         <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
         <span className="size-2.5 rounded-full bg-[#28ca42]" />
         <div className="mx-auto flex h-5 min-w-[190px] items-center justify-center border border-[#d8d6cc] bg-white px-4 font-mono text-[10px] text-[#5c6059]">
-          cloud.dstack.dev
+          operator.dstack.org
         </div>
       </div>
 
@@ -141,7 +141,7 @@ export function PhalaCloudProfessionalMockup() {
             <span className="grid size-7 place-items-center bg-primary font-mono text-[13px] font-bold text-black">
               P
             </span>
-            <span className="text-[13px]">dstack Cloud</span>
+            <span className="text-[13px]">dstack operator</span>
           </div>
           <div className="space-y-4 px-2 py-3">
             <MockNav active count="12" label="Instances" />
@@ -167,7 +167,10 @@ export function PhalaCloudProfessionalMockup() {
                 Confidential workloads
               </p>
             </div>
-            <button className="h-8 border border-primary bg-primary px-3 text-[12px] text-black">
+            <button
+              type="button"
+              className="h-8 border border-primary bg-primary px-3 text-[12px] text-black"
+            >
               New
             </button>
           </div>
@@ -177,18 +180,30 @@ export function PhalaCloudProfessionalMockup() {
               <div className="h-8 w-[210px] border border-[#d8d6cc] bg-white px-3 py-2 font-mono text-[10px] text-[#8b8b84]">
                 Search instances...
               </div>
-              <button className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]">
+              <button
+                type="button"
+                className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]"
+              >
                 All instances
               </button>
-              <button className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]">
+              <button
+                type="button"
+                className="h-8 border border-[#d8d6cc] bg-white px-3 text-[12px]"
+              >
                 10 rows
               </button>
             </div>
             <div className="flex gap-2">
-              <button className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]">
+              <button
+                type="button"
+                className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]"
+              >
                 EX
               </button>
-              <button className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]">
+              <button
+                type="button"
+                className="size-8 border border-[#d8d6cc] bg-white font-mono text-[12px]"
+              >
                 CL
               </button>
             </div>
@@ -393,17 +408,17 @@ export function PhalaCloudGpuMockup() {
   const cards = [
     ['NVIDIA H100', 'from $2.38/hr', '80GB', 'TEE ready'],
     ['NVIDIA H200', 'from $3.20/hr', '141GB', 'verified'],
-    ['NVIDIA B300', 'from $5.60/hr', '288GB', 'private AI'],
+    ['NVIDIA B200', 'from $5.60/hr', '180GB', 'Blackwell CC'],
   ]
 
   return (
     <MockupShell
       title="GPU Marketplace"
-      subtitle="Reserve confidential GPU capacity and keep the proof path intact."
+      subtitle="Reserve confidential GPUs and keep the proof path intact."
     >
       <div className="p-6">
         <div className="mb-4 flex flex-wrap gap-2">
-          {['H100', 'H200', 'B300', 'Available now'].map((filter, index) => (
+          {['H100', 'H200', 'B200', 'Available now'].map((filter, index) => (
             <span
               key={filter}
               className={`border px-3 py-2 text-[13px] ${index === 3 ? 'bg-primary' : 'bg-white'}`}
@@ -493,26 +508,81 @@ export function PhalaCloudAgentsMockup() {
 }
 
 export function AuditPdfWindow() {
+  const artifacts = [
+    ['source', 'Dstack-TEE/dstack', 'public'],
+    ['runtime', 'reproducible image state', 'pinned'],
+    ['kms', 'attestation-gated key release', 'reviewed'],
+    ['gateway', 'RA-TLS endpoint proof', 'bound'],
+    ['policy', 'authorization state', 'tracked'],
+  ] as const
+
   return (
-    <div className="h-full min-h-[380px] border border-border bg-white md:min-h-[460px]">
+    <div className="h-full min-h-[380px] border border-border bg-white md:min-h-[420px]">
       <div className="flex items-center justify-between border-border border-b bg-[#f7f8f3] px-5 py-4">
         <div>
           <p className="font-mono text-[12px] text-muted-foreground">
-            audit report
+            audit surface
           </p>
           <p className="mt-1 text-[20px] leading-none">
             dstack security review
           </p>
         </div>
         <span className="border border-primary bg-primary px-3 py-2 font-mono text-[12px]">
-          PDF
+          public
         </span>
       </div>
-      <iframe
-        title="dstack audit PDF"
-        src="/dstack/dstack-audit.pdf#toolbar=0&navpanes=0&scrollbar=0"
-        className="h-[520px] w-full bg-white"
-      />
+      <div className="grid min-h-[320px] gap-px bg-border md:grid-cols-[0.9fr_1.1fr]">
+        <div className="bg-white p-5">
+          <p className="font-mono text-[12px] text-muted-foreground">
+            review packet
+          </p>
+          <h3 className="dstack-heading mt-5 max-w-sm text-[32px] leading-[1.02]">
+            Public artifacts, not a black box.
+          </h3>
+          <p className="mt-5 max-w-sm text-[15px] leading-6 text-muted-foreground">
+            Source, design docs, image state, KMS behavior, gateway paths, and
+            policy state stay inspectable around the running workload.
+          </p>
+          <a
+            href="/dstack/dstack-audit.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex h-10 items-center border border-border bg-[#fbfcf8] px-3 font-mono text-[12px]"
+          >
+            full audit report
+          </a>
+        </div>
+        <div className="bg-[#fbfcf8] p-5">
+          <div className="grid gap-2">
+            {artifacts.map(([label, detail, status]) => (
+              <div
+                key={label}
+                className="grid grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-3 border border-border bg-white px-3 py-3"
+              >
+                <p className="font-mono text-[11px] text-muted-foreground">
+                  {label}
+                </p>
+                <p className="min-w-0 truncate text-[14px]">{detail}</p>
+                <p className="border border-primary/70 bg-primary/35 px-2 py-1 font-mono text-[10px]">
+                  {status}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 border border-border bg-white p-4">
+            <p className="font-mono text-[11px] text-muted-foreground">
+              trust boundary
+            </p>
+            <div className="mt-4 grid grid-cols-3 gap-px bg-border">
+              {['operator', 'runtime', 'user'].map((item) => (
+                <div key={item} className="bg-[#f7f8f3] p-3 text-center">
+                  <p className="font-mono text-[11px]">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

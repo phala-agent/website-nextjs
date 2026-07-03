@@ -13,12 +13,11 @@ export function AuditSection() {
               Open source trust
             </p>
             <h2 className="dstack-section-title max-w-3xl">
-              Audited, open, and built for the Linux Foundation ecosystem.
+              Public source, docs, and audit trail.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">
-              dstack should feel like infrastructure developers can bet on:
-              public repo, public design docs, independent audit PDF, and a
-              foundation path instead of a closed vendor box.
+              The repo, design docs, and audit PDF are public. Builders can
+              inspect the runtime instead of trusting the provider.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <PrimaryLink href="/dstack/dstack-audit.pdf">
@@ -31,15 +30,9 @@ export function AuditSection() {
           </div>
           <div className="grid gap-px border border-border bg-border md:grid-cols-3">
             {[
-              [
-                'audited',
-                'zkSecurity PDF included in the original page assets',
-              ],
-              ['open source', 'Dstack-TEE/dstack and SDKs are public'],
-              [
-                'foundation path',
-                'positioned as an open TEE stack builders can extend',
-              ],
+              ['audited', 'zkSecurity review included in the page assets'],
+              ['open source', 'Dstack-TEE/dstack is public'],
+              ['foundation', 'Linux Foundation project structure'],
             ].map(([title, copy]) => (
               <div key={title} className="min-h-44 bg-[#fbfcf8] p-5">
                 <p className="font-mono text-[12px] text-muted-foreground">

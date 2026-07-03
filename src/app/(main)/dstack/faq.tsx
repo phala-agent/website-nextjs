@@ -13,7 +13,7 @@ const faqs = [
   {
     question: 'How does dstack differ from a normal cloud orchestrator?',
     answer:
-      "Traditional orchestrators (like Docker Swarm or Kubernetes) manage containers but can't prove what actually ran. dstack extends orchestration with TEE attestation, encrypted storage, and verifiable job logs — so every AI job can be proven to run securely and untampered.",
+      "Traditional orchestrators manage containers but can't prove what actually ran. dstack extends orchestration with TEE attestation, encrypted storage, and verifiable job logs — so every AI job can be proven to run securely and untampered.",
     category: 'Architecture & Purpose',
   },
   {
@@ -42,7 +42,7 @@ const faqs = [
     category: 'Developer Experience',
   },
   {
-    question: 'Can I use my own Docker images?',
+    question: 'Can I use my own container images?',
     answer:
       'Absolutely. Any OCI-compatible container can be used. You can publish your own image (with dependencies, model code, etc.) and dstack will pull and execute it inside an enclave. Images can also be signed and verified to prevent tampering.',
     category: 'Developer Experience',
@@ -97,6 +97,7 @@ export default async function DstackFAQ() {
       {/* JSON-LD Structured Data for FAQPage */}
       <script
         type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: FAQ JSON-LD is generated from static page content.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 

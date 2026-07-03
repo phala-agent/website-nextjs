@@ -19,11 +19,11 @@ const Hero24 = ({ starCount, isStandalone = false }: Hero24Props) => {
   return (
     <ProductHero
       eyebrow="dstack"
-      title="Open-source confidential apps."
-      subtitle="Deploy Docker workloads. Serve RA-HTTPS. Prove runtime state."
+      title="Open-source Confidential AI."
+      subtitle="Deploy container workloads. Serve attested HTTPS. Prove runtime state."
       description={
         <>
-          dstack is the portable root of trust for confidential applications.
+          dstack is the portable root of trust for Confidential AI applications.
           {formattedStars ? ` ${formattedStars} GitHub stars.` : ''}
         </>
       }

@@ -10,7 +10,7 @@ const features: ReadonlyArray<{
     icon: Container,
     title: 'Developer Friendly',
     description:
-      'Docker support means no code changes required. Package your existing applications and deploy them securely in minutes.',
+      'Container image support means no code changes required. Package your existing applications and deploy them securely in minutes.',
   },
   {
     icon: Bot,
@@ -37,7 +37,7 @@ const Features = () => {
     <section className="py-16 md:py-24 mx-auto">
       <div className="container">
         <div className="grid gap-4 overflow-hidden rounded-[2px] md:grid-cols-2 md:gap-6">
-          {features.map((feature, index) => {
+          {features.map((feature) => {
             const Icon = feature.icon
             return (
               <div
