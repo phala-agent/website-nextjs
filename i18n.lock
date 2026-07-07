@@ -207,6 +207,11 @@ checksums:
     modelDetail/verification/routes: 5e121205cb5adcbca550ba65701c1a83
     modelDetail/providers/title: 94cd628d14b0871875fb41a8cdf150ac
     modelDetail/providers/tdxRoute: 6a4b80995e335e36333e17e1974f7bd3
+    modelDetail/providers/statusTitle: ffb993fbf5aa968f07250cec68bb4566
+    modelDetail/providers/window: 525d86d8a4da6758bbb6a7825542f1b8
+    modelDetail/providers/ttft: a1b882fc593b1e0ab98e81e246addc86
+    modelDetail/providers/throughput: 0c5257a7c0ebf052cbef49906c015763
+    modelDetail/providers/uptime: 635192ad4d63006b0fb3e9eda720ce4e
     modelDetail/console/code: 343bc5386149b97cece2b093c39034b2
     modelDetail/console/verify: 6ad4aad279b2411ee9bf24a43e37ae03
     modelDetail/console/api: 01d9819514e27056dcc69463194b63d2

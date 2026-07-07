@@ -11,6 +11,7 @@ import {
   BETA_MODEL_IDS,
   fetchModelDetail,
   fetchModelList,
+  fetchModelUptime,
   formatContextLength,
   formatModelCurrency,
   getModelProviderIcon,
@@ -21,6 +22,7 @@ import {
 import { makeDescription, makeTitle } from '@/lib/seo'
 import { CopyModelId } from './copy-model-id'
 import { ModelConsolePanel } from './model-console-panel'
+import { ProviderUptimeSection } from './provider-uptime'
 
 export const revalidate = 7200
 export const dynamicParams = true
@@ -142,9 +144,10 @@ export default async function ModelDetailPage({ params }: PageProps) {
   const hrefFor = (href: string) => localizeHref(href, locale)
   const resolvedParams = await params
   const modelId = resolveModelId(resolvedParams.modelId)
-  const [model, models] = await Promise.all([
+  const [model, models, uptime] = await Promise.all([
     fetchModelDetail(modelId),
     fetchModelList(24),
+    fetchModelUptime(modelId),
   ])
 
   if (!model) notFound()
@@ -442,6 +445,20 @@ export default async function ModelDetailPage({ params }: PageProps) {
                   </div>
                 </div>
               </div>
+
+              {uptime ? (
+                <ProviderUptimeSection
+                  data={uptime}
+                  routeLabel={routeLabel}
+                  labels={{
+                    title: t('providers.statusTitle', 'Performance comparison'),
+                    window: t('providers.window', 'Last 72h · UTC'),
+                    ttft: t('providers.ttft', 'TTFT'),
+                    throughput: t('providers.throughput', 'Throughput'),
+                    uptime: t('providers.uptime', 'Uptime'),
+                  }}
+                />
+              ) : null}
             </div>
 
             <aside className="lg:sticky lg:top-[104px]">

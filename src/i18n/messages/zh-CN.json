@@ -326,7 +326,12 @@
     },
     "providers": {
       "title": "提供方",
-      "tdxRoute": "TDX 路由"
+      "tdxRoute": "TDX 路由",
+      "statusTitle": "性能对比",
+      "window": "最近72小时 · UTC",
+      "ttft": "首字节时间",
+      "throughput": "吞吐量",
+      "uptime": "正常运行时间"
     },
     "console": {
       "code": "代码",

@@ -326,7 +326,12 @@
     },
     "providers": {
       "title": "Providers",
-      "tdxRoute": "TDX route"
+      "tdxRoute": "TDX route",
+      "statusTitle": "Performance comparison",
+      "window": "Last 72h · UTC",
+      "ttft": "TTFT",
+      "throughput": "Throughput",
+      "uptime": "Uptime"
     },
     "console": {
       "code": "Code",

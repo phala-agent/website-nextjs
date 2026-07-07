@@ -326,7 +326,12 @@
     },
     "providers": {
       "title": "Providers",
-      "tdxRoute": "TDX-route"
+      "tdxRoute": "TDX-route",
+      "statusTitle": "Prestatievergelijking",
+      "window": "Laatste 72 uur · UTC",
+      "ttft": "TTFT",
+      "throughput": "Doorvoer",
+      "uptime": "Beschikbaarheid"
     },
     "console": {
       "code": "Code",

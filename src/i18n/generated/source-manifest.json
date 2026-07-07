@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-06-26T00:36:39.307Z",
+  "generatedAt": "2026-07-07T19:04:38.242Z",
   "sourceLocale": "en",
-  "messageCount": 344,
-  "hardcodedCount": 2608,
+  "messageCount": 349,
+  "hardcodedCount": 2611,
   "entries": [
     {
       "key": "chrome.nav.products",
@@ -1035,6 +1035,31 @@
       "file": "src/i18n/messages/en.json"
     },
     {
+      "key": "modelDetail.providers.statusTitle",
+      "source": "Performance comparison",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.window",
+      "source": "Last 72h · UTC",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.ttft",
+      "source": "TTFT",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.throughput",
+      "source": "Throughput",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
+      "key": "modelDetail.providers.uptime",
+      "source": "Uptime",
+      "file": "src/i18n/messages/en.json"
+    },
+    {
       "key": "modelDetail.console.code",
       "source": "Code",
       "file": "src/i18n/messages/en.json"
@@ -1731,10 +1756,28 @@
       "line": 378
     },
     {
-      "key": "hardcoded.app.content.models.modelid.page.6594a144",
-      "source": "localizeHref(href, locale) const resolvedParams = await params const modelId = resolveModelId(resolvedParams.modelId) const [model, models] = await Promise.all([ fetchModelDetail(modelId), fetchModelList(24), ]) if (!model) notFound() const isGpu = isGpuTeeModel(model.providers) const isBeta = BETA_MODEL_IDS.includes( model.id as (typeof BETA_MODEL_IDS)[number], ) const deprecatedAt = model.deprecated_at ? new Date(model.deprecated_at * 1000) : null const isDeprecated = deprecatedAt ? deprecatedAt",
+      "key": "hardcoded.app.content.models.modelid.page.f2f83869",
+      "source": "localizeHref(href, locale) const resolvedParams = await params const modelId = resolveModelId(resolvedParams.modelId) const [model, models, uptime] = await Promise.all([ fetchModelDetail(modelId), fetchModelList(24), fetchModelUptime(modelId), ]) if (!model) notFound() const isGpu = isGpuTeeModel(model.providers) const isBeta = BETA_MODEL_IDS.includes( model.id as (typeof BETA_MODEL_IDS)[number], ) const deprecatedAt = model.deprecated_at ? new Date(model.deprecated_at * 1000) : null const isDeprecated = deprecatedAt ? deprecatedAt",
       "file": "src/app/(content)/models/[...modelId]/page.tsx",
-      "line": 142
+      "line": 144
+    },
+    {
+      "key": "hardcoded.app.content.models.modelid.provider.uptime.5fb93236",
+      "source": "Hourly uptime, last 72 hours",
+      "file": "src/app/(content)/models/[...modelId]/provider-uptime.tsx",
+      "line": 197
+    },
+    {
+      "key": "hardcoded.app.content.models.modelid.provider.uptime.8021becd",
+      "source": "0 const name = entry.provider return (",
+      "file": "src/app/(content)/models/[...modelId]/provider-uptime.tsx",
+      "line": 248
+    },
+    {
+      "key": "hardcoded.app.content.models.modelid.provider.uptime.bfd263a5",
+      "source": "(null) const hoveredBucket = hovered !== null ? buckets[hovered] : undefined const rangeLabel = hoveredBucket ? hourRangeLabel(hoveredBucket.hour) : fullRangeLabel(buckets) const shown = hoveredBucket ? hoveredBucket.uptime : latestUptime(buckets) return (",
+      "file": "src/app/(content)/models/[...modelId]/provider-uptime.tsx",
+      "line": 160
     },
     {
       "key": "hardcoded.app.content.models.models.catalog.ab4380bd",

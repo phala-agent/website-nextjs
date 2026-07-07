@@ -326,7 +326,12 @@
     },
     "providers": {
       "title": "Sağlayıcılar",
-      "tdxRoute": "TDX rotası"
+      "tdxRoute": "TDX rotası",
+      "statusTitle": "Performans karşılaştırması",
+      "window": "Son 72 saat · UTC",
+      "ttft": "TTFT",
+      "throughput": "Verim",
+      "uptime": "Çalışma süresi"
     },
     "console": {
       "code": "Kod",

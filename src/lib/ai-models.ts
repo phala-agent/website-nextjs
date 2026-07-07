@@ -166,6 +166,15 @@ const LOCAL_ICONS: Record<string, string> = {
   huggingface: '/confidential-ai-models/huggingface.svg',
   phala: '/confidential-ai-models/phala.svg',
   redpill: '/confidential-ai-models/redpill.svg',
+  // TEE inference providers (as returned by the uptime API). Real logos beat
+  // the Gstatic favicon fallback these names would otherwise resolve to.
+  'near-ai': '/providers/near-ai.png',
+  nearai: '/providers/near-ai.png',
+  near: '/providers/near-ai.png',
+  chutes: '/providers/chutes.png',
+  tinfoil: '/providers/tinfoil.png',
+  '0g': '/partnerships/0g.svg',
+  zerog: '/partnerships/0g.svg',
 }
 
 // Provider website URLs for Gstatic favicon fallback
@@ -399,6 +408,66 @@ export async function fetchModelDetail(
     if (!res.ok) return null
     const model: ServiceApiModelDetail = await res.json()
     return model?.id ? model : null
+  } catch {
+    return null
+  }
+}
+
+// --- Provider uptime / status --------------------------------------------
+// Backed by the same inference service the catalog uses. `inference.phala.com`
+// is the OpenAI-compatible gateway and does not expose this internal endpoint,
+// so we read it server-side (never browser-visible). Swap this base if a Phala
+// mirror of /api/models/:id/uptime ships.
+const UPTIME_API_BASE = 'https://service.redpill.ai/api'
+
+export interface ProviderUptimeBucket {
+  /** ISO 8601, start of the hour (UTC). */
+  hour: string
+  /** successes / eligible requests; null when no eligible data that hour. */
+  uptime: number | null
+}
+
+export interface ProviderUptimeEntry {
+  provider: string
+  is_self?: boolean
+  /** Overall uptime across the window. */
+  uptime: number | null
+  /** p50 time-to-first-token, ms. */
+  ttft_ms: number | null
+  /** Average output tokens/sec. */
+  tps: number | null
+  /** Gap-filled hourly buckets, oldest → newest. */
+  buckets: ProviderUptimeBucket[]
+}
+
+export interface ModelUptime {
+  model: string
+  period_start: string
+  period_end: string
+  providers: ProviderUptimeEntry[]
+}
+
+/** Rolling 72h provider uptime + latency for a model. Null on any failure —
+ *  the status panel is supplementary and hides itself when unavailable. */
+export async function fetchModelUptime(
+  modelId: string,
+): Promise<ModelUptime | null> {
+  try {
+    const encodedId = modelId
+      .split('/')
+      .map((part) => encodeURIComponent(part))
+      .join('/')
+    const res = await fetch(`${UPTIME_API_BASE}/models/${encodedId}/uptime`, {
+      next: {
+        revalidate: 900,
+        tags: ['model-uptime', `model-uptime-${modelId}`],
+      },
+    })
+    if (!res.ok) return null
+    const data: ModelUptime = await res.json()
+    return Array.isArray(data?.providers) && data.providers.length > 0
+      ? data
+      : null
   } catch {
     return null
   }
