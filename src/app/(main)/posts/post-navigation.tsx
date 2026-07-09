@@ -23,47 +23,42 @@ function PostNavigation({
 }: PostNavigationProps) {
   const { beforePages, nextPages } = use(navigation)
 
-  const placeholder = <div className="flex-1 p-4 max-sm:hidden" />
-  if (beforePages.length === 0 && nextPages.length === 0) {
+  const hasPrevious = beforePages.length > 0
+  const hasNext = nextPages.length > 0
+  if (!hasPrevious && !hasNext) {
     return null
   }
 
   return (
-    <nav className="grid gap-px border border-border bg-border sm:grid-cols-2">
-      {beforePages.length > 0 ? (
+    <nav className="flex flex-col gap-4 border-border border-b pb-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
+      {hasPrevious && (
         <Link
           href={`${basePath}/${beforePages[0].slug}`}
-          className="space-y-4 bg-background p-5 transition hover:bg-primary md:p-6"
+          className="group flex min-w-0 items-baseline gap-3"
         >
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-            <ArrowLeft size={16} />
-            <span>{labels.previous}</span>
-          </div>
-
-          <div className="line-clamp-2 font-[var(--exa-ui)] text-[18px] leading-[1.35]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+            <ArrowLeft className="size-3.5 self-center transition group-hover:-translate-x-0.5" />
+            {labels.previous}
+          </span>
+          <span className="truncate text-[15px] transition group-hover:text-muted-foreground">
             {beforePages[0].title}
-          </div>
+          </span>
         </Link>
-      ) : (
-        placeholder
       )}
 
-      {nextPages.length > 0 ? (
+      {hasNext && (
         <Link
           href={`${basePath}/${nextPages[0].slug}`}
-          className="space-y-4 bg-background p-5 text-right transition hover:bg-primary md:p-6"
+          className="group flex min-w-0 items-baseline gap-3 sm:ml-auto sm:flex-row-reverse"
         >
-          <div className="flex items-center justify-end gap-2 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
-            <span>{labels.next}</span>
-            <ArrowRight size={16} />
-          </div>
-
-          <div className="line-clamp-2 font-[var(--exa-ui)] text-[18px] leading-[1.35]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+            {labels.next}
+            <ArrowRight className="size-3.5 self-center transition group-hover:translate-x-0.5" />
+          </span>
+          <span className="truncate text-[15px] transition group-hover:text-muted-foreground">
             {nextPages[0].title}
-          </div>
+          </span>
         </Link>
-      ) : (
-        placeholder
       )}
     </nav>
   )

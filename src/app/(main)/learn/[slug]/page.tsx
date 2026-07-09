@@ -15,11 +15,8 @@ import {
 } from '@/lib/learn'
 import Post from '../../posts/post'
 import PostNavigation from '../../posts/post-navigation'
-import PostSuggestions from '../../posts/post-suggestions'
-import {
-  PostNavigationSkeleton,
-  PostsSectionSkeleton,
-} from '../../posts/skeleton'
+import ReadNext from '../../posts/read-next'
+import { PostNavigationSkeleton, ReadNextSkeleton } from '../../posts/skeleton'
 
 // Locale is resolved from request headers, so this route cannot use ISR.
 export const dynamic = 'force-dynamic'
@@ -86,7 +83,7 @@ export default async function LearnArticlePage({ params }: Props) {
   }
 
   return (
-    <ExaSurface className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <ExaSurface className="min-h-screen overflow-x-clip bg-background text-foreground">
       <script type="application/ld+json">
         {JSON.stringify(articleStructuredData)}
       </script>
@@ -98,8 +95,8 @@ export default async function LearnArticlePage({ params }: Props) {
         breadcrumbLabel={translate('learn.eyebrow', 'Learn')}
       />
 
-      <section className="border-border border-t bg-[#f7f8f3] px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-        <div className="mx-auto max-w-[960px]">
+      <section className="border-border border-t px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <div className="mx-auto max-w-[1180px] space-y-12">
           <Suspense fallback={<PostNavigationSkeleton />}>
             <PostNavigation
               navigation={navigation}
@@ -110,34 +107,19 @@ export default async function LearnArticlePage({ params }: Props) {
               }}
             />
           </Suspense>
-        </div>
-      </section>
-
-      <section className="px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
-        <div className="mx-auto grid max-w-[960px] grid-cols-1 gap-6 md:grid-cols-2">
-          <Suspense fallback={<PostsSectionSkeleton title="Recent Articles" />}>
-            <PostSuggestions
-              pages={recentPages}
-              type="recent"
-              basePath={hrefFor('/learn')}
-              titles={{
-                recent: translate('post.recentArticles', 'Recent Articles'),
-                related: translate('post.relatedArticles', 'Related Articles'),
-              }}
-            />
-          </Suspense>
 
           <Suspense
-            fallback={<PostsSectionSkeleton title="Related Articles" />}
+            fallback={
+              <ReadNextSkeleton
+                title={translate('post.readNext', 'Read Next')}
+              />
+            }
           >
-            <PostSuggestions
-              pages={similarPages}
-              type="related"
-              basePath={hrefFor('/learn')}
-              titles={{
-                recent: translate('post.recentArticles', 'Recent Articles'),
-                related: translate('post.relatedArticles', 'Related Articles'),
-              }}
+            <ReadNext
+              similarPages={similarPages}
+              recentPages={recentPages}
+              basePath="/learn"
+              title={translate('post.readNext', 'Read Next')}
             />
           </Suspense>
         </div>

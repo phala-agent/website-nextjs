@@ -12,8 +12,8 @@ import {
 } from '@/lib/post'
 import Post from '../../post'
 import PostNavigation from '../../post-navigation'
-import PostSuggestions from '../../post-suggestions'
-import { PostNavigationSkeleton, PostsSectionSkeleton } from '../../skeleton'
+import ReadNext from '../../read-next'
+import { PostNavigationSkeleton, ReadNextSkeleton } from '../../skeleton'
 
 // Preview pages should always be dynamic (no caching)
 export const dynamic = 'force-dynamic'
@@ -61,14 +61,10 @@ export default async function PostPreviewPage({ params }: Props) {
           <PostNavigation navigation={navigation} />
         </Suspense>
 
-        {/* Recent and Related Posts with Suspense */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-          <Suspense fallback={<PostsSectionSkeleton title="Recent Posts" />}>
-            <PostSuggestions pages={recentPages} type="recent" />
-          </Suspense>
-
-          <Suspense fallback={<PostsSectionSkeleton title="Related Posts" />}>
-            <PostSuggestions pages={similarPages} type="related" />
+        {/* Read Next with Suspense */}
+        <div className="mt-12">
+          <Suspense fallback={<ReadNextSkeleton title="Read Next" />}>
+            <ReadNext similarPages={similarPages} recentPages={recentPages} />
           </Suspense>
         </div>
       </div>

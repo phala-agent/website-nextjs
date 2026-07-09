@@ -274,8 +274,10 @@ ${page.markdown}`
           </div>
         </article>
 
-        <aside className="space-y-4 lg:fixed lg:top-1/2 lg:right-[max(2rem,calc((100vw-1180px)/2))] lg:z-20 lg:w-[240px] lg:-translate-y-1/2 max-lg:hidden">
-          {renderTableOfContents()}
+        <aside className="max-lg:hidden">
+          <div className="sticky top-24 space-y-4">
+            {renderTableOfContents()}
+          </div>
         </aside>
       </div>
     </section>

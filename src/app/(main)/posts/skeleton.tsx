@@ -1,26 +1,29 @@
-import { FiClock, FiTag } from 'react-icons/fi'
-
 import { Skeleton } from '@/components/ui/skeleton'
 
 function PostCardSkeleton() {
   return (
-    <div className="block">
-      <Skeleton className="h-6 w-3/4 mb-1" />
-      <Skeleton className="h-4 w-24" />
+    <div className="flex flex-col">
+      <Skeleton className="aspect-[1200/630] w-full rounded-[4px]" />
+      <div className="flex flex-col gap-3 pt-4">
+        <Skeleton className="h-5 w-24" />
+        <Skeleton className="h-6 w-3/4" />
+        <Skeleton className="h-4 w-28" />
+      </div>
     </div>
   )
 }
 
-export function PostsSectionSkeleton({ title }: { title: string }) {
-  const Icon = title === 'Recent Posts' ? FiClock : FiTag
-
+export function ReadNextSkeleton({ title }: { title?: string }) {
   return (
-    <div className="rounded-[2px] border p-6">
-      <h3 className="text-lg font-semibold mb-4 font-sans flex items-center gap-2">
-        <Icon className="w-5 h-5" />
-        {title}
-      </h3>
-      <div className="space-y-4">
+    <div>
+      {title ? (
+        <h3 className="mb-6 font-mono text-xs uppercase tracking-[.08em] text-muted-foreground">
+          {title}
+        </h3>
+      ) : (
+        <Skeleton className="mb-6 h-4 w-24" />
+      )}
+      <div className="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }, (_, i) => (
           <PostCardSkeleton
             key={`skeleton-${
@@ -36,20 +39,14 @@ export function PostsSectionSkeleton({ title }: { title: string }) {
 
 export function PostNavigationSkeleton() {
   return (
-    <nav className="flex flex-col sm:flex-row gap-8">
-      <div className="flex-1 p-4 border rounded-[2px] space-y-2">
-        <div className="flex items-center gap-2">
-          <Skeleton className="w-4 h-4" />
-          <Skeleton className="h-3 w-16" />
-        </div>
-        <Skeleton className="h-5 w-full" />
+    <nav className="flex flex-col gap-4 border-border border-b pb-8 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+      <div className="flex items-center gap-3">
+        <Skeleton className="h-4 w-20" />
+        <Skeleton className="h-4 w-56" />
       </div>
-      <div className="flex-1 p-4 border rounded-[2px] space-y-2">
-        <div className="flex items-center gap-2 justify-end">
-          <Skeleton className="h-3 w-12" />
-          <Skeleton className="w-4 h-4" />
-        </div>
-        <Skeleton className="h-5 w-full" />
+      <div className="flex items-center gap-3 sm:flex-row-reverse">
+        <Skeleton className="h-4 w-16" />
+        <Skeleton className="h-4 w-56" />
       </div>
     </nav>
   )
