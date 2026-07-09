@@ -357,9 +357,9 @@ ${javascriptRequest}`,
     },
     {
       language: 'curl',
-        label: 'curl',
-        syntax: 'bash',
-        code: `curl ${PHALA_INFERENCE_BASE_URL}/${endpoint} \\
+      label: 'curl',
+      syntax: 'bash',
+      code: `curl ${PHALA_INFERENCE_BASE_URL}/${endpoint} \\
   -H "Authorization: Bearer $PHALA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '${curlBody}'`,
