@@ -25,6 +25,14 @@ export const partnersData: PartnerItem[] = [
     tags: ['AI'],
   },
   {
+    name: 'Linux Foundation',
+    url: 'https://www.linuxfoundation.org/',
+    icon: '/partnerships/linux-foundation.svg',
+    description:
+      'The Linux Foundation hosts dstack as an open source project, anchoring Phala’s confidential computing stack in neutral, open governance.',
+    tags: ['Open Source'],
+  },
+  {
     name: 'OPPO',
     url: 'https://www.oppo.com/en/',
     icon: '/partnerships/oppo.svg',

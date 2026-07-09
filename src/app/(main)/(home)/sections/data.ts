@@ -404,7 +404,7 @@ export const partnerNames = [
   'Nvidia',
   'OpenRouter',
   'Z.AI',
-  'OPPO',
+  'Linux Foundation',
   'Venice AI',
   'Intel',
   'Near',
