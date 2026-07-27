@@ -6,7 +6,7 @@ import { type FormEvent, useState } from 'react'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { useT } from '@/i18n/client'
 
-const CONTACT_EMAIL = 'startups@phala.network'
+const CONTACT_EMAIL = 'support@phala.network'
 
 const benefitLanes = [
   {
