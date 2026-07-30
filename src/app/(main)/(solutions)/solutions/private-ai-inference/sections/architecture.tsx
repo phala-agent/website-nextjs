@@ -12,7 +12,7 @@ const HERO_CHIPS = [
   { label: 'gateway: TDX CVM', Icon: CvmIcon },
   { label: 'model: TDX + H100', Icon: GpuTeeIcon },
   { label: 'cert: RA-TLS (X.509 + quote ext)', Icon: RaTlsIcon },
-  { label: 'receipt: Sign-RPC', Icon: SignRpcIcon },
+  { label: 'receipt: ACI', Icon: SignRpcIcon },
 ] as const
 
 const HOPS = [
@@ -26,7 +26,7 @@ const HOPS = [
     label: 'hop 02 · gateway → model CVM',
     cert: 'CN=vllm-llama-3.1-70b · TDX+H100 quote ext',
     payload: 'opaque ciphertext (AES-GCM)',
-    note: 'inner RA-TLS handshake — the chosen model CVM signs its own quote, not the gateway’s.',
+    note: 'the gateway verifies the selected upstream and records that attested session in upstream.verified.',
   },
   {
     label: 'hop 03 · response + receipt',
@@ -214,7 +214,7 @@ function HardwareLockup() {
             fill="none"
           />
           {/* GPU memory strips */}
-          {[80, 92, 104, 116, 128, 140, 152, 164].map((y, i) => (
+          {[80, 92, 104, 116, 128, 140, 152, 164].map((y) => (
             <rect
               key={`m-${y}`}
               x="400"
@@ -294,13 +294,13 @@ export function InferenceArchitecture() {
               Every prompt makes{' '}
               <span className="text-primary">two TLS handshakes</span> inside{' '}
               <span className="text-primary">two TDX quotes</span> — and returns
-              one signed <span className="text-amber-400">receipt</span>
-              .
+              one signed <span className="text-amber-400">receipt</span>.
             </h2>
             <p className="mt-7 max-w-xl text-base text-white/65 leading-7 md:text-lg">
               No proxy can sit in front of the gateway. No operator can read the
-              CVM. The receipt chains to Intel’s TDX root and the on-chain
-              DstackApp entry — anyone can verify it offline.
+              CVM. The receipt verifies under the gateway keyset published in
+              the fresh ACI attestation report, and its upstream.verified event
+              links to the model session evidence.
             </p>
             <div className="mt-7 flex flex-wrap gap-2 font-mono text-[11px]">
               {HERO_CHIPS.map(({ label, Icon }) => (
@@ -326,7 +326,7 @@ export function InferenceArchitecture() {
 
         {/* 3-column hop forensics */}
         <div className="mt-12 grid grid-cols-1 gap-px border border-white/10 bg-white/10 md:grid-cols-3">
-          {HOPS.map((hop, i) => (
+          {HOPS.map((hop) => (
             <div key={hop.label} className="bg-[#090b0a] p-5">
               <p className="font-mono text-[10px] uppercase tracking-wider text-primary">
                 {hop.label}

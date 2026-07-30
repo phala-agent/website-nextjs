@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
@@ -124,10 +125,12 @@ function ProductArt({
       <div className="absolute left-[-10%] right-[-10%] top-[46%] h-[3px] overflow-hidden bg-base-1000/10">
         <span className="product-proof-pulse absolute inset-y-[-3px] left-0 w-28 bg-primary shadow-none" />
       </div>
-      <img
+      <Image
         alt=""
         className="absolute right-4 top-4 h-24 w-24 rotate-6 object-contain opacity-95 drop-shadow-none transition duration-500 group-hover:scale-105"
+        height={96}
         src={chipSrc}
+        width={96}
       />
       {mode === 'models' && (
         <div className="absolute inset-x-4 top-6 flex gap-2">
@@ -247,12 +250,15 @@ function ModelListPanel({
                 className="flex min-w-32 items-center gap-2 border border-border bg-card px-2 py-1.5"
                 key={`${model.name}-${index}`}
               >
-                <img
+                <Image
                   alt=""
                   className="size-4 object-contain"
+                  height={16}
                   src={getModelProviderIcon(
                     model.slug.split('/')[0] || model.provider,
                   )}
+                  unoptimized
+                  width={16}
                 />
                 <span className="truncate text-[12px]">{model.provider}</span>
               </div>

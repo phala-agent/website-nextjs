@@ -5,6 +5,7 @@
 //     metric pulled server-side).
 
 import { Check, Code2, Layers, Network, Terminal } from 'lucide-react'
+import Image from 'next/image'
 
 import {
   formatCompactNumber,
@@ -13,6 +14,7 @@ import {
 import { ComposeHashIcon } from '@/components/icons/compose-hash'
 import { RaTlsIcon } from '@/components/icons/ra-tls'
 import { getRequestLocale, getSourceT } from '@/i18n/server'
+import { getModelProviderIcon } from '@/lib/ai-models'
 import { cn } from '@/lib/utils'
 
 export async function InferenceDeployModes() {
@@ -58,7 +60,7 @@ export async function InferenceDeployModes() {
             {/* Row 2 — core operating guarantees */}
             <FeatureBlurb
               title="One unified verifier"
-              body="Whether the model runs on Intel TDX + H100 or AMD SEV + B300, the receipt format is identical. One verification path covers your whole TEE-LLM fleet — even when you mix providers."
+              body="Every route returns the same ACI artifacts: a gateway attestation report, a signed receipt, and an attested-session reference for the serving upstream."
               align="right"
               translateSource={translateSource}
             />
@@ -92,7 +94,7 @@ export async function InferenceDeployModes() {
           <MajorFeature
             mockup={<ReceiptMockup />}
             title="Signed receipt + attested session, every response"
-            body="Every response carries x-receipt-id plus the gateway identity headers. Fetch the receipt, match it to a fresh gateway attestation, then follow upstream.verified.session_id when you need deeper audit evidence."
+            body="Every response carries x-receipt-id. Fetch the ACI receipt, verify its signature and response hash against a fresh gateway attestation, then follow upstream.verified.session_id when you need deeper audit evidence."
             translateSource={translateSource}
           />
         </div>
@@ -156,13 +158,15 @@ function ModeChip({
 function CurlMockup() {
   return (
     <div className="flex h-full flex-col gap-1 bg-[#0c0d09] p-3 font-mono text-[11px] leading-relaxed">
-      <span className="text-emerald-300">$ curl https://inference.phala.com \</span>
+      <span className="text-emerald-300">
+        $ curl https://inference.phala.com \
+      </span>
       <span className="pl-2 text-white/85">/v1/chat/completions \</span>
       <span className="pl-2 text-white/85">
         -H &quot;Authorization: …&quot; \
       </span>
       <span className="pl-2 text-white/85">
-        -d &apos;{'{'}&quot;model&quot;:…{'}'}&apos;
+        -d &apos;{'{"model":…,"provider":{"aci_verified":true}}'}&apos;
       </span>
       <span className="text-amber-300">x-receipt-id: rcpt-e0ee..</span>
       <span className="text-cyan-300">x-aci-keyset-digest: sha256:3eff..</span>
@@ -194,10 +198,11 @@ function PythonMockup() {
 
 function UnifiedProofChip() {
   const ROWS = [
-    { logo: '/providers/phala.png', name: 'phala', model: 'Llama 3.1' },
-    { logo: '/providers/near-ai.png', name: 'near ai', model: 'DeepSeek V3' },
-    { logo: '/providers/tinfoil.png', name: 'tinfoil', model: 'Qwen2.5' },
-    { logo: '/providers/chutes.png', name: 'chutes', model: 'Mistral' },
+    { provider: 'phala', name: 'phala', model: 'Llama 3.1' },
+    { provider: 'near-ai', name: 'near ai', model: 'DeepSeek V3' },
+    { provider: 'secret-ai', name: 'secret ai', model: 'GPT-OSS' },
+    { provider: 'tinfoil', name: 'tinfoil', model: 'Qwen2.5' },
+    { provider: 'chutes', name: 'chutes', model: 'Mistral' },
   ]
   return (
     <div className="flex h-full flex-col gap-1 bg-card p-2.5 font-mono text-[11px]">
@@ -211,10 +216,13 @@ function UnifiedProofChip() {
           className="flex items-center justify-between text-[10px]"
         >
           <span className="flex items-center gap-1.5 text-foreground">
-            <img
-              src={r.logo}
+            <Image
+              src={getModelProviderIcon(r.provider)}
               alt=""
               className="size-3.5 shrink-0 rounded-[2px] object-contain"
+              height={14}
+              unoptimized
+              width={14}
             />
             {r.name}
           </span>

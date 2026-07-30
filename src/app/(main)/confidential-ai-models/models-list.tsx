@@ -23,7 +23,7 @@ const ModelsList = ({ models }: ModelsListProps) => {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:justify-self-end">
-            OpenAI-compatible models with hardware-backed privacy and
+            OpenAI-compatible models with hardware-backed privacy and ACI
             verification. Keep your SDK flow, change the endpoint, and copy the
             real call when you need it.
           </p>

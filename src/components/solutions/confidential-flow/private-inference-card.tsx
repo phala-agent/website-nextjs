@@ -5,7 +5,7 @@ const demo: DemoData = {
   label: 'Private Inference',
   title: 'Private Inference on dstack',
   subtitle:
-    'Two-hop RA-TLS into a fleet of attested model CVMs — verifiable, no-log by construction',
+    'ACI gateway attestation, signed receipts, and verified upstream model sessions',
   accentColor: 'phalaBlue',
   steps: [
     {
@@ -63,14 +63,14 @@ const demo: DemoData = {
     },
     {
       id: 'signed-receipt',
-      title: 'Signed Receipt — Independent Proof of the Inner Hop',
+      title: 'Signed ACI Receipt — Proof for This Response',
       titleUnprotected: 'Response Returned',
       description:
-        'Before the response leaves the model CVM, dstack-guest-agent appends a signed receipt: { model_id, prompt_hash, response_hash, app_id, compose_hash, ts }. Signing key chains to the on-chain DstackApp.sol entry + Intel’s TDX root. Client verifies offline.',
+        'After the gateway observes the final response bytes, it signs an ACI receipt with its attested receipt key. The receipt commits request hash, response hash, selected route, upstream.verified, and the session_id for deeper audit.',
       descriptionUnprotected:
         'Plain HTTP response. No cryptographic binding between "the model card you saw" and the binary that ran.',
       withConfidentialAI:
-        'The receipt is the inner hop’s independent proof — the client never trusts the gateway to verify the model CVM.',
+        'The receipt verifies under the gateway keyset from the fresh ACI attestation report.',
       withoutConfidentialAI:
         'Whatever the response says it came from is whatever the provider chooses to claim.',
       activeEdges: [
@@ -88,11 +88,11 @@ const demo: DemoData = {
       title: 'Mathematical No-Collection — Property of the Compose-Hash',
       titleUnprotected: 'Trust the Privacy Policy',
       description:
-        'Client matches receipt.compose_hash against the on-chain no-log entry. The compose is public — no log volumes, no telemetry, no exfil paths. By construction, the build that ran physically cannot retain. Revoke on-chain → KMS denies that build globally.',
+        'Client verifies the gateway attestation policy and follows upstream.verified.session_id to inspect the provider evidence for the serving model. Missing or failed verification is a fail-closed signal, not a soft warning.',
       descriptionUnprotected:
         '"Zero retention" is text on a marketing page. Revocation is a support ticket.',
       withConfidentialAI:
-        'No-log is a property of the recipe, not the operator. Revocation is on-chain and instant.',
+        'Privacy depends on accepted workload identity, enforced channel binding, and verified upstream evidence.',
       withoutConfidentialAI:
         'Privacy policies depend on controls you cannot inspect.',
       activeEdges: [
@@ -270,13 +270,11 @@ const demo: DemoData = {
           sourceHandle: 'keys-out',
         },
         {
-          // Signed receipt back from m2 (the "active" model in the demo) to
-          // the client SDK. Use a Right→Right (receipt-in) routing so it
-          // takes the bottom-loop-back path WITHOUT crossing the gateway↔m2
-          // outbound edge — visually distinguishes "request east" from
-          // "receipt returning west".
+          // ACI receipt returned to the client after the gateway observes and
+          // signs the final response bytes. Route it below the request path so
+          // the receipt path is visually distinct.
           id: 'e-m2-receipt',
-          source: 'm2',
+          source: 'gateway',
           target: 'client',
           color: '#aabbff',
           sourceHandle: 'receipt-out',

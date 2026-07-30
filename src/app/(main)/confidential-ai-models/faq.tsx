@@ -25,7 +25,7 @@ const faqs = [
   {
     question: 'How can customers verify that data was protected?',
     answer:
-      'The Trust Center turns attestation reports into an inspectable view of hardware, source, runtime, and network verification state.',
+      'Each response can be checked against an ACI attestation report, signed receipt, response hash, and the upstream.verified session recorded by the gateway.',
   },
   {
     question: 'When should I use a dedicated private stack?',

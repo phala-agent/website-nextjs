@@ -2,14 +2,14 @@
 name: inference-call
 description: |
   Call the Phala Confidential AI API (hosted models on GPU TEE) via the
-  OpenAI-compatible interface at api.redpill.ai/v1. Use when users want
+  OpenAI-compatible interface at inference.phala.com/v1. Use when users want
   to call DeepSeek, Qwen, Llama, GPT-OSS, Gemma, etc. without deploying
   their own server — pay per token, no infrastructure.
 ---
 
 # Phala Confidential AI API
 
-OpenAI-compatible inference on confidential GPUs at `https://api.redpill.ai/v1`.
+OpenAI-compatible inference on confidential GPUs at `https://inference.phala.com/v1`.
 
 ## Operations
 
@@ -22,7 +22,7 @@ OpenAI-compatible inference on confidential GPUs at `https://api.redpill.ai/v1`.
 | "tool calling", "function calling" | **Tool Calling** |
 | "vision", "image input" | **Images & Vision** |
 | "structured output", "JSON mode" | **Structured Output** |
-| "verify the response", "signed receipt" | **Verify Signature** |
+| "verify the response", "signed receipt" | **Verify Receipt** |
 | "list models", "available models" | **Model Catalog** |
 
 ---
@@ -46,7 +46,7 @@ export CONFIDENTIAL_AI_KEY="sk-..."
 ### cURL
 
 ```bash
-curl https://api.redpill.ai/v1/chat/completions \
+curl https://inference.phala.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" \
   -d '{
@@ -85,7 +85,7 @@ Models are namespaced by provider. All run inside GPU TEE.
 | Z.AI GLM 4.6 (NearAI) | `z-ai/glm-4.6` | 202K |
 | Phi-4 (Tinfoil) | check live catalog | — |
 
-The full live catalog: <https://redpill.ai/models> — filter by **GPU TEE** to see only confidential variants.
+The full live catalog: <https://phala.com/models> — filter by **GPU TEE** to see only confidential variants.
 
 ---
 
@@ -100,7 +100,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.environ["CONFIDENTIAL_AI_KEY"],
-    base_url="https://api.redpill.ai/v1",
+    base_url="https://inference.phala.com/v1",
 )
 
 response = client.chat.completions.create(
@@ -119,7 +119,7 @@ print(response.choices[0].message.content)
 import OpenAI from "openai"
 
 const client = new OpenAI({
-  baseURL: "https://api.redpill.ai/v1",
+  baseURL: "https://inference.phala.com/v1",
   apiKey: process.env.CONFIDENTIAL_AI_KEY,
 })
 
@@ -138,7 +138,7 @@ from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
     model="phala/deepseek-chat-v3-0324",
-    base_url="https://api.redpill.ai/v1",
+    base_url="https://inference.phala.com/v1",
     api_key=os.environ["CONFIDENTIAL_AI_KEY"],
 )
 ```
@@ -160,7 +160,7 @@ for chunk in stream:
 cURL with SSE:
 
 ```bash
-curl https://api.redpill.ai/v1/chat/completions \
+curl https://inference.phala.com/v1/chat/completions \
   -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" \
   -H "Content-Type: application/json" \
   -N \
@@ -249,35 +249,65 @@ response = client.chat.completions.create(
 
 ---
 
-## Verify Signature
+## Verify Receipt
 
-Every Confidential AI API response can be cryptographically verified — the response chains to the GPU TEE quote.
+Every Confidential AI API response includes `x-receipt-id`. The receipt is the
+per-response proof: it binds request and response hashes to the attested gateway
+and records the verified upstream session that served the model.
 
-### Per-request attestation report
+### Gateway attestation
 
-Fetch a fresh attestation tied to a nonce:
+Fetch a fresh ACI attestation report tied to a nonce:
 
 ```bash
-NONCE=$(openssl rand -hex 32)
-curl -s "https://api.redpill.ai/v1/attestation/report?model=phala/deepseek-chat-v3-0324&nonce=$NONCE" \
+BASE=https://inference.phala.com
+NONCE=$(openssl rand -hex 16)
+
+curl -s "$BASE/v1/aci/attestation?nonce=$NONCE" \
   -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" > report.json
 ```
 
-The response has `nvidia_payload`, `intel_quote`, `signing_address`, and `signing_algo`.
+Verify the report first: `api_version` is `aci/1`, the TDX quote binds
+`attestation.report_data`, the report data commits to your nonce and keyset, and
+the keyset endorsement validates under the workload identity.
 
-### Response headers (per-request)
+### Per-response receipt
 
-| Header | Meaning |
-|---|---|
-| `x-phala-receipt-sig` | Signature over `(model_id, prompt_hash, response_hash, timestamp)` |
-| `x-phala-compose-hash` | Compose-hash of the model-serving CVM |
-| `x-phala-app-id` | Per-app key identity |
+Capture the receipt id when you call the model:
 
-### Full verification flow
+```bash
+curl -s -D headers.txt "$BASE/v1/chat/completions" \
+  -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai/gpt-oss-20b",
+       "messages":[{"role":"user","content":"Hello"}],
+       "provider":{"aci_verified":true}}' \
+  -o response.json
 
-For the complete end-to-end verification — verify NVIDIA GPU via NRAS, verify Intel TDX, check report-data binds the signing key + nonce, verify the compose manifest, check Sigstore provenance, and verify the response signature — follow `verify-attestation.md`.
+RECEIPT_ID="$(grep -i '^x-receipt-id:' headers.txt | tr -d '\r' | awk '{print $2}')"
 
-Reference implementation: [`Phala-Network/private-ml-sdk/vllm-proxy/verifiers/attestation_verifier.py`](https://github.com/Phala-Network/private-ml-sdk/blob/main/vllm-proxy/verifiers/attestation_verifier.py).
+curl -s "$BASE/v1/aci/receipts/$RECEIPT_ID" \
+  -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" > receipt.json
+```
+
+Check:
+
+1. `receipt.workload_id` and `receipt.workload_keyset_digest` match `report.json`.
+2. `receipt.signature` verifies under one of `report.attestation.workload_keyset.receipt_signing_keys`.
+3. `response.returned.wire_hash` matches the exact `response.json` bytes.
+4. `upstream.verified.result` is `verified`, `required` is `true`, and `session_id` is present.
+
+For deep audit, fetch the attested upstream session:
+
+```bash
+SESSION_ID="$(jq -r '.event_log[] | select(.type=="upstream.verified") | .session_id' receipt.json)"
+
+curl -s "$BASE/v1/aci/sessions/$SESSION_ID" \
+  -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" | jq
+```
+
+For the complete flow, follow `verify-attestation.md` and the current Phala docs
+for "Verify a Response".
 
 ---
 
@@ -301,7 +331,7 @@ Reference implementation: [`Phala-Network/private-ml-sdk/vllm-proxy/verifiers/at
 export CONFIDENTIAL_AI_KEY="sk-..."
 
 # 2. Call
-curl https://api.redpill.ai/v1/chat/completions \
+curl https://inference.phala.com/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" \
   -d '{

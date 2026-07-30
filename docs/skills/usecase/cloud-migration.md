@@ -103,7 +103,7 @@ phala cvms attestation my-app --json
 
 ### Step 5: Update client code
 
-Clients that previously verified Nitro PCRs now verify Phala attestation. Follow `verify-attestation.md` for the full flow (Intel TDX root + NVIDIA NRAS + report-data binding + compose-hash). Reference implementation: [`Phala-Network/private-ml-sdk/vllm-proxy/verifiers/attestation_verifier.py`](https://github.com/Phala-Network/private-ml-sdk/blob/main/vllm-proxy/verifiers/attestation_verifier.py).
+Clients that previously verified Nitro PCRs now verify Phala attestation. Follow `verify-attestation.md` for the full flow; hosted Confidential AI clients should fetch `/v1/aci/attestation`, require `provider.aci_verified=true`, then verify each `/v1/aci/receipts/{receipt_id}` artifact against the attested workload keyset, response hash, and `upstream.verified` session event.
 
 ---
 
@@ -158,10 +158,10 @@ If you're calling Tinfoil's API:
 
 ```diff
 - base_url = "https://inference.tinfoil.sh/v1"
-+ base_url = "https://api.redpill.ai/v1"
++ base_url = "https://inference.phala.com/v1"
 ```
 
-Model names may differ — check `https://redpill.ai/models`.
+Model names may differ — check `https://phala.com/models`.
 
 ### Custom-deploy users
 

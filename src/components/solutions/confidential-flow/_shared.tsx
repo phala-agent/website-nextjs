@@ -364,6 +364,14 @@ function GatewayNode({ data }: FlowNodeProps) {
             className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
           />
         )}
+        {used(data, 'source', 'receipt-out') && (
+          <Handle
+            id="receipt-out"
+            type="source"
+            position={Position.Bottom}
+            className="!bg-muted-foreground/40 !w-1.5 !h-1.5 !border-0"
+          />
+        )}
         <div className="flex items-center gap-1.5 mb-2">
           <svg
             className="w-3.5 h-3.5 text-phala-blue-500 dark:text-phala-blue-300"

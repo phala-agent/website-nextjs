@@ -49,9 +49,6 @@ function createdLabel(created: number | undefined, locale = 'en') {
   }).format(new Date(created * 1000))
 }
 
-const CUSTOMER_PROVIDER = 'phala'
-const CUSTOMER_PROVIDER_LABEL = 'Phala'
-
 function supports(model: ServiceApiModelDetail, parameter: string) {
   return model.specs.supported_parameters?.includes(parameter) ?? false
 }
@@ -64,6 +61,9 @@ function supportLabel(
 ) {
   return supports(model, parameter) ? supportedLabel : notListedLabel
 }
+
+const CUSTOMER_PROVIDER = 'phala'
+const CUSTOMER_PROVIDER_LABEL = 'Phala'
 
 export async function generateStaticParams() {
   const models = await fetchModelList(100)
@@ -363,15 +363,15 @@ export default async function ModelDetailPage({ params }: PageProps) {
                     {[
                       [
                         t('verification.receipt', 'receipt'),
-                        t('verification.receiptId', 'x-receipt-id'),
+                        t('verification.receiptId', 'signature + hashes'),
                       ],
                       [
                         t('verification.attestation', 'attestation'),
-                        t('verification.gatewayReport', 'gateway report'),
+                        t('verification.gatewayReport', 'ACI gateway report'),
                       ],
                       [
                         t('verification.session', 'session'),
-                        t('verification.attestedSession', 'attested upstream'),
+                        t('verification.attestedSession', 'upstream.verified'),
                       ],
                       [
                         t('verification.provider', 'provider'),

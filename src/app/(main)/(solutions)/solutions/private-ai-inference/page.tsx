@@ -4,11 +4,11 @@ import ForEnterprises from '@/app/(main)/confidential-ai-models/for-enterprises'
 import ModelsList from '@/app/(main)/confidential-ai-models/models-list'
 import { ExaSurface } from '@/components/product/exa-typography'
 import { FinalCta } from '@/components/product/solution-blocks'
-import { GPU_VLLM_PROMPT } from '@/lib/skills'
-import PrivateInferenceCard from '@/components/solutions/confidential-flow/private-inference-card'
 import { HowItWorksSection } from '@/components/solutions/confidential-flow/how-it-works-section'
+import PrivateInferenceCard from '@/components/solutions/confidential-flow/private-inference-card'
 import { fetchAiModels } from '@/lib/ai-models'
 import { makeMetadata } from '@/lib/metadata'
+import { GPU_VLLM_PROMPT } from '@/lib/skills'
 import { InferenceDeployModes } from './sections/deploy-modes'
 import { InferenceHero } from './sections/hero'
 import { InferencePrivateByDesign } from './sections/private-by-design'
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return makeMetadata('solutionsPrivateAiInference', {
     title: 'Private AI Inference — Confidential LLM Serving',
     description:
-      'Two-hop RA-TLS into attested model CVMs. OpenAI-compatible API on TDX + H100/H200/B300 GPU TEE with signed receipts and on-chain no-log compose-hash.',
+      'OpenAI-compatible private inference on TDX + GPU TEE with ACI gateway attestation, signed receipts, and verified upstream model sessions.',
     keywords: [
       'private AI inference',
       'confidential LLM API',
@@ -71,8 +71,8 @@ export default async function PrivateAIInferencePage() {
       <FinalCta
         eyebrow="Deploy private inference"
         title="OpenAI-compatible. Attested. Receipt-backed."
-        description="Drop in with the OpenAI SDK you already use. Point at inference.phala.com and capture x-receipt-id for per-response proof."
-        command={`curl https://inference.phala.com/v1/chat/completions \\\n  -H "Authorization: Bearer $PHALA_API_KEY" \\\n  -d '{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"…"}]}'`}
+        description="Drop in with the OpenAI SDK you already use. Point at inference.phala.com and capture x-receipt-id for the signed ACI receipt."
+        command={`curl https://inference.phala.com/v1/chat/completions \\\n  -H "Authorization: Bearer $PHALA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"…"}],"provider":{"aci_verified":true}}'`}
         commandLabel="Deploy recipe"
         agentPrompt={GPU_VLLM_PROMPT}
         agentPromptLabel="Vibe coding · self-host"
@@ -81,8 +81,8 @@ export default async function PrivateAIInferencePage() {
         bullets={[
           'OpenAI-compatible base URL',
           'TDX + H100 / H200 / Blackwell',
-          'x-receipt-id per response',
-          'Gateway attestation + attested sessions',
+          'Signed ACI receipt per response',
+          'Gateway attestation + upstream sessions',
           '5–15% TEE overhead vs bare-metal',
         ]}
       />

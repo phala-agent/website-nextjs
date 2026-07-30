@@ -67,7 +67,7 @@ export default async function ModelsPage() {
               <p className="mt-4 max-w-2xl text-[15px] leading-6 text-muted-foreground">
                 {t(
                   'hero.description',
-                  'GPU TEE model endpoints with pricing, context windows, API calls, and verification details.',
+                  'GPU TEE model endpoints with pricing, context windows, API calls, ACI receipts, and attested upstream sessions.',
                 )}
               </p>
             </div>

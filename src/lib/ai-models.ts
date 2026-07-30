@@ -76,8 +76,14 @@ export const BETA_MODEL_IDS = ['z-ai/glm-4.7-flash'] as const
 export const HIDDEN_MODEL_IDS: string[] = []
 
 // GPU TEE infrastructure providers using NVIDIA Confidential Compute.
-// Redpill has used both `near` and `nearai`; normalize both to `near`.
-export const GPU_TEE_PROVIDERS = ['phala', 'near', 'tinfoil', 'chutes'] as const
+// Normalize common API aliases so status/catalog filters stay stable.
+export const GPU_TEE_PROVIDERS = [
+  'phala',
+  'near',
+  'tinfoil',
+  'chutes',
+  'secretai',
+] as const
 
 function normalizeProvider(provider: string) {
   const normalized = provider
@@ -85,6 +91,9 @@ function normalizeProvider(provider: string) {
     .trim()
     .replace(/[_\s-]/g, '')
   if (normalized === 'nearai') return 'near'
+  if (normalized === 'secretai' || normalized.startsWith('secretai')) {
+    return 'secretai'
+  }
   return normalized
 }
 
@@ -96,6 +105,27 @@ export function getTeeProviders(providers: string[]) {
         provider as (typeof GPU_TEE_PROVIDERS)[number],
       ),
     )
+}
+
+function providerNames(
+  providers: string[] | ModelProvider[] | undefined,
+): string[] {
+  return (providers ?? []).map((provider) =>
+    typeof provider === 'string' ? provider : provider.name,
+  )
+}
+
+export function getPrimaryModelProvider(
+  providers: string[] | ModelProvider[] | undefined,
+  fallback = 'phala',
+) {
+  const names = providerNames(providers).filter(Boolean)
+  const teeProvider = names.find((provider) =>
+    GPU_TEE_PROVIDERS.includes(
+      normalizeProvider(provider) as (typeof GPU_TEE_PROVIDERS)[number],
+    ),
+  )
+  return teeProvider || names[0] || fallback
 }
 
 function getModelThumbnail(apiModel: ServiceApiModel) {
@@ -207,10 +237,51 @@ const PROVIDER_URLS: Record<string, string> = {
   nearai: 'https://near.ai/',
   tinfoil: 'https://tinfoil.sh/',
   chutes: 'https://chutes.ai/',
+  'secret-ai': 'https://secretai.scrtlabs.com/',
+  secretai: 'https://secretai.scrtlabs.com/',
+  secret: 'https://secretai.scrtlabs.com/',
   'x-ai': 'https://x.ai/',
   xai: 'https://x.ai/',
   huggingface: 'https://huggingface.co/',
   'sentence-transformers': 'https://huggingface.co/',
+}
+
+const PROVIDER_LABELS: Record<string, string> = {
+  phala: 'Phala',
+  'near-ai': 'Near AI',
+  nearai: 'Near AI',
+  near: 'Near AI',
+  chutes: 'Chutes',
+  tinfoil: 'Tinfoil',
+  'secret-ai': 'Secret AI',
+  secretai: 'Secret AI',
+  secret: 'Secret AI',
+  '0g': '0G',
+  zerog: '0G',
+  redpill: 'RedPill',
+  openai: 'OpenAI',
+  anthropic: 'Anthropic',
+  google: 'Google',
+  'x-ai': 'xAI',
+  xai: 'xAI',
+  openrouter: 'OpenRouter',
+}
+
+function titleCase(slug: string): string {
+  return slug
+    .split(/[-_\s]+/)
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
+    .join(' ')
+}
+
+export function getModelProviderLabel(providerName: string): string {
+  const lowercaseName = providerName.toLowerCase().trim()
+  const normalizedName = normalizeProvider(providerName)
+  return (
+    PROVIDER_LABELS[lowercaseName] ??
+    PROVIDER_LABELS[normalizedName] ??
+    titleCase(providerName)
+  )
 }
 
 /**
@@ -218,15 +289,18 @@ const PROVIDER_URLS: Record<string, string> = {
  * Uses local SVG if available, otherwise falls back to Google's Gstatic favicon service
  */
 export function getModelProviderIcon(providerName: string): string {
-  const lowercaseName = providerName.toLowerCase()
+  const lowercaseName = providerName.toLowerCase().trim()
+  const normalizedName = normalizeProvider(providerName)
 
   // Check for local icon first
-  if (LOCAL_ICONS[lowercaseName]) {
-    return LOCAL_ICONS[lowercaseName]
+  const localIcon = LOCAL_ICONS[lowercaseName] ?? LOCAL_ICONS[normalizedName]
+  if (localIcon) {
+    return localIcon
   }
 
   // Check for provider URL to use Gstatic
-  const providerUrl = PROVIDER_URLS[lowercaseName]
+  const providerUrl =
+    PROVIDER_URLS[lowercaseName] ?? PROVIDER_URLS[normalizedName]
   if (providerUrl) {
     return `https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=${providerUrl}&size=32`
   }
@@ -239,10 +313,7 @@ export function isGpuTeeModel(
   providers: string[] | ModelProvider[] | undefined,
 ) {
   if (!providers || providers.length === 0) return false
-  const names = providers.map((provider) =>
-    typeof provider === 'string' ? provider : provider.name,
-  )
-  return getTeeProviders(names).length > 0
+  return getTeeProviders(providerNames(providers)).length > 0
 }
 
 export function getModelContextLength(model: {
@@ -299,7 +370,8 @@ export function modelCurlCommand(model: Pick<Model, 'slug'>) {
   -H 'Content-Type: application/json' \\
   -d '{
     "model": "${model.slug}",
-    "input": "Phala keeps inference data inside a confidential runtime."
+    "input": "Phala keeps inference data inside a confidential runtime.",
+    "provider": {"aci_verified": true}
   }'`
   }
 
@@ -310,7 +382,8 @@ export function modelCurlCommand(model: Pick<Model, 'slug'>) {
     "model": "${model.slug}",
     "messages": [
       {"role": "user", "content": "Run this privately and return a short answer."}
-    ]
+    ],
+    "provider": {"aci_verified": true}
   }'`
 }
 

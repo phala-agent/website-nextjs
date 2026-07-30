@@ -41,7 +41,7 @@ const aiModelPageStyle = {
 } as CSSProperties
 
 const PRIVATE_LLM_CURL =
-  'curl https://inference.phala.com/v1/chat/completions -H "Authorization: Bearer $PHALA_API_KEY" -H "Content-Type: application/json" -d \'{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"Say hello from a private LLM."}]}\''
+  'curl -D headers.txt https://inference.phala.com/v1/chat/completions -H "Authorization: Bearer $PHALA_API_KEY" -H "Content-Type: application/json" -d \'{"model":"openai/gpt-oss-20b","messages":[{"role":"user","content":"Say hello from a private LLM."}],"provider":{"aci_verified":true}}\''
 
 function AiModelFontStyles() {
   return (

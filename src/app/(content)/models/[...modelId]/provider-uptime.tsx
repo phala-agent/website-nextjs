@@ -6,6 +6,7 @@ import { useState } from 'react'
 
 import {
   getModelProviderIcon,
+  getModelProviderLabel,
   type ModelUptime,
   type ProviderUptimeBucket,
   type ProviderUptimeEntry,
@@ -110,37 +111,6 @@ function weekdayTicks(
     last = key
   })
   return ticks
-}
-
-// Friendlier display names than the raw API provider slugs. Covers every
-// provider the catalog currently returns; unknown ones fall back to title case.
-const PROVIDER_LABELS: Record<string, string> = {
-  phala: 'Phala',
-  'near-ai': 'Near AI',
-  nearai: 'Near AI',
-  near: 'Near AI',
-  chutes: 'Chutes',
-  tinfoil: 'Tinfoil',
-  '0g': '0G',
-  zerog: '0G',
-  redpill: 'RedPill',
-  openai: 'OpenAI',
-  anthropic: 'Anthropic',
-  google: 'Google',
-  'x-ai': 'xAI',
-  xai: 'xAI',
-  openrouter: 'OpenRouter',
-}
-
-function titleCase(slug: string): string {
-  return slug
-    .split(/[-_\s]+/)
-    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
-    .join(' ')
-}
-
-function providerLabel(name: string): string {
-  return PROVIDER_LABELS[name.toLowerCase()] ?? titleCase(name)
 }
 
 const MINI_KEYS = ['old', 'mid', 'recent']
@@ -279,7 +249,7 @@ function ProviderRow({
           </span>
           <div className="min-w-0">
             <p className="truncate text-[14px] font-medium">
-              {providerLabel(name)}
+              {getModelProviderLabel(name)}
             </p>
             {routeLabel && entry.is_self ? (
               <p className="font-mono text-[11px] text-muted-foreground">

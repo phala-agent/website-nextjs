@@ -47,11 +47,16 @@ The summary should report `is_online: true`, `is_public: true`, and `error: null
 For inference (hosted Confidential AI API), use the per-request flow:
 
 ```bash
-curl "https://api.redpill.ai/v1/attestation/report?model=phala/deepseek-chat-v3-0324&nonce=$(openssl rand -hex 32)" \
+BASE=https://inference.phala.com
+NONCE=$(openssl rand -hex 16)
+
+curl "$BASE/v1/aci/attestation?nonce=$NONCE" \
   -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" > report.json
 ```
 
-The response includes `nvidia_payload`, `intel_quote`, `signing_address`, and `signing_algo`.
+The response is the ACI gateway attestation report. It includes `workload_id`,
+`workload_keyset_digest`, `attestation.report_data`,
+`attestation.workload_keyset`, and `attestation.evidence.quote`.
 
 ---
 
@@ -85,7 +90,8 @@ Pass the nonce when you fetch the attestation report:
 ```python
 import requests
 report = requests.get(
-    f"https://api.redpill.ai/v1/attestation/report?model={model}&nonce={request_nonce}",
+    "https://inference.phala.com/v1/aci/attestation",
+    params={"nonce": request_nonce},
     headers={"Authorization": f"Bearer {api_key}"},
 ).json()
 ```
@@ -154,32 +160,36 @@ For an interactive sanity check without code, paste the hex `intel_quote` into t
 
 ## Report-Data Binding
 
-The TDX quote's `reportdata` field is 64 bytes the application provides to the hardware at attestation time. Phala packs it as:
+The TDX quote's `reportdata` field is application-provided data covered by hardware attestation. For ACI, Phala binds a SHA-256 digest of the canonical attestation statement into that report data:
 
-| Bytes | Content |
-|---|---|
-| 0–31 | Signing address (ECDSA: 20-byte Eth address right-padded; Ed25519: 32-byte pubkey) |
-| 32–63 | Your request nonce |
-
-Verify both halves match what you expect:
-
-```python
-report_data = bytes.fromhex(intel_result["quote"]["body"]["reportdata"].removeprefix("0x"))
-
-embedded_address = report_data[:32]
-embedded_nonce = report_data[32:64]
-
-if report["signing_algo"] == "ecdsa":
-    addr = bytes.fromhex(report["signing_address"].removeprefix("0x"))
-    assert embedded_address == addr.ljust(32, b"\x00")
-else:
-    pubkey = bytes.fromhex(report["signing_address"])
-    assert embedded_address == pubkey
-
-assert embedded_nonce.hex() == request_nonce
+```json
+{
+  "purpose": "aci.report_data.v1",
+  "workload_id": "sha256:...",
+  "workload_keyset_digest": "sha256:...",
+  "nonce": "fresh-client-nonce"
+}
 ```
 
-This proves: (1) the signing key was generated inside the TEE — it's bound into hardware-attested report data; (2) the attestation is fresh — it contains your unique nonce; (3) the signing key you'll use for verifying responses actually belongs to this TEE instance.
+For hosted Confidential AI, verify the quote report data matches the `attestation.report_data` value returned by `/v1/aci/attestation`, then recompute the same digest from the report fields you rely on:
+
+```python
+import hashlib
+
+# Use RFC 8785 / JCS canonical JSON here, not ordinary json.dumps.
+statement = jcs({
+    "purpose": "aci.report_data.v1",
+    "workload_id": report["workload_id"],
+    "workload_keyset_digest": report["workload_keyset_digest"],
+    "nonce": request_nonce,
+})
+expected_report_data = hashlib.sha256(statement).hexdigest()
+
+assert report["attestation"]["report_data"] == expected_report_data
+assert quote_report_data_from_verified_quote == expected_report_data
+```
+
+This proves: (1) the ACI workload identity and receipt-verification keyset are bound into hardware-attested report data; (2) the attestation is fresh because it contains your unique nonce; (3) receipts you verify under that keyset belong to this attested gateway workload.
 
 ---
 
@@ -251,35 +261,35 @@ A passing Sigstore link lets the user open the URL and confirm the image was bui
 
 ---
 
-## Verify Signature
+## Verify Receipt
 
-Once you've verified the signing key is bound to a real TEE, verify response signatures from the Confidential AI API.
+Once you've verified the gateway attestation report, verify the ACI receipt from
+the Confidential AI API response. Every response carries `x-receipt-id`.
 
-Every response carries:
+```bash
+curl -s -D headers.txt "https://inference.phala.com/v1/chat/completions" \
+  -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai/gpt-oss-20b",
+       "messages":[{"role":"user","content":"Hello"}],
+       "provider":{"aci_verified":true}}' \
+  -o response.json
 
-| Header | Meaning |
-|---|---|
-| `x-phala-receipt-sig` | Signature over `(model_id, prompt_hash, response_hash, ts)` |
-| `x-phala-compose-hash` | Compose-hash of the model serving CVM |
-| `x-phala-app-id` | Per-app key identity |
+RECEIPT_ID="$(grep -i '^x-receipt-id:' headers.txt | tr -d '\r' | awk '{print $2}')"
 
-```python
-import hashlib
-from eth_keys import keys
-
-prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()
-response_hash = hashlib.sha256(response_text.encode()).hexdigest()
-payload = f"{model_id}|{prompt_hash}|{response_hash}|{timestamp}"
-
-# ECDSA verification (signing_algo == "ecdsa")
-signature = bytes.fromhex(receipt_sig.removeprefix("0x"))
-recovered = keys.ecdsa_recover(hashlib.sha256(payload.encode()).digest(), keys.Signature(signature))
-assert recovered.to_address() == report["signing_address"]
+curl -s "https://inference.phala.com/v1/aci/receipts/$RECEIPT_ID" \
+  -H "Authorization: Bearer $CONFIDENTIAL_AI_KEY" > receipt.json
 ```
 
-For Ed25519, use `nacl.signing.VerifyKey(pubkey).verify(payload, signature)` instead.
+Check that:
 
-This is the final link: the response YOU received is bound to the (verified-genuine) TEE that produced it.
+1. `receipt.workload_id` and `receipt.workload_keyset_digest` match the report.
+2. `receipt.signature` verifies under `attestation.workload_keyset.receipt_signing_keys`.
+3. `response.returned.wire_hash` matches the exact response bytes you received.
+4. `upstream.verified.result` is `verified`, `required` is `true`, and `session_id` is present.
+
+This is the final link: the response YOU received is bound to the verified
+gateway and to the attested upstream session that served it.
 
 ---
 
@@ -302,48 +312,57 @@ End-to-end offline: clone [Phala-Network/dstack-verifier](https://github.com/Pha
 ## Reference: minimal end-to-end (Python)
 
 ```python
-# Full flow — verify a Confidential AI API response is genuine
-import secrets, requests, json, base64, hashlib
+# Full flow — verify Confidential AI response artifacts at a high level
+import hashlib, json, os, secrets, requests
 
 api_key = os.environ["CONFIDENTIAL_AI_KEY"]
-model = "phala/deepseek-chat-v3-0324"
+base = "https://inference.phala.com"
+model = "openai/gpt-oss-20b"
 
 # 1. Fresh nonce
-nonce = secrets.token_hex(32)
+nonce = secrets.token_hex(16)
 
-# 2. Get attestation report
+# 2. Get gateway attestation report
 report = requests.get(
-    f"https://api.redpill.ai/v1/attestation/report?model={model}&nonce={nonce}",
+    f"{base}/v1/aci/attestation",
+    params={"nonce": nonce},
     headers={"Authorization": f"Bearer {api_key}"},
 ).json()
 
-# 3. Verify NVIDIA GPU
-gpu_payload = json.loads(report["nvidia_payload"])
-assert gpu_payload["nonce"].lower() == nonce.lower()
-nras = requests.post("https://nras.attestation.nvidia.com/v3/attest/gpu", json=gpu_payload).json()
-verdict = json.loads(base64.urlsafe_b64decode(nras[0][1].split(".")[1] + "=="))
-assert verdict["x-nvidia-overall-att-result"] is True
+# 3. Send an attested-routing request
+body = {
+    "model": model,
+    "messages": [{"role": "user", "content": "Hello"}],
+    "provider": {"aci_verified": True},
+}
+request_bytes = json.dumps(body, separators=(",", ":")).encode()
+response = requests.post(
+    f"{base}/v1/chat/completions",
+    headers={
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    },
+    data=request_bytes,
+)
+response.raise_for_status()
 
-# 4. Verify Intel TDX
-intel = requests.post(
-    "https://cloud-api.phala.com/api/v1/attestations/verify",
-    json={"hex": report["intel_quote"]},
+# 4. Fetch receipt
+receipt = requests.get(
+    f"{base}/v1/aci/receipts/{response.headers['x-receipt-id']}",
+    headers={"Authorization": f"Bearer {api_key}"},
 ).json()
-assert intel["quote"]["verified"] is True
 
-# 5. Verify report-data binding
-rd = bytes.fromhex(intel["quote"]["body"]["reportdata"].removeprefix("0x"))
-addr = bytes.fromhex(report["signing_address"].removeprefix("0x"))
-assert rd[:32] == addr.ljust(32, b"\x00")
-assert rd[32:64].hex() == nonce
+assert receipt["workload_id"] == report["workload_id"]
+assert receipt["workload_keyset_digest"] == report["workload_keyset_digest"]
 
-# 6. Verify compose-hash
-tcb = report["info"]["tcb_info"]
-if isinstance(tcb, str): tcb = json.loads(tcb)
-ch = hashlib.sha256(tcb["app_compose"].encode()).hexdigest()
-assert intel["quote"]["body"]["mrconfig"].lower().startswith(("0x01" + ch).lower())
+events = {event["type"]: event for event in receipt["event_log"]}
+assert events["request.received"]["body_hash"] == "sha256:" + hashlib.sha256(request_bytes).hexdigest()
+assert events["response.returned"]["wire_hash"] == "sha256:" + hashlib.sha256(response.content).hexdigest()
+assert events["upstream.verified"]["required"] is True
+assert events["upstream.verified"]["result"] == "verified"
 
-print("ALL VERIFIED — request to", model, "ran on genuine GPU TEE with the expected code.")
+print("ARTIFACTS MATCH — verify receipt.signature and the TDX quote under your policy.")
 ```
 
-A reference implementation lives at [`Phala-Network/private-ml-sdk/vllm-proxy/verifiers/attestation_verifier.py`](https://github.com/Phala-Network/private-ml-sdk/blob/main/vllm-proxy/verifiers/attestation_verifier.py) — copy it, point at your model + key, run.
+A complete verifier must also validate the TDX quote, report-data binding,
+keyset endorsement, receipt signature, and source-provenance policy.
