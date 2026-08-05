@@ -2,7 +2,7 @@ import type { QueryDatabaseParameters } from '@notionhq/client/build/src/api-end
 import { NextResponse } from 'next/server'
 
 import { env } from '@/env'
-import { queryDatabase } from '@/lib/notion-client'
+import { isValidDatabaseTag, queryDatabase } from '@/lib/notion-client'
 
 // ISR cache - same as blog page
 export const revalidate = 7200
@@ -40,6 +40,17 @@ export async function GET(_: Request, { params }: RouteParams) {
   // Validate tag (allow only alphanumeric, spaces, hyphens, and some special chars)
   if (!/^[\w\s\-&.]+$/i.test(tag)) {
     return NextResponse.json({ error: 'Invalid tag format' }, { status: 400 })
+  }
+
+  const isValid = await isValidDatabaseTag(env.NOTION_POSTS_DATABASE_ID, tag, {
+    tags: ['blog', 'blog-tags'],
+  })
+  if (!isValid) {
+    return NextResponse.json({
+      pages: [],
+      nextCursor: null,
+      hasMore: false,
+    })
   }
 
   const filter: QueryDatabaseParameters['filter'] = {

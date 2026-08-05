@@ -3,8 +3,8 @@
 import type { QueryDatabaseParameters } from '@notionhq/client/build/src/api-endpoints'
 
 import { env } from '@/env'
-import { queryDatabase } from '@/lib/notion-client'
 import type { GetLearnArticlesParams, GetLearnArticlesResult } from '@/lib/learn'
+import { isValidDatabaseTag, queryDatabase } from '@/lib/notion-client'
 
 export async function getLearnArticles(
   params: GetLearnArticlesParams = {},
@@ -23,6 +23,15 @@ export async function getLearnArticles(
   }
 
   if (tag) {
+    const isValid = await isValidDatabaseTag(
+      env.NOTION_LEARN_DATABASE_ID,
+      tag,
+      { tags: ['learn', 'learn-tags'] },
+    )
+    if (!isValid) {
+      return { pages: [], next_cursor: null }
+    }
+
     filter.and.push({
       property: 'Tags',
       multi_select: {

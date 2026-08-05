@@ -1,11 +1,12 @@
 import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 
 import { ExaSurface } from '@/components/product/exa-typography'
 import { env } from '@/env'
 import { localizeHref } from '@/i18n/config'
 import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
-import { queryDatabase } from '@/lib/notion-client'
+import { isValidDatabaseTag, queryDatabase } from '@/lib/notion-client'
 import TagPageClient from './tag-page-client'
 
 // Locale is resolved from request headers, so this route cannot use ISR.
@@ -32,6 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function getTagData(tag: string) {
+  const isValid = await isValidDatabaseTag(env.NOTION_POSTS_DATABASE_ID, tag, {
+    tags: ['blog', 'blog-tags'],
+  })
+  if (!isValid) {
+    notFound()
+  }
+
   const { pages, next_cursor } = await queryDatabase(
     {
       database_id: env.NOTION_POSTS_DATABASE_ID,
@@ -78,7 +86,18 @@ async function getTagData(tag: string) {
 export default async function TagPage({ params }: Props) {
   const { slug } = await params
   const tag = decodeURIComponent(slug)
-  const { initialPages, initialCursor } = await getTagData(tag)
+  let initialPages: Awaited<ReturnType<typeof getTagData>>['initialPages']
+  let initialCursor: Awaited<ReturnType<typeof getTagData>>['initialCursor']
+  try {
+    ;({ initialPages, initialCursor } = await getTagData(tag))
+  } catch (error) {
+    if ((error as { digest?: string })?.digest?.startsWith('NEXT_HTTP_ERROR_FALLBACK;404')) {
+      throw error
+    }
+    console.error('Failed to load tag page:', error)
+    initialPages = []
+    initialCursor = null
+  }
   const locale = await getRequestLocale()
   const messages = getMessages(locale)
   const translate = (key: string, fallback: string) =>

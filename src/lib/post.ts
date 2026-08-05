@@ -1,13 +1,13 @@
 import type { QueryDatabaseParameters } from '@notionhq/client/build/src/api-endpoints'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import * as R from 'ramda'
 import slugify from 'slugify'
 
 import { env } from '@/env'
 import { buildCoverUrl, buildOptimizedImageUrl } from '@/lib/image-url'
 import {
-  createNotionClient,
+  firstValidDatabaseTag,
+  getDatabaseTagOptions,
   getParsedPage,
   getParsedPagesByProperties,
   type ParsedListPage,
@@ -141,7 +141,12 @@ export async function getRecentPosts(
 export async function getSimilarPosts(
   page: ParsedPage,
 ): Promise<ParsedListPage[]> {
-  if (page.tags.length === 0) {
+  const tag = await firstValidDatabaseTag(
+    env.NOTION_POSTS_DATABASE_ID,
+    page.tags,
+    { tags: ['blog', 'blog-tags'] },
+  )
+  if (!tag) {
     return []
   }
 
@@ -149,7 +154,7 @@ export async function getSimilarPosts(
   filter.and.push({
     property: 'Tags',
     multi_select: {
-      contains: page.tags[0],
+      contains: tag,
     },
   })
 
@@ -160,23 +165,17 @@ export async function getSimilarPosts(
       sorts: [{ property: 'Published Time', direction: 'descending' }],
       page_size: 3,
     },
-    { tags: ['blog', `blog-similar-${page.tags[0]}`] },
+    { tags: ['blog', `blog-similar-${tag}`] },
   )
 
   return pages
 }
 
 export async function retrieveTags(): Promise<string[]> {
-  const client = createNotionClient(['blog', 'blog-tags'])
-  const database = await client.databases.retrieve({
-    database_id: env.NOTION_POSTS_DATABASE_ID,
+  const options = await getDatabaseTagOptions(env.NOTION_POSTS_DATABASE_ID, {
+    tags: ['blog', 'blog-tags'],
   })
-  return withoutInternalTags(
-    R.map(
-      R.prop('name'),
-      R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], database),
-    ),
-  )
+  return withoutInternalTags([...options])
 }
 
 export async function getNavigationPosts(

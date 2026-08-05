@@ -7,6 +7,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "publish:learn": "bun scripts/batch-publish-learn.ts",
+    "check:notion-tags": "bun scripts/check-notion-tags.ts",
+    "check:notion-tags:pages": "bun scripts/check-notion-tags.ts --pages",
     "i18n:extract": "node scripts/i18n-extract.mjs",
     "i18n:translate": "lingo.dev run",
     "i18n:check": "lingo.dev run --frozen",
