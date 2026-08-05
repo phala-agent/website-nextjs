@@ -11,6 +11,7 @@ import {
   type ParsedListPage,
   type ParsedPage,
   queryDatabase,
+  withoutInternalTags,
 } from '@/lib/notion-client'
 
 // Types for learn action
@@ -156,14 +157,12 @@ export async function retrieveLearnTags(): Promise<string[]> {
   const database = await client.databases.retrieve({
     database_id: env.NOTION_LEARN_DATABASE_ID,
   })
-  const tags = R.without(
-    ['Pinned', 'Pin'],
+  return withoutInternalTags(
     R.map(
       R.prop('name'),
       R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], database),
     ),
   )
-  return tags
 }
 
 export async function getNavigationLearnArticles(

@@ -13,6 +13,7 @@ import {
   type ParsedListPage,
   type ParsedPage,
   queryDatabase,
+  withoutInternalTags,
 } from '@/lib/notion-client'
 
 export function generateSlug(title: string): string {
@@ -170,14 +171,12 @@ export async function retrieveTags(): Promise<string[]> {
   const database = await client.databases.retrieve({
     database_id: env.NOTION_POSTS_DATABASE_ID,
   })
-  const tags = R.without(
-    ['Pinned', 'Pin'],
+  return withoutInternalTags(
     R.map(
       R.prop('name'),
       R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], database),
     ),
   )
-  return tags
 }
 
 export async function getNavigationPosts(

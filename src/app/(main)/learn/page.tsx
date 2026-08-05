@@ -12,18 +12,16 @@ import { localizeHref } from '@/i18n/config'
 import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { makeMetadata } from '@/lib/metadata'
 import type { ParsedListPage } from '@/lib/notion-client'
-import { queryDatabase } from '@/lib/notion-client'
+import { isInternalTag, queryDatabase } from '@/lib/notion-client'
 import { getLearnArticleCover } from './sections/article-cover'
 
 export const revalidate = 7200
-
-const hiddenTags = new Set(['Pinned', 'Pin'])
 
 function countTags(pages: ParsedListPage[]) {
   const counts: Record<string, number> = {}
   for (const page of pages) {
     for (const tag of page.tags) {
-      if (hiddenTags.has(tag)) continue
+      if (isInternalTag(tag)) continue
       counts[tag] = (counts[tag] || 0) + 1
     }
   }
@@ -54,7 +52,7 @@ async function getLearnData() {
     .map(([tag]) => tag)
 
   const highlightArticles = pages.filter((page) =>
-    page.tags.some((tag) => tag === 'Pinned' || tag === 'Pin'),
+    page.tags.some(isInternalTag),
   )
 
   return {

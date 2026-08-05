@@ -7,7 +7,11 @@ import TagSearch from '@/components/TagSearch'
 import { env } from '@/env'
 import { type Locale, localeEntries, localizeHref } from '@/i18n/config'
 import { getLingoMessage, getMessage, getMessages } from '@/i18n/server'
-import { queryDatabase } from '@/lib/notion-client'
+import {
+  isInternalTag,
+  PINNED_TAG,
+  queryDatabase,
+} from '@/lib/notion-client'
 import { retrieveTags } from '@/lib/post'
 import { makeDescription, makeTitle } from '@/lib/seo'
 import Banners from './banner'
@@ -19,7 +23,7 @@ function countTags(pages: Awaited<ReturnType<typeof queryDatabase>>['pages']) {
   const counts: Record<string, number> = {}
   for (const page of pages) {
     for (const tag of page.tags) {
-      if (tag === 'Pinned' || tag === 'Pin') {
+      if (isInternalTag(tag)) {
         continue
       }
       counts[tag] = (counts[tag] || 0) + 1
@@ -81,7 +85,7 @@ async function getBlogDataUncached() {
           filter: {
             property: 'Tags',
             multi_select: {
-              contains: 'Pinned',
+              contains: PINNED_TAG,
             },
           },
           sorts: [
