@@ -24,14 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       database_id: env.NOTION_LEARN_DATABASE_ID,
       filter: {
-        and: [
-          { property: 'Status', status: { equals: 'Published' } },
-          { property: 'Tags', multi_select: { does_not_contain: 'Changelog' } },
-          {
-            property: 'Tags',
-            multi_select: { does_not_contain: 'not-listed' },
-          },
-        ],
+        and: [{ property: 'Status', status: { equals: 'Published' } }],
       },
       sorts: [{ property: 'Published Time', direction: 'descending' }],
       page_size: 100,

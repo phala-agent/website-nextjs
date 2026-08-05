@@ -17,13 +17,7 @@ import { getLearnArticleCover } from './sections/article-cover'
 
 export const revalidate = 7200
 
-const hiddenTags = new Set([
-  'Changelog',
-  'not-listed',
-  'Pinned',
-  'Weekly report',
-  'Monthly report',
-])
+const hiddenTags = new Set(['Pinned', 'Pin'])
 
 function countTags(pages: ParsedListPage[]) {
   const counts: Record<string, number> = {}
@@ -46,14 +40,6 @@ async function getLearnData() {
             property: 'Status',
             status: { equals: 'Published' },
           },
-          {
-            property: 'Tags',
-            multi_select: { does_not_contain: 'Changelog' },
-          },
-          {
-            property: 'Tags',
-            multi_select: { does_not_contain: 'not-listed' },
-          },
         ],
       },
       sorts: [{ property: 'Published Time', direction: 'descending' }],
@@ -68,9 +54,7 @@ async function getLearnData() {
     .map(([tag]) => tag)
 
   const highlightArticles = pages.filter((page) =>
-    page.tags.some((tag) =>
-      ['Pinned', 'Weekly report', 'Monthly report'].includes(tag),
-    ),
+    page.tags.some((tag) => tag === 'Pinned' || tag === 'Pin'),
   )
 
   return {

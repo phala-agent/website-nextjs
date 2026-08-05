@@ -19,7 +19,7 @@ function countTags(pages: Awaited<ReturnType<typeof queryDatabase>>['pages']) {
   const counts: Record<string, number> = {}
   for (const page of pages) {
     for (const tag of page.tags) {
-      if (tag === 'Changelog' || tag === 'Pinned' || tag === 'not-listed') {
+      if (tag === 'Pinned' || tag === 'Pin') {
         continue
       }
       counts[tag] = (counts[tag] || 0) + 1
@@ -48,18 +48,6 @@ async function getAllPublishedPostPages() {
               property: 'Post Type',
               select: {
                 equals: 'Post',
-              },
-            },
-            {
-              property: 'Tags',
-              multi_select: {
-                does_not_contain: 'Changelog',
-              },
-            },
-            {
-              property: 'Tags',
-              multi_select: {
-                does_not_contain: 'not-listed',
               },
             },
           ],
@@ -91,26 +79,10 @@ async function getBlogDataUncached() {
         {
           database_id: env.NOTION_POSTS_DATABASE_ID,
           filter: {
-            or: [
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Weekly report',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Monthly report',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Pinned',
-                },
-              },
-            ],
+            property: 'Tags',
+            multi_select: {
+              contains: 'Pinned',
+            },
           },
           sorts: [
             {
@@ -137,18 +109,6 @@ async function getBlogDataUncached() {
                 property: 'Post Type',
                 select: {
                   equals: 'Post',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  does_not_contain: 'Changelog',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  does_not_contain: 'not-listed',
                 },
               },
             ],

@@ -187,7 +187,7 @@ ${page.markdown}`
             </a>
             <div className="flex flex-wrap gap-2">
               {page.tags
-                .filter((tag) => tag !== 'Changelog')
+                .filter((tag) => tag !== 'Pinned' && tag !== 'Pin')
                 .slice(0, 4)
                 .map((tag) => (
                   <TagLink
@@ -258,7 +258,7 @@ ${page.markdown}`
         <article className="w-full">
           <div className="mb-8 flex flex-wrap gap-2 lg:hidden">
             {page.tags
-              .filter((tag) => tag !== 'Changelog')
+              .filter((tag) => tag !== 'Pinned' && tag !== 'Pin')
               .map((tag) => (
                 <TagLink
                   key={`tag-${tag}`}

@@ -67,12 +67,6 @@ function getBaseFilter(excludeSlug?: string) {
           equals: 'Published',
         },
       },
-      {
-        property: 'Tags',
-        multi_select: {
-          does_not_contain: 'Changelog',
-        },
-      },
     ],
   }
 
@@ -163,7 +157,7 @@ export async function retrieveLearnTags(): Promise<string[]> {
     database_id: env.NOTION_LEARN_DATABASE_ID,
   })
   const tags = R.without(
-    ['Changelog', 'Pinned', 'not-listed'],
+    ['Pinned', 'Pin'],
     R.map(
       R.prop('name'),
       R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], database),
