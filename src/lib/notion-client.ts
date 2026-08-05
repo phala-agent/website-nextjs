@@ -47,6 +47,190 @@ export function withoutInternalTags(tags: readonly string[]): string[] {
   return tags.filter((tag) => !isInternalTag(tag))
 }
 
+const TAG_OPTIONS_TTL_MS = 5 * 60 * 1000
+const tagOptionsCache = new Map<
+  string,
+  { options: Set<string>; expiresAt: number }
+>()
+
+function readMultiSelectOptions(schema: unknown): string[] {
+  return R.map(
+    R.prop('name'),
+    R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], schema),
+  )
+}
+
+/**
+ * Notion API 2025-09-03+ moved property schema from databases to data_sources.
+ * Support both shapes so tag validation keeps working across client versions.
+ */
+async function retrieveTagsSchema(
+  client: Client,
+  databaseId: string,
+): Promise<unknown> {
+  const database = (await client.databases.retrieve({
+    database_id: databaseId,
+  })) as {
+    properties?: Record<string, unknown>
+    data_sources?: Array<{ id: string }>
+  }
+
+  if (
+    database.properties &&
+    Object.keys(database.properties).length > 0 &&
+    readMultiSelectOptions(database).length > 0
+  ) {
+    return database
+  }
+
+  const dataSourceId = database.data_sources?.[0]?.id
+  if (!dataSourceId) {
+    return database
+  }
+
+  const clientWithDataSources = client as Client & {
+    dataSources?: {
+      retrieve: (args: { data_source_id: string }) => Promise<unknown>
+    }
+  }
+  if (clientWithDataSources.dataSources?.retrieve) {
+    return clientWithDataSources.dataSources.retrieve({
+      data_source_id: dataSourceId,
+    })
+  }
+
+  const response = await fetch(
+    `https://api.notion.com/v1/data_sources/${dataSourceId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.NOTION_TOKEN}`,
+        'Notion-Version': '2025-09-03',
+      },
+      // Schema is not page content; skip Next fetch cache tagging.
+      cache: 'no-store',
+    },
+  )
+  if (!response.ok) {
+    throw new Error(
+      `Failed to retrieve Notion data source ${dataSourceId}: ${response.status}`,
+    )
+  }
+  return response.json()
+}
+
+/** Fetch Tags multi_select option names for a database (short-lived cache). */
+export async function getDatabaseTagOptions(
+  databaseId: string,
+  options?: { tags?: string[]; force?: boolean },
+): Promise<Set<string>> {
+  const now = Date.now()
+  const cached = tagOptionsCache.get(databaseId)
+  if (!options?.force && cached && cached.expiresAt > now) {
+    return cached.options
+  }
+
+  const client = createNotionClient(options?.tags ?? ['tags-schema'])
+  const schema = await retrieveTagsSchema(client, databaseId)
+  const optionSet = new Set(readMultiSelectOptions(schema))
+  tagOptionsCache.set(databaseId, {
+    options: optionSet,
+    expiresAt: now + TAG_OPTIONS_TTL_MS,
+  })
+  return optionSet
+}
+
+export async function isValidDatabaseTag(
+  databaseId: string,
+  tag: string,
+  options?: { tags?: string[] },
+): Promise<boolean> {
+  const optionSet = await getDatabaseTagOptions(databaseId, options)
+  // Fail open if schema could not be loaded.
+  if (optionSet.size === 0) return true
+  return optionSet.has(tag)
+}
+
+export async function firstValidDatabaseTag(
+  databaseId: string,
+  tags: readonly string[],
+  options?: { tags?: string[] },
+): Promise<string | undefined> {
+  if (tags.length === 0) return undefined
+  const optionSet = await getDatabaseTagOptions(databaseId, options)
+  // Fail open if schema could not be loaded.
+  if (optionSet.size === 0) return tags[0]
+  return tags.find((tag) => optionSet.has(tag))
+}
+
+type MultiSelectFilterLeaf = {
+  property?: string
+  multi_select?: {
+    contains?: string
+    does_not_contain?: string
+    equals?: string
+  }
+}
+
+function collectMultiSelectFilterValues(
+  filter: QueryDatabaseParameters['filter'] | undefined,
+): string[] {
+  if (!filter) return []
+
+  const values: string[] = []
+
+  const visit = (node: unknown) => {
+    if (!node || typeof node !== 'object') return
+
+    const record = node as Record<string, unknown>
+    if (Array.isArray(record.and)) {
+      for (const child of record.and) visit(child)
+      return
+    }
+    if (Array.isArray(record.or)) {
+      for (const child of record.or) visit(child)
+      return
+    }
+
+    const leaf = node as MultiSelectFilterLeaf
+    if (leaf.property === 'Tags' && leaf.multi_select) {
+      const { contains, does_not_contain, equals } = leaf.multi_select
+      if (typeof contains === 'string') values.push(contains)
+      if (typeof does_not_contain === 'string') values.push(does_not_contain)
+      if (typeof equals === 'string') values.push(equals)
+    }
+  }
+
+  visit(filter)
+  return values
+}
+
+function isMissingMultiSelectOptionError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false
+  const record = error as {
+    code?: string
+    message?: string
+    body?: string | { message?: string; code?: string }
+  }
+  const message =
+    typeof record.message === 'string'
+      ? record.message
+      : typeof record.body === 'object' && record.body
+        ? record.body.message
+        : typeof record.body === 'string'
+          ? record.body
+          : ''
+  const code =
+    record.code ??
+    (typeof record.body === 'object' && record.body ? record.body.code : undefined)
+
+  return (
+    code === 'validation_error' &&
+    typeof message === 'string' &&
+    message.includes('multi_select option') &&
+    message.includes('not found')
+  )
+}
+
 const n2m = new NotionToMarkdown({
   notionClient: notion,
   config: {
@@ -340,13 +524,62 @@ export async function queryDatabase(
   args: QueryDatabaseParameters,
   options?: { tags?: string[] },
 ) {
+  const filterValues = collectMultiSelectFilterValues(args.filter)
+  if (filterValues.length > 0) {
+    try {
+      const optionSet = await getDatabaseTagOptions(args.database_id, {
+        tags: options?.tags,
+      })
+      // Empty schema means we could not load options; fail open and rely on
+      // the Notion error catch below instead of blocking every tagged query.
+      if (optionSet.size > 0) {
+        const invalid = [...new Set(filterValues)].filter(
+          (value) => !optionSet.has(value),
+        )
+        if (invalid.length > 0) {
+          console.warn(
+            '[notion] skipping query with unknown Tags multi_select options',
+            {
+              databaseId: args.database_id,
+              invalid,
+              available: [...optionSet],
+            },
+          )
+          return {
+            next_cursor: null,
+            pages: [] as ParsedListPage[],
+          }
+        }
+      }
+    } catch (error) {
+      // Schema lookup failed; fall through and let the query path handle errors.
+      console.warn('[notion] failed to validate Tags multi_select options', error)
+    }
+  }
+
   const client = createNotionClient(options?.tags ?? ['posts'])
-  const database = await client.databases.query(args)
-  const { results = [], next_cursor } = database
-  const pages = parsePages(results)
-  return {
-    next_cursor,
-    pages,
+  try {
+    const database = await client.databases.query(args)
+    const { results = [], next_cursor } = database
+    const pages = parsePages(results)
+    return {
+      next_cursor,
+      pages,
+    }
+  } catch (error) {
+    if (isMissingMultiSelectOptionError(error)) {
+      console.warn(
+        '[notion] multi_select option rejected by Notion; returning empty result',
+        error,
+      )
+      // Drop cached schema so the next request refetches current options.
+      tagOptionsCache.delete(args.database_id)
+      return {
+        next_cursor: null,
+        pages: [] as ParsedListPage[],
+      }
+    }
+    throw error
   }
 }
 

@@ -1,12 +1,12 @@
 import type { QueryDatabaseParameters } from '@notionhq/client/build/src/api-endpoints'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import * as R from 'ramda'
 
 import { env } from '@/env'
 import { buildCoverUrl, buildOptimizedImageUrl } from '@/lib/image-url'
 import {
-  createNotionClient,
+  firstValidDatabaseTag,
+  getDatabaseTagOptions,
   getParsedPagesByProperties,
   type ParsedListPage,
   type ParsedPage,
@@ -127,7 +127,12 @@ export async function getRecentLearnArticles(
 export async function getSimilarLearnArticles(
   page: ParsedPage,
 ): Promise<ParsedListPage[]> {
-  if (page.tags.length === 0) {
+  const tag = await firstValidDatabaseTag(
+    env.NOTION_LEARN_DATABASE_ID,
+    page.tags,
+    { tags: ['learn', 'learn-tags'] },
+  )
+  if (!tag) {
     return []
   }
 
@@ -135,7 +140,7 @@ export async function getSimilarLearnArticles(
   filter.and.push({
     property: 'Tags',
     multi_select: {
-      contains: page.tags[0],
+      contains: tag,
     },
   })
 
@@ -146,23 +151,17 @@ export async function getSimilarLearnArticles(
       sorts: [{ property: 'Published Time', direction: 'descending' }],
       page_size: 3,
     },
-    { tags: ['learn', `learn-similar-${page.tags[0]}`] },
+    { tags: ['learn', `learn-similar-${tag}`] },
   )
 
   return pages
 }
 
 export async function retrieveLearnTags(): Promise<string[]> {
-  const client = createNotionClient(['learn', 'learn-tags'])
-  const database = await client.databases.retrieve({
-    database_id: env.NOTION_LEARN_DATABASE_ID,
+  const options = await getDatabaseTagOptions(env.NOTION_LEARN_DATABASE_ID, {
+    tags: ['learn', 'learn-tags'],
   })
-  return withoutInternalTags(
-    R.map(
-      R.prop('name'),
-      R.pathOr([], ['properties', 'Tags', 'multi_select', 'options'], database),
-    ),
-  )
+  return withoutInternalTags([...options])
 }
 
 export async function getNavigationLearnArticles(
