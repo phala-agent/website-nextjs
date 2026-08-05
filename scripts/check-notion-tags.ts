@@ -22,7 +22,7 @@ import path from 'node:path'
 import { Client } from '@notionhq/client'
 import * as R from 'ramda'
 
-// Keep in sync with src/lib/notion-client.ts
+// Keep in sync with src/lib/notion-tags.ts
 const INTERNAL_TAGS = ['Pinned', 'Pin'] as const
 const PINNED_TAG = INTERNAL_TAGS[0]
 

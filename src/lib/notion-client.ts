@@ -14,6 +14,16 @@ import { NotionToMarkdown } from 'notion-to-md'
 import * as R from 'ramda'
 
 import { env } from '@/env'
+import {
+  INTERNAL_TAGS,
+  isInternalTag,
+  PINNED_TAG,
+  withoutInternalTags,
+} from '@/lib/notion-tags'
+
+// Re-export client-safe tag helpers for server modules.
+// Client components must import these from `@/lib/notion-tags` only.
+export { INTERNAL_TAGS, isInternalTag, PINNED_TAG, withoutInternalTags }
 
 // Create a Notion client with Next.js cache tags
 // Always includes 'notion' as base tag, additional tags are appended
@@ -32,20 +42,6 @@ export function createNotionClient(additionalTags: string[] = []) {
 
 // Default client for backwards compatibility (will use 'notion' tag)
 export const notion = createNotionClient()
-
-/** CMS-only multi_select tags; strip before public display. */
-export const INTERNAL_TAGS = ['Pinned', 'Pin'] as const
-
-/** Primary pin tag used in Notion query filters. */
-export const PINNED_TAG = INTERNAL_TAGS[0]
-
-export function isInternalTag(tag: string): boolean {
-  return (INTERNAL_TAGS as readonly string[]).includes(tag)
-}
-
-export function withoutInternalTags(tags: readonly string[]): string[] {
-  return tags.filter((tag) => !isInternalTag(tag))
-}
 
 const TAG_OPTIONS_TTL_MS = 5 * 60 * 1000
 const tagOptionsCache = new Map<
