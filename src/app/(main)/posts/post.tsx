@@ -10,7 +10,7 @@ import TagLink from '@/components/tag-link'
 import { CdnImage } from '@/components/ui/cdn-image'
 import { useLocalizedHref, useT } from '@/i18n/client'
 import { buildCoverUrl } from '@/lib/image-url'
-import type { ParsedPage } from '@/lib/notion-client'
+import { isInternalTag, type ParsedPage } from '@/lib/notion-client'
 import { cn } from '@/lib/utils'
 
 interface Heading {
@@ -187,7 +187,7 @@ ${page.markdown}`
             </a>
             <div className="flex flex-wrap gap-2">
               {page.tags
-                .filter((tag) => tag !== 'Changelog')
+                .filter((tag) => !isInternalTag(tag))
                 .slice(0, 4)
                 .map((tag) => (
                   <TagLink
@@ -258,7 +258,7 @@ ${page.markdown}`
         <article className="w-full">
           <div className="mb-8 flex flex-wrap gap-2 lg:hidden">
             {page.tags
-              .filter((tag) => tag !== 'Changelog')
+              .filter((tag) => !isInternalTag(tag))
               .map((tag) => (
                 <TagLink
                   key={`tag-${tag}`}

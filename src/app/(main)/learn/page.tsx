@@ -12,24 +12,16 @@ import { localizeHref } from '@/i18n/config'
 import { getLingoMessage, getMessages, getRequestLocale } from '@/i18n/server'
 import { makeMetadata } from '@/lib/metadata'
 import type { ParsedListPage } from '@/lib/notion-client'
-import { queryDatabase } from '@/lib/notion-client'
+import { isInternalTag, queryDatabase } from '@/lib/notion-client'
 import { getLearnArticleCover } from './sections/article-cover'
 
 export const revalidate = 7200
-
-const hiddenTags = new Set([
-  'Changelog',
-  'not-listed',
-  'Pinned',
-  'Weekly report',
-  'Monthly report',
-])
 
 function countTags(pages: ParsedListPage[]) {
   const counts: Record<string, number> = {}
   for (const page of pages) {
     for (const tag of page.tags) {
-      if (hiddenTags.has(tag)) continue
+      if (isInternalTag(tag)) continue
       counts[tag] = (counts[tag] || 0) + 1
     }
   }
@@ -46,14 +38,6 @@ async function getLearnData() {
             property: 'Status',
             status: { equals: 'Published' },
           },
-          {
-            property: 'Tags',
-            multi_select: { does_not_contain: 'Changelog' },
-          },
-          {
-            property: 'Tags',
-            multi_select: { does_not_contain: 'not-listed' },
-          },
         ],
       },
       sorts: [{ property: 'Published Time', direction: 'descending' }],
@@ -68,9 +52,7 @@ async function getLearnData() {
     .map(([tag]) => tag)
 
   const highlightArticles = pages.filter((page) =>
-    page.tags.some((tag) =>
-      ['Pinned', 'Weekly report', 'Monthly report'].includes(tag),
-    ),
+    page.tags.some(isInternalTag),
   )
 
   return {

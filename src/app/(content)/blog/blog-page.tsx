@@ -7,7 +7,11 @@ import TagSearch from '@/components/TagSearch'
 import { env } from '@/env'
 import { type Locale, localeEntries, localizeHref } from '@/i18n/config'
 import { getLingoMessage, getMessage, getMessages } from '@/i18n/server'
-import { queryDatabase } from '@/lib/notion-client'
+import {
+  isInternalTag,
+  PINNED_TAG,
+  queryDatabase,
+} from '@/lib/notion-client'
 import { retrieveTags } from '@/lib/post'
 import { makeDescription, makeTitle } from '@/lib/seo'
 import Banners from './banner'
@@ -19,7 +23,7 @@ function countTags(pages: Awaited<ReturnType<typeof queryDatabase>>['pages']) {
   const counts: Record<string, number> = {}
   for (const page of pages) {
     for (const tag of page.tags) {
-      if (tag === 'Changelog' || tag === 'Pinned' || tag === 'not-listed') {
+      if (isInternalTag(tag)) {
         continue
       }
       counts[tag] = (counts[tag] || 0) + 1
@@ -48,18 +52,6 @@ async function getAllPublishedPostPages() {
               property: 'Post Type',
               select: {
                 equals: 'Post',
-              },
-            },
-            {
-              property: 'Tags',
-              multi_select: {
-                does_not_contain: 'Changelog',
-              },
-            },
-            {
-              property: 'Tags',
-              multi_select: {
-                does_not_contain: 'not-listed',
               },
             },
           ],
@@ -91,26 +83,10 @@ async function getBlogDataUncached() {
         {
           database_id: env.NOTION_POSTS_DATABASE_ID,
           filter: {
-            or: [
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Weekly report',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Monthly report',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  contains: 'Pinned',
-                },
-              },
-            ],
+            property: 'Tags',
+            multi_select: {
+              contains: PINNED_TAG,
+            },
           },
           sorts: [
             {
@@ -137,18 +113,6 @@ async function getBlogDataUncached() {
                 property: 'Post Type',
                 select: {
                   equals: 'Post',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  does_not_contain: 'Changelog',
-                },
-              },
-              {
-                property: 'Tags',
-                multi_select: {
-                  does_not_contain: 'not-listed',
                 },
               },
             ],

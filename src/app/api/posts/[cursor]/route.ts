@@ -50,18 +50,6 @@ export async function GET(_: Request, { params }: RouteParams) {
           equals: 'Post',
         },
       },
-      {
-        property: 'Tags',
-        multi_select: {
-          does_not_contain: 'Changelog',
-        },
-      },
-      {
-        property: 'Tags',
-        multi_select: {
-          does_not_contain: 'not-listed',
-        },
-      },
     ],
   }
 

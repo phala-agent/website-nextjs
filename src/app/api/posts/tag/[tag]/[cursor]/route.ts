@@ -59,18 +59,6 @@ export async function GET(_: Request, { params }: RouteParams) {
       {
         property: 'Tags',
         multi_select: {
-          does_not_contain: 'Changelog',
-        },
-      },
-      {
-        property: 'Tags',
-        multi_select: {
-          does_not_contain: 'not-listed',
-        },
-      },
-      {
-        property: 'Tags',
-        multi_select: {
           contains: tag,
         },
       },
