@@ -10,7 +10,8 @@ import TagLink from '@/components/tag-link'
 import { CdnImage } from '@/components/ui/cdn-image'
 import { useLocalizedHref, useT } from '@/i18n/client'
 import { buildCoverUrl } from '@/lib/image-url'
-import { isInternalTag, type ParsedPage } from '@/lib/notion-client'
+import type { ParsedPage } from '@/lib/notion-client'
+import { isInternalTag } from '@/lib/notion-tags'
 import { cn } from '@/lib/utils'
 
 interface Heading {
