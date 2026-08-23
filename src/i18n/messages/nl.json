@@ -499,7 +499,7 @@
     },
     "pricing": {
       "title": "Phala Cloud Pricing — Pay-As-You-Go GPU TEE",
-      "description": "Transparent pay-as-you-go pricing for confidential GPU TEE compute. NVIDIA H100, H200, B300 by the hour. No commitments, no minimums — bill by usage."
+      "description": "Transparent pricing for confidential GPU TEE. NVIDIA H100, H200, B300 GPUs on demand with a prepaid minimum, or commitment plans. CVMs billed per minute."
     },
     "about": {
       "title": "About Phala — Building Verifiable Private AI",
