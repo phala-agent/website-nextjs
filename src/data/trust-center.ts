@@ -46,8 +46,8 @@ export const complianceReports: ComplianceReport[] = [
     description:
       'Health Insurance Portability and Accountability Act compliance certification demonstrating our commitment to protecting sensitive patient health information.',
     icon: 'hipaa',
-    downloadUrl: null, // Report link will be added when available
-    reportStatus: 'coming_soon',
+    downloadUrl: '/hipaa-report.pdf',
+    reportStatus: 'available',
     complianceStatus: 'compliant',
   },
 ]
