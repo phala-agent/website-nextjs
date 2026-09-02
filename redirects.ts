@@ -106,19 +106,19 @@ const redirects: NonNullable<NextConfig['redirects']> = async () => {
     {
       source: '/Phala-Network-Responsible-Disclosure.pdf',
       destination:
-        'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md',
+        'https://github.com/Phala-Network/phala-cloud/security/policy',
       statusCode: 301,
     },
     {
       source: '/en/Phala-Network-Responsible-Disclosure.pdf',
       destination:
-        'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md',
+        'https://github.com/Phala-Network/phala-cloud/security/policy',
       statusCode: 301,
     },
     {
       source: '/zh/Phala-Network-Responsible-Disclosure.pdf',
       destination:
-        'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md',
+        'https://github.com/Phala-Network/phala-cloud/security/policy',
       statusCode: 301,
     },
     {

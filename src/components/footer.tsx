@@ -105,7 +105,7 @@ const navigation = [
       { name: 'Careers', href: 'https://wellfound.com/company/phala-network' },
       {
         name: 'Responsible Disclosure',
-        href: 'https://github.com/Phala-Network/phala-blockchain/blob/master/docs/responsible-disclosure.md',
+        href: 'https://github.com/Phala-Network/phala-cloud/security/policy',
       },
     ],
   },
