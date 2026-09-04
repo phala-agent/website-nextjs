@@ -116,7 +116,7 @@ const socialLinks = [
   {
     name: 'Discord',
     icon: FaDiscord,
-    href: 'https://discord.com/invite/phala-network',
+    href: 'https://discord.gg/b5WXQ5HmeU',
   },
   { name: 'Telegram', icon: FaTelegram, href: 'https://t.me/phalanetwork' },
   {

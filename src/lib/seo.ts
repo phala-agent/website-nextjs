@@ -62,7 +62,7 @@ export function organizationSchema() {
     sameAs: [
       'https://twitter.com/PhalaNetwork',
       'https://github.com/Phala-Network',
-      'https://discord.gg/phala-network',
+      'https://discord.gg/b5WXQ5HmeU',
       'https://www.linkedin.com/company/phala-network',
     ],
     contactPoint: {
